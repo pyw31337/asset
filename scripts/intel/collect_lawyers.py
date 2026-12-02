@@ -49,7 +49,8 @@ RANK = ["대법원장", "헌법재판소장", "대법관", "헌법재판관", "�
         "검찰국장", "차장검사", "부장판사", "지청장", "부장검사", "판사", "검사"]
 FIRM = re.compile(r"(김앤장|(?:법무법인|법무법인\s*\(유한\)|법무법인\(유한\)|법무조합)\s*[‘'\"「]?([가-힣A-Za-z0-9&]{1,12})|([가-힣A-Za-z]{1,10})\s*법률사무소)")
 CUR = re.compile(r"(현재|현\s|현직|재직\s*중|에서\s*(?:변호사|대표변호사|고문|파트너)(?:로)?\s*(?:활동|일하|근무)|대표변호사|구성원\s*변호사|고문\s*변호사)")
-NOT_FIRM = {"설립", "소속", "등", "및", "의", "에서", "출신"}
+NOT_FIRM = {"설립", "소속", "등", "및", "의", "에서", "출신", "변호사", "대표", "대표변호사", "고문", "합동", "개인", "개업", "사무소", "로펌", "소재", "공동", "신설", "근무", "활동", "이후", "현재", "퇴임"}
+PARTICLE = re.compile(r"(에서|에는|에게|으로|부터|까지|에|을|를|의|로|과|와|은|는|이|가)$")
 
 
 def clean(wt: str) -> str:
@@ -63,17 +64,26 @@ def clean(wt: str) -> str:
     return wt
 
 
+def firm_name(n: str) -> str | None:
+    """조사 떼기('태평양에서' → '태평양') · 이름이 아닌 말 거르기"""
+    n = n.strip()
+    if re.search(r"\d|년|월|부터|이후|당시|현재", n) or PARTICLE.fullmatch(n):
+        return None
+    for _ in range(2):
+        if len(n) > 2 and PARTICLE.search(n):
+            n = PARTICLE.sub("", n)
+    return None if n in NOT_FIRM or len(n) < 2 else n
+
+
 def norm_firm(m) -> str | None:
     if m.group(1).startswith("김앤장"):
         return "김앤장 법률사무소"
     if m.group(2):
-        n = m.group(2)
-        if n in NOT_FIRM or len(n) < 2:
-            return None
-        return f"법무법인 {n}"
+        n = firm_name(m.group(2))
+        return f"법무법인 {n}" if n else None
     if m.group(3):
-        n = m.group(3)
-        return None if n in NOT_FIRM or len(n) < 2 else f"{n} 법률사무소"
+        n = firm_name(m.group(3))
+        return f"{n} 법률사무소" if n else None
     return None
 
 
