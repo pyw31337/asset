@@ -73,6 +73,10 @@ INST = re.compile(r"(주식회사|\(주\)|㈜|재단|공단|은행|증권|보험
 PERSON = re.compile(r"^[가-힣]{2,5}$")
 
 
+CORP_NAMES = {x[1].replace(" ", "") for x in KRP.values()} | {x[1] for x in KRP.values()}
+CORP_SUFFIX = r"(물산|전자|자동차|모비스|건설|화학|제약|바이오|중공업|산업|상사|통신|에너지|증권|생명|화재|카드|캐피탈|제철|철강|해운|항공|식품|유통|홀딩스|지주|그룹|엔터|게임|미디어|반도체|디스플레이|전기|기공|정밀|시스템|솔루션|테크|랩스|코퍼|인터내셔널|글로벌|이앤씨|건영|개발|문화|학원|병원|의료)$"
+
+
 def price_for(code: str, knd: str):
     """보통주 = 종목코드, 우선주 = 끝자리 5 (예: 005930 → 005935)"""
     if "우" in knd and code[:-1] + "5" in KRP:
@@ -111,7 +115,9 @@ def rich_list():
         h = load(p, {})
         code = p.stem
         for nm, rel, knd, shares, pct in h.get("rows", []):
-            if not shares or not PERSON.match(nm) or INST.search(nm):
+            # 개인만: 관계가 계열회사·법인·재단이거나 이름이 상장사·회사 이름이면 제외 (삼성물산·현대모비스 같은 계열사 주주)
+            if not shares or not PERSON.match(nm) or INST.search(nm) or re.search(r"계열|회사|법인|재단|기금|조합|공단", rel or "") \
+                    or nm in CORP_NAMES or re.search(CORP_SUFFIX, nm):
                 continue
             px = price_for(code, knd)
             if not px or not px[4]:
