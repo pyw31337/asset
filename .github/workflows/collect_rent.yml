@@ -34,6 +34,7 @@ jobs:
           restore-keys: market-hist-
       - name: 단지별 매매 자료 만들기
         run: python3 scripts/realestate/collect_apt_trades.py --summarize-only
+        continue-on-error: true   # 매매 캐시가 아직 없으면 전세가율만 비고 전월세는 그대로 받는다
       - name: 전월세 캐시
         uses: actions/cache@v4
         with:

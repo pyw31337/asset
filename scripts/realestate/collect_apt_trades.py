@@ -131,6 +131,7 @@ def summarize(cfg) -> dict:
     regions = [(g["id"], g["label"], code, name) for g in cfg["groups"] for code, name in g["regions"]]
     out_regions, series, apt_index = [], {}, []
     extra = legacy_split(cfg)
+    OUT.mkdir(parents=True, exist_ok=True)
     six_ago = (date.today().replace(day=1) - timedelta(days=183)).strftime("%Y-%m-%d")
     for gid, glabel, code, name in regions:
         d = OUT / "trades" / code
