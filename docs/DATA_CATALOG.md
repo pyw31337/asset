@@ -29,6 +29,7 @@
 | `data/intel/validation.json` | **교차검증 보고서**: Yahoo↔네이버 종가 비교, 정기보고서 보유 주식↔최근 임원 소유 보고, 부동산 중복·이상치(지역 평당가 5배 초과), 사진 매칭 근거, 전관 원장 위키백과↔위키데이터 | `build_intel.py` | 서로 다른 출처 | O |
 | `data/dart/dividends/<종목코드>.json` | 사업보고서 배당(주당 현금배당금 등) → 부자 순위 `dividend_krw`(연간 배당 추정) | `collect_dart.py` | DART | X |
 | `data/intel/rent_summary.json` | **전월세·전세가율**: 시군구별 최근 6개월 전세 중위가(59/84㎡)·월세 비중·갱신 비중, 같은 면적대 매매 중위가와 맞춘 전세가율, 전세가율 높은 단지·100% 초과 단지 | `scripts/realestate/collect_apt_rent.py` (매일 `collect_rent.yml`) | 국토교통부 전월세·매매 실거래가 | O |
+| `data/intel/fundamentals.json` | **상장사 재무 지표 ~2,700곳**: 매출·영업이익·순이익·자본·부채(직전 사업연도, 연결 우선) + PER·PBR·ROE·영업이익률·부채비율, 최신 분기 누적 매출·영업이익 전년 대비 증가율 | `collect_dart.py` 다중회사 주요계정(100곳씩) → `build_intel.py` | DART + 네이버 시가총액 | O |
 | `data/observability/*.json` | 수집기별 실제 호출·성공·실패·건수 (RULE #75 실측) | 각 수집기 | | 일부 |
 
 참고:

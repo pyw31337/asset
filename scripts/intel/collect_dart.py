@@ -17,6 +17,7 @@
   data/dart/insider/<종목코드>.json     임원·주요주주 특정증권 소유 보고 (elestock) 최근 2년 — 시총 상위 FILINGS_TOP 곳, 7일마다
                                        [[접수일, 보고자, 직위, 등기임원, 주요주주, 보유 수, 증감, 보유 비율, 증감 비율, 접수번호]]
   data/dart/dividends/<종목코드>.json   배당(사업보고서) [[구분, 주식 종류, 당기, 전기, 전전기]] — 90일마다
+  data/dart/financials/<연도>_<보고서>.json  상장사 주요 계정 {종목코드: {CFS|OFS: {revenue|op|net|assets|liabilities|equity: [당기, 당기 누적, 전기]}}}
   data/dart/major/<종목코드>.json       5% 대량보유 상황 보고 (majorstock) 최근 2년
                                        [[접수일, 보고자, 보고 구분, 보유 수, 증감, 보유 비율, 증감 비율, 보고 사유, 접수번호]]
   data/observability/dart.json         실제 호출·성공·실패 건수 (RULE #75)
@@ -254,6 +255,45 @@ def dividends(codes: dict, today: date):
         stats["dividends_updated"] = stats.get("dividends_updated", 0) + 1
 
 
+ACCTS = {"매출액": "revenue", "수익(매출액)": "revenue", "영업수익": "revenue", "영업이익": "op", "영업이익(손실)": "op", "당기순이익": "net", "당기순이익(손실)": "net",
+         "자산총계": "assets", "부채총계": "liabilities", "자본총계": "equity"}
+
+
+def financials(codes: dict, today: date):
+    """상장사 주요 재무(다중회사 주요계정 fnlttMultiAcnt — 한 번에 100곳): 직전 사업연도 · 올해 최신 분기 · 작년 같은 분기. 30일마다."""
+    y = today.year
+    q = "11014" if today.month >= 12 or (today.month == 11 and today.day >= 15) else "11012" if today.month >= 9 else "11013" if today.month >= 6 else None
+    periods = [(str(y - 1 if today.month >= 4 else y - 2), "11011")]
+    if q:
+        periods += [(str(y), q), (str(y - 1), q)]
+    d = OUT / "financials"
+    d.mkdir(parents=True, exist_ok=True)
+    listed = sorted(codes.items())
+    for yr, rc in periods:
+        p = d / f"{yr}_{rc}.json"
+        if p.exists() and time.time() - p.stat().st_mtime < 30 * 86400:
+            continue
+        out = {}
+        for i in range(0, len(listed), 100):
+            batch = listed[i:i + 100]
+            r = jcall("fnlttMultiAcnt.json", corp_code=",".join(v[0] for _, v in batch), bsns_year=yr, reprt_code=rc)
+            time.sleep(0.2)
+            if not r or r.get("status") != "000":
+                continue
+            for it in r.get("list", []):
+                sc = (it.get("stock_code") or "").strip()
+                k = ACCTS.get((it.get("account_nm") or "").strip())
+                if not sc or not k:
+                    continue
+                fs = it.get("fs_div") or ""
+                e = out.setdefault(sc, {"CFS": {}, "OFS": {}, "currency": it.get("currency")})
+                e.setdefault(fs, {})[k] = [num(it.get("thstrm_amount")), num(it.get("thstrm_add_amount")), num(it.get("frmtrm_amount"))]
+        if out:
+            p.write_text(json.dumps({"fetched_at": datetime.now(KST).isoformat(timespec="seconds"), "bsns_year": yr, "reprt_code": rc, "corps": out},
+                                    ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            stats[f"financials_{yr}_{rc}"] = len(out)
+
+
 def disclosures(today: date):
     d = OUT / "disclosures"
     d.mkdir(parents=True, exist_ok=True)
@@ -286,6 +326,7 @@ def main():
     try:
         codes = corp_codes()
         disclosures(today)
+        financials(codes, today)
         filings(codes, today)
         holders(codes, today)
         dividends(codes, today)
