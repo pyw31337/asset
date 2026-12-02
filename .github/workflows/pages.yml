@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,7 +50,7 @@ jobs:
           key: market-hist-legacy
           restore-keys: market-hist-
       - name: 수집 결과 캐시 (시세 기록·실거래 — 저장소에 커밋하지 않는 자료)
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             data/market
@@ -61,7 +61,7 @@ jobs:
             data/realestate/apt_index.json
             data/observability/market.json
             data/observability/universe.json
-          key: market-hist-${{ github.run_id }}
+          key: market-hist-current
           restore-keys: market-hist-
       - name: 캐시가 비었을 때만 시세를 최소로 받아 둔다 (빈 화면 배포 방지)
         run: |
@@ -80,5 +80,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: 산출물이 API 에 등록될 때까지 잠깐 기다린다 (곧바로 배포하면 '0 artifact' 로 실패하는 때가 있다)
+        run: sleep 15
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: 배포 다시 한 번 (첫 시도가 산출물을 못 찾았을 때)
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
