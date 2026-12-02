@@ -1,0 +1,19 @@
+{
+ "schema": "lets_observability_v1",
+ "service_id": "asset",
+ "source": "molit_rtms_apt_rent",
+ "observed_at": "2026-12-02T08:13:26+00:00",
+ "duration_s": 2101.5,
+ "key_present": true,
+ "counts": {
+  "calls": 2000,
+  "ok": 2000,
+  "failed": 0,
+  "rows": 493487,
+  "skipped_existing": 0,
+  "regions_with_data": 220,
+  "month_files": 2000,
+  "complexes_ratio": 0
+ },
+ "errors": []
+}
