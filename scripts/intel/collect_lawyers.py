@@ -231,6 +231,40 @@ def fetch_pages(titles: list[str]):
                 yield p["title"], revs[0]["slots"]["main"].get("content", ""), (p.get("pageprops") or {}).get("wikibase_item")
 
 
+def wikidata_check(people: list[dict]):
+    """교차검증: 위키백과 본문에서 읽은 직위·로펌을 위키데이터(P39 직위, P108 소속)와 맞춰 본다"""
+    qids = [p["wikidata"].rsplit("/", 1)[1] for p in people if p.get("wikidata")]
+    facts: dict[str, dict] = {}
+    for i in range(0, len(qids), 80):
+        vals = " ".join(f"wd:{q}" for q in qids[i:i + 80])
+        q = f"""SELECT ?p ?prop ?l WHERE {{ VALUES ?p {{ {vals} }} VALUES ?prop {{ wdt:P39 wdt:P108 wdt:P106 }}
+          ?p ?prop ?x. ?x rdfs:label ?l. FILTER(lang(?l)="ko") }}"""
+        stats["calls"] += 1
+        try:
+            url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q, "format": "json"})
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
+                for b in json.loads(r.read())["results"]["bindings"]:
+                    f = facts.setdefault(b["p"]["value"].rsplit("/", 1)[1], {"post": [], "emp": [], "occ": []})
+                    f[{"P39": "post", "P108": "emp", "P106": "occ"}[b["prop"]["value"].rsplit("/", 1)[1]]].append(b["l"]["value"])
+            stats["ok"] += 1
+        except Exception as e:  # noqa: BLE001
+            stats["failed"] += 1
+            errors.append(f"wikidata check {e}"[:150])
+        time.sleep(2)
+    KEY = {"대법원장": "대법원장", "헌법재판소장": "헌법재판소장", "대법관": "대법관", "헌법재판관": "재판관", "검찰총장": "검찰총장", "법무부 장관": "법무부",
+           "법무부 차관": "법무부", "고검장": "검", "법원장": "법원", "검사장": "검", "지검장": "검", "부장판사": "판사", "판사": "판사", "차장검사": "검사", "부장검사": "검사", "검사": "검사"}
+    for p in people:
+        f = facts.get((p.get("wikidata") or "").rsplit("/", 1)[-1])
+        if not f:
+            p["verified"] = {"wikidata": False}
+            continue
+        k = KEY.get(p["top_post"] or "", "@@")
+        post_ok = any(k in x for x in f["post"] + f["occ"])
+        core = (p.get("firm") or "").replace("법무법인 ", "").replace(" 법률사무소", "")
+        firm_ok = bool(core) and any(core in x for x in f["emp"])
+        p["verified"] = {"wikidata": True, "post_wikidata": post_ok, "firm_wikidata": firm_ok, "wikidata_posts": f["post"][:6], "wikidata_employers": f["emp"][:4]}
+
+
 def main():
     if "--selftest" in sys.argv:
         return selftest()
@@ -244,6 +278,7 @@ def main():
         if r:
             r["wikidata"] = f"https://www.wikidata.org/wiki/{qid}" if qid else None
             people.append(r)
+    wikidata_check(people)
     jeongwan = [p for p in people if p["firm"]]
     by_firm: dict[str, list] = {}
     for p in jeongwan:
@@ -258,7 +293,9 @@ def main():
             "definition": "판사·검사(대법관·법원장·검사장·검찰총장 등 포함) 경력이 있고, 공개 자료(위키백과)에 법무법인·법률사무소가 적힌 사람. 부정·예우 여부는 판단하지 않음.",
             "caveats": ["위키백과 문서가 있는 사람만 들어간다(고위직 위주).", "firm 은 '현재·재직 중·~ )·정보상자 소속' 같은 현재 표시가 있는 로펌만. 그 밖의 언급은 firms_mentioned (과거 소속·사건 언급일 수 있음).", "같은 이름 문서는 '(법조인)' 같은 구분자로 나뉘어 있다."],
             "sources": ["한국어 위키백과 (CC BY-SA 4.0)", "위키데이터"],
-            "counts": {"judicial_people": len(people), "with_firm": len(jeongwan), "firms": len(firms)},
+            "counts": {"judicial_people": len(people), "with_firm": len(jeongwan), "firms": len(firms),
+                       "post_confirmed_by_wikidata": sum(1 for p in people if (p.get("verified") or {}).get("post_wikidata")),
+                       "firm_confirmed_by_wikidata": sum(1 for p in people if (p.get("verified") or {}).get("firm_wikidata"))},
             "firms": firms, "people": sorted(people, key=lambda p: (p["firm"] is None, RANK_ALL.index(p["top_post"]) if p["top_post"] in RANK_ALL else 99)),
         }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     OBS.parent.mkdir(parents=True, exist_ok=True)

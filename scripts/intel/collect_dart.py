@@ -16,6 +16,7 @@
   data/dart/disclosures/<YYYYMMDD>.json [[접수번호, 회사명, 종목코드, 시장(Y/K/N/E), 보고서명, 제출인, 접수일, 비고]]
   data/dart/insider/<종목코드>.json     임원·주요주주 특정증권 소유 보고 (elestock) 최근 2년 — 시총 상위 FILINGS_TOP 곳, 7일마다
                                        [[접수일, 보고자, 직위, 등기임원, 주요주주, 보유 수, 증감, 보유 비율, 증감 비율, 접수번호]]
+  data/dart/dividends/<종목코드>.json   배당(사업보고서) [[구분, 주식 종류, 당기, 전기, 전전기]] — 90일마다
   data/dart/major/<종목코드>.json       5% 대량보유 상황 보고 (majorstock) 최근 2년
                                        [[접수일, 보고자, 보고 구분, 보유 수, 증감, 보유 비율, 증감 비율, 보고 사유, 접수번호]]
   data/observability/dart.json         실제 호출·성공·실패 건수 (RULE #75)
@@ -43,6 +44,7 @@ REFRESH_DAYS = 30
 FILINGS_TOP = int(os.environ.get("DART_FILINGS_TOP", "400"))
 FILINGS_MAX = int(os.environ.get("DART_FILINGS_MAX_CALLS", "900"))
 FILINGS_REFRESH_DAYS = 7
+DIV_MAX = int(os.environ.get("DART_DIV_MAX_CALLS", "600"))
 stats = {"calls": 0, "ok": 0, "no_data": 0, "failed": 0, "holders_updated": 0, "disclosures": 0}
 errors: list[str] = []
 KEY = os.environ.get("OPENDART_API_KEY", "").strip()
@@ -225,6 +227,33 @@ def filings(codes: dict, today: date):
             stats[f"{kind}_updated"] = stats.get(f"{kind}_updated", 0) + 1
 
 
+def dividends(codes: dict, today: date):
+    """최대주주 자료가 있는 회사의 배당(사업보고서 alotMatter) — 주당 현금배당금·배당성향·시가배당률. 90일마다."""
+    hd = OUT / "holders"
+    d = OUT / "dividends"
+    d.mkdir(parents=True, exist_ok=True)
+    year = str(today.year - 1 if today.month >= 4 else today.year - 2)
+    used = 0
+    for hp in sorted(hd.glob("*.json")) if hd.exists() else []:
+        sc = hp.stem
+        p = d / f"{sc}.json"
+        if p.exists() and time.time() - p.stat().st_mtime < 90 * 86400:
+            continue
+        if sc not in codes or used >= DIV_MAX:
+            if used >= DIV_MAX:
+                return
+            continue
+        used += 1
+        r = jcall("alotMatter.json", corp_code=codes[sc][0], bsns_year=year, reprt_code="11011")
+        time.sleep(0.12)
+        if r is None:
+            continue
+        rows = [[(it.get("se") or "").strip(), (it.get("stock_knd") or "").strip(), (it.get("thstrm") or "").strip(), (it.get("frmtrm") or "").strip(), (it.get("lwfr") or "").strip()]
+                for it in (r.get("list") or [])]
+        p.write_text(json.dumps({"fetched_at": datetime.now(KST).isoformat(timespec="seconds"), "bsns_year": year, "rows": rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        stats["dividends_updated"] = stats.get("dividends_updated", 0) + 1
+
+
 def disclosures(today: date):
     d = OUT / "disclosures"
     d.mkdir(parents=True, exist_ok=True)
@@ -259,6 +288,7 @@ def main():
         disclosures(today)
         filings(codes, today)
         holders(codes, today)
+        dividends(codes, today)
     except SystemExit as e:
         msg = str(e)
         print(msg, file=sys.stderr)
