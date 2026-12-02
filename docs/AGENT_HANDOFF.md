@@ -21,3 +21,10 @@
   - 결과: `data/market/snapshot.json`(현재가·기간 수익률·52주·이동평균 거리·RSI·변동성·낙폭·스파크라인) · `hist/<심볼>.json`(10년 일봉) · `corr.json` · `data/observability/market.json`(실제 성공/실패 건수).
   - **기록은 저장소에 커밋하지 않는다**(.gitignore). `.github/workflows/pages.yml` 이 Actions 캐시에 이어 붙여 수집 후 바로 Pages 배포(평일 16:40·07:30 KST, 주말 1회, main 푸시 때).
 - 주의: `data/macro_assets.json` · `scripts/daily_market_collector.py` 의 시세는 코드에 적은 고정값이다(RULE #75 위반 소지). 새 화면은 쓰지 않는다 — 다른 서비스가 읽는지 확인 후 실데이터로 바꾸거나 정리할 것.
+
+## 부동산 · 차트 지표 (2026-12-02 · Claude)
+- 부동산 탭(`#land`): 국토교통부 아파트 매매 실거래가(공공데이터포털, GitHub Secrets `DATA_GO_KR_SERVICE_KEY`).
+  - 수집기 `scripts/realestate/collect_apt_trades.py`, 대상 지역 `config/realestate_regions.json`(서울 25구 + 경기 10곳). 처음 36개월, 한 번에 1,200호출까지 → 다음 실행에서 이어서. 최근 3개월은 매번 다시 받음(신고 기한·해제 반영).
+  - 결과(커밋 안 함, Actions 캐시): `data/realestate/trades/<코드>/<YYYYMM>.json` · `summary.json`(지역×월 평당·59/84㎡ 중위가·거래 수) · `recent/<코드>.json`(6개월) · `data/observability/realestate.json`(실제 호출·성공·실패).
+  - 화면: 지역 시세 흐름(평당·84㎡·59㎡·거래 수) · 지역별 표 · 관심 단지(브라우저 저장) · 최근 거래(단지 검색·면적 필터).
+- 차트 지표: 상세 차트 '지표 설정' 또는 머리말 '설정' — 이동평균선(기본 20·40·60·200, n일 추가·삭제), 지수이동평균, 볼린저 밴드, 아래 보조 차트(거래량·RSI·MACD). 설정은 localStorage `lets_asset_ind`.
