@@ -82,6 +82,27 @@ def price_for(code: str, knd: str):
     return KRP.get(code)
 
 
+def dps_of(code: str, knd: str):
+    """DART 배당: 주당 현금배당금(원) 당기 — 보통주/우선주"""
+    d = load(D / "dart" / "dividends" / f"{code}.json", {})
+    want = "우선주" if "우" in knd else "보통주"
+    for se, sk, th, *_ in d.get("rows", []):
+        if "주당" in se and "현금배당금" in se and (sk == want or (not sk and want == "보통주")):
+            try:
+                return float(th.replace(",", "")), d.get("bsns_year")
+            except ValueError:
+                return None, None
+    return None, None
+
+
+def latest_insider(code: str, name: str):
+    """임원·주요주주 소유 보고(elestock)에서 같은 사람의 가장 최근 보고 [접수일, 보유 수]"""
+    for r in load(D / "dart" / "insider" / f"{code}.json", {}).get("rows", []):
+        if r[1] == name and r[5]:
+            return r[0], r[5]
+    return None, None
+
+
 def rich_list():
     hd = D / "dart" / "holders"
     people: dict[str, dict] = {}
@@ -100,8 +121,13 @@ def rich_list():
             per = people.setdefault(nm, {"name": nm, "value": 0.0, "prev": 0.0, "holdings": []})
             per["value"] += val
             per["prev"] += shares * prev
+            dps, dyear = dps_of(code, knd or "보통주")
+            ld, ls = latest_insider(code, nm) if "우" not in (knd or "") else (None, None)
             per["holdings"].append({"code": px[0], "corp": h.get("corp_name"), "kind": knd or "보통주", "shares": shares, "pct": pct, "relation": rel,
-                                    "value_krw": round(val), "price": px[4], "report": f"{h.get('bsns_year')}-{h.get('reprt_code')}", "naver": NV + px[0]})
+                                    "value_krw": round(val), "price": px[4], "report": f"{h.get('bsns_year')}-{h.get('reprt_code')}", "naver": NV + px[0],
+                                    "dps": dps, "dividend_krw": round(dps * shares) if dps else None, "dividend_year": dyear,
+                                    # 교차 확인: 정기보고서 최대주주 현황 vs 가장 최근 임원·주요주주 소유 보고 (보고서 이후 사고팔았는지)
+                                    "check_insider": {"date": ld, "shares": ls, "same": ls == shares} if ls else None})
     ranked = sorted(people.values(), key=lambda x: -x["value"])[:300]
     for i, r in enumerate(ranked, 1):
         r["rank"] = i
@@ -111,6 +137,10 @@ def rich_list():
         r["chg1d_pct"] = round((r["value_krw"] / prev - 1) * 100, 2) if prev else None
         r["holdings"].sort(key=lambda x: -x["value_krw"])
         r["top_corp"] = r["holdings"][0]["corp"]
+        divs = [h["dividend_krw"] for h in r["holdings"] if h["dividend_krw"]]
+        r["dividend_krw"] = sum(divs) if divs else None
+        chk = [h["check_insider"] for h in r["holdings"] if h["check_insider"]]
+        r["verified"] = {"insider_reports": len(chk), "insider_matches": sum(1 for c in chk if c["same"]), "photo_match": None}
         # 동명이인일 수 있음: 회사가 여럿이면서 관계가 '본인'인 곳이 둘 이상이면 표시
         r["homonym_risk"] = len({h["corp"] for h in r["holdings"] if h["relation"] == "본인"}) > 1
     return ranked, len(files)
@@ -164,6 +194,8 @@ def photos(ranked):
         r["wikidata"] = f"https://www.wikidata.org/wiki/{ph['qid']}" if ph.get("qid") else None
         r["people_url"] = "https://pyw31337.github.io/people/?q=" + urllib.parse.quote(r["name"])
         r["desc"] = ph.get("desc")
+        if r.get("verified") is not None:
+            r["verified"]["photo_match"] = ph.get("match")
     return sum(1 for r in ranked if r.get("photo"))
 
 
@@ -363,6 +395,59 @@ def stories(ranked, land, disc, ins=(), maj=()):
     return S
 
 
+# ── 교차검증 (서로 다른 출처끼리 맞춰 보기) ──
+def validate(ranked, land):
+    out = {"updated_at": NOW.isoformat(timespec="seconds")}
+    # 1) 시세: Yahoo 일봉 종가(snapshot) vs 네이버 하루치 시세(universe) — 같은 종목
+    rows = []
+    usym = {(x[8] or "").split("|")[0]: x for x in UNI["items"] if x[2] not in ("KOSPI", "KOSDAQ")}
+    for it in SNAP.get("items", []):
+        y = it.get("y", "")
+        u = KRP.get(y[:6]) if re.match(r"^\d{6}\.K[SQ]$", y) else usym.get(y.replace("-", "."))
+        if not u or not u[4] or not it.get("last"):
+            continue
+        diff = (it["last"] / u[4] - 1) * 100
+        rows.append({"symbol": y, "name": it.get("name"), "yahoo": it["last"], "yahoo_date": it.get("asof"), "naver": u[4], "diff_pct": round(diff, 2), "ok": abs(diff) <= 1.0})
+    out["price_yahoo_vs_naver"] = {"checked": len(rows), "ok": sum(r["ok"] for r in rows), "mismatch": [r for r in rows if not r["ok"]][:50],
+                                   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"}
+    # 2) 부자 순위: 정기보고서 보유 주식 vs 최근 임원·주요주주 소유 보고
+    chk = [(r["name"], h) for r in ranked[:300] for h in r["holdings"] if h.get("check_insider")]
+    out["holdings_report_vs_insider"] = {"checked": len(chk), "same": sum(1 for _, h in chk if h["check_insider"]["same"]),
+                                         "changed": [{"name": n, "corp": h["corp"], "report_shares": h["shares"], "insider_shares": h["check_insider"]["shares"], "insider_date": h["check_insider"]["date"]}
+                                                     for n, h in chk if not h["check_insider"]["same"]][:100],
+                                         "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"}
+    # 3) 부동산: 같은 날·단지·면적·층·가격이 두 번 들어간 거래, 지역 평당가의 5배 넘는 거래(입력 오류 의심)
+    dup = out_ = 0
+    sus = []
+    regs = {r["code"]: r for r in load(D / "realestate" / "summary.json", {"regions": []}).get("regions", [])}
+    for p in sorted((D / "realestate" / "apt").glob("*.json")) if (D / "realestate" / "apt").exists() else []:
+        ppy_reg = (regs.get(p.stem) or {}).get("ppy3")
+        for apt, rs in load(p, {}).items():
+            seen = set()
+            for r in rs:
+                k = (r[0], r[1], r[2], r[3], r[5])
+                if k in seen:
+                    dup += 1
+                seen.add(k)
+                if ppy_reg and r[1] > 0 and not r[4] and r[3] / (r[1] / PYEONG) > ppy_reg * 5:
+                    out_ += 1
+                    if len(sus) < 50:
+                        sus.append({"region": p.stem, "apt": apt, "date": r[0], "area": r[1], "price_man": r[3], "region_ppy3": ppy_reg})
+    out["realestate_sanity"] = {"duplicate_rows": dup, "over_5x_region_ppy": out_, "samples": sus,
+                                "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."}
+    # 4) 사진: 회사 이름까지 맞은 경우 vs 기업인 설명만 맞은 경우
+    ph = load(OUT / "people_photos.json", {})
+    out["photos"] = {"checked": len(ph), "with_photo": sum(1 for v in ph.values() if v.get("photo")),
+                     "match_corp": sum(1 for v in ph.values() if v.get("match") == "corp"), "match_biz_only": sum(1 for v in ph.values() if v.get("match") == "biz")}
+    # 5) 전관 원장: 위키백과 본문 vs 위키데이터(직위·소속)
+    lw = load(OUT / "lawyers.json", {})
+    if lw:
+        ppl = lw.get("people", [])
+        out["lawyers_wikipedia_vs_wikidata"] = {"people": len(ppl), "post_confirmed": sum(1 for p in ppl if (p.get("verified") or {}).get("post_wikidata")),
+                                                "firm_confirmed": sum(1 for p in ppl if (p.get("verified") or {}).get("firm_wikidata"))}
+    return out
+
+
 def main():
     ranked, holder_files = rich_list()
     n_photo = photos(ranked) if ranked else 0
@@ -378,6 +463,8 @@ def main():
     save(OUT / "insider_trades.json", {"updated_at": NOW.isoformat(timespec="seconds"), "source": "금융감독원 DART 임원·주요주주 특정증권 소유 보고 · 주식 등의 대량보유 상황 보고",
                                        "note": "최근 45일 · value_krw = 증감 주식 수 × 전일 종가(추정) · 시가총액 상위 회사부터 수집", "insider": ins[:1000], "major_5pct": maj[:500]})
     S = stories(ranked, land, disc, ins, maj)
+    val = validate(ranked, land)
+    save(OUT / "validation.json", val, indent=1)
     sd = OUT / "stories"
     save(sd / f"{TODAY.isoformat()}.json", S, indent=1)
     idx = []

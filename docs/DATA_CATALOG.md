@@ -18,7 +18,7 @@
 | `data/realestate/apt_index.json` | 단지 찾기 색인 `[[시군구, 단지, 법정동, 거래 수, 마지막 거래일]]` | 〃 | 〃 | X |
 | `data/dart/holders/<종목코드>.json` | 회사별 최대주주·특수관계인 보유 주식 `rows[[이름, 관계, 주식 종류, 주식 수, 지분율]]` | `scripts/intel/collect_dart.py` | 금융감독원 OpenDART | X (캐시) |
 | `data/dart/disclosures/<YYYYMMDD>.json` | 그날 전체 공시 목록 | 〃 | 〃 | X |
-| `data/intel/rich_list.json` | **상장주식 부자 순위 300명**: 평가액 = DART 보유 주식 × 전일 종가, 하루 변동, 보유 회사별 내역, 사진·위키데이터·렛츠피플 링크 | `scripts/intel/build_intel.py` | DART + 네이버 증권 + 위키데이터 | O |
+| `data/intel/rich_list.json` | **상장주식 부자 순위 300명**: 평가액 = DART 보유 주식 × 전일 종가, 하루 변동, 연간 배당 추정, 보유 회사별 내역(최근 임원 소유 보고와 교차 확인 `check_insider`), 사진·위키데이터·렛츠피플 링크, `verified` | `scripts/intel/build_intel.py` | DART + 네이버 증권 + 위키데이터 | O |
 | `data/intel/people_photos.json` | 인물 사진 캐시(위키미디어 공용 · 회사명/기업인 설명이 맞을 때만, 아니면 null) | 〃 | 위키데이터 P18 | O |
 | `data/intel/prime_land.json` | 전국 최근 3개월 최고가 거래 100, 최근 30일 신고가 200, 시도별 평당가 상위 단지 10 (네이버 부동산 링크 포함) | 〃 | 국토교통부 실거래가 | O |
 | `data/intel/disclosures.json` | 최근 7일 주요 공시(최대주주 변경·5% 대량보유·임원 소유·공개매수·합병·자사주·유상증자·횡령배임…) + DART 원문 링크 | 〃 | DART | O |
@@ -26,6 +26,8 @@
 | `data/intel/stories/index.json` | 전체 이야기 목록(최신순) | 〃 | | O |
 | `data/intel/insider_trades.json` | 최근 45일 임원·주요주주 지분 매매(증감 × 전일 종가) · 5% 대량보유 변동 + DART 원문 링크 | `build_intel.py` (`collect_dart.py` 의 elestock·majorstock, 시총 상위 400곳 7일마다) | DART | O |
 | `data/intel/lawyers.json` | **전관 변호사 원장**: 판검사 경력(최고 직위·직위 목록) + 공개 자료에 적힌 법무법인 + 근거 문장 + 위키백과·위키데이터 링크, 로펌별 집계 | `scripts/intel/collect_lawyers.py` (주 1회 `collect_lawyers.yml`) | 한국어 위키백과(CC BY-SA)·위키데이터 | O |
+| `data/intel/validation.json` | **교차검증 보고서**: Yahoo↔네이버 종가 비교, 정기보고서 보유 주식↔최근 임원 소유 보고, 부동산 중복·이상치(지역 평당가 5배 초과), 사진 매칭 근거, 전관 원장 위키백과↔위키데이터 | `build_intel.py` | 서로 다른 출처 | O |
+| `data/dart/dividends/<종목코드>.json` | 사업보고서 배당(주당 현금배당금 등) → 부자 순위 `dividend_krw`(연간 배당 추정) | `collect_dart.py` | DART | X |
 | `data/observability/*.json` | 수집기별 실제 호출·성공·실패·건수 (RULE #75 실측) | 각 수집기 | | 일부 |
 
 참고:
