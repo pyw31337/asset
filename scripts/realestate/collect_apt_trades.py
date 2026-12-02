@@ -14,6 +14,8 @@
   data/realestate/trades/<코드>/<YYYYMM>.json   [일, 단지, 법정동, 전용㎡, 층, 거래가(만원), 건축년도, 해제(1/0), 동, 직거래(1/0)]
   data/realestate/summary.json                  지역×월 거래 수·평당 중위가·59/84㎡ 중위가 + 지역 요약
   data/realestate/recent/<코드>.json            최근 6개월 거래(목록·단지 검색용)
+  data/realestate/apt/<코드>.json               단지별 전체 기간 거래(단지 실거래가 차트)
+  data/realestate/apt_index.json                단지 찾기 색인
   data/observability/realestate.json            실제 호출·성공·실패 건수
 """
 from __future__ import annotations
@@ -103,14 +105,16 @@ def med(xs):
 
 def summarize(cfg) -> dict:
     regions = [(g["id"], g["label"], code, name) for g in cfg["groups"] for code, name in g["regions"]]
-    out_regions, series = [], {}
+    out_regions, series, apt_index = [], {}, []
     six_ago = (date.today().replace(day=1) - timedelta(days=183)).strftime("%Y-%m-%d")
     for gid, glabel, code, name in regions:
         d = OUT / "trades" / code
         months = sorted(p.stem for p in d.glob("*.json")) if d.exists() else []
-        s, recent = [], []
+        s, recent, by_apt = [], [], {}
         for ym in months:
             rows = json.loads((d / f"{ym}.json").read_text(encoding="utf-8"))
+            for r in rows:  # 단지별 전체 기간 거래 [일, 전용㎡, 층, 거래가, 해제, 동, 법정동]
+                by_apt.setdefault(r[1], []).append([r[0], r[3], r[4], r[5], r[7], r[8], r[2]])
             ok = [r for r in rows if not r[7]]  # 해제된 거래 제외
             ppy = [r[5] / (r[3] / PYEONG) for r in ok if r[3] > 0]
             s.append({"ym": ym, "n": len(ok), "ppy": med(ppy),
@@ -118,6 +122,13 @@ def summarize(cfg) -> dict:
                       "cancel": sum(r[7] for r in rows)})
             recent += [r for r in rows if r[0] >= six_ago]
         series[code] = s
+        if by_apt:
+            (OUT / "apt").mkdir(parents=True, exist_ok=True)
+            (OUT / "apt" / f"{code}.json").write_text(json.dumps({k: sorted(v) for k, v in by_apt.items()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            for k, v in by_apt.items():
+                ok_ = [x for x in v if not x[4]]
+                if ok_:
+                    apt_index.append([code, k, v[0][6], len(ok_), max(x[0] for x in ok_)])
         if recent:
             (OUT / "recent").mkdir(parents=True, exist_ok=True)
             (OUT / "recent" / f"{code}.json").write_text(json.dumps(sorted(recent, reverse=True), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -138,6 +149,8 @@ def summarize(cfg) -> dict:
                             "n3": len(now_rows), "ppy3": ppy_now, "ppy3_yoy": round((ppy_now / ppy_ago - 1) * 100, 1) if ppy_now and ppy_ago else None,
                             "p84_3": med([r[5] for r in now_rows if 80 <= r[3] < 90]), "p59_3": med([r[5] for r in now_rows if 55 <= r[3] < 65]),
                             "last_trade": max((r[0] for r in now_rows), default=None)})
+    # 단지 찾기용 색인 [지역코드, 단지, 법정동, 거래 수, 마지막 거래일] — 거래 많은 순
+    (OUT / "apt_index.json").write_text(json.dumps(sorted(apt_index, key=lambda x: -x[3]), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return {"updated_at": datetime.now(KST).isoformat(timespec="seconds"), "groups": [{"id": g["id"], "label": g["label"]} for g in cfg["groups"]],
             "regions": out_regions, "series": series,
             "note": "최근 3개월 = 이번 달 포함 직전 3개 달(신고 기한 30일이라 이번 달은 덜 찼을 수 있음). 해제 거래 제외. 평당 = 전용면적 3.3㎡ 기준.",

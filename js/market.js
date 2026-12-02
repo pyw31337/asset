@@ -498,20 +498,80 @@
     const rows = all.slice(0, lst.more || 50);
     $('#land-trades').innerHTML = `<div class="hint" style="padding:10px 14px">${all.length.toLocaleString('ko-KR')}건 중 ${rows.length}건</div>${tradeRows(rows, lst.region)}${all.length > rows.length ? `<div style="padding:10px 14px"><button class="btn sm" data-lmore>50건 더 보기</button></div>` : ''}`;
   }
+  /* 관심 단지: 단지별 전체 기간 실거래 점 + 면적별 월 중위가 선 (data/realestate/apt/<코드>.json) */
+  const LAPT = {}; let AIDX = null;
+  async function aptData(code) {
+    if (LAPT[code]) return LAPT[code];
+    LAPT[code] = await fetch(`data/realestate/apt/${code}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    return LAPT[code];
+  }
+  async function aptIndex() {
+    if (AIDX) return AIDX;
+    AIDX = await fetch('data/realestate/apt_index.json').then((r) => (r.ok ? r.json() : [])).catch(() => []);
+    const RN = Object.fromEntries((LAND?.regions || []).map((r) => [r.code, r.name]));
+    $('#apt-list').innerHTML = AIDX.slice(0, 4000).map((a) => `<option value="${esc(a[1])} · ${esc(RN[a[0]] || a[0])} ${esc(a[2])} (${a[0]})"></option>`).join('');
+    return AIDX;
+  }
+  const AREA_CLS = [['59㎡대', (a) => a >= 55 && a < 65, '#3182f6'], ['84㎡대', (a) => a >= 80 && a < 90, '#f04452'], ['그 밖의 면적', () => true, '#00a661']];
+  const clsOf = (a) => AREA_CLS.findIndex(([, f]) => f(a));
+  let favRange = store.get('fav_range', 36);
   async function renderFav() {
-    if (!lst.fav.length) { $('#land-fav').innerHTML = '<div class="card empty">아직 관심 단지가 없습니다.</div>'; return; }
-    const parts = await Promise.all(lst.fav.map(async (f) => {
-      const [code, apt] = f.split('|'); const rows = (await recent(code)).filter((r) => r[1] === apt && !r[7]);
+    aptIndex();
+    if (!lst.fav.length) { $('#land-fav').innerHTML = '<div class="card empty">아직 관심 단지가 없습니다. 위에서 단지 이름으로 찾아 추가해 주세요.</div>'; return; }
+    Object.keys(charts).filter((k) => k.startsWith('apt-')).forEach((k) => { charts[k].destroy(); delete charts[k]; });
+    const medOf = (xs) => { const a = xs.slice().sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2); };
+    const day = (ms) => new Date(Date.now() - ms).toISOString().slice(0, 10);
+    const cards = await Promise.all(lst.fav.map(async (f, n) => {
+      const [code, apt] = f.split('|');
+      const all = ((await aptData(code))[apt] || []).filter((r) => !r[4]);
       const reg = LAND.regions.find((r) => r.code === code);
+      const rows = all.filter((r) => r[0] >= day(favRange * 30.44 * 864e5));
+      const six = all.filter((r) => r[0] >= day(183 * 864e5));
       const bySize = {};
-      rows.forEach((r) => { const k = `${Math.round(r[3])}㎡`; (bySize[k] ||= []).push(r[5]); });
-      const medOf = (xs) => { const a = xs.slice().sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2); };
-      return `<div class="card" style="margin-bottom:10px"><div class="sh-h"><div><div class="t" style="font-size:17px">${esc(apt)}</div><div class="s">${esc(reg?.name || code)} · 최근 6개월 ${rows.length}건</div></div>
-        <button class="btn sm x" data-lfav="${esc(f)}">${icon(X)}빼기</button></div>
-        <div class="facts-g">${Object.entries(bySize).sort().map(([k2, xs]) => `<div class="fact"><div class="l">${k2} 중위 (${xs.length}건)</div><div class="v num">${eok(medOf(xs))}</div></div>`).join('') || '<div class="hint">최근 6개월 거래가 없습니다.</div>'}</div>
-        ${rows.length ? `<div class="tbl-wrap" style="margin-top:10px">${tradeRows(rows.slice(0, 8), code, { star: false })}</div>` : ''}</div>`;
+      six.forEach((r) => { const k = `${Math.round(r[1])}㎡`; (bySize[k] ||= []).push(r[3]); });
+      const last = all[all.length - 1];
+      return { code, apt, n, rows, html: `<div class="card" style="margin-bottom:12px"><div class="sh-h"><div><div class="t" style="font-size:18px">${esc(apt)}</div>
+          <div class="s">${esc(reg?.name || code)} ${esc(last?.[6] || '')} · 전체 ${all.length.toLocaleString('ko-KR')}건${last ? ` · 마지막 거래 ${esc(last[0])} ${eok(last[3])}` : ''}</div></div>
+          <button class="btn sm x" data-lfav="${esc(f)}" aria-label="관심 단지에서 빼기">${icon(X)}빼기</button></div>
+        <div class="facts-g">${Object.entries(bySize).sort((a, b) => parseFloat(a[0]) - parseFloat(b[0])).map(([k2, xs]) => `<div class="fact"><div class="l">${k2} 최근 6개월 중위 (${xs.length}건)</div><div class="v num">${eok(medOf(xs))}</div></div>`).join('') || '<div class="hint">최근 6개월 거래가 없습니다.</div>'}</div>
+        ${rows.length ? `<div class="chart-box" style="height:280px"><canvas id="apt-${n}"></canvas></div>` : '<div class="empty">선택한 기간에 거래가 없습니다.</div>'}
+        ${six.length ? `<div class="tbl-wrap" style="margin-top:10px">${tradeRows(six.slice().reverse().slice(0, 8).map((r) => [r[0], apt, r[6], r[1], r[2], r[3], 0, 0, r[5], 0]), code, { star: false })}</div>` : ''}</div>` };
     }));
-    $('#land-fav').innerHTML = parts.join('');
+    $('#land-fav').innerHTML = `<div class="toolbar" style="margin-top:0"><span class="hint">실거래가 차트 기간</span>${[[12, '1년'], [24, '2년'], [36, '3년']].map(([k2, l]) => `<button class="chip sm ${k2 === favRange ? 'on' : ''}" data-favrange="${k2}">${l}</button>`).join('')}<span class="hint">점 = 거래 1건 · 선 = 면적별 월 중위가 · 해제 거래 제외</span></div>${cards.map((c) => c.html).join('')}`;
+    if (!window.Chart) return;
+    for (const c of cards) {
+      if (!c.rows.length) continue;
+      const ds = [];
+      AREA_CLS.forEach(([label, , color], ci) => {
+        const pts = c.rows.filter((r) => clsOf(r[1]) === ci);
+        if (!pts.length) return;
+        ds.push({ type: 'scatter', label: `${label} 거래`, data: pts.map((r) => ({ x: Date.parse(r[0]), y: r[3] / 10000, a: r[1], fl: r[2], d: r[0] })), backgroundColor: `${color}66`, borderColor: color, pointRadius: 3, pointHoverRadius: 5 });
+        const bym = {};
+        pts.forEach((r) => (bym[r[0].slice(0, 7)] ||= []).push(r[3]));
+        ds.push({ type: 'line', label: `${label} 월 중위`, data: Object.keys(bym).sort().map((m) => ({ x: Date.parse(`${m}-15`), y: medOf(bym[m]) / 10000 })), borderColor: color, borderWidth: 2, pointRadius: 0, tension: 0.2 });
+      });
+      charts[`apt-${c.n}`] = new Chart(document.getElementById(`apt-${c.n}`), {
+        data: { datasets: ds },
+        options: { responsive: true, maintainAspectRatio: false, animation: false,
+          plugins: { legend: { labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8 } },
+            tooltip: { callbacks: { label: (x) => (x.raw.d ? `${x.raw.d} · ${x.raw.a}㎡ · ${x.raw.fl}층 · ${eok(Math.round(x.raw.y * 10000))}` : `${x.dataset.label} ${new Date(x.raw.x).toISOString().slice(0, 7)} · ${eok(Math.round(x.raw.y * 10000))}`) } } },
+          scales: { x: { type: 'linear', ticks: { maxTicksLimit: 8, callback: (v) => new Date(v).toISOString().slice(0, 7).replace('-', '.') }, grid: { display: false } },
+            y: { position: 'right', ticks: { callback: (v) => `${v}억` }, grid: { color: 'rgba(0,0,0,.05)' } } } },
+      });
+    }
+  }
+  function addApt(txt) {
+    const m = String(txt).match(/^(.*?) · .*\((\d{5})\)\s*$/);
+    let code; let apt;
+    if (m) { [, apt, code] = m; } else {
+      const q = String(txt).replace(/\s+/g, '');
+      const hit = (AIDX || []).find((a) => a[1].replace(/\s+/g, '') === q) || (AIDX || []).find((a) => a[1].replace(/\s+/g, '').includes(q));
+      if (hit) { [code, apt] = hit; }
+    }
+    if (!code) { alert('단지를 찾지 못했습니다. 목록에서 골라 주세요.'); return; }
+    const k = favKey(code, apt);
+    if (!lst.fav.includes(k)) { lst.fav = [k, ...lst.fav]; store.set('land_fav', lst.fav); renderTrades(); renderFav(); }
+    $('#apt-add').value = '';
   }
 
   /* ── 보기 전환 ── */
@@ -547,6 +607,8 @@
     if (t.dataset.lgroup) { lst.group = t.dataset.lgroup; store.set('land_group', lst.group); renderLand(); return; }
     if (t.dataset.lsort) { const k = t.dataset.lsort; lst.sort = { k, dir: lst.sort.k === k ? -lst.sort.dir : -1 }; renderLand(); return; }
     if (t.dataset.lsel) { const c = t.dataset.lsel; lst.sel = lst.sel.includes(c) ? lst.sel.filter((x) => x !== c) : [...lst.sel, c].slice(-6); store.set('land_sel', lst.sel); renderLand(); return; }
+    if (t.dataset.favrange) { favRange = +t.dataset.favrange; store.set('fav_range', favRange); renderFav(); return; }
+    if (t.id === 'apt-add-btn') { aptIndex().then(() => addApt($('#apt-add').value)); return; }
     if (t.dataset.lmore !== undefined) { lst.more = (lst.more || 50) + 50; renderTrades(); return; }
     if (t.dataset.lsize) { lst.more = 50;  lst.size = t.dataset.lsize; $$('[data-lsize]').forEach((b) => b.classList.toggle('on', b === t)); renderTrades(); return; }
     if (t.dataset.lfav) { const f = t.dataset.lfav; lst.fav = lst.fav.includes(f) ? lst.fav.filter((x) => x !== f) : [...lst.fav, f]; store.set('land_fav', lst.fav); renderTrades(); renderFav(); return; }
@@ -572,7 +634,10 @@
     if (t.id === 'ratio-go') { const a = symOf($('#ratio-a').value); const b = symOf($('#ratio-b').value); if (a && b) { ratio = { ...ratio, a, b }; renderRatio(); } return; }
     if (t.dataset.sym) openSheet(t.dataset.sym);
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSheet();
+    if (e.key === 'Enter' && e.target.id === 'apt-add') aptIndex().then(() => addApt(e.target.value));
+  });
   document.addEventListener('input', (e) => {
     if (e.target.id === 'q') { st.q = e.target.value; renderTable(); }
     if (e.target.id === 'land-q') { lst.q = e.target.value.trim(); lst.more = 50; renderTrades(); }
@@ -581,6 +646,7 @@
     if (e.target.id === 'scr-group') { scr.g = e.target.value; runScreener(); }
   });
   document.addEventListener('change', (e) => {
+    if (e.target.id === 'apt-add' && / \(\d{5}\)$/.test(e.target.value)) { addApt(e.target.value); return; }
     if (e.target.id === 'land-region') { lst.more = 50; lst.region = e.target.value; store.set('land_region', lst.region); renderTrades(); return; }
     if (e.target.dataset.indsetV) { const [a, b] = e.target.dataset.indsetV.split('.'); const v = +e.target.value; if (isFinite(v) && v > 0) { IND[a] = { ...IND[a], [b]: v }; saveInd(); drawSheet(); } return; }
     if (e.target.id === 'cmp-add') { const s = symOf(e.target.value); if (s && !cmp.includes(s)) { cmp = [...cmp, s].slice(-6); renderCompare(); } e.target.value = ''; }
