@@ -1,0 +1,62 @@
+name: 시장 데이터 수집
+
+on:
+  schedule:
+    - cron: '40 7 * * 1-5'     # 평일 16:40 KST
+    - cron: '30 22 * * 0-4'    # 평일 07:30 KST
+    - cron: '10 3 * * 0,6'     # 주말 12:10 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-market-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 시장 캐시 읽기
+        id: market-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/market
+            data/observability/market.json
+            data/observability/universe.json
+          key: market-data-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: market-data-
+      - name: 기존 수집 캐시 이관
+        if: steps.market-cache.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/market
+            data/realestate/trades
+            data/observability/market.json
+            data/observability/universe.json
+          key: market-hist-read
+          restore-keys: market-hist-
+      - name: 일봉과 시장 요약
+        run: python3 scripts/market/collect_market.py
+        continue-on-error: true
+      - name: 국내·미국 종목 목록
+        run: python3 scripts/market/collect_universe.py
+        continue-on-error: true
+      - name: 배포할 시장 데이터 확인
+        run: test -s data/market/snapshot.json
+      - name: 시장 캐시 저장
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/market
+            data/observability/market.json
+            data/observability/universe.json
+          key: market-data-${{ github.run_id }}-${{ github.run_attempt }}

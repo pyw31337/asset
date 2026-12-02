@@ -1,0 +1,79 @@
+"""Check the expected Pages routes and the data they use, locally or after publication."""
+
+import argparse
+import json
+import re
+import time
+import urllib.request
+from pathlib import Path
+
+
+REQUIRED_MARKET = ("^KS11", "^GSPC", "GC=F", "BTC-USD", "KRW=X")
+STATIC_PATHS = ("index.html", "history.html", "js/analysis.js", "js/market.js", "js/history.js", "css/market.css")
+OPTIONAL_DATA = ("data/market/universe.json", "data/realestate/summary.json",
+                 "data/realestate/apt_index.json", "data/intel/stories/index.json",
+                 "data/intel/disclosures.json", "data/intel/rich_list.json", "data/intel/lawyers.json",
+                 "data/intel/insider_trades.json", "data/intel/prime_land.json", "data/intel/rent_summary.json")
+
+
+def history_path(symbol):
+    return "data/market/hist/" + re.sub(r"[^A-Za-z0-9._-]", "_", symbol) + ".json"
+
+
+def check(directory):
+    for name in STATIC_PATHS:
+        assert (directory / name).stat().st_size, name
+    snapshot = json.loads((directory / "data/market/snapshot.json").read_bytes())
+    assert snapshot["updated_at"] and snapshot["items"], "empty market snapshot"
+    symbols = {item["y"] for item in snapshot["items"]}
+    assert set(REQUIRED_MARKET) <= symbols, "missing assets from the default comparison"
+    for symbol in REQUIRED_MARKET:
+        name = history_path(symbol)
+        rows = json.loads((directory / name).read_bytes())["d"]
+        assert len(rows) >= 2 and rows[0][0] < rows[-1][0], f"invalid daily prices: {name}"
+    for name in OPTIONAL_DATA:
+        path = directory / name
+        if path.exists():
+            assert isinstance(json.loads(path.read_bytes()), (dict, list)), name
+        else:
+            print(f"Optional data awaiting collection: {name}")
+    summary = directory / "data/realestate/summary.json"
+    if summary.exists() and any(row.get("months") for row in json.loads(summary.read_bytes())["regions"]):
+        assert (directory / "data/realestate/apt_index.json").is_file(), "missing apartment index"
+    stories = directory / "data/intel/stories/index.json"
+    if stories.exists():
+        for day in {entry["date"] for entry in json.loads(stories.read_bytes())["stories"]}:
+            assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", day), day
+            assert (stories.parent / f"{day}.json").is_file(), f"missing stories for {day}"
+    return [*STATIC_PATHS, "data/market/snapshot.json", *(history_path(s) for s in REQUIRED_MARKET),
+            *(name for name in OPTIONAL_DATA if (directory / name).exists())]
+
+
+def check_live(url, directory, paths):
+    pending = set(paths)
+    for attempt in range(6):
+        for name in sorted(pending):
+            route = "" if name == "index.html" else name
+            try:
+                address = f"{url.rstrip('/')}/{route}?verify={time.time_ns()}"
+                with urllib.request.urlopen(address, timeout=10) as response:
+                    if response.read() == (directory / name).read_bytes():
+                        pending.remove(name)
+            except OSError:
+                continue
+        if not pending:
+            return
+        if attempt < 5:
+            time.sleep(5)
+    raise SystemExit("Live responses differ from the deployed files: " + ", ".join(sorted(pending)))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--directory", required=True, type=Path)
+    parser.add_argument("--url")
+    args = parser.parse_args()
+    paths = check(args.directory)
+    if args.url:
+        check_live(args.url, args.directory, paths)
+    print(f"Checked {len(paths)} site routes")

@@ -9,7 +9,13 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ["자료 수집 (시세·실거래·DART·인텔)"]
+    workflows:
+      - 자료 수집 (시세·실거래·DART·인텔)
+      - 시장 데이터 수집
+      - 아파트 전월세 실거래가 수집 · 전세가율
+      - 전관 변호사 원장 수집 (위키백과·위키데이터)
+      - 퇴직공직자 취업심사 결과 수집 (인사혁신처 · HWP/PDF 변환 · 아이맥 한국 IP)
+    branches: [main]
     types: [completed]
 
 permissions:
@@ -83,57 +89,29 @@ jobs:
             echo "하루 넘었습니다 — 수집 작업을 깝니다."
             gh workflow run collect.yml --ref main
           fi
-      - name: 캐시가 비었거나 6시간 넘게 묵었을 때만 시세를 새로 받는다 (빈 화면·묵은 시세 방지)
-        continue-on-error: true
-        run: |
-          python3 - <<'PY'
-          import json, os, subprocess, sys
-          from datetime import datetime, timedelta, timezone
-
-          snap = 'data/market/snapshot.json'
-          stale = True
-          if os.path.exists(snap):
-              try:
-                  at = datetime.fromisoformat(json.load(open(snap))['updated_at'])
-                  age = datetime.now(timezone.utc) - at.astimezone(timezone.utc)
-                  print(f'시세 나이 {age.total_seconds() / 3600:.1f}시간 ({at.isoformat()})')
-                  stale = age > timedelta(hours=6)
-              except Exception as e:  # noqa: BLE001
-                  print('시세 시각을 읽지 못했습니다:', e)
-          else:
-              print('시세 캐시가 없습니다.')
-
-          if stale:
-              print('시세를 새로 받습니다 (시세·전종목).')
-              subprocess.run([sys.executable, 'scripts/market/collect_market.py'])
-              subprocess.run([sys.executable, 'scripts/market/collect_universe.py'])
-              with open(os.environ['GITHUB_ENV'], 'a') as fh:
-                  fh.write('COLLECTED=1\n')
-          else:
-              print('캐시의 시세를 그대로 씁니다.')
-          PY
-          if [ ! -s data/realestate/summary.json ]; then
-            echo "실거래 요약이 없어 캐시의 거래 자료로 다시 만듭니다."
-            python3 scripts/realestate/collect_apt_trades.py --summarize-only || true
-          fi
-      - name: 시세를 새로 받았으면 캐시도 갱신 (다음 배포가 또 받지 않게)
-        if: env.COLLECTED == '1'
-        uses: actions/cache/save@v4
+      - name: 독립 시장 수집 결과 읽기
+        uses: actions/cache/restore@v4
         with:
           path: |
             data/market
-            data/realestate/trades
-            data/realestate/summary.json
-            data/realestate/recent
-            data/realestate/apt
-            data/realestate/apt_index.json
             data/observability/market.json
             data/observability/universe.json
-          key: market-hist-deploy-${{ github.run_id }}
+          key: market-data-read
+          restore-keys: market-data-
+      - name: 초기 배포용 필수 시장 자료 복구
+        if: ${{ hashFiles('data/market/snapshot.json') == '' }}
+        run: python3 scripts/market/collect_market.py
+      - name: 이전 캐시에서 매매 요약 복구
+        if: ${{ hashFiles('data/realestate/summary.json') == '' && hashFiles('data/realestate/trades/**/*.json') != '' }}
+        run: python3 scripts/realestate/collect_apt_trades.py --summarize-only
+      - name: 공개 파일 조립 및 검증
+        run: |
+          python3 scripts/package_site.py _site
+          python3 scripts/check_site.py --directory _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: 산출물이 API 에 등록될 때까지 잠깐 기다린다 (곧바로 배포하면 '0 artifact' 로 실패하는 때가 있다)
         run: sleep 15
       - id: deployment
@@ -145,3 +123,9 @@ jobs:
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      - name: 배포 파일과 공개 응답 대조
+        run: |
+          test -n "$PAGE_URL"
+          python3 scripts/check_site.py --directory _site --url "$PAGE_URL"
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}

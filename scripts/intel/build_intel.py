@@ -130,7 +130,7 @@ def rich_list():
             dps, dyear = dps_of(code, knd or "보통주")
             ld, ls = latest_insider(code, nm) if "우" not in (knd or "") else (None, None)
             per["holdings"].append({"code": px[0], "corp": h.get("corp_name"), "kind": knd or "보통주", "shares": shares, "pct": pct, "relation": rel,
-                                    "value_krw": round(val), "price": px[4], "report": f"{h.get('bsns_year')}-{h.get('reprt_code')}", "naver": NV + px[0],
+                                    "value_krw": round(val), "price": px[4], "report": f"{h.get('bsns_year')}-{h.get('reprt_code')}", "rcept_no": h.get("rcept_no"), "naver": NV + px[0],
                                     "dps": dps, "dividend_krw": round(dps * shares) if dps else None, "dividend_year": dyear,
                                     # 교차 확인: 정기보고서 최대주주 현황 vs 가장 최근 임원·주요주주 소유 보고 (보고서 이후 사고팔았는지)
                                     "check_insider": {"date": ld, "shares": ls, "same": ls == shares} if ls else None})
@@ -330,23 +330,31 @@ def stories(ranked, land, disc, ins=(), maj=()):
             [{"label": up[1], "value": f"{up[4]:,.0f}원 ({up[5]:+.2f}%)"}, {"label": dn[1], "value": f"{dn[4]:,.0f}원 ({dn[5]:+.2f}%)"}, {"label": "오른·내린 종목", "value": f"{ups:,} / {dns:,}"}],
             [{"type": "stock", "code": up[0], "name": up[1], "naver": NV + up[0]}, {"type": "stock", "code": dn[0], "name": dn[1], "naver": NV + dn[0]}],
             [src_mk], 1 + abs(up[5]) / 10 + abs(dn[5]) / 10)
-    hi = [x for x in SNAP.get("items", []) if x.get("offhi52") is not None and x["offhi52"] >= 0 and x.get("group") in ("kr_stock", "us_stock", "kr_index", "us_index", "commodity", "etf")]
+    closed = [x for x in SNAP.get("items", []) if x.get("quote_status") in ("closed", "previous")]
+    def yahoo(x):
+        sym = urllib.parse.quote(x["y"], safe="")
+        return {"name": f"Yahoo Finance · {x['name']}", "url": f"https://finance.yahoo.com/quote/{sym}/history/"}
+
+    hi = [x for x in closed if x.get("offhi52") == 0 and (x.get("n") or 0) >= 200
+          and x.get("group") in ("kr_stock", "us_stock", "kr_index", "us_index", "commodity", "etf")]
     if hi:
-        add("market", f"52주 신고가: {', '.join(x['name'] for x in hi[:5])}{f' 외 {len(hi) - 5}개' if len(hi) > 5 else ''}",
-            f"일봉 기록을 받는 {len(SNAP['items'])}개 지수·종목·원자재 가운데 {len(hi)}개가 오늘 52주 최고가를 새로 썼습니다.",
-            [{"label": x["name"], "value": f"{x['last']:,.2f} · 올해 {x['chgytd']:+.1f}%" if x.get("chgytd") is not None else f"{x['last']:,.2f}"} for x in hi[:8]],
-            [{"type": "symbol", "code": x["y"], "name": x["name"]} for x in hi[:8]], [{"name": "Yahoo Finance 일봉", "url": "https://finance.yahoo.com"}], 1.2 + len(hi) / 20)
-    big_mv = [x for x in SNAP.get("items", []) if x.get("group") in ("commodity", "fx", "crypto", "rate") and x.get("chg1d") is not None and abs(x["chg1d"]) >= 1.5]
+        add("market", f"최근 일봉이 52주 고점에 닿은 자산 {len(hi)}개",
+            "수집한 마감 일봉에서 현재 값이 표시상 52주 고점과 같은 자산입니다. 자산별 거래일이 다를 수 있습니다.",
+            [{"label": x["name"], "value": f"{x['last']:,.2f} · {x['asof']}"} for x in hi[:8]],
+            [{"type": "symbol", "code": x["y"], "name": x["name"]} for x in hi[:8]],
+            [yahoo(x) for x in hi[:8]], 1.2 + len(hi) / 20)
+    big_mv = [x for x in closed if x.get("group") in ("commodity", "fx", "crypto", "rate")
+              and x.get("chg1d") is not None and abs(x["chg1d"]) >= 1.5]
     for x in sorted(big_mv, key=lambda x: -abs(x["chg1d"]))[:2]:
-        add("macro", f"{x['name']} 하루 {x['chg1d']:+.2f}% — 올해 {x.get('chgytd', 0):+.1f}%",
-            f"{x['name']}이(가) {x.get('asof', '')} 종가 {x['last']:,.2f}{x.get('unit') or ''}로 하루 {x['chg1d']:+.2f}% 움직였습니다. 52주 고점 대비 {x.get('offhi52', 0):+.1f}%입니다.",
-            [{"label": "종가", "value": f"{x['last']:,.2f} {x.get('unit') or ''}"}, {"label": "1개월", "value": f"{x.get('chg1m', 0):+.1f}%"}, {"label": "1년", "value": f"{x.get('chg1y', 0):+.1f}%"}],
-            [{"type": "symbol", "code": x["y"], "name": x["name"]}], [{"name": "Yahoo Finance 일봉", "url": "https://finance.yahoo.com"}], 1 + abs(x["chg1d"]) / 3)
+        add("macro", f"{x['name']} 일봉 {x['chg1d']:+.2f}%",
+            f"{x['asof']} 마감 일봉이 직전 일봉 대비 {x['chg1d']:+.2f}% 움직였습니다.",
+            [{"label": "일봉", "value": f"{x['last']:,.2f} {x.get('unit') or ''}"}],
+            [{"type": "symbol", "code": x["y"], "name": x["name"]}], [yahoo(x)], 1 + abs(x["chg1d"]) / 3)
     if ranked:
         top = ranked[:50]
         mv = max(top, key=lambda r: abs(r["chg1d_krw"]))
         add("wealth", f"상장주식 부자 1위 {ranked[0]['name']} {won(ranked[0]['value_krw'])} · 오늘 가장 크게 움직인 {mv['name']} {'+' if mv['chg1d_krw'] >= 0 else '-'}{won(abs(mv['chg1d_krw']))}",
-            f"DART 최대주주 현황의 보유 주식에 전일 종가를 곱한 상장주식 평가액 기준입니다. 상위 50명 가운데 {mv['name']}({mv['top_corp']} 등)의 평가액이 하루 {mv['chg1d_pct']:+.2f}% 변했습니다.",
+            f"DART 최대주주 현황의 보유 주식에 네이버 증권 수집 가격을 곱한 상장주식 평가액 기준입니다. 상위 50명 가운데 {mv['name']}({mv['top_corp']} 등)의 평가액이 하루 {mv['chg1d_pct']:+.2f}% 변했습니다.",
             [{"label": f"{r['rank']}위 {r['name']}", "value": f"{won(r['value_krw'])} ({r['top_corp']})"} for r in ranked[:5]],
             [{"type": "person", "name": r["name"]} for r in ranked[:5]],
             [{"name": "금융감독원 DART 최대주주 현황", "url": "https://opendart.fss.or.kr"}, src_mk], 1.1 + abs(mv["chg1d_pct"] or 0) / 5)
@@ -362,8 +370,8 @@ def stories(ranked, land, disc, ins=(), maj=()):
     tt = land.get("top_trades_90d", [])[:1]
     if tt:
         t = tt[0]
-        add("land", f"최근 3개월 전국 최고가 아파트 거래: {t['region']} {t['apt']} {eok(t['price_man'])}",
-            f"최근 3개월 신고된 전국 아파트 매매 가운데 가장 비싼 거래는 {t['date']} {t['region']} {t['umd']} {t['apt']} 전용 {t['area']}㎡ {t['floor']}층, {eok(t['price_man'])}입니다.",
+        add("land", f"수집된 최근 3개월 아파트 최고가: {t['region']} {t['apt']} {eok(t['price_man'])}",
+            f"수집된 지역의 최근 3개월 신고 거래 가운데 가장 비싼 거래는 {t['date']} {t['region']} {t['umd']} {t['apt']} 전용 {t['area']}㎡ {t['floor']}층, {eok(t['price_man'])}입니다.",
             [{"label": f"{x['apt']} {x['area']}㎡", "value": f"{eok(x['price_man'])} · {x['region']}"} for x in land["top_trades_90d"][:6]],
             [{"type": "apt", "name": t["apt"], "region": t["region"], "naver_land": t["naver_land"]}],
             [{"name": "국토교통부 아파트 매매 실거래가", "url": "https://rt.molit.go.kr"}], 0.9)
@@ -527,7 +535,7 @@ def main():
     ranked, holder_files = rich_list()
     n_photo = photos(ranked) if ranked else 0
     save(OUT / "rich_list.json", {"updated_at": NOW.isoformat(timespec="seconds"),
-                                  "method": "DART 정기보고서 '최대주주 및 특수관계인 주식 소유 현황'의 개인 보유 주식 수 × 네이버 증권 전일 종가. 상장주식만(비상장·부동산·현금 제외). 같은 이름은 한 사람으로 합쳤다(homonym_risk 표시).",
+                                  "method": "DART 정기보고서 '최대주주 및 특수관계인 주식 소유 현황'의 개인 보유 주식 수 × 네이버 증권 수집 가격. 상장주식만(비상장·부동산·현금 제외). 같은 이름은 한 사람으로 합쳤다(homonym_risk 표시).",
                                   "sources": ["금융감독원 DART (opendart.fss.or.kr)", "네이버 증권 시세", "인물 사진: 위키데이터·위키미디어 공용 (CC 라이선스)"],
                                   "companies_covered": holder_files, "people": ranked})
     land = prime_land()

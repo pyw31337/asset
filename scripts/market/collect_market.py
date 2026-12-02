@@ -28,6 +28,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parents[2]
 CFG = ROOT / "config" / "market_universe.json"
@@ -72,27 +73,51 @@ def kr_top(market: str, n: int) -> list[dict]:
 
 
 # ------------------------------------------------------------------ 일봉
-def fetch_daily(sym: str, rng: str) -> list[list]:
+def fetch_daily(sym: str, rng: str) -> tuple[list[list], dict]:
     q = urllib.parse.quote(sym, safe="")
     host = "query1" if hash(sym) % 2 else "query2"
     d = get_json(f"https://{host}.finance.yahoo.com/v8/finance/chart/{q}?range={rng}&interval=1d&includePrePost=false")
     res = (d.get("chart") or {}).get("result") or []
     if not res:
         raise RuntimeError(f"{sym}: 결과 없음 {(d.get('chart') or {}).get('error')}")
-    r = res[0]
+    return parse_daily(res[0], datetime.now(timezone.utc))
+
+
+def parse_daily(r: dict, now: datetime) -> tuple[list[list], dict]:
     ts = r.get("timestamp") or []
-    q0 = ((r.get("indicators") or {}).get("quote") or [{}])[0]
+    indicators = r.get("indicators") or {}
+    q0 = (indicators.get("quote") or [{}])[0]
     closes, vols = q0.get("close") or [], q0.get("volume") or []
-    off = (r.get("meta") or {}).get("gmtoffset") or 0
+    adjusted = (indicators.get("adjclose") or [{}])[0].get("adjclose") or []
+    meta = r.get("meta") or {}
+    try:
+        exchange_tz = ZoneInfo(meta.get("exchangeTimezoneName") or "UTC")
+    except ZoneInfoNotFoundError:
+        exchange_tz = timezone(timedelta(seconds=meta.get("gmtoffset") or 0))
+    today = now.astimezone(exchange_tz).date()
+    period = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
+    session_close = datetime.fromtimestamp(period["end"], tz=exchange_tz) if period.get("end") else None
     rows = {}
     for i, t in enumerate(ts):
         c = closes[i] if i < len(closes) else None
         if c is None or not math.isfinite(c):
             continue
-        day = datetime.fromtimestamp(t + off, tz=timezone.utc).strftime("%Y-%m-%d")
+        day = datetime.fromtimestamp(t, tz=exchange_tz).date()
         v = vols[i] if i < len(vols) and vols[i] is not None else 0
-        rows[day] = [day, round(float(c), 6 if abs(c) < 10 else 4), int(v)]
-    return [rows[k] for k in sorted(rows)]
+        adj = adjusted[i] if i < len(adjusted) else None
+        adj = round(adj, 8) if adj is not None and math.isfinite(adj) else None
+        if day < today:
+            status = "previous"
+        elif session_close and session_close.date() == day:
+            status = "closed" if now >= session_close else "intraday"
+        else:
+            status = "unconfirmed"
+        rows[day] = [day.isoformat(), round(float(c), 6 if abs(c) < 10 else 4), int(v), adj, status]
+    return list(rows[k] for k in sorted(rows)), {
+        "currency": meta.get("currency"),
+        "timezone": str(exchange_tz),
+        "fetched_at": now.astimezone(KST).isoformat(timespec="seconds"),
+    }
 
 
 def load_hist(sym: str) -> list[list]:
@@ -105,9 +130,26 @@ def load_hist(sym: str) -> list[list]:
     return []
 
 
-def save_hist(sym: str, rows: list[list]):
+def save_hist(sym: str, rows: list[list], meta: dict):
     HIST.mkdir(parents=True, exist_ok=True)
-    (HIST / f"{safe(sym)}.json").write_text(json.dumps({"s": sym, "d": rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (HIST / f"{safe(sym)}.json").write_text(json.dumps({"s": sym, "d": rows, **meta}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def history_revised(old: list[list], recent: list[list]) -> bool:
+    # 배당·분할로 조정종가 기준이 바뀌면 겹치는 확정 일봉에서 감지해 전체 기록을 다시 받는다.
+    if not old or not recent:
+        return False
+    oldest = old[0]
+    if len(oldest) < 4 and any(row[3] is not None for row in recent):
+        return True
+    previous = {row[0]: row for row in old if len(row) >= 4}
+    for day, _, _, adjusted, status in recent:
+        row = previous.get(day)
+        if status == "previous" and row and row[3] and adjusted:
+            if len(row) > 4 and row[4] not in ("previous", "closed"):
+                continue
+            return not math.isclose(row[3], adjusted, rel_tol=0.0001)
+    return False
 
 
 def merge(old: list[list], new: list[list]) -> list[list]:
@@ -257,6 +299,9 @@ def main():
     a = ap.parse_args()
     cfg = json.loads(CFG.read_text(encoding="utf-8"))
     started = datetime.now(timezone.utc)
+    snapshot_path = OUT / "snapshot.json"
+    prev = json.loads(snapshot_path.read_text(encoding="utf-8")) if snapshot_path.exists() else {}
+    prev_by_symbol = {item["y"]: item for item in prev.get("items", [])}
 
     groups = cfg["groups"]
     kr_fail = None
@@ -269,16 +314,15 @@ def main():
                 g["items"] = kr
     except Exception as e:  # noqa: BLE001  (네이버가 막히면 지난번 목록을 그대로 쓴다)
         kr_fail = str(e)[:200]
-        prev = OUT / "snapshot.json"
-        if prev.exists():
-            old = json.loads(prev.read_text(encoding="utf-8"))
-            for g in groups:
-                if g["id"] == "kr_stock":
-                    g["items"] = [dict(x, y=x["y"]) for x in old.get("items", []) if x.get("group") == "kr_stock"]
+        for g in groups:
+            if g["id"] == "kr_stock":
+                g["items"] = [{k: x.get(k) for k in ("y", "name", "code", "market", "unit", "cap_100m")}
+                              for x in prev_by_symbol.values() if x.get("group") == "kr_stock"]
         print("[kr_top] 네이버 목록 실패 → 지난 목록 사용:", kr_fail, file=sys.stderr)
 
     only = set(a.only.split(",")) if a.only else None
     hist: dict[str, list] = {}
+    quotes = {}
     ok, fail, new_rows = 0, [], 0
     items = []
     for g in groups:
@@ -291,11 +335,17 @@ def main():
                 continue
             rng = "10y" if (a.full or len(old) < 30) else "1mo"
             try:
-                rows = fetch_daily(sym, rng)
-                merged = merge(old, rows)
+                rows, meta = fetch_daily(sym, rng)
+                if rng != "10y" and history_revised(old, rows):
+                    rng = "10y"
+                    rows, meta = fetch_daily(sym, rng)
+                if not rows:
+                    raise ValueError("빈 일봉 응답")
+                merged = rows if rng == "10y" else merge(old, rows)
                 new_rows += max(0, len(merged) - len(old))
                 hist[sym] = merged
-                save_hist(sym, merged)
+                save_hist(sym, merged, meta)
+                quotes[sym] = meta
                 ok += 1
             except Exception as e:  # noqa: BLE001
                 hist[sym] = old
@@ -307,25 +357,33 @@ def main():
         rows = derive(dv["expr"], hist)
         if rows:
             hist[dv["id"]] = rows
-            save_hist(dv["id"], rows)
-        items.append({"y": dv["id"], "name": dv["name"], "group": dv["group"], "unit": dv.get("unit"), "derived": True})
+            save_hist(dv["id"], rows, {})
+        items.append({"y": dv["id"], "name": dv["name"], "group": dv["group"], "unit": dv.get("unit"), "derived": True, "expression": dv["expr"]})
 
     snap_items = []
     for it in items:
-        m = metrics(hist.get(it["y"]) or [])
+        rows = hist.get(it["y"]) or []
+        m = metrics(rows)
         if not m:
             continue
-        snap_items.append({**it, **m})
+        sym = it["y"]
+        prior = prev_by_symbol.get(sym, {})
+        meta = quotes.get(sym) or {k: prior.get(k) for k in ("currency", "timezone", "fetched_at")}
+        status = "calculated" if it.get("derived") else "cached"
+        if sym in quotes:
+            status = rows[-1][4]
+        snap_items.append({**it, **m, **meta, "quote_status": status})
 
     group_meta = [{"id": g["id"], "label": g["label"]} for g in groups] + [{"id": "ratio", "label": "비율·스프레드"}]
     now_kst = datetime.now(KST).isoformat(timespec="seconds")
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "snapshot.json").write_text(json.dumps({
-        "updated_at": now_kst, "groups": group_meta, "items": snap_items,
-        "source": "Yahoo Finance 일봉 · 네이버 증권 시가총액 상위", "count": len(snap_items),
-    }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (OUT / "corr.json").write_text(json.dumps({"updated_at": now_kst, **correlation(hist, [s for s in CORR_SET if hist.get(s)])},
-                                              ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if ok:
+        snapshot_path.write_text(json.dumps({
+            "updated_at": now_kst, "groups": group_meta, "items": snap_items,
+            "source": "Yahoo Finance 일봉 · 네이버 증권 시가총액 상위", "count": len(snap_items),
+        }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        (OUT / "corr.json").write_text(json.dumps({"updated_at": now_kst, **correlation(hist, [s for s in CORR_SET if hist.get(s)])},
+                                                  ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     obs = {
         "schema": "lets_observability_v1", "service_id": "asset", "source": "yahoo_finance_chart+naver_marketvalue",

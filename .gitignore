@@ -7,3 +7,5 @@ data/realestate/
 data/observability/realestate.json
 data/dart/
 .DS_Store
+
+_site/
