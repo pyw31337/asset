@@ -1,6 +1,7 @@
-name: 퇴직공직자 취업심사 결과 수집 (인사혁신처 · HWP/PDF 변환)
+name: 퇴직공직자 취업심사 결과 수집 (인사혁신처 · HWP/PDF 변환 · 아이맥 한국 IP)
 
-# 월별 심사 결과 첨부(HWP·HWPX·PDF)를 글자로 바꿔 전관 원장 교차검증에 쓴다. 주 1회.
+# 인사혁신처 누리집은 해외 IP(GitHub 서버)를 막는다 → 집 아이맥에 등록한 실행기(라벨 korea)에서 돈다.
+# 공개 저장소라 이 작업은 예약·수동 실행만 받는다(PR 로는 절대 돌지 않음). 아이맥이 꺼져 있으면 대기했다가 켜지면 돈다(최대 24시간).
 on:
   schedule:
     - cron: '40 18 * * 2'   # 수요일 03:40 KST
@@ -15,17 +16,17 @@ concurrency:
 
 jobs:
   collect:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, macOS, korea]
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: HWP·PDF 변환 도구
-        run: pip install -q olefile==0.47 pypdf==5.1.0
+      - name: HWP·PDF 변환 도구 (작업 폴더 안 가상환경)
+        run: |
+          python3 -m venv .venv-ethics
+          .venv-ethics/bin/pip install -q olefile==0.47 pypdf==5.1.0
       - name: 취업심사 결과 수집
-        run: python3 scripts/intel/collect_ethics_review.py
+        run: .venv-ethics/bin/python scripts/intel/collect_ethics_review.py
       - name: 결과 커밋
         run: |
           git config user.name "github-actions[bot]"
@@ -34,3 +35,6 @@ jobs:
           git diff --staged --quiet && exit 0
           git commit -m "data(intel): $(TZ=Asia/Seoul date +'%Y-%m-%d') 퇴직공직자 취업심사 결과 갱신"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: 가상환경 정리
+        if: always()
+        run: rm -rf .venv-ethics
