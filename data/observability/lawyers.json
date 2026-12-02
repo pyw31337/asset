@@ -2,16 +2,16 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "kowiki_wikidata_lawyers",
- "observed_at": "2026-12-02T07:22:24+00:00",
- "duration_s": 74.3,
+ "observed_at": "2026-12-02T07:25:11+00:00",
+ "duration_s": 63.1,
  "counts": {
   "calls": 48,
   "ok": 48,
   "failed": 0,
   "titles": 1367,
   "pages_parsed": 1367,
-  "judicial_people": 1068,
-  "with_firm": 536
+  "judicial_people": 1018,
+  "with_firm": 321
  },
  "errors": []
 }
