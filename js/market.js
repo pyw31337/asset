@@ -460,7 +460,19 @@
     // 최근 거래 지역 고르기
     $('#land-region').innerHTML = L.regions.filter((r) => r.months).map((r) => `<option value="${r.code}" ${r.code === lst.region ? 'selected' : ''}>${esc(r.group_label)} ${esc(r.name)}</option>`).join('');
     $('#land-size').innerHTML = [['all', '전체 면적'], ['59', '59㎡대'], ['84', '84㎡대'], ['big', '100㎡ 이상']].map(([k2, l]) => `<button class="chip sm ${k2 === lst.size ? 'on' : ''}" data-lsize="${k2}">${l}</button>`).join('');
+    await defaultFav();
     renderTrades(); renderFav();
+  }
+  // 기본 관심 단지(2026-12-02 영우님): 이 브라우저에 관심 단지를 한 번도 저장하지 않았다면 우리 집 단지를 넣어 둔다
+  const DEFAULT_FAV = [{ code: '11530', re: /천왕.*모아엘가|모아엘가.*트레뷰/ }];
+  async function defaultFav() {
+    if (store.get('land_fav', null) !== null) return;
+    const add = [];
+    for (const d of DEFAULT_FAV) {
+      const hit = (await recent(d.code)).find((r) => d.re.test(r[1].replace(/\s+/g, '')));
+      if (hit) add.push(favKey(d.code, hit[1]));
+    }
+    if (add.length) { lst.fav = [...new Set([...add, ...lst.fav])]; store.set('land_fav', lst.fav); }
   }
   async function recent(code) {
     if (LRECENT[code]) return LRECENT[code];
