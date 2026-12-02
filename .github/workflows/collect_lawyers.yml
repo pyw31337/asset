@@ -1,0 +1,34 @@
+name: 전관 변호사 원장 수집 (위키백과·위키데이터)
+
+# 위키미디어 API 는 요청 한도가 있어 주 1회 천천히 받는다(1초 간격). 결과는 data/intel/lawyers.json 으로 커밋.
+on:
+  schedule:
+    - cron: '20 18 * * 0'   # 월요일 03:20 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lawyers
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 전관 변호사 원장 수집
+        run: python3 scripts/intel/collect_lawyers.py
+      - name: 결과 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/intel/lawyers.json data/observability/lawyers.json
+          git diff --staged --quiet && exit 0
+          git commit -m "data(intel): $(TZ=Asia/Seoul date +'%Y-%m-%d') 전관 변호사 원장 갱신"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

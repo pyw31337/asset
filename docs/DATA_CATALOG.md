@@ -24,6 +24,8 @@
 | `data/intel/disclosures.json` | 최근 7일 주요 공시(최대주주 변경·5% 대량보유·임원 소유·공개매수·합병·자사주·유상증자·횡령배임…) + DART 원문 링크 | 〃 | DART | O |
 | `data/intel/stories/<날짜>.json` | **그날의 이야기** (매 실행 최소 1편, 보통 5~9편): `{id, date, kind(market·macro·wealth·land·disclosure), title, lede, facts[], entities[], sources[], score}` | 〃 | 위 실데이터만 (모든 수치에 출처) | O (날마다 쌓임) |
 | `data/intel/stories/index.json` | 전체 이야기 목록(최신순) | 〃 | | O |
+| `data/intel/insider_trades.json` | 최근 45일 임원·주요주주 지분 매매(증감 × 전일 종가) · 5% 대량보유 변동 + DART 원문 링크 | `build_intel.py` (`collect_dart.py` 의 elestock·majorstock, 시총 상위 400곳 7일마다) | DART | O |
+| `data/intel/lawyers.json` | **전관 변호사 원장**: 판검사 경력(최고 직위·직위 목록) + 공개 자료에 적힌 법무법인 + 근거 문장 + 위키백과·위키데이터 링크, 로펌별 집계 | `scripts/intel/collect_lawyers.py` (주 1회 `collect_lawyers.yml`) | 한국어 위키백과(CC BY-SA)·위키데이터 | O |
 | `data/observability/*.json` | 수집기별 실제 호출·성공·실패·건수 (RULE #75 실측) | 각 수집기 | | 일부 |
 
 참고:
