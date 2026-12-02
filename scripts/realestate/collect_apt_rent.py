@@ -157,6 +157,10 @@ def main():
                     continue
                 if stats["calls"] >= cap:
                     continue
+                if (datetime.now(timezone.utc) - started).total_seconds() > float(os.environ.get("RENT_DEADLINE_MIN", "45")) * 60:
+                    stats["stopped_by_deadline"] = True  # 시간 안에 요약까지 마치려고 멈춤 → 다음 실행에서 이어 받음
+                    stats["calls"] = cap
+                    continue
                 stats["calls"] += 1
                 try:
                     rows = fetch_month(key, code, ym)
