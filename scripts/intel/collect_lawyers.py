@@ -40,15 +40,22 @@ CATS = ["분류:대한민국의 판사", "분류:대한민국의 검사", "분�
         "분류:대한민국의 법무부 장관", "분류:대한민국의 법원장", "분류:대한민국의 변호사", "분류:대한민국의 법조인"]
 
 # ── 본문 분석 ──
-COURT = r"(?:대법원|헌법재판소|[가-힣]{1,6}(?:고등|지방|가정|행정|회생|특허)법원(?:\s*[가-힣]{1,6}지원)?|사법연수원|법원행정처|[가-힣]{1,6}지원)"
-PROS = r"(?:대검찰청|[가-힣]{1,6}(?:고등|지방)검찰청(?:\s*[가-힣]{1,6}지청)?|[가-힣]{1,6}지검(?:\s*[가-힣]{1,6}지청)?|[가-힣]{1,6}고검|법무부|검찰|[가-힣]{1,6}지청)"
-TITLE = r"(대법원장|대법관|헌법재판소장|헌법재판관|법원장|수석부장판사|부장판사|판사|검찰총장|고검장|검사장|지검장|차장검사|부장검사|지청장|검사|법무부\s*장관|법무부\s*차관|검찰국장)"
-POST = re.compile(rf"((?:{COURT}|{PROS})[\s가-힣·]{{0,24}}?{TITLE})")
-TITLE_ONLY = re.compile(r"(대법관|헌법재판관|검찰총장|고검장|검사장|지검장|법원장|부장판사|차장검사|부장검사)")
-RANK = ["대법원장", "헌법재판소장", "대법관", "헌법재판관", "검찰총장", "법무부 장관", "법무부 차관", "고검장", "법원장", "검사장", "지검장", "수석부장판사",
+COURT = r"(?:대법원|헌법재판소|[가-힣]{1,6}(?:고등|지방|가정|행정|회생|특허|민사지방|형사지방)법원|사법연수원|법원행정처)"
+PROS = r"(?:대검찰청|[가-힣]{1,6}(?:고등|지방)검찰청|[가-힣]{1,6}지검|[가-힣]{1,6}고검|법무부)"
+SUB = r"(?:\s*[가-힣]{1,6}(?:지원|지청|재판부))?"
+MOD = r"(?:\s*(?:형사|민사|가사|수석|초대|원로|단독|배석|특수|공안|강력|형사\d+부|제\d+부|\d+부|반부패부|기획조정부))*"
+TITLE = r"(대법원장|대법관|헌법재판소장|재판관|법원장|수석부장판사|부장판사|판사|검찰총장|고검장|검사장|지검장|차장검사|부장검사|지청장|검사|장관|차관|검찰국장)"
+POST = re.compile(rf"(?<![가-힣])((?:{COURT}|{PROS}){SUB}{MOD}\s*{TITLE})(?![가-힣]*(?:비서|보좌|실장|직무대리))")
+GLUE = re.compile(r"(?<![가-힣])((?:[가-힣]{1,6}(?:고등|지방|가정|행정|회생|특허)법원|[가-힣]{1,6}(?:고등|지방)검찰청|[가-힣]{1,6}지검|[가-힣]{1,6}고검)(?:\s*[가-힣]{1,6}(?:지원|지청))?)장(?![관실학비부원])")  # '제주지방법원장' · '부산고검장을'  (대법원장은 TOP_ONLY 로만)
+TOP_ONLY = re.compile(r"제\s*\d+\s*대\s*(대법원장|헌법재판소장|검찰총장|법무부\s*장관)")
+RANK = ["대법원장", "헌법재판소장", "대법관", "재판관", "검찰총장", "장관", "차관", "고검장", "법원장", "검사장", "지검장", "수석부장판사",
         "검찰국장", "차장검사", "부장판사", "지청장", "부장검사", "판사", "검사"]
+RANK_ALL = None
+RANK_KO = {"재판관": "헌법재판관", "장관": "법무부 장관", "차관": "법무부 차관"}
 FIRM = re.compile(r"(김앤장|(?:법무법인|법무법인\s*\(유한\)|법무법인\(유한\)|법무조합)\s*[‘'\"「]?([가-힣A-Za-z0-9&]{1,12})|([가-힣A-Za-z]{1,10})\s*법률사무소)")
-CUR = re.compile(r"(현재|현\s|현직|재직\s*중|에서\s*(?:변호사|대표변호사|고문|파트너)(?:로)?\s*(?:활동|일하|근무)|대표변호사|구성원\s*변호사|고문\s*변호사)")
+CUR = re.compile(r"(현재|현\s|현직|재직\s*중|~\s*\)|~\s*현재|~\s*$|에서\s*(?:변호사|대표변호사|고문|파트너|고문\s*변호사)(?:로)?\s*(?:활동|일하|근무|재직)|대표변호사|구성원\s*변호사|고문\s*변호사|고문으로|변호사로\s*(?:활동|개업|일하))")
+RANK_ALL = [RANK_KO.get(r, r) for r in RANK]
+CUR_KEYS = ("소속", "소속기관", "현직", "직업", "현 소속", "직장", "근무처", "현직위")
 NOT_FIRM = {"설립", "소속", "등", "및", "의", "에서", "출신", "변호사", "대표", "대표변호사", "고문", "합동", "개인", "개업", "사무소", "로펌", "소재", "공동", "신설", "근무", "활동", "이후", "현재", "퇴임"}
 PARTICLE = re.compile(r"(에서|에는|에게|으로|부터|까지|에|을|를|의|로|과|와|은|는|이|가)$")
 
@@ -88,9 +95,21 @@ def norm_firm(m) -> str | None:
 
 
 def best_rank(posts: list[str]) -> str | None:
+    found = set()
+    for p in posts:
+        m = re.search(TITLE + r"$", p)
+        if m:
+            t = m.group(1)
+            if t in ("장관", "차관") and "법무부" not in p:
+                continue
+            if t == "재판관" and "헌법재판소" not in p:
+                continue
+            found.add(t)
+        elif p.endswith("장"):
+            found.add("법원장" if "법원" in p else "검사장")
     for r in RANK:
-        if any(r.replace(" ", "") in p.replace(" ", "") for p in posts):
-            return r
+        if r in found:
+            return RANK_KO.get(r, r)
     return None
 
 
@@ -98,32 +117,44 @@ def parse(title: str, wikitext: str) -> dict | None:
     t = clean(wikitext)
     lines = [x.strip(" *#|") for x in t.split("\n") if x.strip()]
     posts, firms = [], {}
+
+    def addp(p):
+        p = re.sub(r"\s+", " ", p).strip()
+        if p not in posts:
+            posts.append(p)
     for ln in lines:
         if ln.startswith("{{") or ln.startswith("분류:") or ln.lower().startswith("category"):
             continue
         for m in POST.finditer(ln):
-            p = re.sub(r"\s+", " ", m.group(1)).strip()
-            if p not in posts:
-                posts.append(p)
+            p = m.group(1)
+            if re.search(r"(대법원장|헌법재판소장|검찰총장)$", p) and not TOP_ONLY.search(ln) and ln.split("=")[0].strip() not in ("직위", "직책", "현직", "전직"):
+                continue  # '대법원장이 임명' 같은 문맥 언급은 경력이 아님
+            addp(p)
+        for m in GLUE.finditer(ln):
+            addp(m.group(0))
+        for m in TOP_ONLY.finditer(ln):
+            addp(m.group(1))
         for m in FIRM.finditer(ln):
             f = norm_firm(m)
             if not f:
                 continue
-            s = max(0, m.start() - 40)
-            ev = ln[s:m.end() + 40].strip()
-            cur = bool(CUR.search(ln[max(0, m.start() - 25):m.end() + 30])) or ln.split("=")[0].strip() in ("소속", "현직", "직업", "현 소속")
+            s_ = max(0, m.start() - 40)
+            ev = ln[s_:m.end() + 40].strip()
+            key = ln.split("=")[0].strip() if "=" in ln[:20] else ""
+            cur = bool(CUR.search(ln[max(0, m.start() - 25):m.end() + 30])) or key in CUR_KEYS
             d = firms.setdefault(f, {"firm": f, "evidence": ev[:160], "current_hint": False, "mentions": 0})
             d["mentions"] += 1
+            if cur and not d["current_hint"]:
+                d["evidence"] = ev[:160]
             d["current_hint"] = d["current_hint"] or cur
-    if not posts:
-        # 기관명 없이 직위만 적힌 경우(예: '부장판사 출신')도 잡는다
-        posts = sorted({m.group(1) for ln in lines for m in TITLE_ONLY.finditer(ln)})
-    judicial = [p for p in posts if re.search(r"판사|대법|법원장|헌법재판|검사|검찰|지검|고검|지청|법무부", p)]
+    judicial = [p for p in posts if re.search(r"판사|대법|법원장|재판관|검사|검찰|지검|고검|지청|법무부|장$", p)]
     if not judicial:
         return None
     flist = sorted(firms.values(), key=lambda f: (not f["current_hint"], -f["mentions"]))
+    cur = [f for f in flist if f["current_hint"]]
     return {"name": re.sub(r"\s*\(.*\)$", "", title), "title": title, "top_post": best_rank(judicial), "posts": judicial[:12],
-            "firms": flist[:5], "firm": flist[0]["firm"] if flist else None, "firm_is_current_hint": bool(flist and flist[0]["current_hint"]),
+            "firm": cur[0]["firm"] if cur else None, "firm_evidence": cur[0]["evidence"] if cur else None,
+            "firms_mentioned": flist[:6], "firm_is_current_hint": bool(cur),
             "wikipedia": "https://ko.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))}
 
 
@@ -216,8 +247,8 @@ def main():
     jeongwan = [p for p in people if p["firm"]]
     by_firm: dict[str, list] = {}
     for p in jeongwan:
-        by_firm.setdefault(p["firm"], []).append({"name": p["name"], "top_post": p["top_post"], "current_hint": p["firm_is_current_hint"]})
-    firms = sorted(({"firm": f, "count": len(v), "people": sorted(v, key=lambda x: RANK.index(x["top_post"]) if x["top_post"] in RANK else 99)} for f, v in by_firm.items()), key=lambda x: -x["count"])
+        by_firm.setdefault(p["firm"], []).append({"name": p["name"], "top_post": p["top_post"]})
+    firms = sorted(({"firm": f, "count": len(v), "people": sorted(v, key=lambda x: RANK_ALL.index(x["top_post"]) if x["top_post"] in RANK_ALL else 99)} for f, v in by_firm.items()), key=lambda x: -x["count"])
     if stats["pages_parsed"] < 100 and OUT.exists():
         print(f"[lawyers] 문서 {stats['pages_parsed']}개뿐 — 지난 자료를 지킵니다. {errors[:3]}", file=sys.stderr)
     else:
@@ -225,10 +256,10 @@ def main():
         OUT.write_text(json.dumps({
             "updated_at": datetime.now(KST).isoformat(timespec="seconds"),
             "definition": "판사·검사(대법관·법원장·검사장·검찰총장 등 포함) 경력이 있고, 공개 자료(위키백과)에 법무법인·법률사무소가 적힌 사람. 부정·예우 여부는 판단하지 않음.",
-            "caveats": ["위키백과 문서가 있는 사람만 들어간다(고위직 위주).", "firm_is_current_hint=false 면 지금 소속이 아닐 수 있다(과거 소속·설립 언급 등). evidence 문장으로 확인.", "같은 이름 문서는 '(법조인)' 같은 구분자로 나뉘어 있다."],
+            "caveats": ["위키백과 문서가 있는 사람만 들어간다(고위직 위주).", "firm 은 '현재·재직 중·~ )·정보상자 소속' 같은 현재 표시가 있는 로펌만. 그 밖의 언급은 firms_mentioned (과거 소속·사건 언급일 수 있음).", "같은 이름 문서는 '(법조인)' 같은 구분자로 나뉘어 있다."],
             "sources": ["한국어 위키백과 (CC BY-SA 4.0)", "위키데이터"],
             "counts": {"judicial_people": len(people), "with_firm": len(jeongwan), "firms": len(firms)},
-            "firms": firms, "people": sorted(people, key=lambda p: (p["firm"] is None, RANK.index(p["top_post"]) if p["top_post"] in RANK else 99)),
+            "firms": firms, "people": sorted(people, key=lambda p: (p["firm"] is None, RANK_ALL.index(p["top_post"]) if p["top_post"] in RANK_ALL else 99)),
         }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     OBS.parent.mkdir(parents=True, exist_ok=True)
     OBS.write_text(json.dumps({"schema": "lets_observability_v1", "service_id": "asset", "source": "kowiki_wikidata_lawyers",
