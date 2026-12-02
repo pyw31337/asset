@@ -1,6 +1,8 @@
 {
+  "_notice": "이 파일은 실제 수집이 아니라 예전 스크립트에 손으로 적은 고정·예시 값입니다(2026-12-02 점검). 2026-12-02부터 갱신하지 않습니다. 실데이터는 docs/DATA_CATALOG.md 의 data/intel/*, data/market/*, data/realestate/* 를 쓰세요.",
+  "_genuine": false,
   "updated_at": "2026-12-01T14:21:36.727893+09:00",
-  "is_genuine_data": true,
+  "is_genuine_data": false,
   "total_tickers": 10,
   "tracked_markets": [
     "NASDAQ",

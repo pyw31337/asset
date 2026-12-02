@@ -1,0 +1,45 @@
+# 렛츠에셋 데이터 카탈로그 (2026-12-02 점검)
+
+화면(디자인 리뉴얼)에서 쓸 수 있는 **실데이터**와, 쓰면 안 되는 **예전 고정값** 목록입니다.
+모든 파일은 배포 주소 `https://pyw31337.github.io/asset/<경로>` 로 그대로 읽을 수 있습니다.
+수집은 `.github/workflows/pages.yml` 하나가 평일 16:40·07:30 KST, 주말 12:10 KST 와 main 푸시 때 돌립니다.
+
+## 1. 실데이터 (수집기 · 출처 · 갱신)
+
+| 경로 | 내용 | 수집기 | 출처 | 커밋 |
+|---|---|---|---|---|
+| `data/market/snapshot.json` | 149종(지수·대표 종목·ETF·원자재·환율·금리·가상자산) 지표: 1일~10년 수익률, 52주 고저, 이동평균 대비, RSI, 변동성, 최대낙폭, 스파크라인 | `scripts/market/collect_market.py` | Yahoo Finance 일봉, 네이버 증권(국내 시총 상위) | X (Actions 캐시) |
+| `data/market/hist/<심볼>.json` | 위 종목 10년 일봉 `{d:[[날짜,종가,거래량]…]}` | 〃 | 〃 | X |
+| `data/market/corr.json` | 주요 자산 90일 상관계수 | 〃 | 〃 | X |
+| `data/market/universe.json` | **전 종목 11,500여 개 하루치 시세**: `items[[키, 이름, 시장, 종류, 현재가, 등락률, 시총, 거래대금, 영문명/업종, NAV, 3개월]]` — 국내 코스피·코스닥(ETF·ETN 포함), 미국 나스닥·뉴욕·아멕스, 미국 주요 ETF 148 | `scripts/market/collect_universe.py` | 네이버 증권 | X |
+| `data/realestate/summary.json` | 전국 255개 시군구 × 월: 거래 수·평당 중위가·59/84㎡ 중위가, 지역 요약(최근 3개월·1년 전 대비) | `scripts/realestate/collect_apt_trades.py` | 국토교통부 아파트 매매 실거래가 | X |
+| `data/realestate/recent/<시군구>.json` | 최근 6개월 거래 `[일, 단지, 법정동, 전용, 층, 거래가(만원), 건축, 해제, 동, 직거래]` | 〃 | 〃 | X |
+| `data/realestate/apt/<시군구>.json` | 단지별 전체 기간 거래 `{단지:[[일, 전용, 층, 거래가, 해제, 동, 법정동]…]}` | 〃 | 〃 | X |
+| `data/realestate/apt_index.json` | 단지 찾기 색인 `[[시군구, 단지, 법정동, 거래 수, 마지막 거래일]]` | 〃 | 〃 | X |
+| `data/dart/holders/<종목코드>.json` | 회사별 최대주주·특수관계인 보유 주식 `rows[[이름, 관계, 주식 종류, 주식 수, 지분율]]` | `scripts/intel/collect_dart.py` | 금융감독원 OpenDART | X (캐시) |
+| `data/dart/disclosures/<YYYYMMDD>.json` | 그날 전체 공시 목록 | 〃 | 〃 | X |
+| `data/intel/rich_list.json` | **상장주식 부자 순위 300명**: 평가액 = DART 보유 주식 × 전일 종가, 하루 변동, 보유 회사별 내역, 사진·위키데이터·렛츠피플 링크 | `scripts/intel/build_intel.py` | DART + 네이버 증권 + 위키데이터 | O |
+| `data/intel/people_photos.json` | 인물 사진 캐시(위키미디어 공용 · 회사명/기업인 설명이 맞을 때만, 아니면 null) | 〃 | 위키데이터 P18 | O |
+| `data/intel/prime_land.json` | 전국 최근 3개월 최고가 거래 100, 최근 30일 신고가 200, 시도별 평당가 상위 단지 10 (네이버 부동산 링크 포함) | 〃 | 국토교통부 실거래가 | O |
+| `data/intel/disclosures.json` | 최근 7일 주요 공시(최대주주 변경·5% 대량보유·임원 소유·공개매수·합병·자사주·유상증자·횡령배임…) + DART 원문 링크 | 〃 | DART | O |
+| `data/intel/stories/<날짜>.json` | **그날의 이야기** (매 실행 최소 1편, 보통 5~9편): `{id, date, kind(market·macro·wealth·land·disclosure), title, lede, facts[], entities[], sources[], score}` | 〃 | 위 실데이터만 (모든 수치에 출처) | O (날마다 쌓임) |
+| `data/intel/stories/index.json` | 전체 이야기 목록(최신순) | 〃 | | O |
+| `data/observability/*.json` | 수집기별 실제 호출·성공·실패·건수 (RULE #75 실측) | 각 수집기 | | 일부 |
+
+참고:
+- 바로가기 주소 규칙: 국내 종목 `https://m.stock.naver.com/domestic/stock/<6자리>`, 미국 `…/worldstock/stock/<reutersCode>`, 아파트 `https://m.land.naver.com/search/result/<단지명>`, 공시 `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=<접수번호>`.
+- 부자 순위는 **상장주식 평가액만**(비상장·부동산·현금 제외)이며 같은 이름은 한 사람으로 합칩니다(`homonym_risk`).
+- 전국 부동산·DART 최대주주는 하루 호출 한도 안에서 며칠에 걸쳐 채워집니다(최근 달·시총 큰 회사부터). 진행은 `data/observability/realestate.json`, `dart.json` 에서 확인.
+
+## 2. 쓰면 안 되는 예전 고정값 (실데이터 아님)
+
+아래 파일은 예전 스크립트에 손으로 적은 값입니다(외부 호출 0건 — 세계은행 GDP 제외). 2026-12-02 부터 갱신하지 않으며 파일 맨 앞에 `_notice`, `_genuine: false` 를 달았습니다.
+`history.html`(역사·사건 화면)이 이 자료를 읽고 있으니, 리뉴얼 때 위 1번 자료로 바꿔 주세요.
+
+| 파일 | 화면에서 쓰던 곳 | 바꿀 실데이터 |
+|---|---|---|
+| `data/asset_ontology.json` | 심층 서사 5편(고정), 블룸버그 리더(Unsplash 남의 사진·고정 숫자), 전관예우(가칭 인물), 프라임 부동산(빈 항목) | 이야기 → `intel/stories`, 부자 → `intel/rich_list`, 부동산 → `intel/prime_land`, 공시 → `intel/disclosures`. 전관예우는 공개 실데이터가 없어 내리는 것을 권함 |
+| `data/global_billionaires_intelligence_db.json`, `collection_health_pulse.json`, `century_macro_and_wealth_db.json`, `sec_tickers_index.json` | (매일 커밋되던 가짜 '실데이터' 표시 — 코스피 2,520 등) | `market/snapshot.json`, `market/universe.json`, `intel/rich_list.json` |
+| `data/krx_top_universe.json`, `krx_universe_summary.json`, `krx_universe.db`, `macro_assets.json`, `global_*.json`, `all_dimensions_dossier.json` | — | `market/universe.json`, `market/snapshot.json` |
+
+`.github/workflows/daily_ingest.yml`(위 고정값을 매일 커밋하던 작업)은 지웠습니다.

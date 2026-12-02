@@ -39,3 +39,9 @@
   - `legacy`: 화성시 41590(2026.2 구 신설 전)·부천시 41190 거래를 법정동 이름으로 새 구(41591~41597 / 41192~41196)에 나눠 넣는다.
   - 인천 2026.7 개편(제물포·영종·검단구) 새 코드는 확인하지 못해 예전 코드로 받는다. 새 코드를 알게 되면 groups 에 넣고 예전 코드를 legacy 로 옮길 것.
 - **지역 고르기**: 모든 지역 필터는 1단 시도(전국·서울·인천·경기…) → 2단 시군구(전체·강남구…) 두 칸 (`rpHTML`, 상태 `lets_asset_land_rp`).
+
+## 2026-12-02 — 데이터 수집 재정비 (DART · 인텔리전스)
+
+- 전체 목록과 가짜 자료 표시는 `docs/DATA_CATALOG.md`.
+- `scripts/intel/collect_dart.py`(OPENDART_API_KEY) → `data/dart/`(캐시), `scripts/intel/build_intel.py` → `data/intel/`(봇이 커밋).
+- `daily_ingest.yml`(고정값을 매일 커밋) 삭제. 옛 고정값 파일에는 `_notice`·`_genuine:false`.

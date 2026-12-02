@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""
+렛츠에셋 — 금융감독원 DART 수집 (최대주주 보유 주식 · 매일 공시 목록)
+
+  OPENDART_API_KEY=... python3 scripts/intel/collect_dart.py
+
+출처: OpenDART (opendart.fss.or.kr) — 키는 GitHub Secrets OPENDART_API_KEY
+  1. corpCode.xml          전체 회사 고유번호 ↔ 종목코드 (주 1회 새로 받음)
+  2. hyslrSttus.json       회사별 '최대주주 및 특수관계인 주식 소유 현황' (정기보고서 기준)
+                           — 최신 보고서부터 찾아 받고 30일 지나면 다시 받는다. 한 번에 max_calls 까지 → 다음 실행에서 이어서 (RULE #76)
+                           — 시가총액 큰 회사부터 채운다
+  3. list.json             최근 공시 목록 (오늘 포함 4일치 · 매번 새로)
+결과 (data/dart/ — 커밋하지 않고 Actions 캐시에 이어 붙인다)
+  data/dart/corp_codes.json            {종목코드: [고유번호, 회사명]}
+  data/dart/holders/<종목코드>.json     {fetched_at, corp_code, corp_name, bsns_year, reprt_code, rows:[[이름, 관계, 주식 종류, 기말 주식수, 기말 지분율]]}
+  data/dart/disclosures/<YYYYMMDD>.json [[접수번호, 회사명, 종목코드, 시장(Y/K/N/E), 보고서명, 제출인, 접수일, 비고]]
+  data/observability/dart.json         실제 호출·성공·실패 건수 (RULE #75)
+"""
+from __future__ import annotations
+
+import io
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+import zipfile
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "data" / "dart"
+API = "https://opendart.fss.or.kr/api"
+KST = timezone(timedelta(hours=9))
+MAX_CALLS = int(os.environ.get("DART_MAX_CALLS", "2500"))
+REFRESH_DAYS = 30
+stats = {"calls": 0, "ok": 0, "no_data": 0, "failed": 0, "holders_updated": 0, "disclosures": 0}
+errors: list[str] = []
+KEY = os.environ.get("OPENDART_API_KEY", "").strip()
+
+
+def call(path: str, **params) -> bytes | None:
+    stats["calls"] += 1
+    url = f"{API}/{path}?" + urllib.parse.urlencode({"crtfc_key": KEY, **params})
+    last = None
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "LetsAsset DART collector"}), timeout=60) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(2 * (i + 1))
+    stats["failed"] += 1
+    errors.append(f"{path} {params.get('corp_code', '')} {last}"[:200])
+    return None
+
+
+def jcall(path: str, **params) -> dict | None:
+    b = call(path, **params)
+    if b is None:
+        return None
+    try:
+        d = json.loads(b)
+    except ValueError:
+        stats["failed"] += 1
+        errors.append(f"{path} JSON 아님: {b[:120]!r}")
+        return None
+    st = d.get("status")
+    if st == "000":
+        stats["ok"] += 1
+    elif st == "013":  # 조회된 데이터가 없음
+        stats["no_data"] += 1
+    else:
+        stats["failed"] += 1
+        errors.append(f"{path} {params.get('corp_code', '')} {st} {d.get('message')}"[:200])
+        if st in ("010", "011", "012", "020", "021", "800", "901"):  # 키 오류·한도 초과·점검 → 더 부르지 않는다
+            raise SystemExit(f"[dart] 중단: {st} {d.get('message')}")
+    return d
+
+
+def num(v):
+    s = str(v or "").replace(",", "").strip()
+    try:
+        return int(float(s)) if s not in ("", "-") else None
+    except ValueError:
+        return None
+
+
+def fnum(v):
+    s = str(v or "").replace(",", "").strip()
+    try:
+        return float(s) if s not in ("", "-") else None
+    except ValueError:
+        return None
+
+
+def corp_codes() -> dict:
+    p = OUT / "corp_codes.json"
+    if p.exists() and time.time() - p.stat().st_mtime < 7 * 86400:
+        return json.loads(p.read_text(encoding="utf-8"))
+    b = call("corpCode.xml")
+    if not b or not b.startswith(b"PK"):
+        if p.exists():
+            return json.loads(p.read_text(encoding="utf-8"))
+        raise SystemExit(f"[dart] 회사 고유번호 목록을 받지 못했습니다: {(b or b'')[:200]!r}")
+    stats["ok"] += 1
+    z = zipfile.ZipFile(io.BytesIO(b))
+    root = ET.fromstring(z.read(z.namelist()[0]))
+    out = {}
+    for el in root.iter("list"):
+        sc = (el.findtext("stock_code") or "").strip()
+        if sc:
+            out[sc] = [el.findtext("corp_code").strip(), (el.findtext("corp_name") or "").strip()]
+    OUT.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return out
+
+
+def report_candidates(today: date) -> list[tuple[str, str]]:
+    """최신 정기보고서부터: 3분기(11014)·반기(11012)·1분기(11013)·사업보고서(11011)"""
+    y = today.year
+    out = []
+    if today.month >= 12 or (today.month == 11 and today.day >= 20):
+        out.append((str(y), "11014"))
+    if today.month >= 9:
+        out.append((str(y), "11012"))
+    if today.month >= 6:
+        out.append((str(y), "11013"))
+    if today.month >= 4:
+        out.append((str(y - 1), "11011"))
+    out += [(str(y - 1), "11014"), (str(y - 1), "11012"), (str(y - 2), "11011")]
+    seen, res = set(), []
+    for c in out:
+        if c not in seen:
+            seen.add(c)
+            res.append(c)
+    return res[:4]
+
+
+def holders(codes: dict, today: date):
+    uni = ROOT / "data" / "market" / "universe.json"
+    order = []
+    if uni.exists():  # 시가총액 큰 회사부터 (보통주만)
+        items = json.loads(uni.read_text(encoding="utf-8"))["items"]
+        order = [x[0] for x in sorted((x for x in items if x[2] in ("KOSPI", "KOSDAQ") and x[3] == "stock"), key=lambda x: -(x[6] or 0))]
+    order += [c for c in codes if c not in set(order)]
+    d = OUT / "holders"
+    d.mkdir(parents=True, exist_ok=True)
+    cands = report_candidates(today)
+    for sc in order:
+        if sc not in codes:
+            continue
+        p = d / f"{sc}.json"
+        if p.exists():
+            old = json.loads(p.read_text(encoding="utf-8"))
+            if (datetime.now(KST) - datetime.fromisoformat(old["fetched_at"])).days < REFRESH_DAYS:
+                continue
+        if stats["calls"] + len(cands) > MAX_CALLS:
+            break
+        corp, name = codes[sc]
+        got = None
+        for y, rc in cands:
+            r = jcall("hyslrSttus.json", corp_code=corp, bsns_year=y, reprt_code=rc)
+            time.sleep(0.12)
+            if r and r.get("status") == "000" and r.get("list"):
+                got = (y, rc, r["list"])
+                break
+        rows = []
+        if got:
+            for it in got[2]:
+                nm = (it.get("nm") or "").strip()
+                if not nm or nm in ("계", "합계", "소계"):
+                    continue
+                rows.append([nm, (it.get("relate") or "").strip(), (it.get("stock_knd") or "").strip(),
+                             num(it.get("trmend_posesn_stock_co")), fnum(it.get("trmend_posesn_stock_qota_rt"))])
+        p.write_text(json.dumps({"fetched_at": datetime.now(KST).isoformat(timespec="seconds"), "corp_code": corp, "corp_name": name,
+                                 "bsns_year": got[0] if got else None, "reprt_code": got[1] if got else None, "rows": rows},
+                                ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        stats["holders_updated"] += 1
+
+
+def disclosures(today: date):
+    d = OUT / "disclosures"
+    d.mkdir(parents=True, exist_ok=True)
+    for back in range(4):
+        day = (today - timedelta(days=back)).strftime("%Y%m%d")
+        rows, page = [], 1
+        while True:
+            r = jcall("list.json", bgn_de=day, end_de=day, page_no=page, page_count=100)
+            time.sleep(0.12)
+            if not r or r.get("status") != "000":
+                break
+            for it in r.get("list", []):
+                rows.append([it.get("rcept_no"), it.get("corp_name"), (it.get("stock_code") or "").strip(), it.get("corp_cls"),
+                             (it.get("report_nm") or "").strip(), it.get("flr_nm"), it.get("rcept_dt"), (it.get("rm") or "").strip()])
+            if page >= int(r.get("total_page") or 1):
+                break
+            page += 1
+        if rows:
+            (d / f"{day}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            stats["disclosures"] += len(rows)
+
+
+def main():
+    started = datetime.now(timezone.utc)
+    today = datetime.now(KST).date()
+    if not KEY:
+        print("[dart] OPENDART_API_KEY 가 없어 건너뜁니다.", file=sys.stderr)
+        return
+    msg = ""
+    try:
+        codes = corp_codes()
+        disclosures(today)
+        holders(codes, today)
+    except SystemExit as e:
+        msg = str(e)
+        print(msg, file=sys.stderr)
+    hd = OUT / "holders"
+    (ROOT / "data" / "observability").mkdir(parents=True, exist_ok=True)
+    (ROOT / "data" / "observability" / "dart.json").write_text(json.dumps({
+        "schema": "lets_observability_v1", "service_id": "asset", "source": "opendart",
+        "observed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "duration_s": round((datetime.now(timezone.utc) - started).total_seconds(), 1),
+        "counts": {**stats, "holders_files": len(list(hd.glob("*.json"))) if hd.exists() else 0},
+        "stopped": msg, "errors": errors[:20]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[dart] 호출 {stats['calls']} · 성공 {stats['ok']} · 자료 없음 {stats['no_data']} · 실패 {stats['failed']} · 최대주주 갱신 {stats['holders_updated']}곳 · 공시 {stats['disclosures']}건")
+
+
+if __name__ == "__main__":
+    main()
