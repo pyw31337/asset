@@ -28,3 +28,14 @@
   - 결과(커밋 안 함, Actions 캐시): `data/realestate/trades/<코드>/<YYYYMM>.json` · `summary.json`(지역×월 평당·59/84㎡ 중위가·거래 수) · `recent/<코드>.json`(6개월) · `data/observability/realestate.json`(실제 호출·성공·실패).
   - 화면: 지역 시세 흐름(평당·84㎡·59㎡·거래 수) · 지역별 표 · 관심 단지(브라우저 저장) · 최근 거래(단지 검색·면적 필터).
 - 차트 지표: 상세 차트 '지표 설정' 또는 머리말 '설정' — 이동평균선(기본 20·40·60·200, n일 추가·삭제), 지수이동평균, 볼린저 밴드, 아래 보조 차트(거래량·RSI·MACD). 설정은 localStorage `lets_asset_ind`.
+
+## 2026-12-02 — 전 종목 · 전국 부동산 · 네이버 바로가기
+
+- **전 종목 (하루치 시세)**: `scripts/market/collect_universe.py` → `data/market/universe.json` (커밋 안 함, Actions 캐시+Pages).
+  - 국내 코스피·코스닥(ETF·ETN 포함, 네이버 marketValue) + 국내 ETF NAV·3개월 수익률(etfItemList) + 미국 나스닥·뉴욕·아멕스(api.stock.naver.com) + 미국 ETF(`config/us_etfs.json`, 심볼별 basic 조회).
+  - 시세 표의 '전 종목' 칩·찾기 결과에 나온다. 일봉 기록(차트)은 `collect_market.py` 가 고른 종목만 — 나머지는 간단 시트 + 네이버 증권 버튼.
+- **네이버 바로가기**: 종목 `m.stock.naver.com/domestic/stock/<코드>` · `worldstock/stock/<reutersCode>`, 지수·원자재·환율은 `js/market.js` `NV_MAP`. 아파트는 `m.land.naver.com/search/result/<단지명>`(단지 번호가 없어 이름 검색).
+- **부동산 전국 확장**: `config/realestate_regions.json` 255개 시군구(17개 시도). 한 번에 3,000회까지 받고 최근 달부터 채운다 → 처음 며칠은 일부 지역 기간이 짧다.
+  - `legacy`: 화성시 41590(2026.2 구 신설 전)·부천시 41190 거래를 법정동 이름으로 새 구(41591~41597 / 41192~41196)에 나눠 넣는다.
+  - 인천 2026.7 개편(제물포·영종·검단구) 새 코드는 확인하지 못해 예전 코드로 받는다. 새 코드를 알게 되면 groups 에 넣고 예전 코드를 legacy 로 옮길 것.
+- **지역 고르기**: 모든 지역 필터는 1단 시도(전국·서울·인천·경기…) → 2단 시군구(전체·강남구…) 두 칸 (`rpHTML`, 상태 `lets_asset_land_rp`).

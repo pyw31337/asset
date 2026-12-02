@@ -150,3 +150,37 @@ table.mk td.star { width: 34px; padding-right: 0; }
 .pane { margin-top: 6px; }
 .pane-l { font-size: 12px; font-weight: 700; color: var(--mute); }
 .pane-box { position: relative; height: 110px; }
+
+/* 네이버 바로가기 — 네이버 초록 */
+.nv { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: #03a94e; background: #e9f8ef; white-space: nowrap; vertical-align: middle; }
+.nv:hover { background: #d4f2df; }
+.nv .ext { width: 11px; height: 11px; }
+.nvb { color: #03a94e; border-color: #b9e8cb; white-space: nowrap; }
+.nvb .ext { width: 13px; height: 13px; }
+.btn.pri.nvb { background: #03c75a; border-color: #03c75a; color: #fff; display: inline-flex; }
+.sh-h .sh-act { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.sh-h .sh-act .x { margin-left: 0; }
+.sh-h > .nvb { margin-left: auto; }
+.sh-h > .nvb + .starb { margin-left: 0; }
+/* 전 종목 구분 · 찾기 결과 소제목 */
+.chip-sep { flex-basis: 100%; font-size: 12px; font-weight: 700; color: var(--mute); margin-top: 6px; }
+.sub-h { padding: 14px 14px 6px; font-size: 13.5px; font-weight: 800; border-top: 1px solid var(--line); }
+/* 지역 고르기: 시도 → 시군구 */
+.rp-sel { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.toolbar.rp > select { min-width: 110px; }
+/* 단지 찾기 추천 목록 */
+.sug-wrap { position: relative; flex: 1 1 320px; }
+.sug-wrap .search { width: 100%; }
+.sug { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 15; background: var(--surface); border: 1px solid var(--line2); border-radius: var(--r-sm); box-shadow: 0 8px 24px rgba(0,0,0,.08); max-height: 360px; overflow-y: auto; }
+.sug button { display: block; width: 100%; text-align: left; padding: 9px 12px; border: 0; background: transparent; cursor: pointer; }
+.sug button:hover, .sug button:focus { background: var(--subtle); }
+.sug button b { display: block; font-size: 14px; }
+.sug button span { display: block; font-size: 12px; color: var(--mute); margin-top: 1px; }
+/* 관심 단지 머리글: 넓을 때 ' · '로 잇고, 좁을 때는 한 줄에 하나씩 쌓는다 */
+.fav-h .s .pt + .pt::before, .fav-s .pt + .pt::before { content: " · "; }
+@media (max-width: 599px) {
+  .fav-h { flex-wrap: wrap; }
+  .fav-h .sh-act { width: 100%; justify-content: flex-start; margin-left: 0; }
+  .fav-h .s .pt, .fav-s .pt { display: block; }
+  .fav-h .s .pt + .pt::before, .fav-s .pt + .pt::before { content: none; }
+}
