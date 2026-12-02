@@ -1,6 +1,6 @@
 name: Deploy Let's Asset to GitHub Pages
 
-# 배포만 하는 짧은 작업(약 1분). 자료 수집은 collect.yml 이 맡고, 그 작업이 끝나면 workflow_run 으로 이어서 배포한다.
+# 배포만 하는 짧은 작업. 자료 수집은 collect.yml 이 맡고, 그 작업이 끝나면 workflow_run 으로 이어서 배포한다.
 # 예전에는 push 한 번마다 90~110분짜리 수집+배포가 돌아서, 연달아 push 가 오면 같은 concurrency 그룹의
 # 대기 실행이 밀려나며 cancelled 로 남았다(최근 47회 중 16회). 수집과 배포를 나눠 그 대기열을 없앤다.
 # ⚠️ collect.yml 의 name 을 바꾸면 아래 workflow_run.workflows 도 같이 바꿔야 수집 뒤 배포가 이어진다.
@@ -36,8 +36,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: 수집 결과 캐시 불러오기 (시세 기록·실거래 — 저장소에 커밋하지 않는 자료)
+      # 캐시 version 은 path 목록의 해시다 — 목록을 바꾸면 예전 캐시는 읽히지 않는다.
+      # 그래서 2026-12-03 이전 형식(아래 네 줄)도 함께 읽어 두고, 새 형식으로 다시 저장한다.
+      - name: 예전 형식 캐시 복구 (경로 목록이 달라 못 읽는 지난 캐시)
+        continue-on-error: true
         uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/market
+            data/realestate/trades
+            data/observability/market.json
+            data/observability/universe.json
+          key: market-hist-legacy
+          restore-keys: market-hist-
+      - name: 수집 결과 캐시 (시세 기록·실거래 — 저장소에 커밋하지 않는 자료)
+        uses: actions/cache@v4
         with:
           path: |
             data/market
@@ -48,7 +61,7 @@ jobs:
             data/realestate/apt_index.json
             data/observability/market.json
             data/observability/universe.json
-          key: market-hist-none
+          key: market-hist-${{ github.run_id }}
           restore-keys: market-hist-
       - name: 캐시가 비었을 때만 시세를 최소로 받아 둔다 (빈 화면 배포 방지)
         run: |

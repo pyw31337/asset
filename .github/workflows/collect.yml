@@ -34,6 +34,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      # 캐시 version 은 path 목록의 해시다 — 목록을 바꾸면 예전 캐시는 읽히지 않는다.
+      # 2026-12-03 이전 형식(아래 네 줄)도 먼저 읽어 두고, 이 작업이 끝날 때 새 형식으로 다시 저장한다.
+      - name: 예전 형식 캐시 복구 (경로 목록이 달라 못 읽는 지난 캐시)
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/market
+            data/realestate/trades
+            data/observability/market.json
+            data/observability/universe.json
+          key: market-hist-legacy
+          restore-keys: market-hist-
       - name: 시세 기록 캐시 불러오기
         uses: actions/cache@v4
         with:
