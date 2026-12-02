@@ -495,7 +495,29 @@ def validate(ranked, land):
     return out
 
 
+def backfill_progress():
+    """한 번에 다 받을 수 없어 주기적으로 이어 받는 수집의 진행률 — 실제 파일 수로 셈 (RULE #75)"""
+    cfg = load(ROOT / "config" / "realestate_regions.json", {"groups": []})
+    regions = sum(len(g["regions"]) for g in cfg["groups"])
+    cnt = lambda p, pat="*.json": len(list(p.glob(pat))) if p.exists() else 0  # noqa: E731
+    rent_obs = load(D / "observability" / "rent.json", {}).get("counts", {})
+    listed = sum(1 for x in KRP.values() if x[3] == "stock")
+    items = {
+        "realestate_sale": {"done": cnt(D / "realestate" / "trades", "*/*.json"), "target": regions * int(cfg.get("backfill_months", 36)), "unit": "시군구×월"},
+        "realestate_rent": {"done": rent_obs.get("month_files", 0), "target": regions * int(cfg.get("rent_backfill_months", 24)), "unit": "시군구×월"},
+        "dart_holders": {"done": cnt(D / "dart" / "holders"), "target": listed, "unit": "상장사"},
+        "dart_dividends": {"done": cnt(D / "dart" / "dividends"), "target": cnt(D / "dart" / "holders"), "unit": "최대주주 자료가 있는 회사"},
+        "dart_insider": {"done": cnt(D / "dart" / "insider"), "target": 400, "unit": "시총 상위 회사"},
+        "dart_major_5pct": {"done": cnt(D / "dart" / "major"), "target": 400, "unit": "시총 상위 회사"},
+        "dart_financials": {"done": cnt(D / "dart" / "financials"), "target": 3, "unit": "보고서 기간"},
+    }
+    for v in items.values():
+        v["pct"] = round(min(100, v["done"] / v["target"] * 100), 1) if v["target"] else None
+    return {"updated_at": NOW.isoformat(timespec="seconds"), "note": "4시간마다 하루 한도 안에서 이어 받는다 — 100%가 되면 이후로는 최근 자료만 갱신", "items": items}
+
+
 def main():
+    save(D / "observability" / "backfill.json", backfill_progress(), indent=1)
     ranked, holder_files = rich_list()
     n_photo = photos(ranked) if ranked else 0
     save(OUT / "rich_list.json", {"updated_at": NOW.isoformat(timespec="seconds"),

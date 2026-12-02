@@ -9,6 +9,7 @@ on:
     - cron: '40 7 * * 1-5'    # 16:40 KST — 국내 장 마감 뒤
     - cron: '30 22 * * 1-5'   # 07:30 KST — 미국 장 마감 뒤
     - cron: '10 3 * * 0,6'    # 주말 — 가상자산
+    - cron: '17 1-23/4 * * *' # 4시간마다 — 한 번에 다 못 받는 전국 실거래·DART 를 하루 한도 안에서 이어 받기
   workflow_dispatch:
 
 permissions:
@@ -75,7 +76,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/intel data/observability/intel.json data/observability/dart.json 2>/dev/null || true
+          git add data/intel data/observability/intel.json data/observability/dart.json data/observability/backfill.json 2>/dev/null || true
           git diff --staged --quiet && exit 0
           git commit -m "data(intel): $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') 부자 순위·부동산 원장·공시·이야기 갱신"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

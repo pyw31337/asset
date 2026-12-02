@@ -113,6 +113,16 @@ def main():
     state = json.loads((OUT / "posts.json").read_text(encoding="utf-8")) if (OUT / "posts.json").exists() else {"posts": {}}
     posts = state["posts"]
     found_any = False
+    try:  # 인사혁신처 누리집은 해외(GitHub 서버)에서 막히는 경우가 있다 → 15초 안에 첫 화면이 안 오면 바로 멈춤
+        urllib.request.urlopen(urllib.request.Request(f"{BOARD}?pageIdx=1", headers=UA), timeout=15).read(100)
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"첫 화면 응답 없음(해외 IP 차단 가능) {e}"[:200])
+        stats["blocked"] = True
+        (ROOT / "data" / "observability").mkdir(parents=True, exist_ok=True)
+        (ROOT / "data" / "observability" / "ethics_review.json").write_text(json.dumps({"schema": "lets_observability_v1", "service_id": "asset", "source": "mpm_ethics_board",
+            "observed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "counts": stats, "errors": errors, "note": "한국 IP 에서 돌려야 함 (아이맥 등)"}, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("[ethics] 첫 화면 응답 없음 — 해외 IP 차단으로 보고 멈춥니다.", errors[-1])
+        return
     for pg in range(1, MAX_PAGES + 1):
         url = f"{BOARD}?pageIdx={pg}"
         h = get(url)

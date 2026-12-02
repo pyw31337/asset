@@ -2,7 +2,10 @@
 
 화면(디자인 리뉴얼)에서 쓸 수 있는 **실데이터**와, 쓰면 안 되는 **예전 고정값** 목록입니다.
 모든 파일은 배포 주소 `https://pyw31337.github.io/asset/<경로>` 로 그대로 읽을 수 있습니다.
-수집은 `.github/workflows/pages.yml` 하나가 평일 16:40·07:30 KST, 주말 12:10 KST 와 main 푸시 때 돌립니다.
+수집 주기 (한 번에 다 못 받는 자료는 하루 한도 안에서 이어 받기 — 진행률은 `data/observability/backfill.json`):
+- `pages.yml`: 4시간마다 + 평일 16:40·07:30 KST(장 마감 뒤) + main 푸시 — 시세·전 종목·매매 실거래(한 번 1,200회)·DART(한 번 2,500회)·가공·배포
+- `collect_rent.yml`: 4시간마다 — 전월세(한 번 1,500회)·전세가율
+- `collect_lawyers.yml`: 매주 월요일 — 전관 원장 / `collect_ethics.yml`: 매주 수요일 — 취업심사 결과(인사혁신처 누리집이 해외 IP 를 막아 GitHub 에서는 멈춤 → 한국 IP 실행 필요)
 
 ## 1. 실데이터 (수집기 · 출처 · 갱신)
 

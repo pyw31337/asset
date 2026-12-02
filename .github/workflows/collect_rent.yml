@@ -3,7 +3,7 @@ name: 아파트 전월세 실거래가 수집 · 전세가율
 # 매매 배포(pages.yml)를 길게 만들지 않으려고 따로 돈다. 매매 자료는 pages.yml 캐시를 읽기만 한다(경로 목록이 같아야 읽힌다 — 바꾸지 말 것).
 on:
   schedule:
-    - cron: '50 19 * * *'   # 04:50 KST
+    - cron: '50 */4 * * *'  # 4시간마다 — 전국 24개월을 하루 한도(10,000회) 안에서 이어 받기
   workflow_dispatch:
 
 permissions:
