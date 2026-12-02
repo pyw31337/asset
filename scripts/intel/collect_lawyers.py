@@ -127,7 +127,7 @@ def parse(title: str, wikitext: str) -> dict | None:
             continue
         for m in POST.finditer(ln):
             p = m.group(1)
-            if re.search(r"(대법원장|헌법재판소장|검찰총장)$", p) and not TOP_ONLY.search(ln) and ln.split("=")[0].strip() not in ("직위", "직책", "현직", "전직"):
+            if re.search(r"(대법원장|헌법재판소장|검찰총장|장관|차관)$", p) and not TOP_ONLY.search(ln) and not re.search(r"제\s*\d+\s*대", ln) and ln.split("=")[0].strip() not in ("직위", "직책", "현직", "전직"):
                 continue  # '대법원장이 임명' 같은 문맥 언급은 경력이 아님
             addp(p)
         for m in GLUE.finditer(ln):
