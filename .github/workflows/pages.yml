@@ -52,7 +52,7 @@ jobs:
         env:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
         continue-on-error: true   # 키·한도 문제여도 지난 자료로 배포
-        timeout-minutes: 90       # 전국 확장 첫 며칠은 한 번에 3,000회까지 받는다
+        timeout-minutes: 75       # 한 번에 2,000회(약 45분)까지 받는다
       - name: DART 수집 캐시 불러오기
         uses: actions/cache@v4
         with:

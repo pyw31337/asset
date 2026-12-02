@@ -1,7 +1,7 @@
 {
  "_doc": "국토교통부 아파트 매매 실거래가(공공데이터포털 RTMSDataSvcAptTrade) 수집 지역 — 전국 시군구. code = 법정동 시군구 5자리(LAWD_CD). groups = 시도(화면 1단 필터), regions = 시군구(2단). backfill_months = 처음 채울 개월 수. legacy = 행정구역 개편 전 코드: 같이 받아 법정동 이름으로 새 구에 나눠 넣는다(화면에는 안 나옴).",
  "backfill_months": 36,
- "max_calls_per_run": 3000,
+ "max_calls_per_run": 2000,
  "legacy": {
   "41590": {
    "name": "화성시(2026.2 구 신설 전)",
