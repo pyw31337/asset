@@ -16,6 +16,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write   # 수집 작업이 오래 안 돌았을 때 깨우기(workflow_dispatch)
 
 # 배포는 '가장 마지막 것만' — 새 배포가 오면 앞의 배포는 곧바로 접는다(1분짜리라 손실이 없다).
 concurrency:
@@ -63,6 +64,25 @@ jobs:
             data/observability/universe.json
           key: market-hist-current
           restore-keys: market-hist-
+      - name: 수집 작업이 하루 넘게 안 돌았으면 깨운다 (예약 실행이 밀리거나 멈춰도 자료가 묵지 않게)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          newest=$(gh api "repos/${{ github.repository }}/actions/caches?per_page=100&sort=created_at&direction=desc" \
+            --jq '[.actions_caches[] | select(.key | test("^market-hist-[0-9]+$")) | .created_at] | sort | last // empty')
+          echo "마지막 수집 캐시: ${newest:-없음}"
+          if [ -z "$newest" ]; then
+            echo "수집 흔적이 없어 수집 작업을 깝니다."
+            gh workflow run collect.yml --ref main
+            exit 0
+          fi
+          age=$(( $(date -u +%s) - $(date -u -d "$newest" +%s) ))
+          echo "마지막 수집 ${age}초 전"
+          if [ "$age" -gt 86400 ]; then
+            echo "하루 넘었습니다 — 수집 작업을 깝니다."
+            gh workflow run collect.yml --ref main
+          fi
       - name: 캐시가 비었거나 6시간 넘게 묵었을 때만 시세를 새로 받는다 (빈 화면·묵은 시세 방지)
         continue-on-error: true
         run: |
