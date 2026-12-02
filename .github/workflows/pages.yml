@@ -1,8 +1,14 @@
-name: Deploy Let's Asset to GitHub Pages
+name: Deploy Let's Asset to GitHub Pages (시세 수집 포함)
 
+# 시세 기록(data/market/hist, 10년치 일봉 약 11MB)은 저장소에 커밋하지 않는다(매일 커밋하면 저장소가 계속 커진다).
+# Actions 캐시에 이어 붙이고, 수집 결과를 그대로 Pages 에 올린다. 캐시가 없으면 수집기가 10년치를 다시 받는다(약 2~3분).
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '40 7 * * 1-5'    # 16:40 KST — 국내 장 마감 뒤
+    - cron: '30 22 * * 1-5'   # 07:30 KST — 미국 장 마감 뒤
+    - cron: '10 3 * * 0,6'    # 주말 — 가상자산
   workflow_dispatch:
 
 permissions:
@@ -12,7 +18,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -22,6 +28,20 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 시세 기록 캐시 불러오기
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/market
+            data/observability/market.json
+          key: market-hist-${{ github.run_id }}
+          restore-keys: market-hist-
+      - name: 시세 수집 (국내·미국 증시, 현물, 환율, 금리, 가상자산)
+        run: python3 scripts/market/collect_market.py
+        continue-on-error: true   # 실패해도 캐시에 남은 지난 시세로 배포
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
