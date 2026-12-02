@@ -1,7 +1,9 @@
 {
+  "_notice": "이 파일은 실제 수집이 아니라 예전 스크립트에 손으로 적은 고정·예시 값입니다(2026-12-02 점검). 2026-12-02부터 갱신하지 않습니다. 실데이터는 docs/DATA_CATALOG.md 의 data/intel/*, data/market/*, data/realestate/* 를 쓰세요.",
+  "_genuine": false,
   "version": "3.0.0",
   "last_monitored_at": "2026-12-01T14:21:36.727893+09:00",
-  "pipeline_health_score": 100.0,
+  "pipeline_health_score": null,
   "status": "HEALTHY_GENUINE",
   "monitored_billionaires": 18,
   "monitored_tickers": 10,
@@ -10,6 +12,6 @@
     "한국거래소(KRX) 유가증권·코스닥 시가총액",
     "Bloomberg Billionaires / SEC EDGAR"
   ],
-  "is_genuine_data": true,
+  "is_genuine_data": false,
   "mock_increment_detected": false
 }

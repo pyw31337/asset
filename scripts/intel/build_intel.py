@@ -1,0 +1,345 @@
+#!/usr/bin/env python3
+"""
+렛츠에셋 인텔리전스 — 받아 둔 실데이터만으로 만드는 가공 자료 (지어낸 숫자 없음 · RULE #75)
+
+  python3 scripts/intel/build_intel.py
+
+입력 (수집기가 만든 것)
+  data/market/universe.json · snapshot.json   네이버 증권 전 종목 하루치 시세 · 일봉 지표 (collect_universe / collect_market)
+  data/realestate/apt/*.json · summary.json    국토교통부 아파트 매매 실거래가 (collect_apt_trades)
+  data/dart/holders · disclosures              금융감독원 DART 최대주주 현황 · 공시 목록 (collect_dart)
+결과 (data/intel/ — 커밋한다: 매일 쌓이는 기록)
+  rich_list.json        상장주식 평가액 순위 = DART 최대주주·특수관계인 보유 주식 × 전일 종가
+  people_photos.json    인물 사진(위키데이터 P18 · 위키미디어 공용) 캐시 — 맞는 사람을 못 찾으면 사진 없음
+  prime_land.json       전국 최고가 거래 · 신고가 거래 · 시도별 평당가 상위 단지
+  disclosures.json      최근 주요 공시 (최대주주 변경 · 대량보유 · 임원 소유 · 합병 · 공개매수 · 자사주 …)
+  stories/<날짜>.json    그날의 이야기 (최소 1편 · 모든 수치에 출처)
+  stories/index.json    전체 이야기 목록 (최신순)
+"""
+from __future__ import annotations
+
+import json
+import re
+import statistics
+import time
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+D = ROOT / "data"
+OUT = D / "intel"
+KST = timezone(timedelta(hours=9))
+NOW = datetime.now(KST)
+TODAY = NOW.date()
+PYEONG = 3.305785
+stats = {"wikidata_calls": 0, "wikidata_failed": 0}
+
+
+def load(p: Path, default=None):
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def save(p: Path, obj, indent=None):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj, ensure_ascii=False, indent=indent, separators=None if indent else (",", ":")), encoding="utf-8")
+
+
+def eok(man: float) -> str:
+    """만원 → 'N억 M만'"""
+    man = int(round(man))
+    e, r = divmod(man, 10000)
+    return f"{e}억{f' {r:,}만' if r else ''}" if e else f"{r:,}만"
+
+
+def won(v: float) -> str:
+    """원 → '12.3조' / '4,560억'"""
+    if v >= 1e12:
+        return f"{v / 1e12:.1f}조"
+    return f"{v / 1e8:,.0f}억"
+
+
+# ── 시세 ──
+UNI = load(D / "market" / "universe.json", {"items": []})
+KRP = {x[0]: x for x in UNI["items"] if x[2] in ("KOSPI", "KOSDAQ")}
+SNAP = load(D / "market" / "snapshot.json", {"items": []})
+NV = "https://m.stock.naver.com/domestic/stock/"
+
+INST = re.compile(r"(주식회사|\(주\)|㈜|재단|공단|은행|증권|보험|생명|화재|투자|자산운용|펀드|조합|공사|협회|학교|법인|홀딩스|지주|그룹|캐피탈|파트너스|인베스트|신탁|기금|회사|Co\.|Ltd|Inc|LLC|L\.P|Fund|Bank|Trust|Holdings|Limited|Corporation)", re.I)
+PERSON = re.compile(r"^[가-힣]{2,5}$")
+
+
+def price_for(code: str, knd: str):
+    """보통주 = 종목코드, 우선주 = 끝자리 5 (예: 005930 → 005935)"""
+    if "우" in knd and code[:-1] + "5" in KRP:
+        return KRP[code[:-1] + "5"]
+    if "우" in knd:
+        return None
+    return KRP.get(code)
+
+
+def rich_list():
+    hd = D / "dart" / "holders"
+    people: dict[str, dict] = {}
+    files = sorted(hd.glob("*.json")) if hd.exists() else []
+    for p in files:
+        h = load(p, {})
+        code = p.stem
+        for nm, rel, knd, shares, pct in h.get("rows", []):
+            if not shares or not PERSON.match(nm) or INST.search(nm):
+                continue
+            px = price_for(code, knd)
+            if not px or not px[4]:
+                continue
+            val = shares * px[4]
+            prev = px[4] / (1 + (px[5] or 0) / 100)
+            per = people.setdefault(nm, {"name": nm, "value": 0.0, "prev": 0.0, "holdings": []})
+            per["value"] += val
+            per["prev"] += shares * prev
+            per["holdings"].append({"code": px[0], "corp": h.get("corp_name"), "kind": knd or "보통주", "shares": shares, "pct": pct, "relation": rel,
+                                    "value_krw": round(val), "price": px[4], "report": f"{h.get('bsns_year')}-{h.get('reprt_code')}", "naver": NV + px[0]})
+    ranked = sorted(people.values(), key=lambda x: -x["value"])[:300]
+    for i, r in enumerate(ranked, 1):
+        r["rank"] = i
+        r["value_krw"] = round(r.pop("value"))
+        prev = r.pop("prev")
+        r["chg1d_krw"] = round(r["value_krw"] - prev)
+        r["chg1d_pct"] = round((r["value_krw"] / prev - 1) * 100, 2) if prev else None
+        r["holdings"].sort(key=lambda x: -x["value_krw"])
+        r["top_corp"] = r["holdings"][0]["corp"]
+        # 동명이인일 수 있음: 회사가 여럿이면서 관계가 '본인'인 곳이 둘 이상이면 표시
+        r["homonym_risk"] = len({h["corp"] for h in r["holdings"] if h["relation"] == "본인"}) > 1
+    return ranked, len(files)
+
+
+# ── 인물 사진: 위키데이터 (렛츠피플도 같은 출처) ──
+BIZ = ("기업인", "경영인", "사업가", "회장", "부회장", "사장", "대표", "창업", "의장", "총수", "CEO", "business", "executive", "entrepreneur", "chairman")
+
+
+def wikidata(names: list[str]) -> dict:
+    vals = " ".join(f'"{n}"@ko' for n in names)
+    q = f"""SELECT ?item ?l ?desc ?img WHERE {{ VALUES ?l {{ {vals} }} ?item rdfs:label ?l; wdt:P31 wd:Q5.
+      OPTIONAL {{ ?item wdt:P18 ?img }} OPTIONAL {{ ?item schema:description ?desc FILTER(lang(?desc)="ko") }} }}"""
+    url = "https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q, "format": "json"})
+    stats["wikidata_calls"] += 1
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "LetsAsset/1.0 (public data collector)"}), timeout=60) as r:
+            rows = json.loads(r.read())["results"]["bindings"]
+    except Exception:  # noqa: BLE001
+        stats["wikidata_failed"] += 1
+        return {}
+    out: dict[str, list] = {}
+    for b in rows:
+        out.setdefault(b["l"]["value"], []).append({"qid": b["item"]["value"].rsplit("/", 1)[1], "desc": b.get("desc", {}).get("value", ""), "img": b.get("img", {}).get("value", "")})
+    return out
+
+
+def photos(ranked):
+    cache = load(OUT / "people_photos.json", {})
+    todo = [r for r in ranked[:150] if r["name"] not in cache or (NOW - datetime.fromisoformat(cache[r["name"]]["checked_at"])).days > 30]
+    for i in range(0, len(todo), 25):
+        batch = todo[i:i + 25]
+        found = wikidata([r["name"] for r in batch])
+        for r in batch:
+            corps = [h["corp"] for h in r["holdings"]]
+            cands = found.get(r["name"], [])
+            # 회사 이름이 설명에 나오면 가장 확실, 아니면 기업인 설명이 하나뿐일 때만 채택
+            best = [c for c in cands if any(cp and cp[:2] in c["desc"] for cp in corps)]
+            if not best:
+                biz = [c for c in cands if any(k in c["desc"] for k in BIZ)]
+                best = biz if len(biz) == 1 else []
+            c = best[0] if best else None
+            cache[r["name"]] = {"checked_at": NOW.isoformat(timespec="seconds"), "qid": c["qid"] if c else None,
+                                "photo": (c["img"].replace("http://", "https://") + "?width=320") if c and c["img"] else None,
+                                "desc": c["desc"] if c else None, "match": "corp" if c and any(cp and cp[:2] in c["desc"] for cp in corps) else ("biz" if c else None)}
+        time.sleep(1)
+    save(OUT / "people_photos.json", cache, indent=1)
+    for r in ranked:
+        ph = cache.get(r["name"]) or {}
+        r["photo"] = ph.get("photo")
+        r["wikidata"] = f"https://www.wikidata.org/wiki/{ph['qid']}" if ph.get("qid") else None
+        r["people_url"] = "https://pyw31337.github.io/people/?q=" + urllib.parse.quote(r["name"])
+        r["desc"] = ph.get("desc")
+    return sum(1 for r in ranked if r.get("photo"))
+
+
+# ── 부동산 ──
+def prime_land():
+    summ = load(D / "realestate" / "summary.json", {"regions": []})
+    regs = {r["code"]: r for r in summ.get("regions", [])}
+    ad = D / "realestate" / "apt"
+    trades, records = [], []
+    by_cplx = []
+    d90 = (TODAY - timedelta(days=92)).isoformat()
+    d30 = (TODAY - timedelta(days=31)).isoformat()
+    for p in sorted(ad.glob("*.json")) if ad.exists() else []:
+        code = p.stem
+        reg = regs.get(code, {})
+        label = f"{reg.get('group_label', '')} {reg.get('name', code)}".strip()
+        for apt, rows in load(p, {}).items():
+            ok = [r for r in rows if not r[4]]  # [일, 전용, 층, 거래가(만원), 해제, 동, 법정동]
+            if not ok:
+                continue
+            umd = ok[-1][6]
+            for r in ok:
+                if r[0] >= d90:
+                    trades.append({"date": r[0], "apt": apt, "region": label, "code": code, "umd": umd, "area": r[1], "floor": r[2], "price_man": r[3]})
+            # 신고가: 같은 면적(소수점 버림)에서 이전 모든 거래보다 높은 최근 30일 거래
+            by_area: dict[int, list] = {}
+            for r in ok:
+                by_area.setdefault(int(r[1]), []).append(r)
+            for a, rs in by_area.items():
+                rs.sort()
+                for i, r in enumerate(rs):
+                    if r[0] >= d30 and i >= 3:
+                        prev_max = max(x[3] for x in rs[:i])
+                        if r[3] > prev_max:
+                            records.append({"date": r[0], "apt": apt, "region": label, "code": code, "umd": umd, "area": r[1], "floor": r[2],
+                                            "price_man": r[3], "prev_max_man": prev_max, "jump_pct": round((r[3] / prev_max - 1) * 100, 1), "prior_trades": i})
+            recent = [r for r in ok if r[0] >= d90 and r[1] > 0]
+            if len(recent) >= 3:
+                by_cplx.append({"apt": apt, "region": label, "group": reg.get("group_label", ""), "code": code, "umd": umd,
+                                "ppy_man": round(statistics.median(r[3] / (r[1] / PYEONG) for r in recent)), "n": len(recent)})
+    land = lambda a: "https://m.land.naver.com/search/result/" + urllib.parse.quote(a)  # noqa: E731
+    for x in trades + records + by_cplx:
+        x["naver_land"] = land(x["apt"])
+    top_by_group = {}
+    for c in sorted(by_cplx, key=lambda x: -x["ppy_man"]):
+        top_by_group.setdefault(c["group"], [])
+        if len(top_by_group[c["group"]]) < 10:
+            top_by_group[c["group"]].append(c)
+    return {"updated_at": NOW.isoformat(timespec="seconds"), "source": "국토교통부 아파트 매매 실거래가 (공공데이터포털)",
+            "note": "해제 거래 제외 · 거래가 단위 만원 · 평당 = 전용 3.3㎡ · 신고가 = 같은 단지·같은 전용면적에서 그 전 모든 거래(3건 이상)보다 높은 최근 30일 거래",
+            "top_trades_90d": sorted(trades, key=lambda x: -x["price_man"])[:100],
+            "record_highs_30d": sorted(records, key=lambda x: (x["date"], x["price_man"]), reverse=True)[:200],
+            "top_ppy_by_sido": top_by_group, "regions_with_data": sum(1 for r in regs.values() if r.get("months"))}
+
+
+# ── 공시 ──
+KEY_DISC = [("최대주주변경", "최대주주 변경"), ("주식등의대량보유상황보고서", "5% 대량보유"), ("임원ㆍ주요주주특정증권등소유상황보고서", "임원·주요주주 소유 변동"),
+            ("공개매수", "공개매수"), ("합병", "합병"), ("분할", "분할"), ("자기주식취득", "자사주 취득"), ("자기주식처분", "자사주 처분"), ("자기주식소각", "자사주 소각"),
+            ("유상증자", "유상증자"), ("무상증자", "무상증자"), ("영업정지", "영업정지"), ("소송", "소송"), ("횡령", "횡령·배임"), ("배임", "횡령·배임"),
+            ("상장폐지", "상장폐지"), ("감자", "감자"), ("단일판매ㆍ공급계약", "대규모 공급계약"), ("현금ㆍ현물배당", "배당")]
+
+
+def disclosures():
+    dd = D / "dart" / "disclosures"
+    out = []
+    for p in sorted(dd.glob("*.json"), reverse=True)[:7] if dd.exists() else []:
+        for rno, corp, sc, cls, rpt, flr, dt, rm in load(p, []):
+            tag = next((t for k, t in KEY_DISC if k in rpt.replace(" ", "")), None)
+            if not tag or cls not in ("Y", "K"):
+                continue
+            px = KRP.get(sc)
+            out.append({"rcept_no": rno, "date": dt, "corp": corp, "code": sc, "market": {"Y": "KOSPI", "K": "KOSDAQ"}[cls], "report": rpt, "tag": tag,
+                        "filer": flr, "cap_krw": round(px[6] * 1e8) if px and px[6] else None,
+                        "url": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={rno}", "naver": NV + sc if sc else None})
+    out.sort(key=lambda x: (x["date"], x["cap_krw"] or 0), reverse=True)
+    return out
+
+
+# ── 그날의 이야기 ──
+def stories(ranked, land, disc):
+    day = TODAY.isoformat()
+    S = []
+
+    def add(kind, title, lede, facts, entities, sources, score):
+        S.append({"id": f"{day}-{kind}-{len(S) + 1}", "date": day, "kind": kind, "title": title, "lede": lede, "facts": facts,
+                  "entities": entities, "sources": sources, "score": round(score, 2), "generated_at": NOW.isoformat(timespec="seconds")})
+
+    src_mk = {"name": "네이버 증권 (전 종목 하루치 시세)", "url": "https://m.stock.naver.com"}
+    big = [x for x in KRP.values() if x[3] == "stock" and (x[6] or 0) >= 10000 and x[5] is not None]  # 시총 1조 이상
+    if big:
+        up = max(big, key=lambda x: x[5])
+        dn = min(big, key=lambda x: x[5])
+        ups = sum(1 for x in KRP.values() if (x[5] or 0) > 0)
+        dns = sum(1 for x in KRP.values() if (x[5] or 0) < 0)
+        add("market", f"시총 1조 이상 {len(big)}개 중 가장 많이 오른 {up[1]}({up[5]:+.2f}%), 가장 많이 내린 {dn[1]}({dn[5]:+.2f}%)",
+            f"국내 상장 {len(KRP):,}종목 중 오른 종목 {ups:,}개, 내린 종목 {dns:,}개입니다. 시가총액 1조 원 이상 대형주에서는 {up[1]}이(가) {up[5]:+.2f}%로 가장 많이 올랐고 {dn[1]}이(가) {dn[5]:+.2f}%로 가장 많이 내렸습니다.",
+            [{"label": up[1], "value": f"{up[4]:,.0f}원 ({up[5]:+.2f}%)"}, {"label": dn[1], "value": f"{dn[4]:,.0f}원 ({dn[5]:+.2f}%)"}, {"label": "오른·내린 종목", "value": f"{ups:,} / {dns:,}"}],
+            [{"type": "stock", "code": up[0], "name": up[1], "naver": NV + up[0]}, {"type": "stock", "code": dn[0], "name": dn[1], "naver": NV + dn[0]}],
+            [src_mk], 1 + abs(up[5]) / 10 + abs(dn[5]) / 10)
+    hi = [x for x in SNAP.get("items", []) if x.get("offhi52") is not None and x["offhi52"] >= 0 and x.get("group") in ("kr_stock", "us_stock", "kr_index", "us_index", "commodity", "etf")]
+    if hi:
+        add("market", f"52주 신고가: {', '.join(x['name'] for x in hi[:5])}{f' 외 {len(hi) - 5}개' if len(hi) > 5 else ''}",
+            f"일봉 기록을 받는 {len(SNAP['items'])}개 지수·종목·원자재 가운데 {len(hi)}개가 오늘 52주 최고가를 새로 썼습니다.",
+            [{"label": x["name"], "value": f"{x['last']:,.2f} · 올해 {x['chgytd']:+.1f}%" if x.get("chgytd") is not None else f"{x['last']:,.2f}"} for x in hi[:8]],
+            [{"type": "symbol", "code": x["y"], "name": x["name"]} for x in hi[:8]], [{"name": "Yahoo Finance 일봉", "url": "https://finance.yahoo.com"}], 1.2 + len(hi) / 20)
+    big_mv = [x for x in SNAP.get("items", []) if x.get("group") in ("commodity", "fx", "crypto", "rate") and x.get("chg1d") is not None and abs(x["chg1d"]) >= 1.5]
+    for x in sorted(big_mv, key=lambda x: -abs(x["chg1d"]))[:2]:
+        add("macro", f"{x['name']} 하루 {x['chg1d']:+.2f}% — 올해 {x.get('chgytd', 0):+.1f}%",
+            f"{x['name']}이(가) {x.get('asof', '')} 종가 {x['last']:,.2f}{x.get('unit') or ''}로 하루 {x['chg1d']:+.2f}% 움직였습니다. 52주 고점 대비 {x.get('offhi52', 0):+.1f}%입니다.",
+            [{"label": "종가", "value": f"{x['last']:,.2f} {x.get('unit') or ''}"}, {"label": "1개월", "value": f"{x.get('chg1m', 0):+.1f}%"}, {"label": "1년", "value": f"{x.get('chg1y', 0):+.1f}%"}],
+            [{"type": "symbol", "code": x["y"], "name": x["name"]}], [{"name": "Yahoo Finance 일봉", "url": "https://finance.yahoo.com"}], 1 + abs(x["chg1d"]) / 3)
+    if ranked:
+        top = ranked[:50]
+        mv = max(top, key=lambda r: abs(r["chg1d_krw"]))
+        add("wealth", f"상장주식 부자 1위 {ranked[0]['name']} {won(ranked[0]['value_krw'])} · 오늘 가장 크게 움직인 {mv['name']} {'+' if mv['chg1d_krw'] >= 0 else '-'}{won(abs(mv['chg1d_krw']))}",
+            f"DART 최대주주 현황의 보유 주식에 전일 종가를 곱한 상장주식 평가액 기준입니다. 상위 50명 가운데 {mv['name']}({mv['top_corp']} 등)의 평가액이 하루 {mv['chg1d_pct']:+.2f}% 변했습니다.",
+            [{"label": f"{r['rank']}위 {r['name']}", "value": f"{won(r['value_krw'])} ({r['top_corp']})"} for r in ranked[:5]],
+            [{"type": "person", "name": r["name"]} for r in ranked[:5]],
+            [{"name": "금융감독원 DART 최대주주 현황", "url": "https://opendart.fss.or.kr"}, src_mk], 1.1 + abs(mv["chg1d_pct"] or 0) / 5)
+    rec = [r for r in land.get("record_highs_30d", []) if r["date"] >= (TODAY - timedelta(days=10)).isoformat()]
+    if rec:
+        b = max(rec, key=lambda r: r["price_man"])
+        j = max(rec, key=lambda r: r["jump_pct"])
+        add("land", f"최근 열흘 아파트 신고가 {len(rec)}건 — 최고 {b['apt']} {eok(b['price_man'])}",
+            f"국토교통부 실거래가 신고 기준으로 최근 열흘 동안 같은 단지·같은 면적의 이전 최고가를 넘은 거래가 {len(rec)}건 신고됐습니다. 가장 비싼 거래는 {b['region']} {b['apt']} 전용 {b['area']}㎡({eok(b['price_man'])}), 가장 크게 뛴 거래는 {j['region']} {j['apt']}(이전 최고가 대비 {j['jump_pct']:+.1f}%)입니다.",
+            [{"label": f"{r['apt']} {r['area']}㎡", "value": f"{eok(r['price_man'])} (이전 {eok(r['prev_max_man'])})"} for r in sorted(rec, key=lambda r: -r["price_man"])[:6]],
+            [{"type": "apt", "name": r["apt"], "region": r["region"], "naver_land": r["naver_land"]} for r in rec[:6]],
+            [{"name": "국토교통부 아파트 매매 실거래가", "url": "https://rt.molit.go.kr"}], 1 + len(rec) / 100)
+    tt = land.get("top_trades_90d", [])[:1]
+    if tt:
+        t = tt[0]
+        add("land", f"최근 3개월 전국 최고가 아파트 거래: {t['region']} {t['apt']} {eok(t['price_man'])}",
+            f"최근 3개월 신고된 전국 아파트 매매 가운데 가장 비싼 거래는 {t['date']} {t['region']} {t['umd']} {t['apt']} 전용 {t['area']}㎡ {t['floor']}층, {eok(t['price_man'])}입니다.",
+            [{"label": f"{x['apt']} {x['area']}㎡", "value": f"{eok(x['price_man'])} · {x['region']}"} for x in land["top_trades_90d"][:6]],
+            [{"type": "apt", "name": t["apt"], "region": t["region"], "naver_land": t["naver_land"]}],
+            [{"name": "국토교통부 아파트 매매 실거래가", "url": "https://rt.molit.go.kr"}], 0.9)
+    recent_disc = [x for x in disc if x["date"] >= (TODAY - timedelta(days=3)).strftime("%Y%m%d")]
+    for tag in ("최대주주 변경", "공개매수", "합병", "5% 대량보유", "횡령·배임"):
+        xs = [x for x in recent_disc if x["tag"] == tag]
+        if not xs:
+            continue
+        xs.sort(key=lambda x: -(x["cap_krw"] or 0))
+        add("disclosure", f"{tag} 공시 {len(xs)}건 — {', '.join(x['corp'] for x in xs[:3])}",
+            f"최근 사흘 동안 금융감독원 전자공시에 '{tag}' 공시가 {len(xs)}건 올라왔습니다. 시가총액이 큰 순서로 {', '.join(x['corp'] for x in xs[:3])}입니다.",
+            [{"label": x["corp"], "value": f"{x['report']} ({x['date'][:4]}.{x['date'][4:6]}.{x['date'][6:]})"} for x in xs[:6]],
+            [{"type": "stock", "code": x["code"], "name": x["corp"], "naver": x["naver"], "dart": x["url"]} for x in xs[:6]],
+            [{"name": "금융감독원 전자공시 DART", "url": "https://dart.fss.or.kr"}], 1 + len(xs) / 20 + (1 if tag in ("최대주주 변경", "공개매수") else 0))
+    S.sort(key=lambda s: -s["score"])
+    return S
+
+
+def main():
+    ranked, holder_files = rich_list()
+    n_photo = photos(ranked) if ranked else 0
+    save(OUT / "rich_list.json", {"updated_at": NOW.isoformat(timespec="seconds"),
+                                  "method": "DART 정기보고서 '최대주주 및 특수관계인 주식 소유 현황'의 개인 보유 주식 수 × 네이버 증권 전일 종가. 상장주식만(비상장·부동산·현금 제외). 같은 이름은 한 사람으로 합쳤다(homonym_risk 표시).",
+                                  "sources": ["금융감독원 DART (opendart.fss.or.kr)", "네이버 증권 시세", "인물 사진: 위키데이터·위키미디어 공용 (CC 라이선스)"],
+                                  "companies_covered": holder_files, "people": ranked})
+    land = prime_land()
+    save(OUT / "prime_land.json", land)
+    disc = disclosures()
+    save(OUT / "disclosures.json", {"updated_at": NOW.isoformat(timespec="seconds"), "source": "금융감독원 전자공시 DART", "items": disc[:500]})
+    S = stories(ranked, land, disc)
+    sd = OUT / "stories"
+    save(sd / f"{TODAY.isoformat()}.json", S, indent=1)
+    idx = []
+    for p in sorted(sd.glob("20*.json"), reverse=True):
+        for s in load(p, []):
+            idx.append({k: s[k] for k in ("id", "date", "kind", "title", "score")})
+    save(sd / "index.json", {"updated_at": NOW.isoformat(timespec="seconds"), "days": len(list(sd.glob("20*.json"))), "count": len(idx), "stories": idx})
+    obs = {"schema": "lets_observability_v1", "service_id": "asset", "source": "intel_build", "observed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "counts": {"dart_holder_files": holder_files, "rich_people": len(ranked), "with_photo": n_photo, "top_trades_90d": len(land["top_trades_90d"]),
+                      "record_highs_30d": len(land["record_highs_30d"]), "disclosures_key": len(disc), "stories_today": len(S), "stories_total": len(idx), **stats}}
+    save(D / "observability" / "intel.json", obs, indent=1)
+    print(f"[intel] 부자 {len(ranked)}명(사진 {n_photo}) · DART 회사 {holder_files} · 신고가 {len(land['record_highs_30d'])} · 주요 공시 {len(disc)} · 오늘 이야기 {len(S)}편 · 누적 {len(idx)}편")
+
+
+if __name__ == "__main__":
+    main()
