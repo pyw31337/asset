@@ -90,7 +90,28 @@ def attachments(post_html: str, base: str):
 
 YEAR = r"(?:19|20)\d{2}년\s?\d{1,2}월"
 RES = r"(취업가능|취업제한|취업승인|취업불승인)"
-RANKS = r"(일반직고위\S*?공무원|일반직고위감사공무원|고위공무원|지방\d급|특정\d급|임기제\S*?\d급|정무직|별정직|\d급|소방\S{1,3}|치안\S{1,2}|경무관|총경|경정|경감|경위|경사|검사장|검사|판사|해군\S{1,3}|육군\S{1,3}|공군\S{1,3}|해병\S{1,3}|수석연구원|책임연구원|선임연구원|연구원|임원|상임이사|교수|군무\S{1,4}|별정\S{1,3})$"
+RANKS = r"(검찰수사\d급|검찰\d급|전문경력관\s?\S군|일반직고위\S*?공무원|일반직고위감사공무원|고위공무원|지방\d급|특정\d급|임기제\S*?\d급|정무직|별정직|\d급|소방\S{1,3}|치안\S{1,2}|경무관|총경|경정|경감|경위|경사|검사장|검사|판사|해군\S{1,3}|육군\S{1,3}|공군\S{1,3}|해병\S{1,3}|수석연구원|책임연구원|선임연구원|연구원|임원|상임이사|교수|군무\S{1,4}|별정\S{1,3})$"
+
+
+class _M:
+    def __init__(self, a, b):
+        self.g = (None, a, b)
+
+    def group(self, i):
+        return self.g[i]
+
+
+def split_last_paren(emp: str):
+    """'쿠팡(주)(Specialist)' → ('쿠팡(주)', 'Specialist') · '공사(기획본부장(상임이사))' → ('공사', '기획본부장(상임이사)') — 마지막 괄호 짝을 뒤에서부터 찾는다"""
+    e = emp.rstrip()
+    if not e.endswith(")"):
+        return None
+    depth = 0
+    for i in range(len(e) - 1, -1, -1):
+        depth += {")": 1, "(": -1}.get(e[i], 0)
+        if depth == 0:
+            return _M(e[:i], e[i + 1:-1]) if i > 0 else None
+    return None
 
 
 def parse_rows(text: str, post_title: str):
@@ -100,7 +121,7 @@ def parse_rows(text: str, post_title: str):
     rows, pos, k = [], 0, 1
 
     def row_at(k, start):
-        return re.compile(rf"(?<!\d){k}(?P<orgpos>[가-힣A-Za-z][가-힣A-Za-z0-9·ㆍ()]{{1,40}}?)(?P<rdate>{YEAR})(?P<emp>.+?)\s?(?P<edate>{YEAR}(?:\s?\(심사후\))?)\s?(?P<result>{RES})").search(t, start)
+        return re.compile(rf"(?<!\d){k}(?P<orgpos>(?![항호조급의 ])[가-힣A-Za-z0-9][가-힣A-Za-z0-9·ㆍ() ]{{1,44}}?)(?P<rdate>{YEAR})(?P<emp>.+?)\s?(?P<edate>{YEAR}(?:\s?\(심사\s?후\))?)\s?(?P<result>{RES})").search(t, start)
     m = row_at(1, 0)
     while m and k < 2000:
         nxt, step = None, 1
@@ -110,14 +131,14 @@ def parse_rows(text: str, post_title: str):
                 break
         reason = t[m.end():nxt.start() if nxt else min(len(t), m.end() + 80)].strip()
         reason = re.split(r"참고\s*\d|※|□", reason)[0][:120]
-        orgpos = m.group("orgpos").strip()
+        orgpos = re.sub(r"\s+", " ", m.group("orgpos")).strip()
         rk = re.search(RANKS, orgpos)
         emp = m.group("emp").strip()
-        em = re.match(r"(.+?)\((.*)\)\s*$", emp)
+        em = split_last_paren(emp)
         rows.append({"no": k, "agency": orgpos[:rk.start()].strip() if rk else orgpos, "rank": rk.group(1) if rk else None,
                      "retired": m.group("rdate").replace(" ", ""), "employer": (em.group(1) if em else emp).strip(), "employer_role": em.group(2).strip() if em else None,
                      "start": m.group("edate"), "result": m.group("result"), "reason": reason, "post": post_title,
-                     "law_firm": bool(re.search(r"법무법인|법률사무소|김앤장|법무조합", emp))})
+                     "law_firm": bool(re.search(r"법무법인|법률사무소|김앤장|김\s*[ㆍ·]\s*장|법무조합", emp))})
         k += step
         m = nxt
     return rows
