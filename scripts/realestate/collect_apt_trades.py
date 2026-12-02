@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""
+렛츠에셋 부동산 — 국토교통부 아파트 매매 실거래가(공공데이터포털) 수집·요약.
+
+  DATA_GO_KR_SERVICE_KEY=... python3 scripts/realestate/collect_apt_trades.py
+  python3 scripts/realestate/collect_apt_trades.py --summarize-only     # 받아 둔 자료로 요약만
+
+출처: https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade (키: GitHub Secrets DATA_GO_KR_SERVICE_KEY)
+대상: config/realestate_regions.json (시군구 LAWD_CD)
+수집 규칙 (RULE #76 — 하루 한도 안에서 이어 받기)
+  - 처음: 지역마다 backfill_months 개월치. 한 번에 max_calls_per_run 호출까지만 → 다음 실행에서 이어서(받아 둔 달은 건너뜀)
+  - 매번: 최근 3개월은 다시 받는다(신고 기한 30일 · 해제 신고 반영)
+결과
+  data/realestate/trades/<코드>/<YYYYMM>.json   [일, 단지, 법정동, 전용㎡, 층, 거래가(만원), 건축년도, 해제(1/0), 동, 직거래(1/0)]
+  data/realestate/summary.json                  지역×월 거래 수·평당 중위가·59/84㎡ 중위가 + 지역 요약
+  data/realestate/recent/<코드>.json            최근 6개월 거래(목록·단지 검색용)
+  data/observability/realestate.json            실제 호출·성공·실패 건수
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import statistics
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CFG = ROOT / "config" / "realestate_regions.json"
+OUT = ROOT / "data" / "realestate"
+KST = timezone(timedelta(hours=9))
+API = "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade"
+PYEONG = 3.305785
+
+
+def month_list(n: int) -> list[str]:
+    d = date.today().replace(day=1)
+    out = []
+    for _ in range(n):
+        out.append(d.strftime("%Y%m"))
+        d = (d - timedelta(days=1)).replace(day=1)
+    return out  # 최근 달부터
+
+
+def key_param(key: str) -> str:
+    # 공공데이터포털은 '인코딩 키'(%가 들어 있음)와 '디코딩 키'를 함께 준다 — 어느 쪽이 등록돼도 되게
+    return key if "%" in key else urllib.parse.quote(key, safe="")
+
+
+def txt(el, tag):
+    v = el.findtext(tag)
+    return v.strip() if v else ""
+
+
+def fetch_month(key: str, lawd: str, ym: str) -> list[list]:
+    rows, page = [], 1
+    while True:
+        url = f"{API}?serviceKey={key_param(key)}&LAWD_CD={lawd}&DEAL_YMD={ym}&numOfRows=1000&pageNo={page}"
+        req = urllib.request.Request(url, headers={"User-Agent": "LetsAsset realestate collector"})
+        last = None
+        for i in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=40) as r:
+                    body = r.read()
+                break
+            except Exception as e:  # noqa: BLE001
+                last = e
+                time.sleep(2 * (i + 1))
+        else:
+            raise RuntimeError(f"요청 실패: {last}")
+        root = ET.fromstring(body)
+        code = root.findtext(".//resultCode") or root.findtext(".//returnReasonCode") or ""
+        if code not in ("000", "00"):
+            msg = root.findtext(".//resultMsg") or root.findtext(".//returnAuthMsg") or body[:200].decode("utf-8", "ignore")
+            raise RuntimeError(f"API 오류 {code}: {msg}")
+        items = root.findall(".//item")
+        for it in items:
+            try:
+                price = int(txt(it, "dealAmount").replace(",", ""))
+                area = float(txt(it, "excluUseAr") or 0)
+                day = f"{int(txt(it, 'dealYear')):04d}-{int(txt(it, 'dealMonth')):02d}-{int(txt(it, 'dealDay')):02d}"
+            except ValueError:
+                continue
+            rows.append([day, txt(it, "aptNm"), txt(it, "umdNm"), round(area, 2), int(txt(it, "floor") or 0) if txt(it, "floor").lstrip("-").isdigit() else 0,
+                         price, int(txt(it, "buildYear") or 0) if txt(it, "buildYear").isdigit() else 0,
+                         1 if txt(it, "cdealType") else 0, txt(it, "aptDong"), 1 if "직거래" in txt(it, "dealingGbn") else 0])
+        total = int(root.findtext(".//totalCount") or 0)
+        if page * 1000 >= total or not items:
+            break
+        page += 1
+    rows.sort()
+    return rows
+
+
+def med(xs):
+    return round(statistics.median(xs)) if xs else None
+
+
+def summarize(cfg) -> dict:
+    regions = [(g["id"], g["label"], code, name) for g in cfg["groups"] for code, name in g["regions"]]
+    out_regions, series = [], {}
+    six_ago = (date.today().replace(day=1) - timedelta(days=183)).strftime("%Y-%m-%d")
+    for gid, glabel, code, name in regions:
+        d = OUT / "trades" / code
+        months = sorted(p.stem for p in d.glob("*.json")) if d.exists() else []
+        s, recent = [], []
+        for ym in months:
+            rows = json.loads((d / f"{ym}.json").read_text(encoding="utf-8"))
+            ok = [r for r in rows if not r[7]]  # 해제된 거래 제외
+            ppy = [r[5] / (r[3] / PYEONG) for r in ok if r[3] > 0]
+            s.append({"ym": ym, "n": len(ok), "ppy": med(ppy),
+                      "p59": med([r[5] for r in ok if 55 <= r[3] < 65]), "p84": med([r[5] for r in ok if 80 <= r[3] < 90]),
+                      "cancel": sum(r[7] for r in rows)})
+            recent += [r for r in rows if r[0] >= six_ago]
+        series[code] = s
+        if recent:
+            (OUT / "recent").mkdir(parents=True, exist_ok=True)
+            (OUT / "recent" / f"{code}.json").write_text(json.dumps(sorted(recent, reverse=True), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        # 지역 요약: 최근 3개월 vs 1년 전 같은 3개월
+        def win(off):
+            seg = [x for x in s if x["ym"] in month_keys(off)]
+            rows_ = []
+            for ym in month_keys(off):
+                p = d / f"{ym}.json"
+                if p.exists():
+                    rows_ += [r for r in json.loads(p.read_text(encoding="utf-8")) if not r[7]]
+            return seg, rows_
+        _, now_rows = win(0)
+        _, ago_rows = win(12)
+        ppy_now = med([r[5] / (r[3] / PYEONG) for r in now_rows if r[3] > 0])
+        ppy_ago = med([r[5] / (r[3] / PYEONG) for r in ago_rows if r[3] > 0])
+        out_regions.append({"code": code, "name": name, "group": gid, "group_label": glabel, "months": len(months),
+                            "n3": len(now_rows), "ppy3": ppy_now, "ppy3_yoy": round((ppy_now / ppy_ago - 1) * 100, 1) if ppy_now and ppy_ago else None,
+                            "p84_3": med([r[5] for r in now_rows if 80 <= r[3] < 90]), "p59_3": med([r[5] for r in now_rows if 55 <= r[3] < 65]),
+                            "last_trade": max((r[0] for r in now_rows), default=None)})
+    return {"updated_at": datetime.now(KST).isoformat(timespec="seconds"), "groups": [{"id": g["id"], "label": g["label"]} for g in cfg["groups"]],
+            "regions": out_regions, "series": series,
+            "note": "최근 3개월 = 이번 달 포함 직전 3개 달(신고 기한 30일이라 이번 달은 덜 찼을 수 있음). 해제 거래 제외. 평당 = 전용면적 3.3㎡ 기준.",
+            "source": "국토교통부 아파트 매매 실거래가 (공공데이터포털)"}
+
+
+def month_keys(offset_months: int) -> list[str]:
+    d = date.today().replace(day=1)
+    for _ in range(offset_months):
+        d = (d - timedelta(days=1)).replace(day=1)
+    keys = []
+    for _ in range(3):
+        keys.append(d.strftime("%Y%m"))
+        d = (d - timedelta(days=1)).replace(day=1)
+    return keys
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--summarize-only", action="store_true")
+    a = ap.parse_args()
+    cfg = json.loads(CFG.read_text(encoding="utf-8"))
+    started = datetime.now(timezone.utc)
+    stats = {"calls": 0, "ok": 0, "failed": 0, "rows": 0, "skipped_existing": 0}
+    errors = []
+    key = os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip()
+    if not a.summarize_only:
+        if not key:
+            print("[realestate] DATA_GO_KR_SERVICE_KEY 가 없어 수집을 건너뜁니다(요약만).", file=sys.stderr)
+        else:
+            months = month_list(int(cfg.get("backfill_months", 36)))
+            recent3 = set(months[:3])
+            cap = int(cfg.get("max_calls_per_run", 1200))
+            consec = 0
+            # 최근 달부터, 지역을 번갈아 → 한도에 걸려도 모든 지역의 최근 자료부터 채워진다
+            for ym in months:
+                for g in cfg["groups"]:
+                    for code, name in g["regions"]:
+                        p = OUT / "trades" / code / f"{ym}.json"
+                        if p.exists() and ym not in recent3:
+                            stats["skipped_existing"] += 1
+                            continue
+                        if stats["calls"] >= cap:
+                            continue
+                        stats["calls"] += 1
+                        try:
+                            rows = fetch_month(key, code, ym)
+                            p.parent.mkdir(parents=True, exist_ok=True)
+                            p.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                            stats["ok"] += 1
+                            stats["rows"] += len(rows)
+                        except Exception as e:  # noqa: BLE001
+                            stats["failed"] += 1
+                            errors.append({"code": code, "ym": ym, "error": str(e)[:200]})
+                            print("  ✗", name, ym, str(e)[:200], file=sys.stderr)
+                        # 연속 5번 실패(키 미등록·하루 한도 초과 등)면 더 부르지 않는다 → 다음 실행에서 이어서
+                        consec = consec + 1 if stats["failed"] and errors and errors[-1]["ym"] == ym and errors[-1]["code"] == code else 0
+                        if consec >= 5:
+                            stats["calls"] = cap
+                        time.sleep(0.15)
+            if stats["calls"] and stats["ok"] == 0:
+                print("[realestate] 모든 호출 실패 — 키·신청 상태를 확인해 주세요:", errors[:2], file=sys.stderr)
+    summ = summarize(cfg)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "summary.json").write_text(json.dumps(summ, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    obs = {"schema": "lets_observability_v1", "service_id": "asset", "source": "molit_rtms_apt_trade",
+           "observed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "duration_s": round((datetime.now(timezone.utc) - started).total_seconds(), 1),
+           "counts": {**stats, "regions": len(summ["regions"]), "month_files": len(list((OUT / "trades").glob("*/*.json"))) if (OUT / "trades").exists() else 0},
+           "errors": errors[:20], "key_present": bool(key)}
+    (ROOT / "data" / "observability").mkdir(parents=True, exist_ok=True)
+    (ROOT / "data" / "observability" / "realestate.json").write_text(json.dumps(obs, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[realestate] 호출 {stats['calls']} · 성공 {stats['ok']} · 실패 {stats['failed']} · 거래 {stats['rows']}건 · 지역 {len(summ['regions'])}")
+
+
+if __name__ == "__main__":
+    main()

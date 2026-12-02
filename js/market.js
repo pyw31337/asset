@@ -232,7 +232,10 @@
       <button class="btn x" data-close aria-label="닫기">${icon(X)}</button></div>
       <div class="sh-v"><span class="v">${fmtPrice(it.last, it)}</span><span class="muted">${esc(it.unit || '')}</span><span class="c ${sgn(it.chg1d)}">${fmtPct(it.chg1d)}</span></div>
       <div class="chips">${RANGES.map(([k, l]) => `<button class="chip sm ${k === sheetRange ? 'on' : ''}" data-srange="${k}">${l}</button>`).join('')}</div>
+      <div class="ind-bar"><span class="hint" id="ind-sum"></span><button class="btn sm" data-indset>${icon('<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>')}지표 설정</button></div>
+      <div class="ind-panel" id="ind-panel" hidden></div>
       <div class="chart-box"><canvas id="sh-chart"></canvas></div>
+      <div id="sh-panes"></div>
       <div class="facts-g">${[
         F('올해', pctCell(it.chgytd)), F('1년', pctCell(it.chg1y)), F('3년', pctCell(it.chg3y)), F('5년', pctCell(it.chg5y)),
         F('52주 최고', fmtPrice(it.hi52, it)), F('52주 최저', fmtPrice(it.lo52, it)), F('고점 대비', pctCell(it.offhi52)), F('1년 최대 낙폭', pctCell(it.mdd1y)),
@@ -242,24 +245,106 @@
     $('#dim').classList.add('on'); $('#sheet').classList.add('on');
     drawSheet();
   }
+  /* ── 보조지표 (설정은 이 브라우저에 저장 · 지표 설정에서 추가·삭제) ── */
+  const IND_DEFAULT = { ma: [{ n: 20, on: true }, { n: 40, on: true }, { n: 60, on: true }, { n: 120, on: false }, { n: 200, on: true }], ema: [{ n: 12, on: false }, { n: 26, on: false }],
+    bb: { on: false, n: 20, k: 2 }, vol: false, rsi: { on: false, n: 14 }, macd: { on: false, f: 12, s: 26, g: 9 } };
+  let IND = { ...IND_DEFAULT, ...store.get('ind', {}) };
+  const saveInd = () => store.set('ind', IND);
+  const MA_COLORS = ['#ff9500', '#a855f7', '#00a661', '#14b8a6', '#8b95a1', '#ec4899', '#0ea5e9', '#84cc16'];
+  const sma = ma;
+  const ema = (arr, n) => { const k = 2 / (n + 1); let e = null; return arr.map((v, i) => { if (v == null) return e; e = e == null ? v : v * k + e * (1 - k); return i + 1 >= n ? e : null; }); };
+  function bands(arr, n, k) {
+    const m = sma(arr, n);
+    return arr.map((_, i) => { if (m[i] == null) return [null, null]; const seg = arr.slice(i + 1 - n, i + 1); const sd = Math.sqrt(seg.reduce((a, v) => a + (v - m[i]) ** 2, 0) / n); return [m[i] + k * sd, m[i] - k * sd]; });
+  }
+  function rsiSeries(arr, n) {
+    const out = Array(arr.length).fill(null); let ag = 0; let al = 0;
+    for (let i = 1; i < arr.length; i += 1) {
+      const d = arr[i] - arr[i - 1]; const g = Math.max(d, 0); const l = Math.max(-d, 0);
+      if (i <= n) { ag += g / n; al += l / n; if (i === n) out[i] = al === 0 ? 100 : 100 - 100 / (1 + ag / al); continue; }
+      ag = (ag * (n - 1) + g) / n; al = (al * (n - 1) + l) / n; out[i] = al === 0 ? 100 : 100 - 100 / (1 + ag / al);
+    }
+    return out;
+  }
+  function indSummary() {
+    const xs = [...IND.ma.filter((m) => m.on).map((m) => `${m.n}일선`), ...IND.ema.filter((m) => m.on).map((m) => `EMA${m.n}`)];
+    if (IND.bb.on) xs.push(`볼린저(${IND.bb.n},${IND.bb.k})`);
+    if (IND.vol) xs.push('거래량'); if (IND.rsi.on) xs.push(`RSI(${IND.rsi.n})`); if (IND.macd.on) xs.push(`MACD(${IND.macd.f},${IND.macd.s},${IND.macd.g})`);
+    return xs.length ? `지표: ${xs.join(' · ')}` : '지표 없음';
+  }
+  function renderIndPanel(el) {
+    const line = (arr, kind) => arr.map((m, i) => `<span class="chip sm ${m.on ? 'on' : ''}"><button data-indtog="${kind}:${i}">${kind === 'ema' ? 'EMA ' : ''}${m.n}일</button><button data-inddel="${kind}:${i}" aria-label="지우기">${icon(X)}</button></span>`).join('');
+    el.innerHTML = `<div class="ind-row"><b>이동평균선</b>${line(IND.ma, 'ma')}<span class="ind-add"><input type="number" min="2" max="400" placeholder="n" data-indn="ma" aria-label="추가할 이동평균 일수"><button class="btn sm" data-indadd="ma">추가</button></span></div>
+      <div class="ind-row"><b>지수이동평균</b>${line(IND.ema, 'ema')}<span class="ind-add"><input type="number" min="2" max="400" placeholder="n" data-indn="ema" aria-label="추가할 지수이동평균 일수"><button class="btn sm" data-indadd="ema">추가</button></span></div>
+      <div class="ind-row"><b>볼린저 밴드</b><button class="chip sm ${IND.bb.on ? 'on' : ''}" data-indflag="bb">켜기</button><label class="ind-num">기간<input type="number" min="5" max="100" value="${IND.bb.n}" data-indset-v="bb.n"></label><label class="ind-num">배수<input type="number" min="1" max="4" step="0.5" value="${IND.bb.k}" data-indset-v="bb.k"></label></div>
+      <div class="ind-row"><b>아래 보조 차트</b><button class="chip sm ${IND.vol ? 'on' : ''}" data-indflag="vol">거래량</button>
+        <button class="chip sm ${IND.rsi.on ? 'on' : ''}" data-indflag="rsi">RSI</button><label class="ind-num">기간<input type="number" min="2" max="50" value="${IND.rsi.n}" data-indset-v="rsi.n"></label>
+        <button class="chip sm ${IND.macd.on ? 'on' : ''}" data-indflag="macd">MACD</button><label class="ind-num">단기<input type="number" min="2" max="50" value="${IND.macd.f}" data-indset-v="macd.f"></label><label class="ind-num">장기<input type="number" min="3" max="100" value="${IND.macd.s}" data-indset-v="macd.s"></label><label class="ind-num">신호<input type="number" min="2" max="50" value="${IND.macd.g}" data-indset-v="macd.g"></label></div>
+      <div class="ind-row"><button class="btn sm" data-indreset>기본값으로</button><span class="hint">설정은 모든 종목 차트에 함께 적용되고 이 브라우저에 저장됩니다.</span></div>`;
+  }
+  function paneChart(id, labels, datasets, { min, max, bars = false, lines = [] } = {}) {
+    if (!window.Chart) return;
+    charts[id]?.destroy();
+    charts[id] = new Chart(document.getElementById(id), {
+      data: { labels, datasets: [...datasets.map((d) => ({ type: d.type || (bars ? 'bar' : 'line'), pointRadius: 0, borderWidth: 1.4, spanGaps: true, ...d })),
+        ...lines.map((v) => ({ type: 'line', data: labels.map(() => v), borderColor: '#c4c9d0', borderDash: [4, 4], borderWidth: 1, pointRadius: 0, label: '' }))] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false }, tooltip: { filter: (c) => c.dataset.label !== '' } },
+        scales: { x: { display: false }, y: { position: 'right', min, max, grid: { color: 'rgba(0,0,0,.05)' }, ticks: { maxTicksLimit: 4 } } } },
+    });
+  }
+  function openSettings() {
+    sheetSym = null;
+    $('#sheet').innerHTML = `<div class="sh-h"><div><div class="t">설정</div><div class="s">차트 보조지표 — 모든 종목 상세 차트에 함께 적용됩니다</div></div><button class="btn x" data-close aria-label="닫기">${icon(X)}</button></div>
+      <div class="ind-panel" id="ind-panel"></div>
+      <div class="ind-row" style="margin-top:14px"><b>내 화면 자료</b><button class="btn sm" data-resetmine>관심 목록·저장한 검색 비우기</button><span class="hint">이 브라우저에만 저장돼 있습니다.</span></div>`;
+    renderIndPanel($('#ind-panel'));
+    $('#dim').classList.add('on'); $('#sheet').classList.add('on');
+  }
   async function drawSheet() {
+    if (!sheetSym) return;
+    $('#ind-sum') && ($('#ind-sum').textContent = indSummary());
     try {
       const all = await hist(sheetSym);
       const days = RANGES.find((r) => r[0] === sheetRange)[2];
       const closes = all.map((r) => r[1]);
-      const m20 = ma(closes, 20); const m60 = ma(closes, 60); const m200 = ma(closes, 200);
-      const full = all.map((r, i) => [r[0], r[1], m20[i], m60[i], m200[i]]);
-      const rows = thin(cut(full, days));
-      const up = rows.length > 1 && rows[rows.length - 1][1] >= rows[0][1];
-      lineChart('sh-chart', rows.map((r) => r[0]), [
-        { label: BY[sheetSym].name, data: rows.map((r) => r[1]), borderColor: up ? '#f04452' : '#3182f6', w: 2 },
-        { label: '20일선', data: rows.map((r) => r[2]), borderColor: '#ff9500', w: 1 },
-        { label: '60일선', data: rows.map((r) => r[3]), borderColor: '#00a661', w: 1 },
-        { label: '200일선', data: rows.map((r) => r[4]), borderColor: '#8b95a1', w: 1 },
+      const series = [];  // [label, values[], color, width, dash]
+      IND.ma.filter((m) => m.on).forEach((m, i) => series.push([`${m.n}일선`, sma(closes, m.n), MA_COLORS[i % MA_COLORS.length], 1]));
+      IND.ema.filter((m) => m.on).forEach((m, i) => series.push([`EMA${m.n}`, ema(closes, m.n), MA_COLORS[(i + 4) % MA_COLORS.length], 1, [5, 3]]));
+      if (IND.bb.on) { const b = bands(closes, IND.bb.n, IND.bb.k); series.push([`볼린저 위`, b.map((x) => x[0]), '#94a3b8', 1, [2, 3]], [`볼린저 아래`, b.map((x) => x[1]), '#94a3b8', 1, [2, 3]]); }
+      const idx = []; const from = cut(all.map((r, i) => [r[0], i]), days);
+      const keep = thin(from).map((r) => r[1]);
+      keep.forEach((i) => idx.push(i));
+      const lab = idx.map((i) => all[i][0]);
+      const up = idx.length > 1 && closes[idx[idx.length - 1]] >= closes[idx[0]];
+      lineChart('sh-chart', lab, [
+        { label: BY[sheetSym].name, data: idx.map((i) => closes[i]), borderColor: up ? '#f04452' : '#3182f6', w: 2 },
+        ...series.map(([l, v, c, w, dash]) => ({ label: l, data: idx.map((i) => v[i]), borderColor: c, w, borderDash: dash })),
       ]);
+      // 아래 보조 차트
+      const panes = [];
+      if (IND.vol) panes.push('vol'); if (IND.rsi.on) panes.push('rsi'); if (IND.macd.on) panes.push('macd');
+      Object.keys(charts).filter((k) => k.startsWith('pane-')).forEach((k) => { charts[k].destroy(); delete charts[k]; });
+      $('#sh-panes').innerHTML = panes.map((p) => `<div class="pane"><div class="pane-l">${p === 'vol' ? '거래량' : p === 'rsi' ? `RSI(${IND.rsi.n})` : `MACD(${IND.macd.f},${IND.macd.s},${IND.macd.g})`}</div><div class="pane-box"><canvas id="pane-${p}"></canvas></div></div>`).join('');
+      if (IND.vol) {
+        const v = idx.map((i) => all[i][2] || null);
+        if (v.some(Boolean)) paneChart('pane-vol', lab, [{ label: '거래량', data: v, backgroundColor: idx.map((i, j) => (j && closes[i] < closes[idx[j - 1]] ? 'rgba(49,130,246,.55)' : 'rgba(240,68,82,.55)')) }], { bars: true, min: 0 });
+        else $('#pane-vol').parentElement.innerHTML = '<div class="hint" style="padding:8px">이 항목은 거래량 자료가 없습니다.</div>';
+      }
+      if (IND.rsi.on) { const r = rsiSeries(closes, IND.rsi.n); paneChart('pane-rsi', lab, [{ label: 'RSI', data: idx.map((i) => (r[i] == null ? null : +r[i].toFixed(1))), borderColor: '#8b5cf6' }], { min: 0, max: 100, lines: [30, 70] }); }
+      if (IND.macd.on) {
+        const ef = ema(closes, IND.macd.f); const es = ema(closes, IND.macd.s);
+        const m = closes.map((_, i) => (ef[i] != null && es[i] != null ? ef[i] - es[i] : null));
+        const firstM = m.findIndex((x) => x != null); const sig = Array(m.length).fill(null);
+        if (firstM >= 0) ema(m.slice(firstM), IND.macd.g).forEach((v, j) => { sig[firstM + j] = v; });
+        paneChart('pane-macd', lab, [
+          { label: '히스토그램', type: 'bar', data: idx.map((i) => (m[i] != null && sig[i] != null ? m[i] - sig[i] : null)), backgroundColor: idx.map((i) => ((m[i] ?? 0) - (sig[i] ?? 0) >= 0 ? 'rgba(240,68,82,.5)' : 'rgba(49,130,246,.5)')) },
+          { label: 'MACD', data: idx.map((i) => m[i]), borderColor: '#3182f6' }, { label: '신호', data: idx.map((i) => sig[i]), borderColor: '#ff9500' },
+        ], { lines: [0] });
+      }
     } catch (e) { $('#sh-chart').parentElement.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
   }
-  const closeSheet = () => { $('#dim').classList.remove('on'); $('#sheet').classList.remove('on'); charts['sh-chart']?.destroy(); };
+  const closeSheet = () => { $('#dim').classList.remove('on'); $('#sheet').classList.remove('on'); Object.keys(charts).filter((k) => k === 'sh-chart' || k.startsWith('pane-')).forEach((k) => { charts[k].destroy(); delete charts[k]; }); };
 
   /* ── 비교 ── */
   let cmp = store.get('cmp', ['^KS11', '^GSPC', 'GC=F', 'BTC-USD']);
@@ -330,13 +415,101 @@
       <p class="hint" style="margin-top:8px">+1 에 가까우면 같이 움직이고(빨강), −1 에 가까우면 반대로 움직입니다(파랑).</p>`;
   }
 
+  /* ── 부동산 (국토교통부 아파트 매매 실거래가 · data/realestate) ── */
+  let LAND = null; const LRECENT = {};
+  const PYEONG = 3.305785;
+  const eok = (man) => { if (man == null) return '—'; const e = Math.floor(man / 10000); const r = man % 10000; return e ? `${e}억${r ? ` ${r.toLocaleString('ko-KR')}만` : ''}` : `${man.toLocaleString('ko-KR')}만`; };
+  const lst = {
+    group: store.get('land_group', 'seoul'), sel: store.get('land_sel', ['11530', '11680', '41480']), metric: store.get('land_metric', 'ppy'),
+    range: store.get('land_range', 36), region: store.get('land_region', '11530'), q: '', size: 'all', fav: store.get('land_fav', []), sort: { k: 'ppy3', dir: -1 },
+  };
+  const LMET = [['ppy', '평당 중위가'], ['p84', '84㎡ 중위가'], ['p59', '59㎡ 중위가'], ['n', '거래 수']];
+  async function loadLand() {
+    if (LAND !== null) return LAND;
+    LAND = await fetch('data/realestate/summary.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : false)).catch(() => false);
+    return LAND;
+  }
+  async function renderLand() {
+    const L = await loadLand();
+    if (!L || !L.regions?.length || !L.regions.some((r) => r.months)) {
+      $('#v-land').innerHTML = `<h2 class="h2">부동산</h2><div class="card empty">실거래가 자료를 아직 받지 못했습니다. 다음 자동 수집(평일 16:40·07:30) 뒤에 보입니다.${L?.updated_at ? `<br><span class="hint">마지막 시도 ${esc(L.updated_at.slice(0, 16).replace('T', ' '))}</span>` : ''}</div>`;
+      return;
+    }
+    const RBY = Object.fromEntries(L.regions.map((r) => [r.code, r]));
+    lst.sel = lst.sel.filter((c) => RBY[c]);
+    $('#land-meta').textContent = `${L.regions.filter((r) => r.months).length}개 지역 · ${L.updated_at.slice(0, 16).replace('T', ' ')} 갱신`;
+    $('#land-metric').innerHTML = LMET.map(([k, l]) => `<button class="chip sm ${k === lst.metric ? 'on' : ''}" data-lmetric="${k}">${l}</button>`).join('');
+    $('#land-range').innerHTML = [[12, '1년'], [24, '2년'], [36, '3년']].map(([k, l]) => `<button class="chip sm ${k === lst.range ? 'on' : ''}" data-lrange="${k}">${l}</button>`).join('');
+    $('#land-picked').innerHTML = lst.sel.map((c, i) => `<span class="chip" style="border-color:${PAL[i]};color:${PAL[i]}">${esc(RBY[c].name)}<button data-lsel="${c}" aria-label="빼기">${icon(X)}</button></span>`).join('');
+    const months = [...new Set(lst.sel.flatMap((c) => (L.series[c] || []).map((x) => x.ym)))].sort().slice(-lst.range);
+    lineChart('land-chart', months.map((m) => `${m.slice(0, 4)}.${m.slice(4)}`), lst.sel.map((c, i) => {
+      const m = Object.fromEntries((L.series[c] || []).map((x) => [x.ym, x[lst.metric]]));
+      return { label: RBY[c].name, data: months.map((ym) => m[ym] ?? null), borderColor: PAL[i] };
+    }));
+    // 지역 표
+    $('#land-groups').innerHTML = [...L.groups, { id: 'all', label: '전체' }].map((g) => `<button class="chip ${g.id === lst.group ? 'on' : ''}" data-lgroup="${g.id}">${esc(g.label)}</button>`).join('');
+    let rows = L.regions.filter((r) => r.months && (lst.group === 'all' || r.group === lst.group));
+    const { k, dir } = lst.sort;
+    rows = rows.slice().sort((a, b) => (a[k] == null ? 1 : b[k] == null ? -1 : (a[k] > b[k] ? 1 : -1) * dir));
+    const th = (key, l) => `<th data-lsort="${key}" class="${k === key ? 'sorted' : ''}">${l}${k === key ? (dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
+    $('#land-tbl').innerHTML = `<table class="mk"><thead><tr><th></th><th>지역</th>${th('ppy3', '평당 중위가')}${th('ppy3_yoy', '1년 전 대비')}${th('p84_3', '84㎡ 중위')}${th('p59_3', '59㎡ 중위')}${th('n3', '거래 수')}<th>마지막 거래</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr data-lsel="${r.code}"><td class="star">${lst.sel.includes(r.code) ? icon('<path d="M20 6 9 17l-5-5"/>', 'icon') : ''}</td><td><span class="nm">${esc(r.name)}</span><span class="sym">${esc(r.group_label)}</span></td>
+        <td class="num">${r.ppy3 ? `${Math.round(r.ppy3).toLocaleString('ko-KR')}만` : '—'}</td><td>${pctCell(r.ppy3_yoy)}</td><td class="num">${eok(r.p84_3)}</td><td class="num">${eok(r.p59_3)}</td><td class="num">${r.n3.toLocaleString('ko-KR')}건</td><td class="num">${esc(r.last_trade || '—')}</td></tr>`).join('')}</tbody></table>
+      <div class="cards">${rows.map((r) => `<div class="rowc" data-lsel="${r.code}"><span class="nm">${esc(r.name)}</span><span class="v num">${r.ppy3 ? `평당 ${Math.round(r.ppy3).toLocaleString('ko-KR')}만` : '—'}</span>
+        <div class="facts"><span><b>1년 전 대비</b>${pctCell(r.ppy3_yoy)}</span><span><b>84㎡</b>${eok(r.p84_3)}</span><span><b>59㎡</b>${eok(r.p59_3)}</span><span><b>거래</b>${r.n3}건</span></div></div>`).join('')}</div>`;
+    // 최근 거래 지역 고르기
+    $('#land-region').innerHTML = L.regions.filter((r) => r.months).map((r) => `<option value="${r.code}" ${r.code === lst.region ? 'selected' : ''}>${esc(r.group_label)} ${esc(r.name)}</option>`).join('');
+    $('#land-size').innerHTML = [['all', '전체 면적'], ['59', '59㎡대'], ['84', '84㎡대'], ['big', '100㎡ 이상']].map(([k2, l]) => `<button class="chip sm ${k2 === lst.size ? 'on' : ''}" data-lsize="${k2}">${l}</button>`).join('');
+    renderTrades(); renderFav();
+  }
+  async function recent(code) {
+    if (LRECENT[code]) return LRECENT[code];
+    LRECENT[code] = await fetch(`data/realestate/recent/${code}.json`).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+    return LRECENT[code];
+  }
+  const sizeOk = (a) => (lst.size === 'all' ? true : lst.size === '59' ? a >= 55 && a < 65 : lst.size === '84' ? a >= 80 && a < 90 : a >= 100);
+  const favKey = (code, apt) => `${code}|${apt}`;
+  function tradeRows(rows, code, { star = true } = {}) {
+    if (!rows.length) return '<div class="empty">조건에 맞는 거래가 없습니다.</div>';
+    const name = (r) => `${esc(r[1])}${r[8] ? ` <span class="muted">${esc(r[8])}동</span>` : ''}`;
+    const tag = (r) => `${r[7] ? '<span class="pill down">해제</span> ' : ''}${r[9] ? '<span class="pill">직거래</span>' : ''}`;
+    const st_ = (r) => (star ? `<button class="starb ${lst.fav.includes(favKey(code, r[1])) ? 'on' : ''}" data-lfav="${esc(favKey(code, r[1]))}" aria-label="관심 단지">${icon(STAR)}</button>` : '');
+    return `<table class="mk"><thead><tr><th></th><th>단지</th><th>계약일</th><th>전용</th><th>층</th><th>거래가</th><th>평당</th><th>건축</th><th></th></tr></thead><tbody>
+      ${rows.map((r) => `<tr style="cursor:default"><td class="star">${st_(r)}</td><td><span class="nm">${name(r)}</span><span class="sym">${esc(r[2])}</span></td><td class="num">${esc(r[0])}</td>
+        <td class="num">${r[3]}㎡ <span class="muted">(${(r[3] / PYEONG).toFixed(0)}평)</span></td><td class="num">${r[4]}층</td><td class="num" style="font-weight:800">${eok(r[5])}</td>
+        <td class="num">${Math.round(r[5] / (r[3] / PYEONG)).toLocaleString('ko-KR')}만</td><td class="num">${r[6] || '—'}</td><td>${tag(r)}</td></tr>`).join('')}</tbody></table>
+      <div class="cards">${rows.map((r) => `<div class="rowc" style="cursor:default"><span class="nm">${st_(r)} ${name(r)}</span><span class="v num">${eok(r[5])}</span>
+        <div class="facts"><span>${esc(r[0])}</span><span>${r[3]}㎡ (${(r[3] / PYEONG).toFixed(0)}평)</span><span>${r[4]}층</span><span>평당 ${Math.round(r[5] / (r[3] / PYEONG)).toLocaleString('ko-KR')}만</span>${tag(r) ? `<span>${tag(r)}</span>` : ''}</div></div>`).join('')}</div>`;
+  }
+  async function renderTrades() {
+    const all = (await recent(lst.region)).filter((r) => sizeOk(r[3]) && (!lst.q || `${r[1]} ${r[2]}`.includes(lst.q)));
+    const rows = all.slice(0, lst.more || 50);
+    $('#land-trades').innerHTML = `<div class="hint" style="padding:10px 14px">${all.length.toLocaleString('ko-KR')}건 중 ${rows.length}건</div>${tradeRows(rows, lst.region)}${all.length > rows.length ? `<div style="padding:10px 14px"><button class="btn sm" data-lmore>50건 더 보기</button></div>` : ''}`;
+  }
+  async function renderFav() {
+    if (!lst.fav.length) { $('#land-fav').innerHTML = '<div class="card empty">아직 관심 단지가 없습니다.</div>'; return; }
+    const parts = await Promise.all(lst.fav.map(async (f) => {
+      const [code, apt] = f.split('|'); const rows = (await recent(code)).filter((r) => r[1] === apt && !r[7]);
+      const reg = LAND.regions.find((r) => r.code === code);
+      const bySize = {};
+      rows.forEach((r) => { const k = `${Math.round(r[3])}㎡`; (bySize[k] ||= []).push(r[5]); });
+      const medOf = (xs) => { const a = xs.slice().sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2); };
+      return `<div class="card" style="margin-bottom:10px"><div class="sh-h"><div><div class="t" style="font-size:17px">${esc(apt)}</div><div class="s">${esc(reg?.name || code)} · 최근 6개월 ${rows.length}건</div></div>
+        <button class="btn sm x" data-lfav="${esc(f)}">${icon(X)}빼기</button></div>
+        <div class="facts-g">${Object.entries(bySize).sort().map(([k2, xs]) => `<div class="fact"><div class="l">${k2} 중위 (${xs.length}건)</div><div class="v num">${eok(medOf(xs))}</div></div>`).join('') || '<div class="hint">최근 6개월 거래가 없습니다.</div>'}</div>
+        ${rows.length ? `<div class="tbl-wrap" style="margin-top:10px">${tradeRows(rows.slice(0, 8), code, { star: false })}</div>` : ''}</div>`;
+    }));
+    $('#land-fav').innerHTML = parts.join('');
+  }
+
   /* ── 보기 전환 ── */
   function show(view) {
-    st.view = ['market', 'mine', 'compare'].includes(view) ? view : 'market';
+    st.view = ['market', 'mine', 'compare', 'land'].includes(view) ? view : 'market';
     $$('.view').forEach((v) => v.classList.toggle('on', v.id === `v-${st.view}`));
     $$('.tabs a[data-view]').forEach((a) => a.classList.toggle('on', a.dataset.view === st.view));
     if (st.view === 'mine') { renderWatch(); renderScreener(); }
     if (st.view === 'compare') { renderCompare(); renderRatio(); renderCorr(); }
+    if (st.view === 'land') renderLand();
   }
 
   /* ── 이벤트 ── */
@@ -347,7 +520,7 @@
     if (st.view === 'mine') renderWatch();
   }
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('button, [data-sym], th[data-sort], .dim, a[data-view]');
+    const t = e.target.closest('button, [data-sym], th[data-sort], th[data-lsort], [data-lsel], .dim, a[data-view]');
     if (!t) return;
     if (t.matches('a[data-view]')) return; // hashchange 가 처리
     if (t.dataset.star) { e.stopPropagation(); toggleStar(t.dataset.star); return; }
@@ -356,6 +529,22 @@
     if (t.matches('th[data-sort]')) { const k = t.dataset.sort; st.sort = { k, dir: st.sort.k === k ? -st.sort.dir : -1 }; store.set('sort', st.sort); renderTable(); if (st.view === 'mine') { renderWatch(); runScreener(); } return; }
     if (t.id === 'btn-cols') { $('#colpick').hidden = !$('#colpick').hidden; renderColPick(); return; }
     if (t.dataset.col) { const k = t.dataset.col; st.cols = st.cols.includes(k) ? st.cols.filter((x) => x !== k) : COLS.map((c) => c.k).filter((x) => x === k || st.cols.includes(x)); store.set('cols', st.cols); renderColPick(); renderTable(); return; }
+    if (t.id === 'btn-settings') { openSettings(); return; }
+    if (t.dataset.lmetric) { lst.metric = t.dataset.lmetric; store.set('land_metric', lst.metric); renderLand(); return; }
+    if (t.dataset.lrange) { lst.range = +t.dataset.lrange; store.set('land_range', lst.range); renderLand(); return; }
+    if (t.dataset.lgroup) { lst.group = t.dataset.lgroup; store.set('land_group', lst.group); renderLand(); return; }
+    if (t.dataset.lsort) { const k = t.dataset.lsort; lst.sort = { k, dir: lst.sort.k === k ? -lst.sort.dir : -1 }; renderLand(); return; }
+    if (t.dataset.lsel) { const c = t.dataset.lsel; lst.sel = lst.sel.includes(c) ? lst.sel.filter((x) => x !== c) : [...lst.sel, c].slice(-6); store.set('land_sel', lst.sel); renderLand(); return; }
+    if (t.dataset.lmore !== undefined) { lst.more = (lst.more || 50) + 50; renderTrades(); return; }
+    if (t.dataset.lsize) { lst.more = 50;  lst.size = t.dataset.lsize; $$('[data-lsize]').forEach((b) => b.classList.toggle('on', b === t)); renderTrades(); return; }
+    if (t.dataset.lfav) { const f = t.dataset.lfav; lst.fav = lst.fav.includes(f) ? lst.fav.filter((x) => x !== f) : [...lst.fav, f]; store.set('land_fav', lst.fav); renderTrades(); renderFav(); return; }
+    if (t.dataset.resetmine !== undefined) { if (confirm('관심 목록과 저장한 검색을 비울까요?')) { st.watch = []; store.set('watch', []); store.set('screens', []); if (st.view === 'mine') { renderWatch(); renderScreener(); } } return; }
+    if (t.dataset.indset !== undefined) { const el = $('#ind-panel'); el.hidden = !el.hidden; if (!el.hidden) renderIndPanel(el); return; }
+    if (t.dataset.indtog) { const [k, i] = t.dataset.indtog.split(':'); IND[k][+i].on = !IND[k][+i].on; saveInd(); renderIndPanel($('#ind-panel')); drawSheet(); return; }
+    if (t.dataset.inddel) { const [k, i] = t.dataset.inddel.split(':'); IND[k].splice(+i, 1); saveInd(); renderIndPanel($('#ind-panel')); drawSheet(); return; }
+    if (t.dataset.indadd) { const k = t.dataset.indadd; const n = Math.round(+$(`[data-indn="${k}"]`).value); if (n >= 2 && n <= 400 && !IND[k].some((m) => m.n === n)) { IND[k] = [...IND[k], { n, on: true }].sort((a, b) => a.n - b.n); saveInd(); renderIndPanel($('#ind-panel')); drawSheet(); } return; }
+    if (t.dataset.indflag) { const k = t.dataset.indflag; if (k === 'vol') IND.vol = !IND.vol; else IND[k] = { ...IND[k], on: !IND[k].on }; saveInd(); renderIndPanel($('#ind-panel')); drawSheet(); return; }
+    if (t.dataset.indreset !== undefined) { IND = JSON.parse(JSON.stringify(IND_DEFAULT)); saveInd(); renderIndPanel($('#ind-panel')); drawSheet(); return; }
     if (t.dataset.srange) { sheetRange = t.dataset.srange; store.set('sheet_range', sheetRange); $$('[data-srange]').forEach((b) => b.classList.toggle('on', b === t)); drawSheet(); return; }
     if (t.id === 'scr-add') { scr.c.push(['chg1m', '>=', 0]); renderScreener(); return; }
     if (t.dataset.del) { scr.c.splice(+t.dataset.del, 1); renderScreener(); return; }
@@ -374,11 +563,14 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
   document.addEventListener('input', (e) => {
     if (e.target.id === 'q') { st.q = e.target.value; renderTable(); }
+    if (e.target.id === 'land-q') { lst.q = e.target.value.trim(); lst.more = 50; renderTrades(); }
     const c = e.target.closest('.cond');
     if (c) { const i = +c.dataset.i; const f = e.target.dataset.f; const j = { k: 0, op: 1, v: 2 }[f]; scr.c[i][j] = f === 'v' ? e.target.value : e.target.value; runScreener(); }
     if (e.target.id === 'scr-group') { scr.g = e.target.value; runScreener(); }
   });
   document.addEventListener('change', (e) => {
+    if (e.target.id === 'land-region') { lst.more = 50; lst.region = e.target.value; store.set('land_region', lst.region); renderTrades(); return; }
+    if (e.target.dataset.indsetV) { const [a, b] = e.target.dataset.indsetV.split('.'); const v = +e.target.value; if (isFinite(v) && v > 0) { IND[a] = { ...IND[a], [b]: v }; saveInd(); drawSheet(); } return; }
     if (e.target.id === 'cmp-add') { const s = symOf(e.target.value); if (s && !cmp.includes(s)) { cmp = [...cmp, s].slice(-6); renderCompare(); } e.target.value = ''; }
     if (e.target.id === 'scr-group') { scr.g = e.target.value; runScreener(); }
   });

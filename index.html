@@ -22,10 +22,12 @@
       <nav class="tabs" aria-label="메뉴">
         <a href="#market" data-view="market"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>시장</a>
         <a href="#mine" data-view="mine"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>내 화면</a>
+        <a href="#land" data-view="land"><svg class="icon" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>부동산</a>
         <a href="#compare" data-view="compare"><svg class="icon" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>비교·분석</a>
         <a href="history.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>역사·사건</a>
       </nav>
       <span class="asof" id="asof"></span>
+      <button class="btn sm" id="btn-settings" aria-label="설정"><svg class="icon" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>설정</button>
     </div>
   </header>
 
@@ -64,6 +66,31 @@
         <div class="presets" id="saved"></div>
       </div>
       <div class="tbl-wrap" id="scr-res" style="margin-top:12px"></div>
+    </section>
+
+    <!-- 부동산 -->
+    <section class="view" id="v-land">
+      <h2 class="h2"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>아파트 시세 흐름<span class="meta" id="land-meta"></span></h2>
+      <div class="card">
+        <div class="toolbar" style="margin-top:0">
+          <div class="chips" id="land-metric"></div><span class="sp"></span><div class="chips" id="land-range"></div>
+        </div>
+        <div class="picked" id="land-picked"></div>
+        <div class="chart-box"><canvas id="land-chart"></canvas></div>
+        <p class="hint" style="margin-top:6px">아래 지역 표에서 줄을 누르면 차트에 넣고 뺍니다 (최대 6곳) · 해제된 거래 제외 · 이번 달은 신고 기한(30일) 때문에 덜 찼을 수 있습니다.</p>
+      </div>
+      <h2 class="h2"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18M9 3v18"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>지역별 시세<span class="meta">최근 3개월 · 평당 = 전용 3.3㎡</span></h2>
+      <div class="chips" id="land-groups"></div>
+      <div class="tbl-wrap" id="land-tbl" style="margin-top:12px"></div>
+      <h2 class="h2"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>관심 단지<span class="meta">최근 거래 목록에서 별을 누르면 모입니다</span></h2>
+      <div id="land-fav"></div>
+      <h2 class="h2"><svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>최근 거래<span class="meta">최근 6개월</span></h2>
+      <div class="toolbar">
+        <select id="land-region" class="btn" aria-label="지역"></select>
+        <label class="search"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="land-q" type="search" placeholder="단지·동 이름" aria-label="단지 찾기"></label>
+        <div class="chips" id="land-size"></div>
+      </div>
+      <div class="tbl-wrap" id="land-trades"></div>
     </section>
 
     <!-- 비교·분석 -->
