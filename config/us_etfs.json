@@ -1,0 +1,14 @@
+{
+  "_doc": "네이버 증권 미국 상장 목록 API에 빠지는 미국 ETF — 종목별로 따로 받는다(scripts/market/collect_universe.py). 심볼만 적으면 네이버 주소 코드(SPY / QQQ.O / SCHD.K)를 알아서 찾는다.",
+  "symbols": [
+    "SPY","VOO","IVV","SPLG","VTI","QQQ","QQQM","DIA","IWM","RSP","VUG","VTV","SCHD","SCHG","SCHB","SCHX","VYM","VIG","DGRO","DVY","HDV","NOBL","COWZ","MOAT","QUAL","MTUM","USMV","SPMO",
+    "JEPI","JEPQ","QYLD","XYLD","RYLD","DIVO","SPYD","SPHD",
+    "TQQQ","SQQQ","SOXL","SOXS","UPRO","SPXL","SPXU","TECL","TNA","FNGU","LABU","UVXY","SVXY","TMF","NVDL","TSLL","CONL","MSTU",
+    "TLT","IEF","SHY","TLH","GOVT","BND","AGG","BIL","SGOV","SHV","TIP","LQD","HYG","JNK","EMB","VCIT","VCSH","BNDX",
+    "XLK","XLF","XLE","XLV","XLY","XLP","XLI","XLB","XLU","XLRE","XLC","SMH","SOXX","VGT","IGV","XBI","IBB","KRE","XHB","ITB","VNQ","IYR","VNQI","JETS",
+    "ARKK","ARKW","ARKG","ARKQ","BOTZ","ROBO","HACK","CIBR","SKYY","CLOU","FINX","PAVE","BLOK","URA","LIT","TAN","ICLN",
+    "KWEB","FXI","MCHI","EWJ","EWY","EWT","INDA","VWO","EEM","EFA","VEA","IEFA","IEMG","VXUS","ACWI","EWZ","EWG","EWU",
+    "GLD","IAU","GLDM","SLV","GDX","GDXJ","USO","UNG","DBC","PDBC","CPER",
+    "IBIT","FBTC","GBTC","BITO","ETHA","ETHE"
+  ]
+}

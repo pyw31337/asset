@@ -103,16 +103,49 @@ def med(xs):
     return round(statistics.median(xs)) if xs else None
 
 
+def read_month(code: str, ym: str) -> list[list]:
+    p = OUT / "trades" / code / f"{ym}.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+
+
+def legacy_split(cfg) -> dict:
+    """개편 전 코드(예: 화성시 41590)의 거래를 법정동 이름으로 새 구(41591~41597)에 나눈다 → {새코드: {YYYYMM: [행]}}"""
+    out = {}
+    for old, v in cfg.get("legacy", {}).items():
+        umd_to = {}
+        for new in v["to"]:
+            d = OUT / "trades" / new
+            for p in (d.glob("*.json") if d.exists() else []):
+                for r in json.loads(p.read_text(encoding="utf-8")):
+                    umd_to.setdefault(r[2], new)
+        d = OUT / "trades" / old
+        for p in (d.glob("*.json") if d.exists() else []):
+            for r in json.loads(p.read_text(encoding="utf-8")):
+                new = umd_to.get(r[2])
+                if new:
+                    out.setdefault(new, {}).setdefault(p.stem, []).append(r)
+    return out
+
+
 def summarize(cfg) -> dict:
     regions = [(g["id"], g["label"], code, name) for g in cfg["groups"] for code, name in g["regions"]]
     out_regions, series, apt_index = [], {}, []
+    extra = legacy_split(cfg)
     six_ago = (date.today().replace(day=1) - timedelta(days=183)).strftime("%Y-%m-%d")
     for gid, glabel, code, name in regions:
         d = OUT / "trades" / code
-        months = sorted(p.stem for p in d.glob("*.json")) if d.exists() else []
+        ex = extra.get(code, {})
+        months = sorted(({p.stem for p in d.glob("*.json")} if d.exists() else set()) | set(ex))
+
+        def rows_for(ym, code=code, ex=ex):
+            rows = read_month(code, ym)
+            if ex.get(ym):  # 개편 전 코드로 잡힌 거래를 더한다(겹치는 행은 한 번만)
+                seen = {tuple(r) for r in rows}
+                rows = sorted(rows + [r for r in ex[ym] if tuple(r) not in seen])
+            return rows
         s, recent, by_apt = [], [], {}
         for ym in months:
-            rows = json.loads((d / f"{ym}.json").read_text(encoding="utf-8"))
+            rows = rows_for(ym)
             for r in rows:  # 단지별 전체 기간 거래 [일, 전용㎡, 층, 거래가, 해제, 동, 법정동]
                 by_apt.setdefault(r[1], []).append([r[0], r[3], r[4], r[5], r[7], r[8], r[2]])
             ok = [r for r in rows if not r[7]]  # 해제된 거래 제외
@@ -137,15 +170,13 @@ def summarize(cfg) -> dict:
             seg = [x for x in s if x["ym"] in month_keys(off)]
             rows_ = []
             for ym in month_keys(off):
-                p = d / f"{ym}.json"
-                if p.exists():
-                    rows_ += [r for r in json.loads(p.read_text(encoding="utf-8")) if not r[7]]
+                rows_ += [r for r in rows_for(ym) if not r[7]]
             return seg, rows_
         _, now_rows = win(0)
         _, ago_rows = win(12)
         ppy_now = med([r[5] / (r[3] / PYEONG) for r in now_rows if r[3] > 0])
         ppy_ago = med([r[5] / (r[3] / PYEONG) for r in ago_rows if r[3] > 0])
-        out_regions.append({"code": code, "name": name, "group": gid, "group_label": glabel, "months": len(months),
+        out_regions.append({"code": code, "name": name, "group": gid, "group_label": glabel, "months": len(months), "total": sum(x["n"] for x in s),
                             "n3": len(now_rows), "ppy3": ppy_now, "ppy3_yoy": round((ppy_now / ppy_ago - 1) * 100, 1) if ppy_now and ppy_ago else None,
                             "p84_3": med([r[5] for r in now_rows if 80 <= r[3] < 90]), "p59_3": med([r[5] for r in now_rows if 55 <= r[3] < 65]),
                             "last_trade": max((r[0] for r in now_rows), default=None)})
@@ -186,9 +217,10 @@ def main():
             cap = int(cfg.get("max_calls_per_run", 1200))
             consec = 0
             # 최근 달부터, 지역을 번갈아 → 한도에 걸려도 모든 지역의 최근 자료부터 채워진다
+            targets = [(c, n) for g in cfg["groups"] for c, n in g["regions"]] + [(c, v["name"]) for c, v in cfg.get("legacy", {}).items()]
             for ym in months:
-                for g in cfg["groups"]:
-                    for code, name in g["regions"]:
+                if True:
+                    for code, name in targets:
                         p = OUT / "trades" / code / f"{ym}.json"
                         if p.exists() and ym not in recent3:
                             stats["skipped_existing"] += 1

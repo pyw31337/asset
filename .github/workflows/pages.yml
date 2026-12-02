@@ -38,16 +38,21 @@ jobs:
             data/market
             data/realestate/trades
             data/observability/market.json
+            data/observability/universe.json
           key: market-hist-${{ github.run_id }}
           restore-keys: market-hist-
       - name: 시세 수집 (국내·미국 증시, 현물, 환율, 금리, 가상자산)
         run: python3 scripts/market/collect_market.py
         continue-on-error: true   # 실패해도 캐시에 남은 지난 시세로 배포
+      - name: 전 종목 시세 (국내 코스피·코스닥·ETF·ETN, 미국 나스닥·뉴욕·아멕스·주요 ETF)
+        run: python3 scripts/market/collect_universe.py
+        continue-on-error: true   # 실패하면 캐시에 남은 지난 목록으로 배포
       - name: 아파트 매매 실거래가 수집 (국토교통부 · 공공데이터포털)
         run: python3 scripts/realestate/collect_apt_trades.py
         env:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
         continue-on-error: true   # 키·한도 문제여도 지난 자료로 배포
+        timeout-minutes: 90       # 전국 확장 첫 며칠은 한 번에 3,000회까지 받는다
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
