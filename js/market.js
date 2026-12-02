@@ -548,7 +548,7 @@
         ds.push({ type: 'scatter', label: `${label} 거래`, data: pts.map((r) => ({ x: Date.parse(r[0]), y: r[3] / 10000, a: r[1], fl: r[2], d: r[0] })), backgroundColor: `${color}66`, borderColor: color, pointRadius: 3, pointHoverRadius: 5 });
         const bym = {};
         pts.forEach((r) => (bym[r[0].slice(0, 7)] ||= []).push(r[3]));
-        ds.push({ type: 'line', label: `${label} 월 중위`, data: Object.keys(bym).sort().map((m) => ({ x: Date.parse(`${m}-15`), y: medOf(bym[m]) / 10000 })), borderColor: color, borderWidth: 2, pointRadius: 0, tension: 0.2 });
+        ds.push({ type: 'line', label: `${label} 월 중위`, data: Object.keys(bym).sort().map((m) => ({ x: Date.parse(`${m}-15`), y: medOf(bym[m]) / 10000 })), borderColor: color, borderWidth: 2, pointRadius: 0, cubicInterpolationMode: 'monotone' });
       });
       charts[`apt-${c.n}`] = new Chart(document.getElementById(`apt-${c.n}`), {
         data: { datasets: ds },
