@@ -49,21 +49,25 @@ DIV_MAX = int(os.environ.get("DART_DIV_MAX_CALLS", "600"))
 stats = {"calls": 0, "ok": 0, "no_data": 0, "failed": 0, "holders_updated": 0, "disclosures": 0}
 errors: list[str] = []
 KEY = os.environ.get("OPENDART_API_KEY", "").strip()
+DEADLINE = float("inf")
 
 
 def call(path: str, **params) -> bytes | None:
-    stats["calls"] += 1
     url = f"{API}/{path}?" + urllib.parse.urlencode({"crtfc_key": KEY, **params})
     last = None
     for i in range(3):
+        if time.monotonic() >= DEADLINE:
+            raise SystemExit("[dart] 실행 시간 한도 도달 · 다음 수집에서 이어서 진행")
+        stats["calls"] += 1
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "LetsAsset DART collector"}), timeout=60) as r:
+            remaining = max(1, DEADLINE - time.monotonic())
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "LetsAsset DART collector"}), timeout=min(30, remaining)) as r:
                 return r.read()
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(2 * (i + 1))
     stats["failed"] += 1
-    errors.append(f"{path} {params.get('corp_code', '')} {last}"[:200])
+    errors.append(f"{path} {params.get('corp_code', '')} {last}".replace(KEY, "[redacted]")[:200])
     return None
 
 
@@ -318,7 +322,9 @@ def disclosures(today: date):
 
 
 def main():
+    global DEADLINE
     started = datetime.now(timezone.utc)
+    DEADLINE = time.monotonic() + 60 * float(os.environ.get("DART_DEADLINE_MIN", "32"))
     today = datetime.now(KST).date()
     if not KEY:
         print("[dart] OPENDART_API_KEY 가 없어 건너뜁니다.", file=sys.stderr)
@@ -328,8 +334,8 @@ def main():
         codes = corp_codes()
         disclosures(today)
         financials(codes, today)
-        filings(codes, today)
         holders(codes, today)
+        filings(codes, today)
         dividends(codes, today)
     except SystemExit as e:
         msg = str(e)
