@@ -395,6 +395,53 @@ def stories(ranked, land, disc, ins=(), maj=()):
     return S
 
 
+# ── 재무 지표 (DART 주요 계정 × 시가총액) ──
+def fundamentals():
+    fd = D / "dart" / "financials"
+    files = {p.stem: load(p, {}) for p in sorted(fd.glob("*.json"))} if fd.exists() else {}
+    annual = max((k for k in files if k.endswith("_11011")), default=None)
+    quarters = sorted((k for k in files if not k.endswith("_11011")), reverse=True)
+    qcur = quarters[0] if quarters else None
+    qprev = next((k for k in quarters[1:] if k.split("_")[1] == (qcur or "_").split("_")[1]), None)
+
+    def acct(key, sc, name, idx=0):
+        c = (files.get(key) or {}).get("corps", {}).get(sc)
+        if not c:
+            return None, None
+        for fs in ("CFS", "OFS"):
+            v = c.get(fs, {}).get(name)
+            if v and v[idx] is not None:
+                return v[idx], fs
+        return None, None
+    out = []
+    for sc, x in KRP.items():
+        if x[3] != "stock" or not x[6]:
+            continue
+        cap = x[6] * 1e8  # 억원 → 원
+        rev, fs = acct(annual, sc, "revenue") if annual else (None, None)
+        op, _ = acct(annual, sc, "op") if annual else (None, None)
+        net, _ = acct(annual, sc, "net") if annual else (None, None)
+        eq, _ = acct(annual, sc, "equity") if annual else (None, None)
+        li, _ = acct(annual, sc, "liabilities") if annual else (None, None)
+        if rev is None and net is None and eq is None:
+            continue
+        # 최신 분기 누적 vs 작년 같은 분기 누적 (매출·영업이익 증가율)
+        qr, _ = acct(qcur, sc, "revenue", 1) if qcur else (None, None)
+        qr0, _ = acct(qprev, sc, "revenue", 1) if qprev else (None, None)
+        qo, _ = acct(qcur, sc, "op", 1) if qcur else (None, None)
+        qo0, _ = acct(qprev, sc, "op", 1) if qprev else (None, None)
+        g = lambda a, b: round((a / b - 1) * 100, 1) if a is not None and b and b > 0 else None  # noqa: E731
+        out.append({"code": sc, "name": x[1], "market": x[2], "price": x[4], "cap_krw": round(cap), "fs": fs, "annual": annual, "quarter": qcur,
+                    "revenue": rev, "op": op, "net": net, "equity": eq, "liabilities": li,
+                    "per": round(cap / net, 1) if net and net > 0 else None, "pbr": round(cap / eq, 2) if eq and eq > 0 else None,
+                    "roe": round(net / eq * 100, 1) if net is not None and eq and eq > 0 else None, "op_margin": round(op / rev * 100, 1) if op is not None and rev else None,
+                    "debt_ratio": round(li / eq * 100, 1) if li is not None and eq and eq > 0 else None,
+                    "rev_yoy_q": g(qr, qr0), "op_yoy_q": g(qo, qo0), "naver": NV + sc})
+    return {"updated_at": NOW.isoformat(timespec="seconds"), "source": "금융감독원 DART 다중회사 주요계정 + 네이버 증권 시가총액",
+            "note": "PER·PBR·ROE 는 직전 사업연도(연결 우선, 없으면 별도) 기준 · 증가율은 최신 분기 누적 vs 작년 같은 분기 누적 · 적자면 PER 없음", "annual": annual, "quarter": qcur,
+            "items": sorted(out, key=lambda r: -r["cap_krw"])}
+
+
 # ── 교차검증 (서로 다른 출처끼리 맞춰 보기) ──
 def validate(ranked, land):
     out = {"updated_at": NOW.isoformat(timespec="seconds")}
@@ -463,7 +510,13 @@ def main():
     save(OUT / "insider_trades.json", {"updated_at": NOW.isoformat(timespec="seconds"), "source": "금융감독원 DART 임원·주요주주 특정증권 소유 보고 · 주식 등의 대량보유 상황 보고",
                                        "note": "최근 45일 · value_krw = 증감 주식 수 × 전일 종가(추정) · 시가총액 상위 회사부터 수집", "insider": ins[:1000], "major_5pct": maj[:500]})
     S = stories(ranked, land, disc, ins, maj)
+    fund = fundamentals()
+    save(OUT / "fundamentals.json", fund)
     val = validate(ranked, land)
+    # 교차검증: DART 순이익·자본으로 계산한 PER·PBR 과 네이버 시가총액의 짝이 맞는지(극단값 표시)
+    val["fundamentals_sanity"] = {"companies": len(fund["items"]), "per_over_1000": sum(1 for r in fund["items"] if (r["per"] or 0) > 1000),
+                                  "pbr_over_50": sum(1 for r in fund["items"] if (r["pbr"] or 0) > 50),
+                                  "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"}
     save(OUT / "validation.json", val, indent=1)
     sd = OUT / "stories"
     save(sd / f"{TODAY.isoformat()}.json", S, indent=1)
