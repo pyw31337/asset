@@ -186,7 +186,8 @@ def holders(codes: dict, today: date):
                 rows.append([nm, (it.get("relate") or "").strip(), (it.get("stock_knd") or "").strip(),
                              num(it.get("trmend_posesn_stock_co")), fnum(it.get("trmend_posesn_stock_qota_rt"))])
         p.write_text(json.dumps({"fetched_at": datetime.now(KST).isoformat(timespec="seconds"), "corp_code": corp, "corp_name": name,
-                                 "bsns_year": got[0] if got else None, "reprt_code": got[1] if got else None, "rows": rows},
+                                 "bsns_year": got[0] if got else None, "reprt_code": got[1] if got else None,
+                                 "rcept_no": got[2][0].get("rcept_no") if got else None, "rows": rows},
                                 ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         stats["holders_updated"] += 1
 

@@ -3,7 +3,9 @@
 화면(디자인 리뉴얼)에서 쓸 수 있는 **실데이터**와, 쓰면 안 되는 **예전 고정값** 목록입니다.
 모든 파일은 배포 주소 `https://pyw31337.github.io/asset/<경로>` 로 그대로 읽을 수 있습니다.
 수집 주기 (한 번에 다 못 받는 자료는 하루 한도 안에서 이어 받기 — 진행률은 `data/observability/backfill.json`):
-- `pages.yml`: 4시간마다 + 평일 16:40·07:30 KST(장 마감 뒤) + main 푸시 — 시세·전 종목·매매 실거래(한 번 1,200회)·DART(한 번 2,500회)·가공·배포
+- `collect_market.yml`: 시장 일봉과 종목 목록을 평일 07:30·16:40 KST, 주말 12:10 KST에 수집
+- `collect.yml`: 4시간마다 매매 실거래·DART·가공을 이어서 처리
+- `pages.yml`: 변경과 수집 완료에 맞춰 캐시와 공개 자료를 검증하고 배포
 - `collect_rent.yml`: 4시간마다 — 전월세(한 번 1,500회)·전세가율
 - `collect_lawyers.yml`: 매주 월요일 — 전관 원장 / `collect_ethics.yml`: 매주 수요일 — 취업심사 결과(인사혁신처 누리집이 해외 IP 를 막아 GitHub 에서는 멈춤 → 한국 IP 실행 필요)
 
@@ -11,10 +13,10 @@
 
 | 경로 | 내용 | 수집기 | 출처 | 커밋 |
 |---|---|---|---|---|
-| `data/market/snapshot.json` | 149종(지수·대표 종목·ETF·원자재·환율·금리·가상자산) 지표: 1일~10년 수익률, 52주 고저, 이동평균 대비, RSI, 변동성, 최대낙폭, 스파크라인 | `scripts/market/collect_market.py` | Yahoo Finance 일봉, 네이버 증권(국내 시총 상위) | X (Actions 캐시) |
-| `data/market/hist/<심볼>.json` | 위 종목 10년 일봉 `{d:[[날짜,종가,거래량]…]}` | 〃 | 〃 | X |
+| `data/market/snapshot.json` | 수집된 자산의 기준일·마감 상태·수집 시각과 지표: 1일~10년 수익률, 52주 고저, 이동평균 대비, RSI, 변동성, 최대낙폭, 스파크라인 | `scripts/market/collect_market.py` | Yahoo Finance 일봉, 네이버 증권(국내 시총 상위) | X (Actions 캐시) |
+| `data/market/hist/<심볼>.json` | 위 종목 10년 일봉 `{d:[[날짜,가격,거래량,조정종가,마감상태]…]}`. 이전 3열 배열도 지원 | 〃 | 〃 | X |
 | `data/market/corr.json` | 주요 자산 90일 상관계수 | 〃 | 〃 | X |
-| `data/market/universe.json` | **전 종목 11,500여 개 하루치 시세**: `items[[키, 이름, 시장, 종류, 현재가, 등락률, 시총, 거래대금, 영문명/업종, NAV, 3개월]]` — 국내 코스피·코스닥(ETF·ETN 포함), 미국 나스닥·뉴욕·아멕스, 미국 주요 ETF 148 | `scripts/market/collect_universe.py` | 네이버 증권 | X |
+| `data/market/universe.json` | **수집된 국내·미국 종목 목록과 하루치 시세**: `items[[키, 이름, 시장, 종류, 현재가, 등락률, 시총, 거래대금, 영문명/업종, NAV, 3개월]]` — 국내 코스피·코스닥(ETF·ETN 포함), 미국 나스닥·뉴욕·아멕스, 미국 주요 ETF 148 | `scripts/market/collect_universe.py` | 네이버 증권 | X |
 | `data/realestate/summary.json` | 전국 255개 시군구 × 월: 거래 수·평당 중위가·59/84㎡ 중위가, 지역 요약(최근 3개월·1년 전 대비) | `scripts/realestate/collect_apt_trades.py` | 국토교통부 아파트 매매 실거래가 | X |
 | `data/realestate/recent/<시군구>.json` | 최근 6개월 거래 `[일, 단지, 법정동, 전용, 층, 거래가(만원), 건축, 해제, 동, 직거래]` | 〃 | 〃 | X |
 | `data/realestate/apt/<시군구>.json` | 단지별 전체 기간 거래 `{단지:[[일, 전용, 층, 거래가, 해제, 동, 법정동]…]}` | 〃 | 〃 | X |
@@ -43,7 +45,7 @@
 ## 2. 쓰면 안 되는 예전 고정값 (실데이터 아님)
 
 아래 파일은 예전 스크립트에 손으로 적은 값입니다(외부 호출 0건 — 세계은행 GDP 제외). 2026-12-02 부터 갱신하지 않으며 파일 맨 앞에 `_notice`, `_genuine: false` 를 달았습니다.
-`history.html`(역사·사건 화면)이 이 자료를 읽고 있으니, 리뉴얼 때 위 1번 자료로 바꿔 주세요.
+현재 역사·사건 화면은 위의 `data/intel/` 공개 자료를 읽습니다.
 
 | 파일 | 화면에서 쓰던 곳 | 바꿀 실데이터 |
 |---|---|---|

@@ -173,18 +173,20 @@ def summarize(cfg) -> dict:
             for ym in month_keys(off):
                 rows_ += [r for r in rows_for(ym) if not r[7]]
             return seg, rows_
-        _, now_rows = win(0)
-        _, ago_rows = win(12)
+        now_months, now_rows = win(0)
+        ago_months, ago_rows = win(12)
         ppy_now = med([r[5] / (r[3] / PYEONG) for r in now_rows if r[3] > 0])
         ppy_ago = med([r[5] / (r[3] / PYEONG) for r in ago_rows if r[3] > 0])
         out_regions.append({"code": code, "name": name, "group": gid, "group_label": glabel, "months": len(months), "total": sum(x["n"] for x in s),
-                            "n3": len(now_rows), "ppy3": ppy_now, "ppy3_yoy": round((ppy_now / ppy_ago - 1) * 100, 1) if ppy_now and ppy_ago else None,
+                            "from": months[0] if months else None, "to": months[-1] if months else None,
+                            "n3": len(now_rows), "n3_months": len(now_months), "ppy3": ppy_now,
+                            "ppy3_yoy": round((ppy_now / ppy_ago - 1) * 100, 1) if ppy_now and ppy_ago and len(now_months) == len(ago_months) == 3 else None,
                             "p84_3": med([r[5] for r in now_rows if 80 <= r[3] < 90]), "p59_3": med([r[5] for r in now_rows if 55 <= r[3] < 65]),
                             "last_trade": max((r[0] for r in now_rows), default=None)})
     # 단지 찾기용 색인 [지역코드, 단지, 법정동, 거래 수, 마지막 거래일] — 거래 많은 순
     (OUT / "apt_index.json").write_text(json.dumps(sorted(apt_index, key=lambda x: -x[3]), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return {"updated_at": datetime.now(KST).isoformat(timespec="seconds"), "groups": [{"id": g["id"], "label": g["label"]} for g in cfg["groups"]],
-            "regions": out_regions, "series": series,
+            "regions": out_regions, "regions_target": len(regions), "series": series,
             "note": "최근 3개월 = 이번 달 포함 직전 3개 달(신고 기한 30일이라 이번 달은 덜 찼을 수 있음). 해제 거래 제외. 평당 = 전용면적 3.3㎡ 기준.",
             "source": "국토교통부 아파트 매매 실거래가 (공공데이터포털)"}
 
@@ -209,6 +211,7 @@ def main():
     stats = {"calls": 0, "ok": 0, "failed": 0, "rows": 0, "skipped_existing": 0}
     errors = []
     key = os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip()
+    errors_at_end = False
     if not a.summarize_only:
         if not key:
             print("[realestate] DATA_GO_KR_SERVICE_KEY 가 없어 수집을 건너뜁니다(요약만).", file=sys.stderr)
@@ -219,48 +222,60 @@ def main():
             consec = 0
             # 최근 달부터, 지역을 번갈아 → 한도에 걸려도 모든 지역의 최근 자료부터 채워진다
             targets = [(c, n) for g in cfg["groups"] for c, n in g["regions"]] + [(c, v["name"]) for c, v in cfg.get("legacy", {}).items()]
-            for ym in months:
-                if True:
-                    for code, name in targets:
-                        p = OUT / "trades" / code / f"{ym}.json"
-                        if p.exists() and ym not in recent3:
-                            stats["skipped_existing"] += 1
-                            continue
-                        if stats["calls"] >= cap:
-                            continue
-                        if (datetime.now(timezone.utc) - started).total_seconds() > float(os.environ.get("RE_DEADLINE_MIN", "45")) * 60:
-                            stats["stopped_by_deadline"] = True  # 시간 안에 요약까지 마치려고 멈춤 → 다음 실행에서 이어 받음
-                            stats["calls"] = cap
-                            continue
-                        stats["calls"] += 1
-                        try:
-                            rows = fetch_month(key, code, ym)
-                            p.parent.mkdir(parents=True, exist_ok=True)
-                            p.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-                            stats["ok"] += 1
-                            stats["rows"] += len(rows)
-                        except Exception as e:  # noqa: BLE001
-                            stats["failed"] += 1
-                            errors.append({"code": code, "ym": ym, "error": str(e)[:200]})
-                            print("  ✗", name, ym, str(e)[:200], file=sys.stderr)
-                        # 연속 5번 실패(키 미등록·하루 한도 초과 등)면 더 부르지 않는다 → 다음 실행에서 이어서
-                        consec = consec + 1 if stats["failed"] and errors and errors[-1]["ym"] == ym and errors[-1]["code"] == code else 0
-                        if consec >= 5:
-                            stats["calls"] = cap
-                        time.sleep(0.15)
+            deadline = started + timedelta(minutes=float(os.environ.get("RE_DEADLINE_MIN", "45")))
+            pending = ((ym, code, name) for ym in months for code, name in targets)
+            for ym, code, name in pending:
+                if stats["calls"] >= cap or consec >= 5:
+                    break
+                if datetime.now(timezone.utc) >= deadline:
+                    stats["stopped_by_deadline"] = True
+                    break
+                p = OUT / "trades" / code / f"{ym}.json"
+                if p.exists() and ym not in recent3:
+                    stats["skipped_existing"] += 1
+                    continue
+                stats["calls"] += 1
+                try:
+                    rows = fetch_month(key, code, ym)
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    temp = p.with_suffix(".tmp")
+                    temp.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                    temp.replace(p)
+                    stats["ok"] += 1
+                    stats["rows"] += len(rows)
+                    consec = 0
+                except Exception as e:  # noqa: BLE001
+                    stats["failed"] += 1
+                    consec += 1
+                    reason = str(e).replace(key, "[redacted]")[:200]
+                    errors.append({"code": code, "ym": ym, "error": reason})
+                    print("  ✗", name, ym, reason, file=sys.stderr)
+                time.sleep(0.15)
             if stats["calls"] and stats["ok"] == 0:
+                errors_at_end = True
                 print("[realestate] 모든 호출 실패 — 키·신청 상태를 확인해 주세요:", errors[:2], file=sys.stderr)
+    previous_path = OUT / "summary.json"
+    previous = json.loads(previous_path.read_text(encoding="utf-8")) if previous_path.exists() else {}
     summ = summarize(cfg)
+    last_success = summ["updated_at"] if stats["ok"] else previous.get("last_success_at")
+    summ["last_success_at"] = last_success
+    summ["collection"] = previous.get("collection") if a.summarize_only else {
+        "observed_at": datetime.now(KST).isoformat(timespec="seconds"),
+        "counts": stats,
+    }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "summary.json").write_text(json.dumps(summ, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     obs = {"schema": "lets_observability_v1", "service_id": "asset", "source": "molit_rtms_apt_trade",
            "observed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "duration_s": round((datetime.now(timezone.utc) - started).total_seconds(), 1),
            "counts": {**stats, "regions": len(summ["regions"]), "month_files": len(list((OUT / "trades").glob("*/*.json"))) if (OUT / "trades").exists() else 0},
-           "errors": errors[:20], "key_present": bool(key)}
+           "errors": errors[:20], "key_present": bool(key), "last_success_at": last_success}
     (ROOT / "data" / "observability").mkdir(parents=True, exist_ok=True)
-    (ROOT / "data" / "observability" / "realestate.json").write_text(json.dumps(obs, ensure_ascii=False, indent=1), encoding="utf-8")
+    if not a.summarize_only:
+        (ROOT / "data" / "observability" / "realestate.json").write_text(json.dumps(obs, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[realestate] 호출 {stats['calls']} · 성공 {stats['ok']} · 실패 {stats['failed']} · 거래 {stats['rows']}건 · 지역 {len(summ['regions'])}")
+    if errors_at_end:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

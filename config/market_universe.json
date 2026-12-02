@@ -39,11 +39,12 @@
     ]},
     { "id": "etf", "label": "대표 ETF", "items": [
       { "y": "SPY", "name": "SPY (S&P 500)" }, { "y": "QQQ", "name": "QQQ (나스닥 100)" }, { "y": "SCHD", "name": "SCHD (배당)" },
-      { "y": "TLT", "name": "TLT (미 장기채)" }, { "y": "GLD", "name": "GLD (금)" }, { "y": "SOXX", "name": "SOXX (반도체)" }
+      { "y": "TLT", "name": "TLT (미 장기채)" }, { "y": "GLD", "name": "GLD (금)" }, { "y": "SOXX", "name": "SOXX (반도체)" },
+      { "y": "IEF", "name": "IEF (미 중기채)" }, { "y": "DBC", "name": "DBC (원자재)" }
     ]},
-    { "id": "commodity", "label": "현물·원자재", "items": [
-      { "y": "GC=F", "name": "금", "unit": "$/oz" },
-      { "y": "SI=F", "name": "은", "unit": "$/oz" },
+    { "id": "commodity", "label": "원자재 선물", "items": [
+      { "y": "GC=F", "name": "금 선물", "unit": "$/oz" },
+      { "y": "SI=F", "name": "은 선물", "unit": "$/oz" },
       { "y": "PL=F", "name": "백금", "unit": "$/oz" },
       { "y": "PA=F", "name": "팔라듐", "unit": "$/oz" },
       { "y": "HG=F", "name": "구리", "unit": "$/lb" },
@@ -75,8 +76,8 @@
     ]}
   ],
   "derived": [
-    { "id": "GOLD_KRW_DON", "name": "금 1돈 (원화 환산)", "group": "commodity", "unit": "원", "expr": ["mul", "GC=F", "KRW=X", 0.120565] },
-    { "id": "SILVER_KRW_DON", "name": "은 1돈 (원화 환산)", "group": "commodity", "unit": "원", "expr": ["mul", "SI=F", "KRW=X", 0.120565] },
+    { "id": "GOLD_KRW_DON", "name": "금 1돈 (선물 기준 원화 환산)", "group": "commodity", "unit": "원", "expr": ["mul", "GC=F", "KRW=X", 0.120565] },
+    { "id": "SILVER_KRW_DON", "name": "은 1돈 (선물 기준 원화 환산)", "group": "commodity", "unit": "원", "expr": ["mul", "SI=F", "KRW=X", 0.120565] },
     { "id": "GOLD_SILVER", "name": "금/은 비율", "group": "ratio", "unit": "배", "expr": ["div", "GC=F", "SI=F"] },
     { "id": "COPPER_GOLD", "name": "구리/금 비율 (경기 신호)", "group": "ratio", "unit": "×1000", "expr": ["div", "HG=F", "GC=F", 1000] },
     { "id": "KOSPI_USD", "name": "코스피 달러 환산", "group": "ratio", "unit": "pt$", "expr": ["div", "^KS11", "KRW=X", 1000] },
