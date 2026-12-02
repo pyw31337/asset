@@ -35,7 +35,7 @@ OUT = ROOT / "data" / "intel" / "ethics_review"
 BOARD = "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/"
 UA = {"User-Agent": "Mozilla/5.0 (LetsAsset public data collector)", "Accept-Language": "ko"}
 KST = timezone(timedelta(hours=9))
-MAX_PAGES = 25
+MAX_PAGES = 45
 stats = {"calls": 0, "ok": 0, "failed": 0, "posts_seen": 0, "posts_new": 0, "files": 0, "files_text": 0, "rows": 0}
 errors: list[str] = []
 WANT = re.compile(r"취업\s*심사|취업제한|취업승인|업무취급")
@@ -64,45 +64,61 @@ def debug(name: str, text: str):
 
 
 def list_posts(page_html: str, base: str):
-    """게시판 목록에서 글 링크 찾기 — 링크 글자에 '취업심사' 등이 있는 것만"""
+    """게시판 표의 제목 칸에서 '취업심사 결과' 글만 (메뉴의 '취업심사 자가진단' 같은 링크 제외)"""
     out = []
-    for m in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page_html, flags=re.S | re.I):
+    for m in re.finditer(r'<td class="title">.*?<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page_html, flags=re.S | re.I):
         href, label = html.unescape(m.group(1)), re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip()
-        if not WANT.search(label) or href.startswith("javascript:void"):
-            continue
-        js = re.search(r"\(\s*['\"]?(\d+)['\"]?", href) if href.startswith("javascript") else None
-        url = urllib.parse.urljoin(base, href) if not js else f"{BOARD}?mode=view&cntId={js.group(1)}"
-        out.append((url, label))
+        if "mode=view" in href and re.search(r"취업\s*심사\s*결과", label):
+            out.append((urllib.parse.urljoin(base, href), label))
     return out
 
 
 def attachments(post_html: str, base: str):
-    out = []
-    for m in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', post_html, flags=re.S | re.I):
-        href, label = html.unescape(m.group(1)), re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip()
-        if re.search(r"\.(hwpx?|pdf)\b", label + href, re.I) or re.search(r"down|file", href, re.I) and re.search(r"\.(hwpx?|pdf|xlsx?)", label, re.I):
-            if re.search(r"\.(hwpx?|pdf)", label + href, re.I) and not href.startswith("javascript"):
-                out.append((urllib.parse.urljoin(base, href), label))
-    seen, res = set(), []
-    for u, l in out:
-        if u not in seen:
-            seen.add(u)
-            res.append((u, l))
-    return res
+    """첨부 링크: javascript:Jnit_boardDownload('/board/file/<게시판>/<글>/<파일>/<키>', …) → 누리집 주소 + 경로"""
+    out, seen = [], set()
+    for m in re.finditer(r"Jnit_boardDownload\('([^']+)'.*?\)[^>]*>(.*?)</a>", post_html, flags=re.S):
+        path, label = m.group(1), re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip()
+        nm = re.search(r"(.+?\.(?:hwpx?|pdf))", label, re.I)
+        name = nm.group(1).strip() if nm else label
+        url = urllib.parse.urljoin("https://www.mpm.go.kr/", path)
+        if url not in seen and re.search(r"\.(hwpx?|pdf)", label, re.I):
+            seen.add(url)
+            out.append((url, name))
+    return out
+
+
+YEAR = r"(?:19|20)\d{2}년\s?\d{1,2}월"
+RES = r"(취업가능|취업제한|취업승인|취업불승인)"
+RANKS = r"(일반직고위\S*?공무원|일반직고위감사공무원|고위공무원|지방\d급|특정\d급|임기제\S*?\d급|정무직|별정직|\d급|소방\S{1,3}|치안\S{1,2}|경무관|총경|경정|경감|경위|경사|검사장|검사|판사|해군\S{1,3}|육군\S{1,3}|공군\S{1,3}|해병\S{1,3}|수석연구원|책임연구원|선임연구원|연구원|임원|상임이사|교수|군무\S{1,4}|별정\S{1,3})$"
 
 
 def parse_rows(text: str, post_title: str):
-    """표 칸이 한 줄씩 나온 글자에서 '결과' 칸을 기준으로 앞 칸들을 한 줄로 묶는다"""
-    lines = [x.strip() for x in text.split("\n") if x.strip()]
-    rows, prev = [], -1
-    for i, ln in enumerate(lines):
-        if not RESULT.match(ln.replace(" ", "") if len(ln) < 12 else ln):
-            continue
-        ctx = lines[max(prev + 1, i - 8):i]  # 앞 줄의 결과 칸 뒤부터
-        prev = i
-        firm = next((c for c in reversed(ctx) if re.search(r"법무법인|법률사무소|김앤장|회계법인|주식회사|㈜|\(주\)|협회|재단|공사|은행|증권|보험", c)), None)
-        rows.append({"post": post_title, "result": ln.replace(" ", ""), "context": ctx, "employer": firm,
-                     "law_firm": bool(firm and re.search(r"법무법인|법률사무소|김앤장", firm))})
+    """PDF·HWP 글자에서 표 줄 읽기: 연번·소속·직위·퇴직일·취업(예정)기관(직위)·일자·심사결과·결정사유 — 연번을 1부터 차례로 찾는다"""
+    t = re.sub(r"\s*\n\s*", "", text)
+    t = re.sub(r"연번퇴직\s*당시.*?일자", "", t)  # 쪽마다 반복되는 표 머리
+    rows, pos, k = [], 0, 1
+
+    def row_at(k, start):
+        return re.compile(rf"(?<!\d){k}(?P<orgpos>[가-힣A-Za-z][가-힣A-Za-z0-9·ㆍ()]{{1,40}}?)(?P<rdate>{YEAR})(?P<emp>.+?)\s?(?P<edate>{YEAR}(?:\s?\(심사후\))?)\s?(?P<result>{RES})").search(t, start)
+    m = row_at(1, 0)
+    while m and k < 2000:
+        nxt, step = None, 1
+        for step in range(1, 5):  # 한 줄을 못 읽어도 다음 연번으로 이어 간다
+            nxt = row_at(k + step, m.end())
+            if nxt:
+                break
+        reason = t[m.end():nxt.start() if nxt else min(len(t), m.end() + 80)].strip()
+        reason = re.split(r"참고\s*\d|※|□", reason)[0][:120]
+        orgpos = m.group("orgpos").strip()
+        rk = re.search(RANKS, orgpos)
+        emp = m.group("emp").strip()
+        em = re.match(r"(.+?)\((.*)\)\s*$", emp)
+        rows.append({"no": k, "agency": orgpos[:rk.start()].strip() if rk else orgpos, "rank": rk.group(1) if rk else None,
+                     "retired": m.group("rdate").replace(" ", ""), "employer": (em.group(1) if em else emp).strip(), "employer_role": em.group(2).strip() if em else None,
+                     "start": m.group("edate"), "result": m.group("result"), "reason": reason, "post": post_title,
+                     "law_firm": bool(re.search(r"법무법인|법률사무소|김앤장|법무조합", emp))})
+        k += step
+        m = nxt
     return rows
 
 
@@ -131,7 +147,7 @@ def main():
         items = list_posts(h, url)
         if pg == 1 and not items:
             debug("list_page1.html", h)
-        if not items and pg > 1:
+        if "mode=view" not in h and pg > 1:
             break
         found_any = found_any or bool(items)
         for purl, title in items:
