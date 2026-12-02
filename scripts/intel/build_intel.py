@@ -18,6 +18,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import statistics
@@ -531,9 +532,12 @@ def backfill_progress():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cached-only", action="store_true")
+    args = parser.parse_args()
     save(D / "observability" / "backfill.json", backfill_progress(), indent=1)
     ranked, holder_files = rich_list()
-    n_photo = photos(ranked) if ranked else 0
+    n_photo = photos(ranked) if ranked and not args.cached_only else 0
     save(OUT / "rich_list.json", {"updated_at": NOW.isoformat(timespec="seconds"),
                                   "method": "DART 정기보고서 '최대주주 및 특수관계인 주식 소유 현황'의 개인 보유 주식 수 × 네이버 증권 수집 가격. 상장주식만(비상장·부동산·현금 제외). 같은 이름은 한 사람으로 합쳤다(homonym_risk 표시).",
                                   "sources": ["금융감독원 DART (opendart.fss.or.kr)", "네이버 증권 시세", "인물 사진: 위키데이터·위키미디어 공용 (CC 라이선스)"],

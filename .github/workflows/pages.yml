@@ -104,6 +104,17 @@ jobs:
       - name: 이전 캐시에서 매매 요약 복구
         if: ${{ hashFiles('data/realestate/summary.json') == '' && hashFiles('data/realestate/trades/**/*.json') != '' }}
         run: python3 scripts/realestate/collect_apt_trades.py --summarize-only
+      - name: 기존 DART 캐시에서 공개 기록 복구
+        if: ${{ hashFiles('data/intel/stories/index.json') == '' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/dart
+          key: dart-read
+          restore-keys: dart-
+      - name: 수집된 자료에서 최초 공개 기록 구성
+        if: ${{ hashFiles('data/intel/stories/index.json') == '' }}
+        run: python3 scripts/intel/build_intel.py --cached-only
       - name: 공개 파일 조립 및 검증
         run: |
           python3 scripts/package_site.py _site
