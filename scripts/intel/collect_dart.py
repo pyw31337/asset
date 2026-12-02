@@ -14,6 +14,10 @@
   data/dart/corp_codes.json            {종목코드: [고유번호, 회사명]}
   data/dart/holders/<종목코드>.json     {fetched_at, corp_code, corp_name, bsns_year, reprt_code, rows:[[이름, 관계, 주식 종류, 기말 주식수, 기말 지분율]]}
   data/dart/disclosures/<YYYYMMDD>.json [[접수번호, 회사명, 종목코드, 시장(Y/K/N/E), 보고서명, 제출인, 접수일, 비고]]
+  data/dart/insider/<종목코드>.json     임원·주요주주 특정증권 소유 보고 (elestock) 최근 2년 — 시총 상위 FILINGS_TOP 곳, 7일마다
+                                       [[접수일, 보고자, 직위, 등기임원, 주요주주, 보유 수, 증감, 보유 비율, 증감 비율, 접수번호]]
+  data/dart/major/<종목코드>.json       5% 대량보유 상황 보고 (majorstock) 최근 2년
+                                       [[접수일, 보고자, 보고 구분, 보유 수, 증감, 보유 비율, 증감 비율, 보고 사유, 접수번호]]
   data/observability/dart.json         실제 호출·성공·실패 건수 (RULE #75)
 """
 from __future__ import annotations
@@ -36,6 +40,9 @@ API = "https://opendart.fss.or.kr/api"
 KST = timezone(timedelta(hours=9))
 MAX_CALLS = int(os.environ.get("DART_MAX_CALLS", "2500"))
 REFRESH_DAYS = 30
+FILINGS_TOP = int(os.environ.get("DART_FILINGS_TOP", "400"))
+FILINGS_MAX = int(os.environ.get("DART_FILINGS_MAX_CALLS", "900"))
+FILINGS_REFRESH_DAYS = 7
 stats = {"calls": 0, "ok": 0, "no_data": 0, "failed": 0, "holders_updated": 0, "disclosures": 0}
 errors: list[str] = []
 KEY = os.environ.get("OPENDART_API_KEY", "").strip()
@@ -181,6 +188,43 @@ def holders(codes: dict, today: date):
         stats["holders_updated"] += 1
 
 
+def filings(codes: dict, today: date):
+    """시총 상위 회사의 임원·주요주주 소유 보고와 5% 대량보유 보고 (회사마다 전체 이력이 한 번에 온다 → 최근 2년만 남김)"""
+    uni = ROOT / "data" / "market" / "universe.json"
+    if not uni.exists():
+        return
+    items = json.loads(uni.read_text(encoding="utf-8"))["items"]
+    top = [x[0] for x in sorted((x for x in items if x[2] in ("KOSPI", "KOSDAQ") and x[3] == "stock"), key=lambda x: -(x[6] or 0))][:FILINGS_TOP]
+    since = (today - timedelta(days=730)).strftime("%Y%m%d")
+    used = 0
+    for kind, path, conv in (
+        ("insider", "elestock.json", lambda it: [it.get("rcept_dt"), it.get("repror"), it.get("isu_exctv_ofcps"), it.get("isu_exctv_rgist_at"), it.get("isu_main_shrholdr"),
+                                                 num(it.get("sp_stock_lmp_cnt")), num(it.get("sp_stock_lmp_irds_cnt")), fnum(it.get("sp_stock_lmp_rate")), fnum(it.get("sp_stock_lmp_irds_rate")), it.get("rcept_no")]),
+        ("major", "majorstock.json", lambda it: [it.get("rcept_dt"), it.get("repror"), it.get("report_tp"), num(it.get("stkqy")), num(it.get("stkqy_irds")),
+                                                 fnum(it.get("stkrt")), fnum(it.get("stkrt_irds")), (it.get("report_resn") or "").strip()[:200], it.get("rcept_no")]),
+    ):
+        d = OUT / kind
+        d.mkdir(parents=True, exist_ok=True)
+        for sc in top:
+            if sc not in codes:
+                continue
+            p = d / f"{sc}.json"
+            if p.exists() and time.time() - p.stat().st_mtime < FILINGS_REFRESH_DAYS * 86400:
+                continue
+            if used >= FILINGS_MAX:
+                return
+            used += 1
+            r = jcall(path, corp_code=codes[sc][0])
+            time.sleep(0.12)
+            if r is None:
+                continue
+            rows = [conv(it) for it in (r.get("list") or []) if (it.get("rcept_dt") or "").replace("-", "") >= since]
+            rows.sort(key=lambda x: x[0] or "", reverse=True)
+            p.write_text(json.dumps({"fetched_at": datetime.now(KST).isoformat(timespec="seconds"), "corp_name": codes[sc][1], "rows": rows},
+                                    ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            stats[f"{kind}_updated"] = stats.get(f"{kind}_updated", 0) + 1
+
+
 def disclosures(today: date):
     d = OUT / "disclosures"
     d.mkdir(parents=True, exist_ok=True)
@@ -213,6 +257,7 @@ def main():
     try:
         codes = corp_codes()
         disclosures(today)
+        filings(codes, today)
         holders(codes, today)
     except SystemExit as e:
         msg = str(e)
@@ -223,7 +268,9 @@ def main():
         "schema": "lets_observability_v1", "service_id": "asset", "source": "opendart",
         "observed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "duration_s": round((datetime.now(timezone.utc) - started).total_seconds(), 1),
-        "counts": {**stats, "holders_files": len(list(hd.glob("*.json"))) if hd.exists() else 0},
+        "counts": {**stats, "holders_files": len(list(hd.glob("*.json"))) if hd.exists() else 0,
+                   "insider_files": len(list((OUT / "insider").glob("*.json"))) if (OUT / "insider").exists() else 0,
+                   "major_files": len(list((OUT / "major").glob("*.json"))) if (OUT / "major").exists() else 0},
         "stopped": msg, "errors": errors[:20]}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[dart] 호출 {stats['calls']} · 성공 {stats['ok']} · 자료 없음 {stats['no_data']} · 실패 {stats['failed']} · 최대주주 갱신 {stats['holders_updated']}곳 · 공시 {stats['disclosures']}건")
 

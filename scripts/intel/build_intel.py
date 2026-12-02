@@ -242,8 +242,37 @@ def disclosures():
     return out
 
 
+# ── 임원·주요주주 매매 · 5% 대량보유 ──
+def insider():
+    out_i, out_m = [], []
+    since = (TODAY - timedelta(days=45)).isoformat()
+    for kind, dest in (("insider", out_i), ("major", out_m)):
+        dd = D / "dart" / kind
+        for p in sorted(dd.glob("*.json")) if dd.exists() else []:
+            h = load(p, {})
+            px = KRP.get(p.stem)
+            for r in h.get("rows", []):
+                dt = (r[0] or "")
+                dt = f"{dt[:4]}-{dt[4:6]}-{dt[6:8]}" if len(dt) == 8 and "-" not in dt else dt
+                if dt < since:
+                    continue
+                if kind == "insider":
+                    chg = r[6]
+                    if not chg:
+                        continue
+                    dest.append({"date": dt, "code": p.stem, "corp": h.get("corp_name"), "reporter": r[1], "position": r[2], "registered": r[3], "major_holder": r[4],
+                                 "shares_after": r[5], "change": chg, "pct_after": r[7], "pct_change": r[8], "value_krw": round(chg * px[4]) if px and px[4] else None,
+                                 "url": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={r[9]}", "naver": NV + p.stem})
+                else:
+                    dest.append({"date": dt, "code": p.stem, "corp": h.get("corp_name"), "reporter": r[1], "type": r[2], "shares": r[3], "change": r[4], "pct": r[5],
+                                 "pct_change": r[6], "reason": r[7], "url": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={r[8]}", "naver": NV + p.stem})
+    out_i.sort(key=lambda x: (x["date"], abs(x["value_krw"] or 0)), reverse=True)
+    out_m.sort(key=lambda x: (x["date"], abs(x["pct_change"] or 0)), reverse=True)
+    return out_i, out_m
+
+
 # ── 그날의 이야기 ──
-def stories(ranked, land, disc):
+def stories(ranked, land, disc, ins=(), maj=()):
     day = TODAY.isoformat()
     S = []
 
@@ -311,6 +340,25 @@ def stories(ranked, land, disc):
             [{"label": x["corp"], "value": f"{x['report']} ({x['date'][:4]}.{x['date'][4:6]}.{x['date'][6:]})"} for x in xs[:6]],
             [{"type": "stock", "code": x["code"], "name": x["corp"], "naver": x["naver"], "dart": x["url"]} for x in xs[:6]],
             [{"name": "금융감독원 전자공시 DART", "url": "https://dart.fss.or.kr"}], 1 + len(xs) / 20 + (1 if tag in ("최대주주 변경", "공개매수") else 0))
+    wk = (TODAY - timedelta(days=7)).isoformat()
+    bigtr = [x for x in ins if x["date"] >= wk and x["value_krw"] and abs(x["value_krw"]) >= 1e9]
+    if bigtr:
+        buys = sorted((x for x in bigtr if x["change"] > 0), key=lambda x: -x["value_krw"])
+        sells = sorted((x for x in bigtr if x["change"] < 0), key=lambda x: x["value_krw"])
+        lead = (buys or sells)[0]
+        add("insider", f"최근 1주 임원·주요주주 10억 원 이상 매매 {len(bigtr)}건 — 매수 {len(buys)} · 매도 {len(sells)}",
+            f"DART 임원·주요주주 특정증권 소유 보고 기준으로 최근 1주 동안 평가액 10억 원이 넘는 지분 변동이 {len(bigtr)}건 보고됐습니다. 가장 큰 건은 {lead['corp']} {lead['reporter']}({lead['position'] or '주요주주'})의 {'매수' if lead['change'] > 0 else '매도'} {abs(lead['change']):,}주(약 {won(abs(lead['value_krw']))})입니다.",
+            [{"label": f"{x['corp']} {x['reporter']}", "value": f"{'+' if x['change'] > 0 else ''}{x['change']:,}주 · 약 {won(abs(x['value_krw']))} ({x['date']})"} for x in (buys[:3] + sells[:3])],
+            [{"type": "stock", "code": x["code"], "name": x["corp"], "naver": x["naver"], "dart": x["url"]} for x in (buys[:3] + sells[:3])],
+            [{"name": "금융감독원 DART 임원·주요주주 소유 보고", "url": "https://dart.fss.or.kr"}, src_mk], 1.3 + len(bigtr) / 30)
+    mj = [x for x in maj if x["date"] >= wk and x["pct_change"] and abs(x["pct_change"]) >= 1]
+    if mj:
+        who = ", ".join("{}({})".format(x["corp"], x["reporter"]) for x in mj[:3])
+        add("insider", f"최근 1주 5% 대량보유 지분 1%p 이상 변동 {len(mj)}건 — {who}",
+            f"5% 이상 대주주가 지분을 1%p 넘게 늘리거나 줄인 보고가 최근 1주 {len(mj)}건입니다.",
+            [{"label": f"{x['corp']} · {x['reporter']}", "value": f"{x['pct']}% ({x['pct_change']:+.2f}%p) {x['date']}"} for x in mj[:6]],
+            [{"type": "stock", "code": x["code"], "name": x["corp"], "naver": x["naver"], "dart": x["url"]} for x in mj[:6]],
+            [{"name": "금융감독원 DART 주식 등의 대량보유 상황 보고", "url": "https://dart.fss.or.kr"}], 1.2 + len(mj) / 30)
     S.sort(key=lambda s: -s["score"])
     return S
 
@@ -326,7 +374,10 @@ def main():
     save(OUT / "prime_land.json", land)
     disc = disclosures()
     save(OUT / "disclosures.json", {"updated_at": NOW.isoformat(timespec="seconds"), "source": "금융감독원 전자공시 DART", "items": disc[:500]})
-    S = stories(ranked, land, disc)
+    ins, maj = insider()
+    save(OUT / "insider_trades.json", {"updated_at": NOW.isoformat(timespec="seconds"), "source": "금융감독원 DART 임원·주요주주 특정증권 소유 보고 · 주식 등의 대량보유 상황 보고",
+                                       "note": "최근 45일 · value_krw = 증감 주식 수 × 전일 종가(추정) · 시가총액 상위 회사부터 수집", "insider": ins[:1000], "major_5pct": maj[:500]})
+    S = stories(ranked, land, disc, ins, maj)
     sd = OUT / "stories"
     save(sd / f"{TODAY.isoformat()}.json", S, indent=1)
     idx = []
@@ -336,7 +387,7 @@ def main():
     save(sd / "index.json", {"updated_at": NOW.isoformat(timespec="seconds"), "days": len(list(sd.glob("20*.json"))), "count": len(idx), "stories": idx})
     obs = {"schema": "lets_observability_v1", "service_id": "asset", "source": "intel_build", "observed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "counts": {"dart_holder_files": holder_files, "rich_people": len(ranked), "with_photo": n_photo, "top_trades_90d": len(land["top_trades_90d"]),
-                      "record_highs_30d": len(land["record_highs_30d"]), "disclosures_key": len(disc), "stories_today": len(S), "stories_total": len(idx), **stats}}
+                      "record_highs_30d": len(land["record_highs_30d"]), "disclosures_key": len(disc), "insider_45d": len(ins), "major_45d": len(maj), "stories_today": len(S), "stories_total": len(idx), **stats}}
     save(D / "observability" / "intel.json", obs, indent=1)
     print(f"[intel] 부자 {len(ranked)}명(사진 {n_photo}) · DART 회사 {holder_files} · 신고가 {len(land['record_highs_30d'])} · 주요 공시 {len(disc)} · 오늘 이야기 {len(S)}편 · 누적 {len(idx)}편")
 
