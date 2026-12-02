@@ -1,0 +1,36 @@
+name: 퇴직공직자 취업심사 결과 수집 (인사혁신처 · HWP/PDF 변환)
+
+# 월별 심사 결과 첨부(HWP·HWPX·PDF)를 글자로 바꿔 전관 원장 교차검증에 쓴다. 주 1회.
+on:
+  schedule:
+    - cron: '40 18 * * 2'   # 수요일 03:40 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ethics
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: HWP·PDF 변환 도구
+        run: pip install -q olefile==0.47 pypdf==5.1.0
+      - name: 취업심사 결과 수집
+        run: python3 scripts/intel/collect_ethics_review.py
+      - name: 결과 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/intel/ethics_review data/observability/ethics_review.json
+          git diff --staged --quiet && exit 0
+          git commit -m "data(intel): $(TZ=Asia/Seoul date +'%Y-%m-%d') 퇴직공직자 취업심사 결과 갱신"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
