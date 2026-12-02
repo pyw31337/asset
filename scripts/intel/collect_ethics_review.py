@@ -44,6 +44,7 @@ RESULT = re.compile(r"^(취업\s*가능|취업\s*제한|취업\s*승인|취업\s
 
 def get(url: str, binary=False):
     stats["calls"] += 1
+    url = urllib.parse.quote(url, safe=":/?&=%#+,;@")  # 주소 안 한글(category=취업) → %인코딩
     for i in range(3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
