@@ -63,15 +63,33 @@ jobs:
             data/observability/universe.json
           key: market-hist-current
           restore-keys: market-hist-
-      - name: 캐시가 비었을 때만 시세를 최소로 받아 둔다 (빈 화면 배포 방지)
+      - name: 캐시가 비었거나 6시간 넘게 묵었을 때만 시세를 새로 받는다 (빈 화면·묵은 시세 방지)
+        continue-on-error: true
         run: |
-          if [ -s data/market/snapshot.json ]; then
-            echo "캐시의 시세를 씁니다: $(stat -c%s data/market/snapshot.json) bytes"
-          else
-            echo "시세 캐시가 없어 최소 수집을 합니다."
-            python3 scripts/market/collect_market.py || true
-            python3 scripts/market/collect_universe.py || true
-          fi
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from datetime import datetime, timedelta, timezone
+
+          snap = 'data/market/snapshot.json'
+          stale = True
+          if os.path.exists(snap):
+              try:
+                  at = datetime.fromisoformat(json.load(open(snap))['updated_at'])
+                  age = datetime.now(timezone.utc) - at.astimezone(timezone.utc)
+                  print(f'시세 나이 {age.total_seconds() / 3600:.1f}시간 ({at.isoformat()})')
+                  stale = age > timedelta(hours=6)
+              except Exception as e:  # noqa: BLE001
+                  print('시세 시각을 읽지 못했습니다:', e)
+          else:
+              print('시세 캐시가 없습니다.')
+
+          if stale:
+              print('시세를 새로 받습니다 (시세·전종목).')
+              subprocess.run([sys.executable, 'scripts/market/collect_market.py'])
+              subprocess.run([sys.executable, 'scripts/market/collect_universe.py'])
+          else:
+              print('캐시의 시세를 그대로 씁니다.')
+          PY
           if [ ! -s data/realestate/summary.json ]; then
             echo "실거래 요약이 없어 캐시의 거래 자료로 다시 만듭니다."
             python3 scripts/realestate/collect_apt_trades.py --summarize-only || true
