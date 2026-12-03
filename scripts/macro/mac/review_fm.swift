@@ -4,14 +4,6 @@
 import Foundation
 import FoundationModels
 
-@Generable
-struct Verdict {
-    @Guide(description: "문제가 없으면 true")
-    var ok: Bool
-    @Guide(description: "문제가 있으면 어떤 표현이 왜 문제인지 한 문장. 없으면 빈 문자열")
-    var reason: String
-}
-
 let args = CommandLine.arguments
 guard args.count >= 3, let data = FileManager.default.contents(atPath: args[1]),
       let story = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
@@ -31,14 +23,17 @@ let rules = """
 너는 경제 콘텐츠 검토자다. 숫자가 맞는지는 이미 다른 프로그램이 확인했다. 너는 표현만 본다.
 다음이 있으면 문제다: 1) 근거 없이 미래를 단정함 2) 과장된 공포·흥분 표현 3) 특정 종목 매수·매도 권유
 4) 해석을 사실처럼 단정함. '~로 읽을 수 있다', '~에 가깝다'처럼 해석임을 밝힌 문장은 문제가 아니다.
+답은 반드시 한 줄. 문제가 없으면 'OK' 만 쓰고, 문제가 있으면 '문제: ' 다음에 어떤 표현이 왜 문제인지 한 문장으로 쓴다.
 """
 var results: [[String: Any]] = []
 for (where_, text) in items where !text.isEmpty {
     let session = LanguageModelSession(instructions: rules)
     do {
-        let r = try await session.respond(to: "검토할 문장: \(text)", generating: Verdict.self)
-        results.append(["where": where_, "ok": r.content.ok, "reason": r.content.reason])
-        print(r.content.ok ? "✓ \(where_)" : "✗ \(where_): \(r.content.reason)")
+        let r = try await session.respond(to: "검토할 문장: \(text)")
+        let answer = r.content.trimmingCharacters(in: .whitespacesAndNewlines)
+        let ok = answer.uppercased().hasPrefix("OK")
+        results.append(["where": where_, "ok": ok, "reason": ok ? "" : answer])
+        print(ok ? "✓ \(where_)" : "✗ \(where_): \(answer)")
     } catch {
         results.append(["where": where_, "ok": NSNull(), "reason": "검토 실패: \(error)"])
         print("? \(where_): \(error)")
