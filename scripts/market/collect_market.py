@@ -292,6 +292,39 @@ def correlation(hist: dict, syms: list[str], n: int = 90) -> dict:
 
 
 # ------------------------------------------------------------------ 실행
+# ------------------------------------------------------------------ 국내 지수 보충(네이버)
+# 야후는 코스피·코스닥 지수 일봉을 아침까지 늦게 올리는 날이 있다(2026.12.03: 종목은 12.02까지, 지수는 12.01까지).
+# 야후 마지막 날짜 뒤의 거래일만 네이버 증권 지수 일별 시세로 채운다. 이미 있는 날짜는 건드리지 않는다.
+NAVER_INDEX = {"^KS11": "KOSPI", "^KQ11": "KOSDAQ"}
+
+
+def naver_index_rows(code: str, now: datetime) -> list[list]:
+    d = get_json(f"https://m.stock.naver.com/api/index/{code}/price?pageSize=10&page=1")
+    now_kst = now.astimezone(KST)
+    close_at = now_kst.replace(hour=15, minute=40, second=0, microsecond=0)  # 정규장 15:30 마감 + 집계 여유
+    rows = []
+    for x in d if isinstance(d, list) else []:
+        day, c = x.get("localTradedAt"), str(x.get("closePrice") or "").replace(",", "")
+        try:
+            c = float(c)
+        except ValueError:
+            continue
+        if day < now_kst.date().isoformat():
+            status = "previous"
+        else:
+            status = "closed" if now_kst >= close_at else "intraday"
+        rows.append([day, round(c, 4), 0, round(c, 8), status])
+    return sorted(rows)
+
+
+def fill_kr_index(sym: str, rows: list[list], now: datetime) -> tuple[list[list], int]:
+    if sym not in NAVER_INDEX or not rows:
+        return rows, 0
+    last = rows[-1][0]
+    extra = [r for r in naver_index_rows(NAVER_INDEX[sym], now) if r[0] > last]
+    return rows + extra, len(extra)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--full", action="store_true", help="모든 심볼 10년치 다시 받기")
@@ -341,6 +374,13 @@ def main():
                     rows, meta = fetch_daily(sym, rng)
                 if not rows:
                     raise ValueError("빈 일봉 응답")
+                try:
+                    rows, filled = fill_kr_index(sym, rows, datetime.now(timezone.utc))
+                    if filled:
+                        meta["filled_from"] = "네이버 증권 지수 일별 시세"
+                        print(f"  + {sym} 네이버로 {filled}일 보충 ({rows[-1][0]})", file=sys.stderr)
+                except Exception as e:  # noqa: BLE001  (보충 실패는 야후 값만으로 진행)
+                    print("  ! 네이버 지수 보충 실패", sym, str(e)[:120], file=sys.stderr)
                 merged = rows if rng == "10y" else merge(old, rows)
                 new_rows += max(0, len(merged) - len(old))
                 hist[sym] = merged
