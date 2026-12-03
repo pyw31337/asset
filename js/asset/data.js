@@ -199,6 +199,23 @@ export function returns(rows, fxRows, months, fromKRW = false) {
   return { native, krw, p0, p1: last.v, d0: then, d1: last.d };
 }
 
+// 동 단위 최근 실거래 요약 — apt/<시군구>.json 사전에서 84㎡(80~95) 중위와 최근 거래일
+export function dongStats(aptData, umd) {
+  if (!aptData) return { med84: null, last: null, n: 0 };
+  const prices = [];
+  let last = null, n = 0;
+  for (const rows of Object.values(aptData)) {
+    for (const r of rows) {
+      const [d, area, , price, cancel, , u] = r;
+      if (u !== umd || cancel) continue;
+      n++;
+      if (!last || d > last) last = d;
+      if (area >= 80 && area <= 95 && price) prices.push(price);
+    }
+  }
+  return { med84: prices.length >= 5 ? Math.round(median(prices)) : null, last, n };
+}
+
 // 관심 지역·단지의 최신 실거래 요약 (관심 화면에서 소량 사용)
 export async function regionBrief(code) {
   const [sum, rent] = await Promise.all([reSummary(), rentSummary()]);

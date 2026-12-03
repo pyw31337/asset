@@ -1,5 +1,5 @@
 // 내 관심 — 종목·ETF와 동네·단지를 한곳에. 브라우저(localStorage)에 저장됩니다.
-import { snapshot, universe, reSummary, rentSummary, reApt, median, uniBase } from '../data.js';
+import { snapshot, universe, reSummary, rentSummary, reApt, median, uniBase, dongStats } from '../data.js';
 import { sec, star, empty } from '../ui.js';
 import { n, pctS, eok, dDot, esc, money, big } from '../fmt.js';
 import { watch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt } from '../store.js';
@@ -16,7 +16,7 @@ export async function render(root) {
   }
 
   // 관심 단지 — 지역별로 한 번만 받는다
-  const codes = [...new Set(watch.apts.map((a) => a.code))];
+  const codes = [...new Set([...watch.apts.map((a) => a.code), ...watch.hoods.map((h) => h.code)])];
   const apts = {};
   await Promise.all(codes.map(async (c) => { apts[c] = await reApt(c).catch(() => null); }));
   const aptRows = watch.apts.map((a) => {
@@ -30,7 +30,8 @@ export async function render(root) {
   const hoodRows = watch.hoods.map((h) => {
     const r = sum?.regions.find((x) => x.code === h.code) || null;
     const rr = rent?.regions.find((x) => x.code === h.code) || null;
-    return { ...h, region: r, ratio: rr?.ratio84 };
+    const st = h.umd ? dongStats(apts[h.code], h.umd) : { med84: null, last: null, n: 0 };
+    return { ...h, region: r, ratio: rr?.ratio84, med84: st.med84, last: st.last, n: st.n };
   });
 
   const total = rows.length + hoodRows.length + aptRows.length;
@@ -67,9 +68,9 @@ export async function render(root) {
         <td class="s">${star(true, `data-star="hood" data-code="${h.code}" data-name="${esc(h.name)}" data-group="${esc(h.group || '')}" data-umd="${esc(h.umd || '')}"`, h.umd || h.name)}</td>
         <td><a href="#/hood/r/${h.code}${h.umd ? '/' + encodeURIComponent(h.umd) : ''}"><span class="nm">${esc(h.umd || h.name)}</span></a>
           <div class="sub">${esc(h.group || '')} ${esc(h.name)}</div></td>
-        <td class="n r">${h.region ? eok(h.region.p84_3) : '—'}</td>
+        <td class="n r">${h.umd ? (h.med84 ? eok(h.med84) : '—') : (h.region ? eok(h.region.p84_3) : '—')}</td>
         <td class="dim r">${h.ratio ? n(h.ratio, 1) + '%' : '—'}</td>
-        <td class="dim r hide-m">${h.region ? dDot(h.region.last_trade) : '—'}</td></tr>`).join('')}</tbody></table></div>`
+        <td class="dim r hide-m">${dDot(h.last || h.region?.last_trade || '')}</td></tr>`).join('')}</tbody></table></div>`
     ) : ''}
 
   ${aptRows.length ? sec('03', '단지', `${aptRows.length}곳`,
