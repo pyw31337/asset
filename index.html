@@ -48,9 +48,9 @@
     <script>
       fetch('data/stories/macro/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
         const x = j && j.items && j.items[0]; if (!x) return;
-        const W = '일월화수목금토', d = new Date(x.date + 'T00:00:00+09:00');
+        const W = '일월화수목금토', d = new Date(x.date + 'T00:00:00Z');
         document.getElementById('macro-title').textContent = x.title;
-        document.getElementById('macro-sub').textContent = `${x.series} · ${x.date.replace(/-/g, '.')} (${W[d.getDay()]}) · ${x.subtitle || ''}`;
+        document.getElementById('macro-sub').textContent = `${x.series} · ${x.date.replace(/-/g, '.')} (${W[d.getUTCDay()]}) · ${x.subtitle || ''}`;
         document.getElementById('macro-today').href = 'macro.html#' + x.date;
         document.getElementById('macro-today').hidden = false;
       }).catch(() => {});
