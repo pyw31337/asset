@@ -89,12 +89,15 @@ jobs:
       - name: 인텔리전스 가공 (상장주식 부자 순위 · 프라임 부동산 · 주요 공시 · 그날의 이야기)
         run: python3 scripts/intel/build_intel.py
         continue-on-error: true
+      - name: 실행 관측 원장 기록 (LetsHub latest.json)
+        run: python3 scripts/record_observability.py
+        continue-on-error: true
       - name: 가공 자료 커밋 (data/intel · 매일 쌓이는 기록)
         continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/intel data/observability/intel.json data/observability/dart.json data/observability/backfill.json 2>/dev/null || true
+          git add data/intel data/observability/intel.json data/observability/dart.json data/observability/backfill.json data/observability/latest.json data/raw/world_bank_kr_gdp.json 2>/dev/null || true
           git diff --staged --quiet && exit 0
           git commit -m "data(intel): $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') 부자 순위·부동산 원장·공시·이야기 갱신 [skip ci]"
           for _ in 1 2 3; do
