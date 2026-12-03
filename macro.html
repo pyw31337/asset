@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>렛츠에셋 — 오늘의 거시 흐름</title>
+  <meta name="description" content="국내외 경제 흐름을 숫자로 따라가는 하루 한 편. 모든 숫자는 공식 통계와 대조해 발행합니다.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/market.css">
+  <style>
+    .mx { max-width: 760px; margin: 0 auto; padding: 22px 18px 80px; }
+    .mx-badge { display: inline-flex; gap: 6px; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: #eef2ff; color: #4f46e5; font-size: 13px; font-weight: 800; }
+    .mx h1 { font-size: 34px; line-height: 1.2; letter-spacing: -1px; margin: 14px 0 6px; font-weight: 850; }
+    .mx .subt { font-size: 18px; color: var(--sub); font-weight: 600; }
+    .mx .lede { font-size: 17px; line-height: 1.75; margin: 22px 0 8px; color: var(--ink); }
+    .mx h2 { font-size: 21px; margin: 38px 0 14px; letter-spacing: -.4px; }
+    .mx p { font-size: 16px; line-height: 1.8; margin: 12px 0; }
+    .mx .interp { border-left: 3px solid #f59e0b; background: #fffbeb; padding: 12px 16px; border-radius: 0 10px 10px 0; }
+    .mx .interp::before { content: "해석"; display: block; font-size: 12px; font-weight: 800; color: #b45309; margin-bottom: 4px; }
+    .facts { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .fact { padding: 13px 16px; border-top: 1px solid var(--line); }
+    .fact:first-child { border-top: 0; }
+    .fact .l { font-size: 13.5px; color: var(--mute); font-weight: 700; }
+    .fact .v { font-size: 18px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .fact .n { font-size: 13px; color: var(--mute); margin-top: 2px; }
+    .chain { display: flex; flex-direction: column; gap: 0; }
+    .chain .s { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; font-weight: 700; }
+    .chain .a { text-align: center; color: #4f46e5; line-height: 26px; }
+    .chart { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+    .chart svg { width: 100%; height: auto; display: block; }
+    .chart .cap { font-size: 12.5px; color: var(--mute); padding: 4px 4px 0; }
+    .watch { list-style: none; padding: 0; counter-reset: w; }
+    .watch li { counter-increment: w; display: flex; gap: 12px; align-items: center; padding: 12px 16px; margin: 8px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-weight: 700; }
+    .watch li::before { content: counter(w); flex: none; width: 26px; height: 26px; border-radius: 50%; background: #4f46e5; color: #fff; display: grid; place-items: center; font-size: 13px; }
+    .srcs { font-size: 14px; line-height: 1.7; }
+    .srcs div { padding: 6px 0; border-top: 1px solid var(--line); }
+    .srcs .o { font-weight: 800; }
+    .srcs .d { color: var(--mute); font-size: 12.5px; }
+    .chk { margin-top: 26px; font-size: 12.5px; color: var(--mute); line-height: 1.6; }
+    .video { margin: 22px 0; }
+    .video video { width: 100%; max-width: 360px; display: block; margin: 0 auto; border-radius: 16px; background: #0b1020; }
+    .arch-h { display: flex; flex-direction: column; gap: 10px; margin: 46px 0 12px; }
+    .arch-h h2 { margin: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .arch { display: flex; flex-direction: column; gap: 10px; }
+    .arch a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .arch a.on { border-color: #4f46e5; box-shadow: 0 0 0 1px #4f46e5 inset; }
+    .arch .t { font-weight: 800; font-size: 16px; margin-top: 4px; }
+    .arch .m { font-size: 12.5px; color: var(--mute); }
+    .arch .p { font-size: 13.5px; color: var(--sub); margin-top: 4px; line-height: 1.6; }
+    .empty { color: var(--mute); padding: 40px 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="index.html">
+        <span class="bx"><svg class="icon" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+        <span>렛츠에셋<small>오늘의 거시 흐름</small></span>
+      </a>
+      <span class="asof"><a href="index.html">시장으로 돌아가기</a></span>
+    </div>
+  </header>
+  <main class="mx">
+    <article id="story"><div class="empty">불러오는 중입니다…</div></article>
+    <section>
+      <div class="arch-h"><h2>지난 이야기 몰아보기</h2><div class="chips" id="filters"></div></div>
+      <div class="arch" id="archive"></div>
+    </section>
+  </main>
+<script>
+(() => {
+  const WD = '일월화수목금토';
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const dot = d => { const x = new Date(d.slice(0, 10) + 'T00:00:00+09:00'); return `${d.slice(0, 4)}.${d.slice(5, 7)}.${d.slice(8, 10)} (${WD[x.getDay()]})`; };
+  const fmt = v => v.toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+  const BASE = 'data/stories/macro/';
+
+  function chart(b) {
+    const d = b.data || []; if (!d.length) return '';
+    const w = 700, h = 300, xs = d.map(x => x[1]);
+    let lo = Math.min(...xs), hi = Math.max(...xs); const pad = (hi - lo) * .12 || 1; lo -= pad; hi += pad;
+    const X = i => 10 + i * (w - 20) / (d.length - 1), Y = v => 10 + (hi - v) * (h - 40) / (hi - lo);
+    const pts = d.map((x, i) => `${X(i).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' ');
+    const marks = Object.entries(b.marks || {}).map(([k, m]) => {
+      const i = d.findIndex(x => x[0] === m.date); if (i < 0) return '';
+      const col = k === 'year_high' ? '#e11d48' : k === 'low_after_high' ? '#2563eb' : '#4f46e5';
+      const lab = { year_high: '고점', low_after_high: '저점', last: '최근' }[k];
+      const below = k === 'low_after_high', x = X(i), anchor = x > w * .75 ? 'end' : x < w * .25 ? 'start' : 'middle';
+      return `<circle cx="${x}" cy="${Y(m.value)}" r="5" fill="${col}"/><text x="${x}" y="${Y(m.value) + (below ? 22 : -10)}" text-anchor="${anchor}" font-size="14" font-weight="800" fill="${col}" stroke="#fff" stroke-width="4" paint-order="stroke">${lab} ${fmt(m.value)}</text>`;
+    }).join('');
+    return `<div class="chart"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(b.caption)}"><polyline points="${pts}" fill="none" stroke="#4f46e5" stroke-width="2.5"/>${marks}</svg><div class="cap">${esc(b.caption)} · ${dot(d[0][0])} ~ ${dot(d[d.length - 1][0])}</div></div>`;
+  }
+
+  function render(s) {
+    const src = s.sources || {};
+    const body = s.blocks.map(b => {
+      if (b.type === 'h') return `<h2>${esc(b.text)}</h2>`;
+      if (b.type === 'p') return `<p class="${b.kind === 'interpretation' ? 'interp' : ''}">${esc(b.text)}${b.sources ? ` <span class="d" style="color:var(--mute);font-size:13px">(보도: ${b.sources.map(k => esc(src[k]?.outlet)).join(' · ')})</span>` : ''}</p>`;
+      if (b.type === 'facts') return `<div class="facts">${b.rows.map(r => `<div class="fact"><div class="l">${esc(r.label)}</div><div class="v">${esc(r.value)}</div>${r.note ? `<div class="n">${esc(r.note)}</div>` : ''}</div>`).join('')}</div>`;
+      if (b.type === 'chain') return `<p class="interp" style="margin-bottom:10px">아래 연결은 같은 시기에 함께 움직인 숫자로 세운 해석입니다.</p><div class="chain">${b.steps.map(x => `<div class="s">${esc(x.text)}</div>`).join('<div class="a">↓</div>')}</div>`;
+      if (b.type === 'chart') return chart(b);
+      if (b.type === 'list') return `<ol class="watch">${b.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
+      return '';
+    }).join('');
+    const video = s.media?.video ? `<div class="video"><video controls playsinline preload="metadata" poster="${esc(s.media.poster || '')}" src="${esc(s.media.video)}"></video></div>` : '';
+    const news = Object.values(src).map(x => `<div><span class="o">${esc(x.outlet)}</span> · ${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title)} <span class="d">${dot(x.date)}</span></div>`).join('');
+    const radar = (s.topic_radar || []).map(x => `<div><span class="o">${esc(x.outlet)}</span> · <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> <span class="d">${dot(x.date)}</span></div>`).join('');
+    const c = s.check || {};
+    const second = c.second_review ? ` · 보조 검토(애플 온디바이스 AI) ${c.second_review.checked}문장 중 ${c.second_review.flagged}건 지적 — 참고용` : '';
+    document.getElementById('story').innerHTML = `
+      <span class="mx-badge">${esc(s.series)} · ${dot(s.date)}</span>
+      <h1>${esc(s.title)}</h1><div class="subt">${esc(s.subtitle || '')}</div>
+      ${video}<p class="lede">${esc(s.lede)}</p>${body}
+      <h2>교차 확인한 보도</h2><div class="srcs">${news}</div>
+      ${radar ? `<h2>함께 읽어 볼 글</h2><div class="srcs">${radar}</div>` : ''}
+      <div class="chk">ⓘ 숫자 ${c.numbers_checked ?? '-'}개를 한국은행 ECOS · 미 연준 FRED · 렛츠에셋 시세와 대조해 통과했습니다. 언론 보도 ${c.news_sources ?? '-'}건(${(c.outlets || []).join(' · ')})${second}. 투자 권유가 아닙니다.</div>`;
+    document.title = `${s.title} — 렛츠에셋 오늘의 거시 흐름`;
+  }
+
+  async function load(date) {
+    const s = await fetch(BASE + date + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+    render(s);
+    document.querySelectorAll('.arch a').forEach(a => a.classList.toggle('on', a.dataset.date === date));
+  }
+
+  fetch(BASE + 'index.json', { cache: 'no-cache' }).then(r => r.json()).then(idx => {
+    const items = idx.items || [];
+    if (!items.length) { document.getElementById('story').innerHTML = '<div class="empty">아직 발행된 이야기가 없습니다.</div>'; return; }
+    const series = [...new Set(items.map(x => x.series))];
+    let cur = '전체';
+    const draw = () => {
+      document.getElementById('filters').innerHTML = ['전체', ...series].map(x => `<button class="chip ${x === cur ? 'on' : ''}" data-s="${esc(x)}">${esc(x)}</button>`).join('');
+      document.getElementById('archive').innerHTML = items.filter(x => cur === '전체' || x.series === cur).map(x =>
+        `<a href="#${x.date}" data-date="${x.date}"><div class="m">${esc(x.series)} · ${dot(x.date)}${x.has_video ? ' · 영상' : ''}</div><div class="t">${esc(x.title)}</div><div class="p">${esc(x.subtitle || '')}</div></a>`).join('');
+    };
+    document.getElementById('filters').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { cur = b.dataset.s; draw(); } });
+    draw();
+    const pick = () => load((location.hash.slice(1) || items[0].date)).catch(() => load(items[0].date));
+    window.addEventListener('hashchange', () => { pick(); window.scrollTo(0, 0); });
+    pick();
+  }).catch(() => { document.getElementById('story').innerHTML = '<div class="empty">이야기 목록을 불러오지 못했습니다.</div>'; });
+})();
+</script>
+</body>
+</html>

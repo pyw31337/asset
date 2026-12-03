@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def package(target: Path):
     target.mkdir(parents=True, exist_ok=False)
-    for name in ("index.html", "history.html", "sw.js", "manifest.webmanifest"):
+    for name in ("index.html", "history.html", "macro.html", "sw.js", "manifest.webmanifest"):
         copy2(ROOT / name, target / name)
     for name in ("css", "js", "config", "data", "docs"):
         copytree(

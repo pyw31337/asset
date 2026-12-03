@@ -33,6 +33,28 @@
   </header>
 
   <main>
+    <a class="macro-today" id="macro-today" href="macro.html" hidden>
+      <span class="mt-k">오늘의 거시 흐름</span>
+      <span class="mt-t" id="macro-title"></span>
+      <span class="mt-s" id="macro-sub"></span>
+    </a>
+    <style>
+      .macro-today { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; padding: 18px 20px; border-radius: 16px; color: #fff;
+        background: radial-gradient(600px 240px at 90% -20%, rgba(129,140,248,.55), transparent 60%), #0b1020; }
+      .macro-today .mt-k { font-size: 12.5px; font-weight: 800; color: #a5b4fc; }
+      .macro-today .mt-t { font-size: 21px; font-weight: 850; letter-spacing: -.5px; }
+      .macro-today .mt-s { font-size: 14px; color: #cbd5e1; }
+    </style>
+    <script>
+      fetch('data/stories/macro/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
+        const x = j && j.items && j.items[0]; if (!x) return;
+        const W = '일월화수목금토', d = new Date(x.date + 'T00:00:00+09:00');
+        document.getElementById('macro-title').textContent = x.title;
+        document.getElementById('macro-sub').textContent = `${x.series} · ${x.date.replace(/-/g, '.')} (${W[d.getDay()]}) · ${x.subtitle || ''}`;
+        document.getElementById('macro-today').href = 'macro.html#' + x.date;
+        document.getElementById('macro-today').hidden = false;
+      }).catch(() => {});
+    </script>
     <details class="coverage" id="data-status">
       <summary>데이터 범위와 갱신 상태 <span class="hint" id="coverage-summary"></span></summary>
       <div id="coverage-detail" aria-live="polite"></div>

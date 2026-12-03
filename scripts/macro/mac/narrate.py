@@ -36,17 +36,23 @@ def main():
 
     story = json.load(open(a.story, encoding='utf-8'))
     os.makedirs(a.out, exist_ok=True)
+    sys.stdout.reconfigure(line_buffering=True)
     cfg = json.load(open(os.path.join(a.art, 'config', 'voice.json'), encoding='utf-8')).get('chatterbox', {})
     eng = g.Chatterbox(cfg)
     lines = []
     for i, text in enumerate(story['narration']):
         said = speakable(pronounce, text)
+        done = os.path.join(a.out, f'line_{i:02d}.json')
+        if os.path.exists(done) and json.load(open(done, encoding='utf-8')).get('spoken') == said:
+            lines.append(json.load(open(done, encoding='utf-8')))  # 이미 녹음한 문장은 건너뜀(중단 후 이어 하기)
+            continue
         w, score = eng.sentence(said, 'ko')
         w = np.concatenate([w, np.zeros(int(eng.sr * a.pause), dtype=np.float32)])
         path = os.path.join(a.out, f'line_{i:02d}.wav')
         sf.write(path, w, eng.sr)
         lines.append(dict(i=i, text=text, spoken=said, file=os.path.basename(path), sec=round(len(w) / eng.sr, 3), score=round(float(score), 3)))
-        print(f'{i:02d} {lines[-1]["sec"]:5.1f}초 발음 {score:.0%}  {said}')
+        json.dump(lines[-1], open(done, 'w', encoding='utf-8'), ensure_ascii=False)
+        print(f'{i:02d} {lines[-1]["sec"]:5.1f}초 발음 {score:.0%}  {said}', flush=True)
     json.dump(dict(engine='chatterbox-multilingual (local, MPS)', sr=eng.sr, lines=lines,
                    total_sec=round(sum(x['sec'] for x in lines), 2),
                    min_score=min(x['score'] for x in lines)), open(os.path.join(a.out, 'narration.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
