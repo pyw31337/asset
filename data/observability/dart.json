@@ -1,0 +1,21 @@
+{
+ "schema": "lets_observability_v1",
+ "service_id": "asset",
+ "source": "opendart",
+ "observed_at": "2026-12-03T01:05:53+00:00",
+ "duration_s": 1378.7,
+ "counts": {
+  "calls": 1845,
+  "ok": 732,
+  "no_data": 1113,
+  "failed": 0,
+  "holders_updated": 407,
+  "disclosures": 3109,
+  "dividends_updated": 600,
+  "holders_files": 4023,
+  "insider_files": 391,
+  "major_files": 391
+ },
+ "stopped": "",
+ "errors": []
+}

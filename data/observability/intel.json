@@ -1,0 +1,20 @@
+{
+ "schema": "lets_observability_v1",
+ "service_id": "asset",
+ "source": "intel_build",
+ "observed_at": "2026-12-03T01:06:05+00:00",
+ "counts": {
+  "dart_holder_files": 4023,
+  "rich_people": 300,
+  "with_photo": 16,
+  "top_trades_90d": 100,
+  "record_highs_30d": 200,
+  "disclosures_key": 674,
+  "insider_45d": 604,
+  "major_45d": 239,
+  "stories_today": 11,
+  "stories_total": 11,
+  "wikidata_calls": 6,
+  "wikidata_failed": 0
+ }
+}
