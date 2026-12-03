@@ -60,7 +60,7 @@
 - 종목 상세: DART 공시·지분·임원 매매·부자 순위.
 - 부동산: 구·동·단지 실거래 시세변동, 동별 84㎡ 중위, 전세가율, 단지 상세.
 
-### Phase 2 — 진행 중 (이 작업)
+### Phase 2 — 구현·배포 (2026-12-04)
 
 1. **모노톤 지도** (`views/hood.js`): 구/동 경계 + 주요 단지 핀. 자체 경계 데이터(공개 GeoJSON 단순화)로
    외부 타일·CORS·라이선스 의존 없이 SVG로 그린다. 320px까지 넘침 0.
@@ -74,7 +74,22 @@
    기준 동네·단지·관심 종목을 바꿔 교차 환산.
 5. **이미지 파이프라인**: `scripts/media/collect_logos.py`, `scripts/media/collect_apt_photos.py`.
 6. **시각 강화**: 인포그래픽·아이콘·마이크로 인터랙션(위 2-1).
-7. **수집 워크플로 연동**: 기존 `collect.yml`의 `[skip ci]`·캐시·타임아웃 규칙을 깨지 않고 신규 수집 추가.
+7. **수집 워크플로 연동**: `collect.yml`에 경계·인구·정비사업·로고·단지사진 수집 단계 추가
+   (`continue-on-error`, 개별 `timeout-minutes`), 커밋 대상에 `data/geo`·`data/dev`·`data/img` 추가. `[skip ci]`·캐시 규칙은 그대로.
+
+#### 2-2. 차트 베이스 전환 · ETF 노출 (2026-12-04 지시 `#26041`)
+
+- **목록도 차트로**: 종목·ETF·단지·동 목록 행마다 **3개월 스파크라인**(`js/asset/lists.js`)과 등락 색.
+  자산 온도표는 로고+스파크라인, 부동산 동·단지 표도 6개월 스파크라인.
+- **ETF 보드**: 오늘 화면 `05 ETF와 종목` — **국내 ETF · 미국 ETF · 국내 주식 · 미국 주식** 탭.
+  탭을 누르면 시총·거래대금 순으로 정렬된 목록, 행 클릭 시 `#/s/<심볼>` 상세로.
+- **국내 ETF 일봉 수집**: `config/market_universe.json`에 `kr_etf` 그룹 추가 —
+  KODEX 200(069500) · TIGER 200(102110) · TIGER 미국S&P500(360750) · KODEX 미국S&P500TR(379800) ·
+  TIGER 미국나스닥100(133690) · KODEX 미국나스닥100TR(379810) · KODEX 레버리지(122630) · KODEX 2차전지산업(305720).
+  미국 ETF도 VOO·VTI·IVV·ARKK 추가. `collect_market.py --only …`로 10년 일봉을 받아 스냅샷에 반영.
+- **상세 페이지 보장**: ETF·종목 상세는 40일선 차트(기본)와 보조지표, `같은 ETF와 비교`(1년 수익률+스파크라인),
+  원화/달러 수익률 표를 항상 보여준다. 일봉이 없는 심볼도 시세·비교·발행사 링크로 빈 화면이 되지 않게 한다.
+- **교차 환산 기준**: 기준 동네(구) · 동 · 관심 단지로 바꿔 환산(커스텀 팝오버, OS `<select>` 없음).
 
 ### Phase 3 — 예정 (다른 에이전트 병행 가능)
 
@@ -101,6 +116,7 @@
 | 인구·순이동 | `data/geo/population.json` | `scripts/realestate/collect_population.py` |
 | 개발호재·정비사업 | `data/dev/projects.json` | `scripts/realestate/collect_dev_news.py` |
 | 로고·단지 사진 | `data/img/` + `index.json` | `scripts/media/collect_logos.py`, `collect_apt_photos.py` |
+| 국내 ETF 일봉 | `data/market/hist/<코드>.KS.json` | `scripts/market/collect_market.py` (`kr_etf` 그룹) |
 
 화면은 별도 빌드 없이 이 JSON을 런타임에 읽습니다. 수집 작업이 갱신 → Pages 배포가 그대로 실립니다.
 

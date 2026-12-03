@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""인구·세대 수집기 — 행정안전부 주민등록 인구통계(월별)에서 구·동 단위 인구를 받아
+`data/geo/population.json`으로 정리한다.
+
+- 소스: https://jumin.mois.go.kr/statMonth.do (행정안전부 주민등록 인구 및 세대현황)
+  · 화면이 쓰는 것과 같은 POST 조회를 그대로 쓴다(공개 통계, 로그인 없음).
+- 받는 값: 월별 `총 거주자수`(주민등록 인구)와 `세대수`.
+- 대상: 전국 시군구(시도별 조회) + 실거래 자료가 있는 구의 행정동(시도 → 구 조회).
+- 순이동(전입−전출): 행안부 '지역별 인구이동 현황'은 공공데이터포털 오픈API 키(별도 등록)가
+  필요해 받지 않는다. 화면에는 `인구 증감`으로 표기하고 `status`에 미수집 사유를 남긴다.
+
+사용: python3 scripts/realestate/collect_population.py [--months 12] [--dry]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import urllib.parse
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+URL = "https://jumin.mois.go.kr/statMonth.do"
+ORG_URL = "https://jumin.mois.go.kr/selectHangkikcdListAjax.do"
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/120 Safari/537.36")
+HEAD = {"User-Agent": UA, "Referer": URL,
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"}
+
+
+def post(url: str, data: dict, timeout: int = 90) -> str:
+    req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode(), headers=HEAD)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def table_rows(html: str) -> list[list[str]]:
+    """페이지의 데이터 표(가장 큰 표)에서 셀 텍스트 행을 꺼낸다."""
+    tables = [t for t in re.findall(r"<table.*?</table>", html, re.S) if len(t) > 4000]
+    if not tables:
+        return []
+    rows = []
+    for tr in re.findall(r"<tr[^>]*>.*?</tr>", tables[0], re.S):
+        cells = [re.sub(r"<[^>]+>", "", c).strip()
+                 for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
+        if len(cells) > 2:
+            rows.append(cells)
+    return rows
+
+
+def num(s: str):
+    s = (s or "").replace(",", "").strip()
+    if not s or s == "-":
+        return None
+    try:
+        return int(float(s))
+    except ValueError:
+        return None
+
+
+def query(org_type: str, lvl1: str, lvl2: str, y0: int, m0: int, y1: int, m1: int) -> list[list[str]]:
+    data = {
+        "sltOrgType": org_type,
+        "sltOrgLvl1": lvl1,
+        "sltOrgLvl2": lvl2,
+        "searchYearMonth": "month",
+        "searchYearStart": str(y0), "searchMonthStart": f"{m0:02d}",
+        "searchYearEnd": str(y1), "searchMonthEnd": f"{m1:02d}",
+        "sltUndefType": "Y",
+        "sltOrderType": "1", "sltOrderValue": "1",
+        "nowYear": str(y1),
+    }
+    return table_rows(post(URL, data))
+
+
+def parse(rows: list[list[str]], months: int) -> list[dict]:
+    """[코드, 이름, 인구1, 세대1, 인구2, 세대2, …] → [{code,name,pop,hh}]"""
+    out = []
+    for cells in rows:
+        if len(cells) < 4:
+            continue
+        vals = cells[2:]
+        pop, hh = [], []
+        for i in range(0, min(len(vals), months * 2), 2):
+            pop.append(num(vals[i]))
+            hh.append(num(vals[i + 1]) if i + 1 < len(vals) else None)
+        if not any(p for p in pop if p):
+            continue
+        out.append({"code": cells[0], "name": cells[1], "pop": pop, "hh": hh})
+    return out
+
+
+def month_list(back: int) -> list[str]:
+    today = date.today()
+    y, m = today.year, today.month - 1 or 12
+    if today.month == 1:
+        y -= 1
+    out = []
+    for _ in range(back):
+        out.append(f"{y:04d}-{m:02d}")
+        m -= 1
+        if m == 0:
+            y, m = y - 1, 12
+    return list(reversed(out))
+
+
+def norm(name: str) -> str:
+    return (name or "").replace(" ", "").replace("제", "")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--months", type=int, default=12)
+    ap.add_argument("--dry", action="store_true")
+    args = ap.parse_args()
+    back = max(2, min(24, args.months))
+    months = month_list(back)
+    y0, m0 = map(int, months[0].split("-"))
+    y1, m1 = map(int, months[-1].split("-"))
+
+    status = {"sido_ok": 0, "sido_fail": [], "regions": 0, "dongs": 0}
+
+    # 행정기관코드 목록 (시도·시군구)
+    sido, gu = {}, {}
+    try:
+        locs = json.loads(post(ORG_URL, {"sltOrgLvl": "1"}, 60))["locations"]
+        for it in locs:
+            if it.get("levels") == "1":
+                sido[it["sidonm"]] = it["hangkikcd"]
+            elif it.get("levels") == "2":
+                gu[(it["sidonm"], it.get("sikunkunm", ""))] = it["hangkikcd"]
+    except Exception as e:
+        print("행정기관코드 조회 실패:", e)
+        return 1
+
+    regions: dict[str, dict] = {}
+    for name, code in sido.items():
+        try:
+            rows = parse(query("2", code, "A", y0, m0, y1, m1), back)
+        except Exception as e:
+            status["sido_fail"].append(f"{name}: {e}")
+            continue
+        status["sido_ok"] += 1
+        for r in rows:
+            if norm(r["name"]) == norm(name):
+                continue  # 시도 자체 행
+            regions[norm(r["name"])] = {"name": r["name"], "sido": name, "pop": r["pop"], "hh": r["hh"]}
+
+    summary_path = ROOT / "data/realestate/summary.json"
+    meta = json.loads(summary_path.read_text())["regions"] if summary_path.exists() else []
+    legal = {}
+    for r in meta:
+        legal.setdefault(norm(r["name"]), r["code"])
+
+    out_regions = {}
+    for key, v in regions.items():
+        code = legal.get(key)
+        if code:
+            out_regions[code] = {"name": v["name"], "pop": v["pop"], "hh": v["hh"]}
+    status["regions"] = len(out_regions)
+
+    # 행정동 — 실거래 자료가 있는 구부터 (서울 먼저)
+    # 실거래(단지) 자료가 있는 구 — 지도에서 단지·동을 함께 보는 곳
+    have_apt = {f.stem for f in (ROOT / "data/realestate/apt").glob("*.json")} if (ROOT / "data/realestate/apt").exists() else set()
+    targets = ["11530"] + sorted(c for c in have_apt if c != "11530")
+    out_dongs = {}
+    for code in targets:
+        m = next((r for r in meta if r["code"] == code), None)
+        if not m:
+            continue
+        gname = m["name"]
+        sido_name = next((s for (s, g) in gu if norm(g) == norm(gname)), None)
+        if not sido_name:
+            status.setdefault("dong_missing", []).append(gname)
+            continue
+        hk = gu.get((sido_name, next(g for (s, g) in gu if norm(g) == norm(gname))))
+        try:
+            rows = parse(query("2", sido[sido_name], hk, y0, m0, y1, m1), back)
+        except Exception as e:
+            status.setdefault("dong_fail", []).append(f"{gname}: {e}")
+            continue
+        dongs, gu_row = {}, None
+        for r in rows:
+            if norm(r["name"]) == norm(gname):
+                gu_row = r
+                continue
+            if r["name"].endswith("동") or r["name"].endswith("가"):
+                dongs[norm(r["name"])] = {"name": r["name"], "pop": r["pop"], "hh": r["hh"]}
+        if dongs:
+            out_dongs[code] = {"dongs": dongs}
+            if gu_row:
+                out_dongs[code]["gu"] = {"pop": gu_row["pop"], "hh": gu_row["hh"]}
+            status["dongs"] += len(dongs)
+
+    out = {
+        "updated_at": date.today().isoformat(),
+        "source": {
+            "name": "행정안전부 주민등록 인구통계 · 월별 주민등록 인구 및 세대현황",
+            "url": "https://jumin.mois.go.kr/statMonth.do",
+            "note": ("월별 총 거주자수·세대수. 순이동(전입−전출)은 행안부 '지역별 인구이동 현황' "
+                     "오픈API 키 등록이 필요해 미수집 — 인구 증감(자연증감+순이동)으로 표기한다."),
+        },
+        "months": months,
+        "regions": out_regions,
+        "dongs": out_dongs,
+        "status": status,
+    }
+    if args.dry:
+        print(json.dumps({"months": [months[0], months[-1]], "regions": len(out_regions),
+                          "dongs": {k: len(v["dongs"]) for k, v in out_dongs.items()},
+                          "status": status}, ensure_ascii=False))
+        return 0
+    path = ROOT / "data/geo/population.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    print(f"population: {len(out_regions)} 시군구 · {sum(len(v['dongs']) for v in out_dongs.values())} 동 · "
+          f"{len(months)}개월 ({months[0]}~{months[-1]}) → {path.stat().st_size / 1024:.0f}KB")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -400,3 +400,303 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
   .quad > div:first-child{border-top:0}
   .quad > div + div{padding-left:0}
 }
+/* ============================================================
+   Phase 2 — 지도 · 인구/호재 레이어 · 미디어(로고·단지) · 인포그래픽
+   v3 톤 유지: #FAFAF8 바탕, 1px 선, 상승/하락 두 색만.
+   ============================================================ */
+
+/* ---------- 로고 · 모노그램 ---------- */
+.lgimg{position:relative;display:inline-grid;place-items:center;flex:0 0 auto;width:20px;height:20px;overflow:hidden;
+  background:#F1F1EB;border:1px solid #E9E9E2;vertical-align:-4px}
+.lgimg img{width:100%;height:100%;object-fit:contain;display:block;padding:2px;background:#fff}
+.lgimg .mg{display:none;font-size:9px;font-weight:800;letter-spacing:-.02em;color:#666}
+.lgimg[data-ph] .mg{display:block}
+.lgimg.lg-l{width:28px;height:28px}
+.lgimg.lg-l .mg{font-size:11px}
+.lgimg.lg-xl{width:44px;height:44px;border-color:#DEDED7}
+.lgimg.lg-xl .mg{font-size:15px}
+.tbl .lgimg{margin-right:8px}
+.tbl .nm .lgimg{vertical-align:-5px}
+.cellico{display:flex;align-items:center;gap:9px;min-width:0}
+.cellico .tx{min-width:0}
+
+/* ---------- 단지 썸네일 ---------- */
+.at{display:block;position:relative;overflow:hidden;background:#F4F4EE;border:1px solid #E9E9E2;color:#C0C0B8}
+.at img{display:block;width:100%;height:100%;object-fit:cover}
+.at.ph{display:grid;place-items:center}
+.at.ph svg{width:64%;height:auto;max-height:70%}
+.at.ph i{position:absolute;right:3px;bottom:2px;font-size:8px;font-style:normal;letter-spacing:.04em;color:#B4B4AC}
+.at.xs{width:30px;height:22px;border-color:#EDEDE6}
+.at.xs.ph svg{width:70%}
+.at.lead{width:min(260px,100%);height:170px;border-color:#E4E4DF}
+.at.lead img{object-fit:cover}
+.apthero{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:start;margin-top:16px}
+.apthero .dtitle h1{font-size:clamp(24px,3vw,36px)}
+
+/* ---------- 지도 ---------- */
+.mapsec{border-top:1px solid var(--hair)}
+.mapbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.layers{display:inline-flex;border:1px solid var(--hair);position:relative;background:#fff}
+.layers button{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);padding:7px 12px;border-right:1px solid var(--hair);
+  position:relative;transition:color .15s,background .18s}
+.layers button:last-child{border-right:0}
+.layers button .ic{width:13px;height:13px;opacity:.75}
+.layers button:hover{color:var(--ink)}
+.layers button.on{color:#fff;background:var(--ink);font-weight:700}
+.layers button.on .ic{opacity:1}
+.mapstat{display:flex;gap:18px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.mapstat span{display:inline-flex;align-items:center;gap:6px}
+.mapstat .ic{width:13px;height:13px;color:var(--sub2)}
+.mapstat b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.mapstat i{font-style:normal;font-size:11.5px;font-variant-numeric:tabular-nums}
+
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:36px;align-items:start}
+.mapcol{min-width:0}
+#hood-map{width:100%}
+.mapwrap{position:relative;width:100%;border:1px solid var(--hair);background:
+  repeating-linear-gradient(0deg,transparent 0 23px,rgba(0,0,0,.018) 23px 24px),
+  repeating-linear-gradient(90deg,transparent 0 23px,rgba(0,0,0,.018) 23px 24px),#FBFBF7}
+.mapcanvas svg{display:block;width:100%;height:auto}
+.mapcanvas .dpoly{cursor:pointer;transition:fill .25s,stroke .15s}
+.mapcanvas .dpoly:hover{stroke:#333 !important;stroke-width:1.2}
+.mapcanvas .dev-pin{fill:#111;stroke:#fff;stroke-width:.9}
+.mapcanvas .dev-pin.mid{fill:#666}
+.mapcanvas .dev-pin.work{fill:#D92D20}
+.maplayers{position:absolute;inset:0;pointer-events:none;height:0}
+.maplayers > *{pointer-events:auto}
+
+/* 동 핀 */
+.mpin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;z-index:3}
+.mpin .dot{width:6px;height:6px;border-radius:50%;background:#111;box-shadow:0 0 0 2.5px rgba(250,250,248,.95);transition:transform .18s,background .18s}
+.mpin .lb{display:inline-flex;align-items:baseline;gap:3px;font-size:10.5px;font-weight:600;color:#333;background:rgba(250,250,248,.86);
+  padding:0 3px;white-space:nowrap;letter-spacing:-.02em;transition:color .15s}
+.mpin .lb i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--sub2);font-variant-numeric:tabular-nums}
+.mpin .lb i.up{color:var(--up)} .mpin .lb i.down{color:var(--down)}
+.mpin:hover .dot{transform:scale(1.5)}
+.mpin:hover .lb{color:#000}
+.mpin.on .dot{background:var(--ink);transform:scale(1.9);box-shadow:0 0 0 3px rgba(17,17,17,.12)}
+.mpin.on .lb{background:var(--ink);color:#fff;font-weight:800}
+.mpin.on .lb i{color:#fff}
+
+/* 구 핀(전체 보기) */
+.gpin{position:absolute;transform:translate(-50%,-50%);font-size:10.5px;color:#444;background:rgba(250,250,248,.8);padding:0 2px;white-space:nowrap;
+  display:inline-flex;align-items:baseline;gap:3px;transition:color .15s}
+.gpin:hover{color:#000;background:#fff}
+.gpin i{font-style:normal;font-size:9px;color:var(--sub2)}
+.gpin[data-code]{font-weight:600}
+
+/* 호재 점·단지 핀 */
+.dvin{position:absolute;width:10px;height:10px;transform:translate(-50%,-50%) rotate(45deg);background:#111;border:1px solid #FAFAF8;z-index:4;
+  transition:transform .15s,background .15s;box-shadow:0 0 0 1px rgba(17,17,17,.25)}
+.dvin.work{background:#D92D20;box-shadow:0 0 0 1px rgba(217,45,32,.35)}
+.dvin:hover{transform:translate(-50%,-50%) rotate(45deg) scale(1.45)}
+.apin{position:absolute;transform:translate(-50%,-50%);width:17px;height:17px;display:grid;place-items:center;z-index:5;
+  background:#fff;border:1px solid #111;color:#111;transition:background .15s,color .15s,transform .15s}
+.apin:hover{background:#111;color:#fff;transform:translate(-50%,-50%) scale(1.08)}
+
+/* 지도 팝오버 */
+.mpop{position:absolute;z-index:20;width:min(280px,calc(100% - 16px));background:#fff;border:1px solid #C9C9C2;padding:13px 14px 12px;
+  box-shadow:0 6px 24px rgba(17,17,17,.08)}
+.mpop .x{position:absolute;right:6px;top:5px;font-size:11px;color:#B4B4AC;padding:2px 4px}
+.mpop .x:hover{color:#111}
+.mpop-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mpop-h b{font-size:14px;font-weight:800;letter-spacing:-.03em}
+.mpop-h span{font-size:11px;color:var(--sub2)}
+.mpop-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:9px}
+.mpop-g > div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.mpop-g span{font-size:10.5px;color:var(--sub2)}
+.mpop-g b{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mprop-n,.mpop-n{font-size:11px;color:var(--sub);margin-top:8px;line-height:1.5}
+.mpop-l{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px;padding-top:8px;border-top:1px solid var(--hair2)}
+.mpop-l .k{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--sub2)}
+.mpop-l a{font-size:11.5px;font-weight:600;border-bottom:1px solid #DEDED7;color:#222}
+.mpop-l a i{font-style:normal;color:var(--sub2);margin-left:4px;font-weight:400}
+.mpop-l a:hover{border-color:#111}
+.devpill{font-size:10.5px;color:var(--sub);border:1px solid var(--hair);padding:1px 5px}
+.mpop-go{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:11.5px;font-weight:700;background:#111;color:#fff;padding:6px 10px}
+.mpop-go:hover{background:#000}
+
+/* 범례 */
+.mapleg{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:10px;font-size:11px;color:var(--sub)}
+.mapleg span{display:inline-flex;align-items:center;gap:5px}
+.mapleg .sw{width:14px;height:9px;display:inline-block;border:1px solid #DEDED7}
+.mapleg .sw.base{background:#fff}
+.mapleg .sw.up{background:rgba(217,45,32,.3);margin-right:2px}
+.mapleg .sw.down{background:rgba(21,112,239,.3)}
+.mapleg .dot.dev{width:7px;height:7px;border-radius:50%;background:#111;display:inline-block;margin-right:2px}
+.mapleg .ring{width:11px;height:11px;border:1px dashed #999;border-radius:50%;display:inline-block;margin-right:3px}
+.mapleg .dim{color:var(--sub2)}
+
+/* ---------- 지도 옆 패널 ---------- */
+.mapside{border-top:1px solid var(--ink);padding-top:16px;min-width:0}
+.ms-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.ms-h .ms-k{display:block;font-size:10.5px;letter-spacing:.1em;font-weight:700;color:var(--sub2);text-transform:uppercase}
+.ms-h b{display:block;font-size:22px;font-weight:800;letter-spacing:-.045em;line-height:1.2;margin-top:2px}
+.ms-go{font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px;color:var(--sub);border-bottom:1px solid #DEDED7;padding-bottom:1px;white-space:nowrap}
+.ms-go:hover{color:#111;border-color:#111}
+.ms-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:16px 0 4px}
+.ms-kv > div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ms-kv span{font-size:11px;color:var(--sub2)}
+.ms-kv b{font-size:19px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.ms-kv i{font-style:normal;font-size:11px;color:var(--sub2);font-variant-numeric:tabular-nums}
+.ms-chart{margin-top:14px}
+.ms-chart .ms-k, .ms-list .ms-k, .ms-dev .ms-k{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--sub2);text-transform:uppercase;display:flex;gap:6px;align-items:baseline;margin-bottom:8px}
+.ms-k span{font-weight:600;letter-spacing:0;text-transform:none;color:var(--sub2);font-size:11px}
+.ms-chart .chtop{margin-bottom:2px}
+.ms-chart .cfgbtn{display:none}
+.ms-chart .legend{font-size:10.5px}
+.ms-chart .cfoot{font-size:10px;margin-top:6px}
+.ms-list, .ms-dev{margin-top:16px;padding-top:12px;border-top:1px solid var(--hair)}
+.ms-list a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:9px;align-items:center;padding:7px 0;border-bottom:1px solid var(--hair2)}
+.ms-list a:last-child{border-bottom:0}
+.ms-list .nm{font-size:12.5px;font-weight:650;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-list .vv{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:#222}
+.ms-list a:hover .nm{text-decoration:underline;text-underline-offset:2px}
+.ms-dev .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--hair2);font-size:12px}
+.ms-dev .row:last-child{border-bottom:0}
+.ms-dev .row b{font-weight:650;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-dev .row span{color:var(--sub2);white-space:nowrap;font-size:11.5px}
+.ms-fine{margin-top:14px;font-size:10.5px;color:var(--sub2);line-height:1.6}
+.ms-fine b{color:var(--sub)}
+
+/* ---------- 인구 흐름 인포그래픽 ---------- */
+.flow{margin-top:10px}
+.flow svg{display:block;width:100%;overflow:visible}
+.flow .flowbar{transition:height .5s cubic-bezier(.22,1,.36,1),y .5s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i)*18ms)}
+.flowx{display:flex;justify-content:space-between;font-size:10px;color:var(--sub2);margin-top:4px;font-variant-numeric:tabular-nums}
+.ms-flow{margin-top:14px}
+.ms-flow .ms-cap{display:block;font-size:10.5px;color:var(--sub2);margin-top:5px}
+.ms-flow.wide{margin-top:24px;padding-top:16px;border-top:1px solid var(--hair)}
+.ms-flow.wide .ms-cap{font-size:11.5px}
+.empty.tiny{padding:18px 0;font-size:11.5px;border:0}
+
+/* ---------- 섹션 등장 · 숫자 카운트업 ---------- */
+.sec.reveal{transform:translateY(12px)}
+.sec.reveal.in{transform:none;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion: reduce){
+  .sec.reveal{opacity:1;transform:none}
+  .flow .flowbar{transition:none}
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+
+/* ---------- 차트 그리기 트랜지션 ---------- */
+.cplot svg path.pdraw{stroke-dasharray:1;stroke-dashoffset:1;animation:pdraw 680ms cubic-bezier(.25,.8,.35,1) forwards}
+@keyframes pdraw{to{stroke-dashoffset:0}}
+
+/* ---------- 교차 환산 기준 선택 ---------- */
+.basis{position:relative;display:inline-block}
+.basis-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hair);padding:7px 12px;font-size:13px;font-weight:700;letter-spacing:-.02em;background:#fff;transition:border-color .15s}
+.basis-btn:hover{border-color:#111}
+.basis-btn .ic{color:var(--sub2)}
+.basis-btn small{font-size:11px;font-weight:500;color:var(--sub2);letter-spacing:0}
+.basis-pop{position:absolute;left:0;top:calc(100% + 6px);z-index:40;width:min(380px,calc(100vw - 40px));background:#fff;border:1px solid #C9C9C2;
+  padding:12px 14px 10px;box-shadow:0 10px 30px rgba(17,17,17,.09);max-height:min(60vh,420px);overflow:auto}
+.basis-pop .q{width:100%;border:0;border-bottom:1px solid #111;padding:3px 0 5px;font-size:12.5px;outline:none;background:none;margin-bottom:6px}
+.basis-pop .grp{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--sub2);padding:9px 0 4px;text-transform:uppercase}
+.basis-pop button.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;padding:7px 6px;font-size:12.5px;text-align:left;align-items:baseline}
+.basis-pop button.opt:hover{background:#F2F2EC}
+.basis-pop button.opt.on{font-weight:800}
+.basis-pop button.opt small{font-size:11px;color:var(--sub2);font-variant-numeric:tabular-nums}
+.basis-pop .none{font-size:12px;color:var(--sub2);padding:8px 6px}
+
+/* 비교 스케일 바 (자산 수량) */
+.scalewrap{margin-top:6px}
+.scale{position:relative;height:26px;border-bottom:1px solid var(--hair)}
+.scale i{position:absolute;left:0;bottom:0;height:26px;background:#EDEDE7}
+.scale i.on{background:#111}
+.scale b{position:absolute;bottom:-18px;font-size:10.5px;color:var(--sub2);transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.scale b:first-of-type{transform:none}
+.gauge{position:relative;height:6px;background:#EDEDE7;margin-top:8px}
+.gauge i{position:absolute;left:0;top:0;bottom:0;background:#111;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.gauge.up i{background:var(--up)} .gauge.down i{background:var(--down)}
+
+/* ---------- 반응형 ---------- */
+@media(max-width:1080px){
+  .mapgrid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .mapside{border-top:1px solid var(--hair)}
+  .apthero{grid-template-columns:minmax(0,1fr);gap:16px}
+  .at.lead{width:100%;height:150px}
+}
+@media(max-width:720px){
+  .mapbar{gap:10px}
+  .layers button{padding:6px 9px;font-size:11.5px}
+  .mapstat{font-size:11px;gap:12px}
+  .ms-kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mpin .lb{font-size:9.5px}
+  .mpop{width:min(250px,calc(100% - 12px))}
+  .basis-btn{font-size:12px;padding:6px 10px}
+}
+@media(max-width:380px){
+  .mapstat{display:none}
+  .mpin .lb{font-size:8.5px;padding:0 2px}
+  .mpin .lb i{display:none}
+}
+
+/* ---------- 교차 환산 기준 줄 ---------- */
+.basisrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.basis-note{font-size:11.5px;color:var(--sub2)}
+@media(max-width:720px){
+  .basisrow{gap:8px;margin-top:14px}
+  .basis-note{display:none}
+  .basis-pop{left:-8px}
+}
+
+/* ---------- 스파크라인 · 자산 목록 ---------- */
+.spk{display:inline-block;vertical-align:middle;overflow:visible}
+.spkcell{width:104px;text-align:right;padding-left:6px !important}
+.spkcell .spk{width:100%;max-width:96px;height:26px}
+table.tbl.assets .rankcell{width:30px;padding-right:8px}
+table.tbl.assets td.rankcell{vertical-align:middle}
+table.tbl.assets .rk{display:inline-block;min-width:14px;font-size:10px;color:var(--sub2);font-variant-numeric:tabular-nums}
+table.tbl.assets tbody tr{transition:background .15s}
+table.tbl.assets tbody tr:hover td{background:#F6F6F1}
+table.tbl.assets tr.me td{background:#F4F4EE}
+.boardhead{display:flex;gap:16px;align-items:baseline;font-size:11.5px;color:var(--sub2);margin:-4px 0 10px;flex-wrap:wrap}
+.boardhead b{color:var(--ink);font-weight:800}
+.boardhead .dim{color:var(--sub2)}
+@media(max-width:720px){
+  .spkcell{width:64px}
+  .spkcell .spk{max-width:58px;height:20px}
+}
+
+/* 목록 안 작은 아이콘 */
+.ttico{display:inline-block;vertical-align:-4px;margin-right:7px}
+.ttico:empty{display:none}
+.at.xs{vertical-align:-6px}
+
+/* 자산 수량 세로 막대 */
+.cols{display:flex;gap:0;align-items:flex-end;border-bottom:1px solid var(--ink);padding:18px 0 0;margin-top:18px;overflow:hidden}
+.cols .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 8px}
+.cols .col b{font-size:13px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols .col b i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--sub);margin-left:2px}
+.cols .cbar{display:block;width:min(100%,26px);background:#111;transform-origin:bottom;animation:grow .55s cubic-bezier(.22,1,.36,1) both}
+.cols .col:nth-child(1) .cbar{background:#111}
+.cols .col:nth-child(2) .cbar{background:#555}
+.cols .col:nth-child(3) .cbar{background:#8E8E86}
+.cols .col:nth-child(4) .cbar{background:#C9C9C2}
+.cols .clb{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:center}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(max-width:560px){
+  .cols .col{padding:0 4px}
+  .cols .col b{font-size:11.5px}
+  .cols .clb{font-size:10px}
+}
+
+/* 축척 */
+.mapcanvas{position:relative}
+.mscale{position:absolute;right:10px;bottom:8px;display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;
+  font-size:10px;color:var(--sub2);background:rgba(250,250,248,.82);padding:1px 3px;pointer-events:none}
+.mscale i{display:block;height:0;border-top:1px solid #999;border-left:1px solid #999;border-right:1px solid #999;height:4px}
+
+/* 핀 라벨이 겹치지 않게 위/아래로 번갈아 붙인다 */
+.mpin.alt{flex-direction:column-reverse}
+.mpin.alt .lb{order:-1;transform:translateY(-1px)}
+.mpin .lb{padding:1px 3px}
+
+/* 좁은 화면: 지도 라벨은 선택한 동만 남긴다(핀 밀도가 높아 겹친다) */
+@media(max-width:560px){
+  .mpin .lb{display:none}
+  .mpin.on .lb{display:inline-flex}
+  .mpin .dot{width:7px;height:7px}
+  .mpin.on .dot{transform:scale(1.6)}
+}

@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""단지 사진 수집기 — 자유 라이선스 사진(Wikimedia Commons)만 받는다.
+
+왜 Commons만 쓰나: 네이버부동산·카카오맵 단지 사진은 저작권자 사진이라 공개 사이트에
+복제해 실을 수 없다. Commons에서 단지 이름으로 검색해 자유 라이선스 사진이 있으면 쓰고,
+없으면 화면이 단지 도식(SVG)으로 대체한다. (수집 0건도 정상 결과다 — 그대로 보고한다.)
+
+- 대상: `data/realestate/apt/<시군구>.json`의 단지 중 거래가 많은 순
+- 저장: `data/img/apt/<시군구>-<해시>.webp` (가로 420px, 40KB 이하) + `data/img/index.json`의 `apt`
+- 매니페스트에 작가·라이선스·원문 URL을 남겨 화면에서 출처를 표시한다.
+
+사용: python3 scripts/media/collect_apt_photos.py [--per-gu 12] [--force]
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import io
+import json
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "data/img/apt"
+INDEX = ROOT / "data/img/index.json"
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/120 Safari/537.36")
+API = "https://commons.wikimedia.org/w/api.php"
+
+
+def api(params: dict) -> dict:
+    params = {**params, "format": "json", "formatversion": "2"}
+    url = API + "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"User-Agent": "letsasset/1.0 (contact: pyw213@naver.com)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode())
+
+
+def search(query: str) -> list[dict]:
+    try:
+        d = api({"action": "query", "generator": "search", "gsrsearch": query,
+                 "gsrnamespace": "6", "gsrlimit": "4", "prop": "imageinfo",
+                 "iiprop": "url|size|extmetadata", "iiurlwidth": "900"})
+    except Exception:
+        return []
+    return [p for p in (d.get("query", {}).get("pages") or []) if p.get("imageinfo")]
+
+
+def clean_meta(info: dict) -> dict:
+    m = info.get("extmetadata", {})
+    def g(k):
+        v = m.get(k, {}).get("value", "")
+        import re
+        return re.sub(r"<[^>]+>", "", str(v)).strip()
+    return {"artist": g("Artist")[:80], "license": g("LicenseShortName"), "page": info.get("descriptionurl") or ""}
+
+
+def save(url: str, dest: Path) -> bool:
+    from PIL import Image
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            blob = r.read()
+        im = Image.open(io.BytesIO(blob)).convert("RGB")
+    except Exception:
+        return False
+    w = 420
+    if im.width > w:
+        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dest, "WEBP", quality=74, method=6)
+    return dest.stat().st_size <= 60_000
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--per-gu", type=int, default=12)
+    ap.add_argument("--force", action="store_true")
+    args = ap.parse_args()
+
+    index = {"updated_at": "2026-12-04", "source": "각 사 공식 웹사이트 파비콘", "items": {}, "apt": {}}
+    if INDEX.exists():
+        try:
+            index.update({k: v for k, v in json.loads(INDEX.read_text()).items() if k in ("items", "apt")})
+        except Exception:
+            pass
+    index.setdefault("apt", {})
+
+    apt_dir = ROOT / "data/realestate/apt"
+    got = tried = 0
+    for path in sorted(apt_dir.glob("*.json")):
+        code = path.stem
+        data = json.loads(path.read_text())
+        ranked = sorted(data.items(), key=lambda kv: -len(kv[1]))[: args.per_gu]
+        for apt, rows in ranked:
+            umd = next((r[6] for r in rows if len(r) > 6), "") or ""
+            key = f"{code}|{apt}"
+            if key in index["apt"] and not args.force:
+                continue
+            tried += 1
+            hits = search(f'{apt} 아파트')
+            best = None
+            for p in hits:
+                info = p["imageinfo"][0]
+                if int(info.get("width", 0)) < 500:
+                    continue
+                if apt[:3] and apt[:3] not in p.get("title", ""):
+                    continue
+                best = p
+                break
+            if not best:
+                continue
+            info = best["imageinfo"][0]
+            h = hashlib.sha1(f"{code}{apt}".encode()).hexdigest()[:10]
+            dest = OUT / f"{code}-{h}.webp"
+            if dest.exists() and not args.force:
+                ok = True
+            else:
+                ok = save(info.get("thumburl") or info["url"], dest)
+            if not ok:
+                continue
+            got += 1
+            index["apt"][key] = {"f": dest.name, "apt": apt, "umd": umd, **clean_meta(info),
+                                 "b": dest.stat().st_size}
+
+    INDEX.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
+    size = sum(p.stat().st_size for p in OUT.glob("*.webp")) if OUT.exists() else 0
+    print(f"apt photos: 검색 {tried} · 수집 {got} · 파일 {len(index['apt'])} / {size/1024:.0f}KB")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

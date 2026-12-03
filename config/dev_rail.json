@@ -1,0 +1,77 @@
+{
+  "_note": "철도·교통 개발호재 큐레이션 — 노선·구간·상태는 공개 보도·사업 페이지 요약이고, 좌표는 역 위치 근사값이다. collect_dev_news.py가 출처 링크 생존을 매번 확인해 data/dev/projects.json에 상태를 남긴다.",
+  "as_of": "2026-12",
+  "items": [
+    {
+      "id": "gtx-a",
+      "name": "GTX-A (운정중앙~동탄)",
+      "type": "철도",
+      "region": "11680",
+      "dong": "삼성동",
+      "lat": 37.5089, "lon": 127.0631,
+      "radius_m": 900,
+      "status": "부분 개통 · 삼성역 미개통",
+      "summary": "2024년 3월 운정중앙~서울역·수서~동탄 구간이 먼저 개통했고, 삼성역은 정차역 시설 공사가 이어지고 있습니다. 서울 강남·수서 접근 시간이 크게 줄어든 노선입니다.",
+      "sources": [
+        {"name": "국토교통부 GTX 사업 안내", "url": "https://www.molit.go.kr/USR/WPGE0201/m_37013/DTL.jsp"},
+        {"name": "서울시 보도자료", "url": "https://news.seoul.go.kr/"}
+      ]
+    },
+    {
+      "id": "gtx-b",
+      "name": "GTX-B (인천대입구~마석)",
+      "type": "철도",
+      "region": "11530",
+      "dong": "신도림동",
+      "lat": 37.5085, "lon": 126.8913,
+      "radius_m": 900,
+      "status": "공사 중",
+      "summary": "인천대입구~부천종합운동장~신도림~서울역~청량리~마석을 잇는 노선으로, 신도림·부천 구간이 서남권 통근 시간을 바꿉니다. 개통 목표는 2030년 전후로 안내됩니다.",
+      "sources": [
+        {"name": "국토교통부 GTX 사업 안내", "url": "https://www.molit.go.kr/USR/WPGE0201/m_37013/DTL.jsp"}
+      ]
+    },
+    {
+      "id": "sinansan",
+      "name": "신안산선 (여의도~안산)",
+      "type": "철도",
+      "region": "11560",
+      "dong": "여의도동",
+      "lat": 37.5219, "lon": 126.9245,
+      "radius_m": 900,
+      "status": "공사 중",
+      "summary": "여의도~영등포~광명~시흥~안산을 잇는 광역철도입니다. 영등포·구로권에서 여의도 접근이 짧아지는 것이 핵심입니다.",
+      "sources": [
+        {"name": "국가철도공단 사업 안내", "url": "https://www.kric.go.kr/"}
+      ]
+    },
+    {
+      "id": "line7-cheongna",
+      "name": "7호선 청라 연장",
+      "type": "철도",
+      "region": "28245",
+      "dong": "청라동",
+      "lat": 37.5560, "lon": 126.6300,
+      "radius_m": 800,
+      "status": "공사 중",
+      "summary": "7호선 석남~청라국제도시 연장 사업입니다. 청라 국제도시와 서울 서남권을 환승 없이 잇습니다.",
+      "sources": [
+        {"name": "인천광역시 철도 사업 안내", "url": "https://www.incheon.go.kr/"}
+      ]
+    },
+    {
+      "id": "line5-gimpo",
+      "name": "5호선 김포·검단 연장",
+      "type": "철도",
+      "region": "41570",
+      "dong": "김포본동",
+      "lat": 37.6300, "lon": 126.7100,
+      "radius_m": 800,
+      "status": "공사 중",
+      "summary": "5호선 방화~김포~검단 연장 사업입니다. 김포·검단에서 여의도·서울 도심 접근이 개선됩니다.",
+      "sources": [
+        {"name": "국가철도공단 사업 안내", "url": "https://www.kric.go.kr/"}
+      ]
+    }
+  ]
+}

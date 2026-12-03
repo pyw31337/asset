@@ -229,7 +229,7 @@ export function chart(host, spec) {
       <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
         <path d="${areaPts}" fill="#111111" fill-opacity=".035" stroke="none"/>
         ${band}
-        <path d="${pricePts}" fill="none" stroke="#111111" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+        <path class="pdraw" pathLength="1" d="${pricePts}" fill="none" stroke="#111111" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
         ${lines}
       </svg>${mk}
       <div class="cxr" data-cxr></div><div class="cxline" data-cross hidden></div>

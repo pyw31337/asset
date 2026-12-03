@@ -1,6 +1,8 @@
 // 종목·ETF 상세 — 차트(40일선 기본) + 원화/달러 수익률 + DART 공시·5%·임원·재무·지분.
 import { snapshot, universe, hist, fxSeries, disclosures, insiders, richList, fundamentals, returns, findSymbol, itemCur, valueAt, shiftMonths } from '../data.js';
-import { sec, star, srcLink, empty, tag } from '../ui.js';
+import { sec, star, srcLink, empty, tag, logo } from '../ui.js';
+import { spark } from '../lists.js';
+import { ic } from '../icons.js';
 import { chart } from '../chart.js';
 import { n, pct, pctS, cls, money, big, wonShort, dDot, dd, esc, icon, MARKET_LABEL, eok, cur as curState } from '../fmt.js';
 import { watch, toggleSymbol, sameSymbol } from '../store.js';
@@ -25,14 +27,14 @@ export async function render(root, route) {
   const h = await hist(key);
   const name = item?.name || u?.n || route.symbol;
   const g = item?.group || '';
-  const isEtf = g === 'etf' || u?.t === 'etf';
+  const isEtf = g === 'etf' || g === 'kr_etf' || u?.t === 'etf';
   const market = g === 'kr_stock' ? (u?.m || 'KOSPI')
     : g === 'us_stock' ? (u?.m || 'NASDAQ')
-      : isEtf ? ((u?.m === 'KOSPI' || u?.m === 'KOSDAQ') ? '국내 ETF' : '미국 ETF')
+      : isEtf ? (g === 'kr_etf' || (u?.m === 'KOSPI' || u?.m === 'KOSDAQ') ? '국내 ETF' : '미국 ETF')
         : (MARKET_LABEL[g] || g || u?.m || '');
   const cur = item ? itemCur(item) : (u && (u.m === 'KOSPI' || u.m === 'KOSDAQ') ? 'KRW' : 'USD');
   const code = String(key).replace(/\.(KS|KQ)$/, '');
-  const isKR = (u?.m === 'KOSPI' || u?.m === 'KOSDAQ') || g === 'kr_stock';
+  const isKR = (u?.m === 'KOSPI' || u?.m === 'KOSDAQ') || g === 'kr_stock' || g === 'kr_etf';
   const price = item?.last ?? u?.p ?? null;
   const chg = item?.chg1d ?? u?.c ?? null;
   const watched = watch.symbols.some((s) => sameSymbol(s, { k: key }));
@@ -72,7 +74,7 @@ export async function render(root, route) {
   <section class="dhead">
     <div class="kick"><span>${isEtf ? 'ETF' : (isKR ? '국내 종목' : '해외 종목')}</span><span class="now">${esc(market)} · ${dDot(item?.asof || '')} 종가</span></div>
     <div class="dtitle" style="margin-top:12px">
-      <h1>${esc(name)}</h1><span class="tick">${esc(code || key)}</span>
+      ${logo(key, name, 'lg-xl')}<h1>${esc(name)}</h1><span class="tick">${esc(code || key)}</span>
       ${star(watched, `data-star="symbol" data-k="${esc(key)}" data-n="${esc(name)}" data-m="${esc(market)}"`, name)}
     </div>
     <div class="dprice"><span class="p">${priceTxt}</span><span class="c ${cls(chg)}">${pct(chg)}</span>
@@ -91,6 +93,24 @@ export async function render(root, route) {
         ${cur === 'USD' ? '달러 자산이라 차트는 달러 기준입니다. 원화 환산 수익률은 아래 표에 있습니다.' : ''}</p>`
       : `<div class="empty"><b>${esc(name)}</b>의 일봉이 아직 수집되지 않았습니다. 검색·시세는 되지만 차트는 일봉 수집 대상 종목만 그립니다.
          <br>시세·차트는 네이버 증권에서도 볼 수 있습니다. ${srcLink(u ? `https://m.stock.naver.com/domestic/stock/${u.k}` : 'https://finance.naver.com', '네이버 증권')}</div>`)}
+
+  ${isEtf ? sec('01b', '같은 ETF와 비교', g === 'kr_etf' ? '국내 ETF · 1년 수익률' : '미국 ETF · 1년 수익률',
+    (() => {
+      const peers = snap.items.filter((x) => x.group === g && x.y !== key).sort((a, b) => (b.chg1y || 0) - (a.chg1y || 0)).slice(0, 8);
+      if (!peers.length) return `<p class="note">같은 그룹의 다른 ETF 자료가 아직 없습니다.</p>`;
+      return `<div class="tw"><table class="tbl assets">
+        <thead><tr><th class="rankcell"></th><th>ETF</th><th class="r">현재</th><th class="r">1일</th><th class="r">1년</th><th class="spkcell">3개월</th></tr></thead>
+        <tbody>${[{ ...(item || {}), y: key, name, group: g }].concat(peers).map((x, idx) => `<tr class="${idx === 0 ? 'me' : ''}">
+          <td class="rankcell">${logo(x.y, x.name)}</td>
+          <td><a href="#/s/${encodeURIComponent(x.y)}"><span class="nm">${esc(x.name)}</span></a>${idx === 0 ? '<span class="tag" style="margin-left:6px">지금</span>' : ''}
+            <div class="sub">${esc(String(x.y).replace(/\.(KS|KQ)$/, ''))}</div></td>
+          <td class="n r">${x.last === null || x.last === undefined ? '—' : money(x.last, itemCur(x))}</td>
+          <td class="n r">${pctS(x.chg1d)}</td><td class="n r">${pctS(x.chg1y, 1)}</td>
+          <td class="spkcell">${spark(x.spark, { w: 84, h: 24 })}</td></tr>`).join('')}</tbody></table></div>
+        <p class="note" style="margin-top:10px">${g === 'kr_etf'
+          ? '국내 ETF는 운용사(KODEX·TIGER 등)와 추적 지수가 다릅니다. 같은 지수를 따르더라도 총보수·분배 방식이 달라 수익률이 갈립니다.'
+          : '미국 ETF는 추적 지수와 비용이 다릅니다. 환율 효과는 원화 화면에서 따로 계산합니다.'} 배당·분배금은 세전 기준입니다.</p>`;
+    })()) : ''}
 
   ${sec('02', '원화·달러 수익률', cur === 'USD' ? '같은 기간, 다른 통화' : '원화 자산',
     retRows.length ? `<div class="tw"><table class="tbl">

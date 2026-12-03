@@ -11,11 +11,14 @@ from pathlib import Path
 REQUIRED_MARKET = ("^KS11", "^GSPC", "GC=F", "BTC-USD", "KRW=X")
 STATIC_PATHS = ("index.html", "history.html", "compare.html", "js/analysis.js", "js/market.js", "js/history.js",
                 "css/market.css", "css/asset.css", "js/asset/app.js", "js/asset/chart.js",
-                "js/asset/data.js", "js/asset/views/today.js", "js/asset/views/hood.js")
+                "js/asset/data.js", "js/asset/map.js", "js/asset/lists.js", "js/asset/icons.js",
+                "js/asset/views/today.js", "js/asset/views/hood.js", "js/asset/views/cross.js")
 OPTIONAL_DATA = ("data/market/universe.json", "data/realestate/summary.json",
                  "data/realestate/apt_index.json", "data/intel/stories/index.json",
                  "data/intel/disclosures.json", "data/intel/rich_list.json", "data/intel/lawyers.json",
-                 "data/intel/insider_trades.json", "data/intel/prime_land.json", "data/intel/rent_summary.json")
+                 "data/intel/insider_trades.json", "data/intel/prime_land.json", "data/intel/rent_summary.json",
+                 "data/geo/bounds.json", "data/geo/population.json", "data/dev/projects.json",
+                 "data/img/index.json")
 
 
 def history_path(symbol):
@@ -39,6 +42,18 @@ def check(directory):
             assert isinstance(json.loads(path.read_bytes()), (dict, list)), name
         else:
             print(f"Optional data awaiting collection: {name}")
+    geo = directory / "data/geo/bounds.json"
+    if geo.exists():
+        b = json.loads(geo.read_bytes())
+        assert b["sgg"] and b["dong"], "empty geo boundaries"
+    pop = directory / "data/geo/population.json"
+    if pop.exists():
+        p = json.loads(pop.read_bytes())
+        assert p["months"] and p["regions"], "empty population"
+    dev = directory / "data/dev/projects.json"
+    if dev.exists():
+        d = json.loads(dev.read_bytes())
+        assert d["projects"], "empty development projects"
     summary = directory / "data/realestate/summary.json"
     if summary.exists() and any(row.get("months") for row in json.loads(summary.read_bytes())["regions"]):
         assert (directory / "data/realestate/apt_index.json").is_file(), "missing apartment index"

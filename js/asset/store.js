@@ -55,6 +55,8 @@ export const prefs = (() => {
   return {
     mode: p.mode === 'USD' ? 'USD' : 'KRW',
     hood: p.hood && p.hood.code ? p.hood : { code: '11530', name: '구로구', group: '서울', umd: '오류동' },
+    map: p.map && typeof p.map === 'object' ? p.map : {},
+    cross: p.cross && typeof p.cross === 'object' ? p.cross : null,
   };
 })();
 

@@ -1,6 +1,8 @@
 // 오늘 — 시장의 결론부터. 코스피 1년 위치·달러/원화 수익률·오늘의 시그널·자산 온도.
 import { snapshot, hist, fxSeries, returns, marketTemp, lastAt, shiftMonths, valueAt, insiders, disclosures, itemCur } from '../data.js';
-import { sec, posBar, srcLink, empty } from '../ui.js';
+import { sec, posBar, srcLink, empty, logo } from '../ui.js';
+import { spark, assetTable } from '../lists.js';
+import { ic } from '../icons.js';
 import { chart } from '../chart.js';
 import { n, pct, pctS, cls, dKr, dDot, money, big, icon, MARKET_LABEL, wonShort, esc } from '../fmt.js';
 
@@ -148,32 +150,41 @@ export async function render(root) {
         <span class="vv">${icon.chev}</span></a>`;
     }).join('')}</div>`)}
 
-  ${sec('04', '주요 자산 온도표', `52주 위치 · 1일/1주/1년`,
-    `<div class="tw"><table class="tbl">
-      <thead><tr><th>자산</th><th class="r">현재</th><th class="r">1일</th><th class="r hide-s">1주</th><th class="r">1년</th><th class="hide-m posc">52주 위치</th><th class="r hide-m">RSI</th></tr></thead>
+  ${sec('05', 'ETF와 종목', '국내 ETF · 미국 ETF · 국내 주식 · 미국 주식 — 누르면 상세로',
+    `<div class="chips" id="asset-tabs" role="tablist">
+      ${[['kr_etf', '국내 ETF'], ['etf', '미국 ETF'], ['kr_stock', '국내 주식'], ['us_stock', '미국 주식']]
+        .map(([k, l], i) => `<button type="button" role="tab" data-tab="${k}" class="${i === 0 ? 'on' : ''}">${l}<span class="count">${snap.items.filter((x) => x.group === k).length}</span></button>`).join('')}
+    </div>
+    <div id="asset-board"></div>`)}
+
+  ${sec('04', '주요 자산 온도표', `52주 위치 · 3개월 흐름`,
+    `<div class="tw"><table class="tbl assets">
+      <thead><tr><th class="rankcell"></th><th>자산</th><th class="r">현재</th><th class="r">1일</th><th class="r hide-s">1주</th><th class="r">1년</th><th class="hide-m posc">52주 위치</th><th class="spkcell">3개월</th></tr></thead>
       <tbody>${CURATED.map(([sym, label]) => {
         const i = S.get(sym);
         if (!i) return '';
         const pos = i.hi52 && i.lo52 && i.hi52 > i.lo52 ? Math.max(0, Math.min(100, (i.last - i.lo52) / (i.hi52 - i.lo52) * 100)) : null;
         return `<tr>
+          <td class="rankcell">${logo(sym, label)}</td>
           <td><a href="#/s/${encodeURIComponent(sym)}"><span class="nm">${esc(label)}</span></a><div class="sub">${MARKET_LABEL[i.group] || ''}</div></td>
           <td class="n r">${i.group === 'kr_index' || i.group === 'world_index' || i.group === 'us_index' || i.group === 'rate' ? n(i.last, 2) : money(i.last, itemCur(i))}</td>
           <td class="n r">${pctS(i.chg1d)}</td><td class="n r hide-s">${pctS(i.chg1w)}</td><td class="n r">${pctS(i.chg1y, 1)}</td>
           <td class="hide-m posc"><div class="pos ${cls(i.chg1y)}" title="52주 위치 ${pos === null ? '—' : Math.round(pos) + '%'}"><b style="left:${pos === null ? 50 : pos}%"></b></div></td>
-          <td class="dim r hide-m">${n(i.rsi14, 0)}</td></tr>`;
+          <td class="spkcell">${spark(i.spark, { w: 92, h: 26 })}</td></tr>`;
       }).join('')}</tbody>
     </table></div>
-    <p class="note" style="margin-top:12px">시장 온도 ${temp.temp}°는 ${temp.n}개 자산 중 ${temp.up}개가 20일선 위에 있다는 비율입니다(지수 하나가 아님). 52주 위치는 1년 최저~최고 사이에서 오늘 가격의 자리입니다.</p>`)}
+    <p class="note" style="margin-top:12px">시장 온도 ${temp.temp}°는 ${temp.n}개 자산 중 ${temp.up}개가 20일선 위에 있다는 비율입니다(지수 하나가 아님). 52주 위치는 1년 최저~최고 사이에서 오늘 가격의 자리이고, 오른쪽 선은 최근 3개월 종가 흐름입니다.</p>`)}
 
   <p class="note" style="padding:22px 0 30px">자료 갱신 ${dDot(snap.updated_at.slice(0, 10))} ${snap.updated_at.slice(11, 16)} · 종목 ${snap.items.length}개 · 공시 ${disc ? disc.items.length : '—'}건. 렛츠에셋은 판단하지 않고 기록을 보여줍니다.</p>`;
 
-  mountToday(root);
+  mountToday(root, snap);
 }
 
 function rows0(fx) { return fx?.rows || []; }
 function fx_last(fx) { return fx?.rows?.[fx.rows.length - 1]?.v || 1; }
 
-function mountToday(root) {
+function mountToday(root, snap) {
+  mountAssetBoard(root, snap);
   const box = root.querySelector('#ch-kospi');
   if (!box) return;
   hist('^KS11').then((h) => {
@@ -194,6 +205,32 @@ function mountToday(root) {
         { d: lo.d, label: n(lo.v, 2), sub: `${dDot(lo.d)} 저점` },
       ],
     });
+  });
+}
+
+function mountAssetBoard(root, snap) {
+  const tabs = root.querySelector('#asset-tabs');
+  const board = root.querySelector('#asset-board');
+  if (!tabs || !board) return;
+  const groups = snap.items;
+  const paint = (g) => {
+    const items = groups.filter((i) => i.group === g)
+      .sort((a, b) => (b.cap || 0) - (a.cap || 0) || (b.tv || 0) - (a.tv || 0));
+    const list = items.length ? items : groups.filter((i) => i.group === g);
+    const up = list.filter((i) => i.chg1d > 0).length;
+    board.innerHTML = `<div class="boardhead">
+        <span>${list.length}개</span><span>오늘 상승 <b>${up}</b> · 하락 <b>${list.length - up}</b></span>
+        <span class="dim">행을 누르면 40일선 차트·상세로</span></div>
+      ${assetTable(list)}`;
+  };
+  // 처음에는 국내 ETF가 비어 있으면 미국 ETF를 보여준다
+  const first = groups.some((i) => i.group === 'kr_etf') ? 'kr_etf' : 'etf';
+  paint(first);
+  tabs.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tab]');
+    if (!b) return;
+    tabs.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    paint(b.dataset.tab);
   });
 }
 

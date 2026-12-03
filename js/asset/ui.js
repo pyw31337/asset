@@ -1,5 +1,30 @@
-// 화면 조각 — 섹션 머리, 표, 막대, 별표 버튼.
+// 화면 조각 — 섹션 머리, 표, 막대, 별표 버튼, 로고·단지 썸네일.
 import { esc, pct, n, icon } from './fmt.js';
+import { monogram, bldg } from './icons.js';
+
+let IMG = null;
+export function setImgIndex(idx) { IMG = idx; }
+const root = new URL('../../', import.meta.url).href;
+
+// 종목 로고 — 수집된 WebP가 있으면 그것, 없으면 모노그램
+export function logo(sym, name, cls = '') {
+  const f = IMG?.items?.[sym]?.f;
+  const fallback = monogram(name);
+  if (!f) return `<span class="lgimg ${cls}" data-ph="1">${fallback}</span>`;
+  return `<span class="lgimg ${cls}"><img src="${root}data/img/logo/${esc(f)}" alt="" width="20" height="20" loading="lazy"
+    onerror="this.parentNode.dataset.ph=1;this.remove()">${fallback}</span>`;
+}
+
+// 단지 썸네일 — 자유 라이선스 사진이 있으면 사진, 없으면 단지 도식
+export function aptThumb(code, apt, cls = '') {
+  const it = IMG?.apt?.[`${code}|${apt}`];
+  if (it?.f) {
+    const credit = [it.artist, it.license].filter(Boolean).join(' · ');
+    return `<span class="at ${cls}" title="${esc(credit)}"><img src="${root}data/img/apt/${esc(it.f)}" alt="${esc(apt)} 단지 사진" loading="lazy" width="420" height="280"></span>`;
+  }
+  return `<span class="at ph ${cls}">${bldg(apt)}<i>도식</i></span>`;
+}
+
 
 export function sec(no, title, meta, body, cls = '') {
   return `<section class="sec ${cls}">

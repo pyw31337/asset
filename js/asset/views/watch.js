@@ -1,6 +1,7 @@
 // 내 관심 — 종목·ETF와 동네·단지를 한곳에. 브라우저(localStorage)에 저장됩니다.
 import { snapshot, universe, reSummary, rentSummary, reApt, median, uniBase, dongStats } from '../data.js';
-import { sec, star, empty } from '../ui.js';
+import { sec, star, empty, logo, aptThumb } from '../ui.js';
+import { spark } from '../lists.js';
 import { n, pctS, eok, dDot, esc, money, big } from '../fmt.js';
 import { watch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt } from '../store.js';
 import { itemCur } from '../data.js';
@@ -50,15 +51,16 @@ export async function render(root) {
 
   ${rows.length ? sec('01', '종목 · ETF', `${rows.length}개`,
     `<div class="tw"><table class="tbl">
-      <thead><tr><th class="s"></th><th>이름</th><th class="r">현재</th><th class="r">1일</th><th class="r hide-m">1년</th><th class="r hide-m">시총</th><th class="r hide-m">기준</th></tr></thead>
+      <thead><tr><th class="s"></th><th>이름</th><th class="r">현재</th><th class="r">1일</th><th class="r hide-s">1년</th><th class="r hide-m">시총</th><th class="spkcell">3개월</th></tr></thead>
       <tbody>${rows.map((r) => `<tr>
         <td class="s">${star(true, `data-star="symbol" data-k="${esc(r.k)}" data-n="${esc(r.name)}" data-m="${esc(r.market)}"`, r.name)}</td>
-        <td><a href="#/s/${encodeURIComponent(r.k)}"><span class="nm">${esc(r.name)}</span></a><div class="sub">${esc(r.market || '')} · ${esc(uniBase(r.k))}</div></td>
+        <td><div class="cellico">${logo(r.k, r.name)}<div class="tx"><a href="#/s/${encodeURIComponent(r.k)}"><span class="nm">${esc(r.name)}</span></a>
+          <div class="sub">${esc(r.market || '')} · ${esc(uniBase(r.k))}</div></div></div></td>
         <td class="n r">${r.item ? money(r.item.last, r.cur) : (r.u ? money(r.u.p, r.cur) : '—')}</td>
         <td class="n r">${pctS(r.item?.chg1d ?? r.u?.c)}</td>
-        <td class="n r hide-m">${r.item ? pctS(r.item.chg1y) : '—'}</td>
+        <td class="n r hide-s">${r.item ? pctS(r.item.chg1y) : '—'}</td>
         <td class="dim r hide-m">${r.u && r.u.cap ? big(r.u.cap * (r.u.m === 'KOSPI' || r.u.m === 'KOSDAQ' ? 1e8 : 1e6), r.cur === 'KRW' ? 'KRW' : 'USD') : '—'}</td>
-        <td class="dim r hide-m">${dDot(r.item?.asof || '')}</td></tr>`).join('')}</tbody></table></div>`
+        <td class="spkcell">${r.item ? spark(r.item.spark, { w: 84, h: 24 }) : '—'}</td></tr>`).join('')}</tbody></table></div>`
     ) : ''}
 
   ${hoodRows.length ? sec('02', '동네', `${hoodRows.length}곳`,
@@ -78,7 +80,8 @@ export async function render(root) {
       <thead><tr><th class="s"></th><th>단지</th><th class="r">최근 거래</th><th class="r">84㎡ 중위</th><th class="r hide-m">거래</th><th class="r hide-m">최근</th></tr></thead>
       <tbody>${aptRows.map((a) => `<tr>
         <td class="s">${star(true, `data-star="apt" data-code="${a.code}" data-region="${esc(a.region || '')}" data-apt="${esc(a.apt)}" data-umd="${esc(a.umd || '')}"`, a.apt)}</td>
-        <td><a href="#/hood/a/${a.code}/${encodeURIComponent(a.apt)}"><span class="nm">${esc(a.apt)}</span></a><div class="sub">${esc(a.region || '')} ${esc(a.umd || '')}</div></td>
+        <td><div class="cellico">${aptThumb(a.code, a.apt, 'xs')}<div class="tx"><a href="#/hood/a/${a.code}/${encodeURIComponent(a.apt)}"><span class="nm">${esc(a.apt)}</span></a>
+          <div class="sub">${esc(a.region || '')} ${esc(a.umd || '')}</div></div></div></td>
         <td class="n r">${a.latest ? eok(a.latest) : '—'}</td>
         <td class="dim r">${a.med ? eok(a.med) : '—'}</td>
         <td class="dim r hide-m">${n(a.n)}</td>

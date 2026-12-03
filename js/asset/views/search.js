@@ -1,6 +1,6 @@
 // 통합 검색 — 국내·미국 주식, ETF, 단지, 동네, 공시 회사를 한 번에.
 import { searchIndex, snapshot, uniBase } from '../data.js';
-import { sec, empty } from '../ui.js';
+import { sec, empty, logo, aptThumb } from '../ui.js';
 import { n, pctS, eok, esc, icon, MARKET_LABEL, money } from '../fmt.js';
 
 let idxPromise = null;
@@ -57,9 +57,11 @@ export async function search(q) {
       title: r.n, sub: `${MARKET_LABEL[r.m] || r.m} · ${uniBase(r.k)}`,
       value: (it ? it.last : r.p) === null || (it ? it.last : r.p) === undefined ? '' : money(it ? it.last : r.p, r.m === 'KOSPI' || r.m === 'KOSDAQ' ? 'KRW' : 'USD'),
       chg: it ? it.chg1d : r.c, href: `#/s/${encodeURIComponent(r.m === 'KOSPI' || r.m === 'KOSDAQ' ? krKey(r.k, r.m) : uniBase(r.k))}`,
+      ico: logo(r.m === 'KOSPI' || r.m === 'KOSDAQ' ? krKey(r.k, r.m) : uniBase(r.k), r.n),
     })),
     apts: apts.slice(0, 60).map(({ a }) => ({
       title: a.apt, sub: `${a.umd} · ${a.n}건`, value: '', href: `#/hood/a/${a.code}/${encodeURIComponent(a.apt)}`,
+      ico: aptThumb(a.code, a.apt, 'xs'),
     })),
     dongs: dongs.map(({ d }) => ({ title: d.umd, sub: d.region, value: '', href: `#/hood/r/${d.code}/${encodeURIComponent(d.umd)}` })),
     regions: regions.map(({ r }) => ({ title: r.name, sub: r.group, value: '', href: `#/hood/r/${r.code}` })),
@@ -177,7 +179,7 @@ export async function renderSearch(root, route) {
   ${q && total ? groups.map(([label, list], gi) => sec(String(gi + 1).padStart(2, '0'), label, `${list.length}건${list.length >= 60 ? ' 이상' : ''}`,
     `<div class="list flat">${list.map((x) => `<a class="row" href="${esc(x.href)}">
       <span class="dt">${esc(x.dt || '')}</span>
-      <span class="tt">${esc(x.title)}<small>${esc(x.sub)}</small></span>
+      <span class="tt"><span class="ttico">${x.ico || ''}</span>${esc(x.title)}<small>${esc(x.sub)}</small></span>
       <span class="vv">${x.value ? esc(x.value) : ''}${x.chg === undefined || x.chg === null ? '' : `<span class="${x.chg > 0 ? 'up' : x.chg < 0 ? 'down' : 'flat'}"> ${x.chg > 0 ? '+' : ''}${n(x.chg, 2)}%</span>`}</span>
     </a>`).join('')}</div>`)).join('')
       : (q ? empty('다른 말로 찾아 보세요. 예: <b>삼성</b>, <b>005930</b>, <b>래미안</b>, <b>오류동</b>') : quickLinks(idx, snap))}

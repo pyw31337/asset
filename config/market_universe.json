@@ -1,87 +1,557 @@
 {
   "_doc": "렛츠에셋 시장 대시보드 수집 대상. y = Yahoo Finance 심볼. 국내 종목은 수집 때마다 네이버 시가총액 상위(KOSPI 50 · KOSDAQ 20)로 채운다(kr_top). 이름은 한국어.",
-  "kr_top": { "KOSPI": 50, "KOSDAQ": 20 },
+  "kr_top": {
+    "KOSPI": 50,
+    "KOSDAQ": 20
+  },
   "groups": [
-    { "id": "kr_index", "label": "국내 지수", "items": [
-      { "y": "^KS11", "name": "코스피", "unit": "pt" },
-      { "y": "^KQ11", "name": "코스닥", "unit": "pt" },
-      { "y": "^KS200", "name": "코스피200", "unit": "pt" }
-    ]},
-    { "id": "us_index", "label": "미국 지수", "items": [
-      { "y": "^GSPC", "name": "S&P 500", "unit": "pt" },
-      { "y": "^IXIC", "name": "나스닥 종합", "unit": "pt" },
-      { "y": "^NDX", "name": "나스닥 100", "unit": "pt" },
-      { "y": "^DJI", "name": "다우존스", "unit": "pt" },
-      { "y": "^RUT", "name": "러셀 2000", "unit": "pt" },
-      { "y": "^SOX", "name": "필라델피아 반도체", "unit": "pt" },
-      { "y": "^VIX", "name": "VIX 변동성", "unit": "pt" }
-    ]},
-    { "id": "world_index", "label": "해외 지수", "items": [
-      { "y": "^N225", "name": "닛케이 225", "unit": "pt" },
-      { "y": "000001.SS", "name": "상해 종합", "unit": "pt" },
-      { "y": "^HSI", "name": "항셍", "unit": "pt" },
-      { "y": "^TWII", "name": "대만 가권", "unit": "pt" },
-      { "y": "^GDAXI", "name": "독일 DAX", "unit": "pt" },
-      { "y": "^STOXX50E", "name": "유로 스톡스 50", "unit": "pt" }
-    ]},
-    { "id": "kr_stock", "label": "국내 종목", "items": [] },
-    { "id": "us_stock", "label": "미국 종목", "items": [
-      { "y": "AAPL", "name": "애플" }, { "y": "MSFT", "name": "마이크로소프트" }, { "y": "NVDA", "name": "엔비디아" },
-      { "y": "GOOGL", "name": "알파벳" }, { "y": "AMZN", "name": "아마존" }, { "y": "META", "name": "메타" },
-      { "y": "TSLA", "name": "테슬라" }, { "y": "AVGO", "name": "브로드컴" }, { "y": "BRK-B", "name": "버크셔 해서웨이" },
-      { "y": "TSM", "name": "TSMC (ADR)" }, { "y": "LLY", "name": "일라이 릴리" }, { "y": "JPM", "name": "JP모건" },
-      { "y": "V", "name": "비자" }, { "y": "WMT", "name": "월마트" }, { "y": "XOM", "name": "엑슨모빌" },
-      { "y": "ORCL", "name": "오라클" }, { "y": "NFLX", "name": "넷플릭스" }, { "y": "COST", "name": "코스트코" },
-      { "y": "AMD", "name": "AMD" }, { "y": "ASML", "name": "ASML" }, { "y": "PLTR", "name": "팔란티어" },
-      { "y": "MU", "name": "마이크론" }, { "y": "INTC", "name": "인텔" }, { "y": "QCOM", "name": "퀄컴" },
-      { "y": "KO", "name": "코카콜라" }, { "y": "JNJ", "name": "존슨앤드존슨" }, { "y": "UNH", "name": "유나이티드헬스" },
-      { "y": "BAC", "name": "뱅크오브아메리카" }, { "y": "DIS", "name": "디즈니" }, { "y": "COIN", "name": "코인베이스" }
-    ]},
-    { "id": "etf", "label": "대표 ETF", "items": [
-      { "y": "SPY", "name": "SPY (S&P 500)" }, { "y": "QQQ", "name": "QQQ (나스닥 100)" }, { "y": "SCHD", "name": "SCHD (배당)" },
-      { "y": "TLT", "name": "TLT (미 장기채)" }, { "y": "GLD", "name": "GLD (금)" }, { "y": "SOXX", "name": "SOXX (반도체)" },
-      { "y": "IEF", "name": "IEF (미 중기채)" }, { "y": "DBC", "name": "DBC (원자재)" }
-    ]},
-    { "id": "commodity", "label": "원자재 선물", "items": [
-      { "y": "GC=F", "name": "금 선물", "unit": "$/oz" },
-      { "y": "SI=F", "name": "은 선물", "unit": "$/oz" },
-      { "y": "PL=F", "name": "백금", "unit": "$/oz" },
-      { "y": "PA=F", "name": "팔라듐", "unit": "$/oz" },
-      { "y": "HG=F", "name": "구리", "unit": "$/lb" },
-      { "y": "CL=F", "name": "WTI 원유", "unit": "$/배럴" },
-      { "y": "BZ=F", "name": "브렌트유", "unit": "$/배럴" },
-      { "y": "NG=F", "name": "천연가스", "unit": "$/MMBtu" },
-      { "y": "ZC=F", "name": "옥수수", "unit": "¢/부셸" },
-      { "y": "ZW=F", "name": "밀", "unit": "¢/부셸" }
-    ]},
-    { "id": "fx", "label": "환율", "items": [
-      { "y": "KRW=X", "name": "원/달러", "unit": "원" },
-      { "y": "JPYKRW=X", "name": "원/엔 (1엔)", "unit": "원" },
-      { "y": "EURKRW=X", "name": "원/유로", "unit": "원" },
-      { "y": "CNYKRW=X", "name": "원/위안", "unit": "원" },
-      { "y": "DX-Y.NYB", "name": "달러 인덱스", "unit": "pt" },
-      { "y": "JPY=X", "name": "엔/달러", "unit": "엔" }
-    ]},
-    { "id": "rate", "label": "미국 금리", "items": [
-      { "y": "^IRX", "name": "미 국채 13주", "unit": "%" },
-      { "y": "^FVX", "name": "미 국채 5년", "unit": "%" },
-      { "y": "^TNX", "name": "미 국채 10년", "unit": "%" },
-      { "y": "^TYX", "name": "미 국채 30년", "unit": "%" }
-    ]},
-    { "id": "crypto", "label": "가상자산", "items": [
-      { "y": "BTC-USD", "name": "비트코인", "unit": "$" },
-      { "y": "ETH-USD", "name": "이더리움", "unit": "$" },
-      { "y": "SOL-USD", "name": "솔라나", "unit": "$" },
-      { "y": "XRP-USD", "name": "리플", "unit": "$" }
-    ]}
+    {
+      "id": "kr_index",
+      "label": "국내 지수",
+      "items": [
+        {
+          "y": "^KS11",
+          "name": "코스피",
+          "unit": "pt"
+        },
+        {
+          "y": "^KQ11",
+          "name": "코스닥",
+          "unit": "pt"
+        },
+        {
+          "y": "^KS200",
+          "name": "코스피200",
+          "unit": "pt"
+        }
+      ]
+    },
+    {
+      "id": "us_index",
+      "label": "미국 지수",
+      "items": [
+        {
+          "y": "^GSPC",
+          "name": "S&P 500",
+          "unit": "pt"
+        },
+        {
+          "y": "^IXIC",
+          "name": "나스닥 종합",
+          "unit": "pt"
+        },
+        {
+          "y": "^NDX",
+          "name": "나스닥 100",
+          "unit": "pt"
+        },
+        {
+          "y": "^DJI",
+          "name": "다우존스",
+          "unit": "pt"
+        },
+        {
+          "y": "^RUT",
+          "name": "러셀 2000",
+          "unit": "pt"
+        },
+        {
+          "y": "^SOX",
+          "name": "필라델피아 반도체",
+          "unit": "pt"
+        },
+        {
+          "y": "^VIX",
+          "name": "VIX 변동성",
+          "unit": "pt"
+        }
+      ]
+    },
+    {
+      "id": "world_index",
+      "label": "해외 지수",
+      "items": [
+        {
+          "y": "^N225",
+          "name": "닛케이 225",
+          "unit": "pt"
+        },
+        {
+          "y": "000001.SS",
+          "name": "상해 종합",
+          "unit": "pt"
+        },
+        {
+          "y": "^HSI",
+          "name": "항셍",
+          "unit": "pt"
+        },
+        {
+          "y": "^TWII",
+          "name": "대만 가권",
+          "unit": "pt"
+        },
+        {
+          "y": "^GDAXI",
+          "name": "독일 DAX",
+          "unit": "pt"
+        },
+        {
+          "y": "^STOXX50E",
+          "name": "유로 스톡스 50",
+          "unit": "pt"
+        }
+      ]
+    },
+    {
+      "id": "kr_stock",
+      "label": "국내 종목",
+      "items": []
+    },
+    {
+      "id": "us_stock",
+      "label": "미국 종목",
+      "items": [
+        {
+          "y": "AAPL",
+          "name": "애플"
+        },
+        {
+          "y": "MSFT",
+          "name": "마이크로소프트"
+        },
+        {
+          "y": "NVDA",
+          "name": "엔비디아"
+        },
+        {
+          "y": "GOOGL",
+          "name": "알파벳"
+        },
+        {
+          "y": "AMZN",
+          "name": "아마존"
+        },
+        {
+          "y": "META",
+          "name": "메타"
+        },
+        {
+          "y": "TSLA",
+          "name": "테슬라"
+        },
+        {
+          "y": "AVGO",
+          "name": "브로드컴"
+        },
+        {
+          "y": "BRK-B",
+          "name": "버크셔 해서웨이"
+        },
+        {
+          "y": "TSM",
+          "name": "TSMC (ADR)"
+        },
+        {
+          "y": "LLY",
+          "name": "일라이 릴리"
+        },
+        {
+          "y": "JPM",
+          "name": "JP모건"
+        },
+        {
+          "y": "V",
+          "name": "비자"
+        },
+        {
+          "y": "WMT",
+          "name": "월마트"
+        },
+        {
+          "y": "XOM",
+          "name": "엑슨모빌"
+        },
+        {
+          "y": "ORCL",
+          "name": "오라클"
+        },
+        {
+          "y": "NFLX",
+          "name": "넷플릭스"
+        },
+        {
+          "y": "COST",
+          "name": "코스트코"
+        },
+        {
+          "y": "AMD",
+          "name": "AMD"
+        },
+        {
+          "y": "ASML",
+          "name": "ASML"
+        },
+        {
+          "y": "PLTR",
+          "name": "팔란티어"
+        },
+        {
+          "y": "MU",
+          "name": "마이크론"
+        },
+        {
+          "y": "INTC",
+          "name": "인텔"
+        },
+        {
+          "y": "QCOM",
+          "name": "퀄컴"
+        },
+        {
+          "y": "KO",
+          "name": "코카콜라"
+        },
+        {
+          "y": "JNJ",
+          "name": "존슨앤드존슨"
+        },
+        {
+          "y": "UNH",
+          "name": "유나이티드헬스"
+        },
+        {
+          "y": "BAC",
+          "name": "뱅크오브아메리카"
+        },
+        {
+          "y": "DIS",
+          "name": "디즈니"
+        },
+        {
+          "y": "COIN",
+          "name": "코인베이스"
+        }
+      ]
+    },
+    {
+      "id": "kr_etf",
+      "label": "국내 ETF",
+      "items": [
+        {
+          "y": "069500.KS",
+          "name": "KODEX 200"
+        },
+        {
+          "y": "102110.KS",
+          "name": "TIGER 200"
+        },
+        {
+          "y": "360750.KS",
+          "name": "TIGER 미국S&P500"
+        },
+        {
+          "y": "379800.KS",
+          "name": "KODEX 미국S&P500TR"
+        },
+        {
+          "y": "133690.KS",
+          "name": "TIGER 미국나스닥100"
+        },
+        {
+          "y": "379810.KS",
+          "name": "KODEX 미국나스닥100TR"
+        },
+        {
+          "y": "122630.KS",
+          "name": "KODEX 레버리지"
+        },
+        {
+          "y": "305720.KS",
+          "name": "KODEX 2차전지산업"
+        }
+      ]
+    },
+    {
+      "id": "etf",
+      "label": "대표 ETF",
+      "items": [
+        {
+          "y": "SPY",
+          "name": "SPY (S&P 500)"
+        },
+        {
+          "y": "QQQ",
+          "name": "QQQ (나스닥 100)"
+        },
+        {
+          "y": "SCHD",
+          "name": "SCHD (배당)"
+        },
+        {
+          "y": "TLT",
+          "name": "TLT (미 장기채)"
+        },
+        {
+          "y": "GLD",
+          "name": "GLD (금)"
+        },
+        {
+          "y": "SOXX",
+          "name": "SOXX (반도체)"
+        },
+        {
+          "y": "IEF",
+          "name": "IEF (미 중기채)"
+        },
+        {
+          "y": "DBC",
+          "name": "DBC (원자재)"
+        },
+        {
+          "y": "VOO",
+          "name": "VOO (S&P 500)"
+        },
+        {
+          "y": "VTI",
+          "name": "VTI (미국 전체)"
+        },
+        {
+          "y": "IVV",
+          "name": "IVV (S&P 500)"
+        },
+        {
+          "y": "ARKK",
+          "name": "ARKK (혁신성장)"
+        }
+      ]
+    },
+    {
+      "id": "commodity",
+      "label": "원자재 선물",
+      "items": [
+        {
+          "y": "GC=F",
+          "name": "금 선물",
+          "unit": "$/oz"
+        },
+        {
+          "y": "SI=F",
+          "name": "은 선물",
+          "unit": "$/oz"
+        },
+        {
+          "y": "PL=F",
+          "name": "백금",
+          "unit": "$/oz"
+        },
+        {
+          "y": "PA=F",
+          "name": "팔라듐",
+          "unit": "$/oz"
+        },
+        {
+          "y": "HG=F",
+          "name": "구리",
+          "unit": "$/lb"
+        },
+        {
+          "y": "CL=F",
+          "name": "WTI 원유",
+          "unit": "$/배럴"
+        },
+        {
+          "y": "BZ=F",
+          "name": "브렌트유",
+          "unit": "$/배럴"
+        },
+        {
+          "y": "NG=F",
+          "name": "천연가스",
+          "unit": "$/MMBtu"
+        },
+        {
+          "y": "ZC=F",
+          "name": "옥수수",
+          "unit": "¢/부셸"
+        },
+        {
+          "y": "ZW=F",
+          "name": "밀",
+          "unit": "¢/부셸"
+        }
+      ]
+    },
+    {
+      "id": "fx",
+      "label": "환율",
+      "items": [
+        {
+          "y": "KRW=X",
+          "name": "원/달러",
+          "unit": "원"
+        },
+        {
+          "y": "JPYKRW=X",
+          "name": "원/엔 (1엔)",
+          "unit": "원"
+        },
+        {
+          "y": "EURKRW=X",
+          "name": "원/유로",
+          "unit": "원"
+        },
+        {
+          "y": "CNYKRW=X",
+          "name": "원/위안",
+          "unit": "원"
+        },
+        {
+          "y": "DX-Y.NYB",
+          "name": "달러 인덱스",
+          "unit": "pt"
+        },
+        {
+          "y": "JPY=X",
+          "name": "엔/달러",
+          "unit": "엔"
+        }
+      ]
+    },
+    {
+      "id": "rate",
+      "label": "미국 금리",
+      "items": [
+        {
+          "y": "^IRX",
+          "name": "미 국채 13주",
+          "unit": "%"
+        },
+        {
+          "y": "^FVX",
+          "name": "미 국채 5년",
+          "unit": "%"
+        },
+        {
+          "y": "^TNX",
+          "name": "미 국채 10년",
+          "unit": "%"
+        },
+        {
+          "y": "^TYX",
+          "name": "미 국채 30년",
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "crypto",
+      "label": "가상자산",
+      "items": [
+        {
+          "y": "BTC-USD",
+          "name": "비트코인",
+          "unit": "$"
+        },
+        {
+          "y": "ETH-USD",
+          "name": "이더리움",
+          "unit": "$"
+        },
+        {
+          "y": "SOL-USD",
+          "name": "솔라나",
+          "unit": "$"
+        },
+        {
+          "y": "XRP-USD",
+          "name": "리플",
+          "unit": "$"
+        }
+      ]
+    }
   ],
   "derived": [
-    { "id": "GOLD_KRW_DON", "name": "금 1돈 (선물 기준 원화 환산)", "group": "commodity", "unit": "원", "expr": ["mul", "GC=F", "KRW=X", 0.120565] },
-    { "id": "SILVER_KRW_DON", "name": "은 1돈 (선물 기준 원화 환산)", "group": "commodity", "unit": "원", "expr": ["mul", "SI=F", "KRW=X", 0.120565] },
-    { "id": "GOLD_SILVER", "name": "금/은 비율", "group": "ratio", "unit": "배", "expr": ["div", "GC=F", "SI=F"] },
-    { "id": "COPPER_GOLD", "name": "구리/금 비율 (경기 신호)", "group": "ratio", "unit": "×1000", "expr": ["div", "HG=F", "GC=F", 1000] },
-    { "id": "KOSPI_USD", "name": "코스피 달러 환산", "group": "ratio", "unit": "pt$", "expr": ["div", "^KS11", "KRW=X", 1000] },
-    { "id": "SPX_KOSPI", "name": "S&P500 / 코스피", "group": "ratio", "unit": "배", "expr": ["div", "^GSPC", "^KS11"] },
-    { "id": "US_10Y_13W", "name": "미 금리차 (10년−13주)", "group": "ratio", "unit": "%p", "expr": ["sub", "^TNX", "^IRX"] }
+    {
+      "id": "GOLD_KRW_DON",
+      "name": "금 1돈 (선물 기준 원화 환산)",
+      "group": "commodity",
+      "unit": "원",
+      "expr": [
+        "mul",
+        "GC=F",
+        "KRW=X",
+        0.120565
+      ]
+    },
+    {
+      "id": "SILVER_KRW_DON",
+      "name": "은 1돈 (선물 기준 원화 환산)",
+      "group": "commodity",
+      "unit": "원",
+      "expr": [
+        "mul",
+        "SI=F",
+        "KRW=X",
+        0.120565
+      ]
+    },
+    {
+      "id": "GOLD_SILVER",
+      "name": "금/은 비율",
+      "group": "ratio",
+      "unit": "배",
+      "expr": [
+        "div",
+        "GC=F",
+        "SI=F"
+      ]
+    },
+    {
+      "id": "COPPER_GOLD",
+      "name": "구리/금 비율 (경기 신호)",
+      "group": "ratio",
+      "unit": "×1000",
+      "expr": [
+        "div",
+        "HG=F",
+        "GC=F",
+        1000
+      ]
+    },
+    {
+      "id": "KOSPI_USD",
+      "name": "코스피 달러 환산",
+      "group": "ratio",
+      "unit": "pt$",
+      "expr": [
+        "div",
+        "^KS11",
+        "KRW=X",
+        1000
+      ]
+    },
+    {
+      "id": "SPX_KOSPI",
+      "name": "S&P500 / 코스피",
+      "group": "ratio",
+      "unit": "배",
+      "expr": [
+        "div",
+        "^GSPC",
+        "^KS11"
+      ]
+    },
+    {
+      "id": "US_10Y_13W",
+      "name": "미 금리차 (10년−13주)",
+      "group": "ratio",
+      "unit": "%p",
+      "expr": [
+        "sub",
+        "^TNX",
+        "^IRX"
+      ]
+    }
   ]
 }

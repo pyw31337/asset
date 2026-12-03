@@ -78,6 +78,23 @@ export function aptIndex() {
 export const reApt = (code) => optional(`data/realestate/apt/${code}.json`);
 export const reRecent = (code) => optional(`data/realestate/recent/${code}.json`);
 
+// ---------- 지도·보조지표·이미지 ----------
+export const geoBounds = () => optional('data/geo/bounds.json');
+export const population = () => optional('data/geo/population.json');
+export const devProjects = () => optional('data/dev/projects.json');
+export const imageIndex = () => optional('data/img/index.json');
+
+// 이미지 경로 — 매니페스트에 없으면 null(화면은 SVG 폴백을 쓴다)
+export const IMG_ROOT = 'data/img/';
+export function logoOf(index, sym) {
+  const it = index?.items?.[sym];
+  return it?.f ? IMG_ROOT + 'logo/' + it.f : null;
+}
+export function aptPhotoOf(index, code, apt) {
+  const it = index?.apt?.[`${code}|${apt}`];
+  return it?.f ? IMG_ROOT + 'apt/' + it.f : null;
+}
+
 // ---------- 계산 도우미 ----------
 export function lastAt(rows, d) {
   // rows: [{d, v}] 오름차순 — d 이하 마지막 값

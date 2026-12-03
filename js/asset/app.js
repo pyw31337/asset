@@ -1,8 +1,8 @@
 // 앱 셸 — 라우팅, 관제 헤더(시장온도·통화·내 동네), 통합 검색, 별표(관심).
-import { snapshot, marketTemp, itemCur } from './data.js';
+import { snapshot, marketTemp, itemCur, imageIndex } from './data.js';
 import { prefs, savePrefs, watch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt } from './store.js';
 import { setFx, cur as curState, n, dDot, esc, icon, pct } from './fmt.js';
-import { errBox } from './ui.js';
+import { errBox, setImgIndex } from './ui.js';
 import { mountHeaderSearch, renderSearch } from './views/search.js';
 import * as today from './views/today.js';
 import * as cross from './views/cross.js';
@@ -63,12 +63,51 @@ async function route() {
     app.innerHTML = errBox(e);
   }
   if (my !== gen) return;
+  animate(app);
   const titles = { today: '오늘', cross: '교차 환산', capital: '자본·공시', hood: '내 동네', record: '기록', watch: '내 관심', detail: '종목', search: '검색' };
   document.title = `렛츠에셋 — ${titles[r.name] || '오늘'}`;
 }
 
+// ---------- 등장·숫자 마이크로 인터랙션 ----------
+function animate(root) {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const secs = [...root.querySelectorAll('.sec')];
+  if (reduce || !('IntersectionObserver' in window)) {
+    secs.forEach((s) => s.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.02 });
+    secs.forEach((s, i) => {
+      s.classList.add('reveal');
+      if (i === 0) s.classList.add('in'); else io.observe(s);
+    });
+  }
+  // 숫자 카운트업 — 표·숫자는 그대로 두고 첫 화면 값만 부드럽게 채운다
+  root.querySelectorAll('[data-count]').forEach((el) => {
+    const target = Number(el.dataset.count);
+    if (!Number.isFinite(target) || target === 0) return;
+    const node = [...el.childNodes].find((n) => n.nodeType === 3 && n.nodeValue.trim());
+    if (!node) return;
+    const original = node.nodeValue;
+    if (reduce) return;
+    const t0 = performance.now();
+    const dur = 700;
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - k, 3);
+      node.nodeValue = original.replace(/[\d,]+/, Math.round(target * eased).toLocaleString('en-US'));
+      if (k < 1) requestAnimationFrame(tick); else node.nodeValue = original;
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
 // ---------- 헤더 ----------
 async function header() {
+  imageIndex().then(setImgIndex).catch(() => {});
   try {
     const snap = await snapshot();
     const t = marketTemp(snap);
