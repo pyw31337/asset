@@ -45,10 +45,10 @@ export async function render(root) {
   events.forEach((e, i) => {
     const prev = marks[marks.length - 1];
     if (e.kind === '오늘' && prev) {
-      if (days(prev.e.d, e.d) < 10) marks.pop();
+      while (marks.length && (days(marks[marks.length - 1].e.d, e.d) < 10)) marks.pop();
       marks.push({ e, n: i + 1 }); return;
     }
-    if (prev && days(prev.e.d, e.d) < 15) return;
+    if (prev && (days(prev.e.d, e.d) < 15 || prev.e.d === e.d)) return;
     marks.push({ e, n: i + 1 });
   });
   const tradeTotal = re?.regions.reduce((a, r) => a + (r.total || 0), 0) || 0;

@@ -123,9 +123,9 @@ export async function render(root) {
         <thead><tr><th>자산</th><th class="r">현지 통화</th><th class="r">원화 환산</th><th class="r hide-m">환율 효과</th></tr></thead>
         <tbody>${krwRows.map(({ name, sym, r }) => `<tr>
           <td><a href="#/s/${encodeURIComponent(sym)}"><span class="nm">${esc(name)}</span></a></td>
-          <td class="n r">${pct(r.native)}</td>
-          <td class="n r">${pct(r.krw)}</td>
-          <td class="dim r hide-m">${pct(r.krw - r.native)}</td></tr>`).join('')}</tbody>
+          <td class="n r">${pctS(r.native)}</td>
+          <td class="n r">${pctS(r.krw)}</td>
+          <td class="dim r hide-m">${pctS(r.krw - r.native)}</td></tr>`).join('')}</tbody>
       </table>
       <p class="note" style="margin-top:12px">같은 자산도 어느 통화로 보느냐에 따라 수익률이 달라집니다. 원화 환산은 같은 날짜의 원/달러를 적용했습니다.</p>
       </div>
@@ -190,8 +190,8 @@ function mountToday(root) {
       fmtV: (v) => n(v, 2),
       source: '코스피 일봉 · 네이버 증권·야후 파이낸스',
       marks: [
-        { d: hi.d, label: n(hi.v, 2), sub: `${dShort(hi.d)} 고점` },
-        { d: lo.d, label: n(lo.v, 2), sub: `${dShort(lo.d)} 저점` },
+        { d: hi.d, label: n(hi.v, 2), sub: `${dDot(hi.d)} 고점` },
+        { d: lo.d, label: n(lo.v, 2), sub: `${dDot(lo.d)} 저점` },
       ],
     });
   });

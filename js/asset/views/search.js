@@ -175,7 +175,7 @@ export async function renderSearch(root, route) {
     <p class="lede">${q ? (total ? '종목을 누르면 차트와 DART 공시, 단지를 누르면 실거래 차트로 갑니다.' : '맞는 것이 없습니다. 종목코드나 단지 이름 일부로 다시 찾아 보세요.') : '상단 검색창에 종목명·종목코드·단지명·동 이름을 넣으면 한 번에 찾습니다.'}</p>
   </section>
   ${q && total ? groups.map(([label, list], gi) => sec(String(gi + 1).padStart(2, '0'), label, `${list.length}건${list.length >= 60 ? ' 이상' : ''}`,
-    `<div class="list">${list.map((x) => `<a class="row" href="${esc(x.href)}">
+    `<div class="list flat">${list.map((x) => `<a class="row" href="${esc(x.href)}">
       <span class="dt">${esc(x.dt || '')}</span>
       <span class="tt">${esc(x.title)}<small>${esc(x.sub)}</small></span>
       <span class="vv">${x.value ? esc(x.value) : ''}${x.chg === undefined || x.chg === null ? '' : `<span class="${x.chg > 0 ? 'up' : x.chg < 0 ? 'down' : 'flat'}"> ${x.chg > 0 ? '+' : ''}${n(x.chg, 2)}%</span>`}</span>

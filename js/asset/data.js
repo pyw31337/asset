@@ -123,6 +123,9 @@ export function fxSeries() {
 // 자산 통화: KRW | USD | null(지수·금리·비율 등 통화 단위 없음)
 export function itemCur(item) {
   if (!item) return 'KRW';
+  const unit = item.unit || '';
+  if (unit === '원') return 'KRW';
+  if (unit === 'pt' || unit === '%' || unit === '배' || unit.startsWith('pt') || unit.startsWith('×')) return null;
   const g = item.group;
   if (g === 'kr_index' || g === 'kr_stock') return 'KRW';
   if (g === 'fx') return item.y === 'KRW=X' ? 'KRW' : (item.unit === '원' ? 'KRW' : null);

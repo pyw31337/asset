@@ -82,9 +82,9 @@ export async function render(root) {
         <td><span class="nm">${esc(r.name)}</span><div class="sub">${r.note}</div></td>
         <td class="n r" data-l="1년 전">${n(r.then, 0)}${r.unit}</td>
         <td class="n r" data-l="오늘">${n(r.now, 0)}${r.unit}</td>
-        <td class="n r" data-l="수량 변화">${pct((r.now / r.then - 1) * 100, 1)}</td>
-        <td class="n r" data-l="자산 1년">${r.key === 'salary' ? '—' : pct(r.ret, 1)}</td>
-        <td class="n r" data-l="집값 대비">${r.key === 'salary' ? '—' : pct(r.rel, 1) + 'p'}</td></tr>`).join('')}</tbody>
+        <td class="n r" data-l="수량 변화">${pctS((r.now / r.then - 1) * 100, 1)}</td>
+        <td class="n r" data-l="자산 1년">${r.key === 'salary' ? '—' : pctS(r.ret, 1)}</td>
+        <td class="n r" data-l="집값 대비">${r.key === 'salary' ? '—' : pctS(r.rel, 1) + 'p'}</td></tr>`).join('')}</tbody>
     </table></div>
     <p class="note" style="margin-top:12px">‘집값 대비’는 자산의 1년 수익률에서 ${esc(region.name)} 84㎡ 평당가 상승률 ${pct(yoy, 1)}를 뺀 값입니다. 같은 돈으로 살 수 있는 수량이 늘었으면 +, 줄었으면 −입니다.</p>`)}
 

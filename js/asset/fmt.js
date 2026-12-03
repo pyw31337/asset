@@ -119,4 +119,7 @@ export const icon = {
 export const MARKET_LABEL = {
   KOSPI: '코스피', KOSDAQ: '코스닥', NASDAQ: '나스닥', NYSE: '뉴욕',
   AMEX: '아멕스', US_ETF: '미국 ETF', ETF: 'ETF', KR: '국내', US: '미국',
+  kr_index: '국내 지수', us_index: '미국 지수', world_index: '해외 지수',
+  kr_stock: '국내 종목', us_stock: '미국 종목', commodity: '원자재', crypto: '가상자산',
+  fx: '환율', rate: '금리', ratio: '비율', etf: 'ETF',
 };

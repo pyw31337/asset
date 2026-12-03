@@ -95,8 +95,8 @@ export async function render(root, route) {
   ${sec('02', '원화·달러 수익률', cur === 'USD' ? '같은 기간, 다른 통화' : '원화 자산',
     retRows.length ? `<div class="tw"><table class="tbl">
       <thead><tr><th>기간</th><th class="r">${cur === 'USD' ? '달러' : '원화'}</th>${cur === 'USD' ? '<th class="r">원화 환산</th><th class="r hide-m">환율 효과</th>' : ''}<th class="r hide-m">시작일</th></tr></thead>
-      <tbody>${retRows.map((r) => `<tr><td>${r.label}</td><td class="n r">${pct(r.native)}</td>
-        ${cur === 'USD' ? `<td class="n r">${pct(r.krw)}</td><td class="dim r hide-m">${pct(r.krw - r.native)}</td>` : ''}
+      <tbody>${retRows.map((r) => `<tr><td>${r.label}</td><td class="n r">${pctS(r.native)}</td>
+        ${cur === 'USD' ? `<td class="n r">${pctS(r.krw)}</td><td class="dim r hide-m">${pctS(r.krw - r.native)}</td>` : ''}
         <td class="dim r hide-m">${dDot(r.d0)}</td></tr>`).join('')}</tbody></table></div>
       <div class="quad" style="margin-top:22px">
         <div><span class="k">오늘 가격</span><div class="v" style="font-size:22px">${priceTxt}</div><div class="d">${cur === 'USD' ? `원/달러 ${n(fx.rows[fx.rows.length - 1].v, 2)} 기준` : '원화 자산'}</div></div>
@@ -106,7 +106,7 @@ export async function render(root, route) {
       </div>`
       : empty('수익률을 계산할 일봉이 없습니다.'))}
 
-  ${isKR ? sec('03', 'DART 공시', myDisc.length ? `${myDisc.length}건 · 원문 링크` : '최근 500건 안에 없음',
+  ${isKR ? sec('03', 'DART 공시', myDisc.length ? `${myDisc.length}건 중 ${Math.min(12, myDisc.length)}건 · 원문 링크` : '최근 500건 안에 없음',
     myDisc.length ? `${myDisc.slice(0, 12).map((d) => `<div class="disc">
         <span class="dt">${dd(d.date)}</span>
         <span class="tt">${tag(d.tag)}${esc(d.report)}<small>${d.filer ? esc(d.filer) + ' · ' : ''}접수 ${esc(d.rcept_no)}</small></span>
@@ -150,15 +150,15 @@ export async function render(root, route) {
           <tr><td>PBR</td><td class="n r">${n(f.pbr, 2)}</td><td class="dim r"></td></tr>
           <tr><td>ROE</td><td class="n r">${f.roe === null ? '—' : n(f.roe, 1) + '%'}</td><td class="dim r"></td></tr>
           <tr><td>영업이익률</td><td class="n r">${f.op_margin === null ? '—' : n(f.op_margin, 1) + '%'}</td><td class="dim r"></td></tr>
-          <tr><td>시가총액</td><td class="n r">${wonShort(f.cap_krw)}</td><td class="dim r">${dDot(f.quarter?.slice(0, 4) ? '' : '')}</td></tr>
+          <tr><td>시가총액</td><td class="n r">${wonShort(f.cap_krw)}</td><td class="dim r"></td></tr>
         </table></div>
     </div>
     <h3 class="h3" style="margin-top:26px">주요주주 — 상장주식 평가</h3>
-    ${holders.length ? `<table class="tbl mini">${holders.map((p) => {
+    ${holders.length ? `<table class="tbl mini"><thead><tr><th>이름</th><th class="r">지분</th><th class="r">평가액</th></tr></thead><tbody>${holders.map((p) => {
       const hd = p.holdings.find((x) => x.code === code);
       return `<tr><td><span class="nm">${esc(p.name)}</span><div class="sub">${esc(hd.relation || '')}</div></td>
         <td class="dim r">${n(hd.pct, 2)}%</td><td class="n r">${wonShort(hd.value_krw)}</td></tr>`;
-    }).join('')}</table>` : '<p class="note">DART 정기보고서의 최대주주·특수관계인 명단에서 확인된 인물이 없습니다.</p>'}
+    }).join('')}</tbody></table>` : '<p class="note">DART 정기보고서의 최대주주·특수관계인 명단에서 확인된 인물이 없습니다.</p>'}
     <p class="note" style="margin-top:10px">출처: ${esc(fun?.source || '')} · ${esc(fun?.note || '')}. 재무 값은 연결 우선이며 적자면 PER을 비웁니다.</p>`
       : empty('재무 자료가 아직 없습니다.')) : ''}
 
