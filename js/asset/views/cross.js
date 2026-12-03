@@ -43,7 +43,7 @@ export async function render(root) {
     rows.push({
       ...a, p0, p1, then: aptThen * 1e4 / p0, now: aptNow * 1e4 / p1,
       ret: (p1 / p0 - 1) * 100, rel: (p1 / p0 - 1) * 100 - yoy,
-      note: a.cur === 'USD' ? `1주 $${n(now, 2)} · ${n(fxNow, 0)}원` : `1주 ${n(now, 0)}원`,
+      note: a.cur === 'USD' ? `1주 $${n(now, 2)} · ${n(fxNow, 0)}원` : `1${a.unit} ${n(now, 0)}원`,
     });
   }
   // 월급 — 단가 고정
