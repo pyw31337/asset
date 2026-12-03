@@ -36,8 +36,10 @@
       SILVER_KRW_DON: ['mul', 'SI=F', 'KRW=X', 0.120565] })[it.y];
     const symbols = expression ? expression.slice(1, 3) : [it.y];
     const sources = symbols.map((sym) => `<a href="https://finance.yahoo.com/quote/${encodeURIComponent(sym)}/history/" target="_blank" rel="noopener noreferrer">Yahoo Finance ${esc(sym)}</a>`).join(' · ');
+    const naverIdx = { '^KS11': 'KOSPI', '^KQ11': 'KOSDAQ' }[it.y];
+    const filled = it.filled_from && naverIdx ? ` · 최근 거래일 보충 <a href="https://m.stock.naver.com/domestic/index/${naverIdx}/total" target="_blank" rel="noopener noreferrer">${esc(it.filled_from)}</a>` : '';
     const formula = expression ? `<p class="hint">산식 ${esc(symbols.join(` ${op[expression[0]]} `))}${expression[3] ? ` × ${expression[3]}` : ''} · 거래일이 다르면 직전 값 사용</p>` : '';
-    return `<p class="hint quote-note">ⓘ ${sources} · 수집 ${esc(capturedAt(it.fetched_at || (it.quote_status ? null : SNAP.updated_at)))}${it.timezone ? ` · 거래일 기준 ${esc(it.timezone)}` : ''}</p>${formula}`;
+    return `<p class="hint quote-note">ⓘ ${sources} ${filled} · 수집 ${esc(capturedAt(it.fetched_at || (it.quote_status ? null : SNAP.updated_at)))}${it.timezone ? ` · 거래일 기준 ${esc(it.timezone)}` : ''}</p>${formula}`;
   }
 
   let sheetTrigger = null;
@@ -118,7 +120,7 @@
   const COLMAP = Object.fromEntries(COLS.map((c) => [c.k, c]));
   function cell(c, it) {
     const v = it[c.k];
-    if (c.t === 'price') return `<span class="num">${fmtPrice(v, it)}</span>${it.unit && !['pt', '원'].includes(it.unit) ? ` <span class="muted" style="font-size:11.5px">${esc(it.unit)}</span>` : ''}<span class="quote-status">${esc(it.asof)} · ${quoteLabel(it)}</span>`;
+    if (c.t === 'price') return `<span class="num">${fmtPrice(v, it)}</span>${it.unit && !['pt', '원'].includes(it.unit) ? ` <span class="muted" style="font-size:11.5px">${esc(it.unit)}</span>` : ''}<span class="quote-status"><span>${esc(it.asof)}</span><span>${quoteLabel(it)}</span></span>`;
     if (c.t === 'pct') return pctCell(v);
     if (c.t === 'num') return v == null ? '—' : `<span class="${v >= 70 ? 'up' : v <= 30 ? 'down' : ''}">${v.toFixed(1)}</span>`;
     if (c.t === 'num1') return v == null ? '—' : `${v.toFixed(1)}%`;
@@ -218,7 +220,7 @@
     $('#pulse').innerHTML = PULSE.map((s) => BY[s]).filter(Boolean).map((it) => `<button type="button" class="pc" data-sym="${esc(it.y)}">
       <span class="n">${esc(marketName(it))}</span><span class="v num">${fmtPrice(it.last, it)}</span>
       <span class="c num ${sgn(it.chg1d)}">${fmtPct(it.chg1d)} <span class="muted" style="font-weight:600">· 올해 ${fmtPct(it.chgytd)}</span></span>
-      <span class="quote-status">${esc(it.asof)} · ${quoteLabel(it)}</span><canvas data-spark="${esc(it.y)}"></canvas></button>`).join('');
+      <span class="quote-status"><span>${esc(it.asof)}</span><span>${quoteLabel(it)}</span></span><canvas data-spark="${esc(it.y)}"></canvas></button>`).join('');
     paintSparks($('#pulse'));
     const ups = SNAP.items.filter((x) => x.chg1d > 0).length; const downs = SNAP.items.filter((x) => x.chg1d < 0).length;
     $('#pulse-meta').textContent = `전체 ${SNAP.items.length}종 · 오른 것 ${ups} · 내린 것 ${downs}`;
@@ -239,7 +241,7 @@
       ${cols.map((c) => `<td class="${c.t === 'spark' ? 'spark-td' : ''}">${cell(c, it)}</td>`).join('')}</tr>`).join('');
     // 좁은 화면: 칸을 줄여 세로로 쌓는 카드
     const facts = cols.filter((c) => !['last', 'spark'].includes(c.k));
-    const cards = rows.map((it) => `<div class="rowc" data-sym="${esc(it.y)}"><span class="nm"><button class="starb ${st.watch.includes(it.y) ? 'on' : ''}" data-star="${esc(it.y)}" aria-pressed="${st.watch.includes(it.y)}" aria-label="관심 목록">${icon(STAR)}</button> <button type="button" data-sym="${esc(it.y)}">${esc(marketName(it))}</button></span><span class="v num">${fmtPrice(it.last, it)}<span class="quote-status">${esc(it.asof)} · ${quoteLabel(it)}</span></span>
+    const cards = rows.map((it) => `<div class="rowc" data-sym="${esc(it.y)}"><span class="nm"><button class="starb ${st.watch.includes(it.y) ? 'on' : ''}" data-star="${esc(it.y)}" aria-pressed="${st.watch.includes(it.y)}" aria-label="관심 목록">${icon(STAR)}</button> <button type="button" data-sym="${esc(it.y)}">${esc(marketName(it))}</button></span><span class="v num">${fmtPrice(it.last, it)}<span class="quote-status"><span>${esc(it.asof)}</span><span>${quoteLabel(it)}</span></span></span>
       <div class="facts">${facts.map((c) => `<span><b>${esc(c.l)}</b>${cell(c, it)}</span>`).join('')}${naverUrl(it) ? `<span>${nvLink(naverUrl(it))}</span>` : ''}</div></div>`).join('');
     return `<table class="mk" data-tbl="${id}"><thead>${head}</thead><tbody>${body}</tbody></table><div class="cards">${cards}</div>`;
   }
@@ -345,6 +347,16 @@
     out.push(rows[rows.length - 1]);
     return out;
   }
+  /* 결과 표(.results)는 좁은 화면에서 줄마다 카드로 쌓는다 — 칸마다 머리글 이름을 붙여 두면 CSS 가 세로로 펼친다 */
+  function labelResultTables(root = document) {
+    root.querySelectorAll('table.results:not([data-labeled])').forEach((t) => {
+      const heads = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+      t.querySelectorAll('tbody tr').forEach((tr) => [...tr.children].forEach((td, i) => { td.dataset.label = heads[i] || ''; }));
+      t.dataset.labeled = '1';
+    });
+  }
+  new MutationObserver(() => labelResultTables()).observe(document.body, { childList: true, subtree: true });
+
   const charts = {};
   function lineChart(id, labels, datasets, { pct = false } = {}) {
     if (!window.Chart) return;
@@ -356,7 +368,9 @@
         responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
         plugins: { legend: { display: datasets.length > 1, labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8 } },
           tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${pct ? c.parsed.y?.toFixed(1) : c.parsed.y?.toLocaleString('ko-KR', { maximumFractionDigits: 4 })}` } } },
-        scales: { x: { ticks: { maxTicksLimit: 8, maxRotation: 0 }, grid: { display: false } }, y: { position: 'right', grid: { color: 'rgba(0,0,0,.05)' } } },
+        scales: { x: { ticks: { maxTicksLimit: innerWidth < 600 ? 4 : 8, maxRotation: 0, autoSkipPadding: 12,
+          // 좁은 화면은 날짜를 '26.06' 처럼 줄여 이름표끼리 겹치지 않게 한다
+          callback(v) { const l = String(this.getLabelForValue(v) ?? ''); return innerWidth < 600 && /^\d{4}-\d{2}/.test(l) ? `${l.slice(2, 4)}.${l.slice(5, 7)}` : l; } }, grid: { display: false } }, y: { position: 'right', grid: { color: 'rgba(0,0,0,.05)' } } },
       },
     });
   }
@@ -978,7 +992,7 @@
         options: { responsive: true, maintainAspectRatio: false, animation: false,
           plugins: { legend: { labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 8 } },
             tooltip: { callbacks: { label: (x) => (x.raw.d ? `${x.raw.d} · ${x.raw.a}㎡ · ${x.raw.fl}층 · ${eok(Math.round(x.raw.y * 10000))}` : `${x.dataset.label} ${new Date(x.raw.x).toISOString().slice(0, 7)} · ${eok(Math.round(x.raw.y * 10000))}`) } } },
-          scales: { x: { type: 'linear', ticks: { maxTicksLimit: 8, callback: (v) => new Date(v).toISOString().slice(0, 7).replace('-', '.') }, grid: { display: false } },
+          scales: { x: { type: 'linear', ticks: { maxTicksLimit: innerWidth < 600 ? 4 : 8, callback: (v) => new Date(v).toISOString().slice(0, 7).replace('-', '.') }, grid: { display: false } },
             y: { position: 'right', ticks: { callback: (v) => `${v}억` }, grid: { color: 'rgba(0,0,0,.05)' } } } },
       });
     }
@@ -1182,11 +1196,10 @@
     renderCoverage();
     Promise.all([
       readOptional('data/observability/market.json'), readOptional('data/observability/universe.json'),
-      readOptional('data/observability/realestate.json'), loadLand(),
-    ]).then(([market, universe, land, summary]) => {
+      loadLand(),  // 아파트 수집 결과는 summary.json 의 collection 에 함께 들어 있다(관측 파일은 배포되지 않음)
+    ]).then(([market, universe, summary]) => {
       marketObservations = market;
       universeObservations = universe;
-      landObservations = land;
       landForCoverage = summary;
       renderCoverage();
     });

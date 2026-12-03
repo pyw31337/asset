@@ -210,7 +210,9 @@ table.mk td.star { width: 34px; padding-right: 0; }
 .coverage dl { display: grid; gap: 8px; margin-top: 12px; }
 .coverage dt { font-weight: 700; }
 .coverage dd { font-size: 13px; color: var(--sub); }
-.quote-status { display: block; margin-top: 3px; font-size: 11px; font-weight: 600; color: var(--sub); }
+.quote-status { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 3px; font-size: 11px; font-weight: 600; color: var(--sub); }
+.quote-status > span { white-space: nowrap; }  /* 날짜·상태는 각각 통째로 — 자리가 없으면 상태가 아랫줄로 */
+.v .quote-status, td .quote-status { justify-content: flex-end; }
 .pc { text-align: left; min-width: 0; }
 .pc .n, .pc .v, .pc .c { display: block; }
 .pc .n { white-space: normal; }
@@ -245,9 +247,10 @@ table.mk td.star { width: 34px; padding-right: 0; }
 .history-card p, .history-card blockquote { line-height: 1.55; }
 .history-card blockquote { border-left: 2px solid var(--line2); padding-left: 10px; margin-top: 10px; color: var(--sub); }
 .history-facts { margin-top: 10px; font-size: 14px; }
-.history-facts div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); }
-.history-facts dt { color: var(--sub); }
-.history-facts dd { text-align: right; }
+/* 이름과 값이 한 줄에 안 들어가면 값을 통째로 아랫줄로 내린다(글자 단위로 꺾이지 않게 — 세로 적층) */
+.history-facts div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+.history-facts dt { color: var(--sub); flex: 0 1 auto; word-break: keep-all; }
+.history-facts dd { flex: 1 0 auto; max-width: 100%; margin-left: auto; text-align: right; word-break: keep-all; }
 .history-evidence { margin: 8px 0 0 18px; font-size: 13px; }
 .source-line { margin-top: 10px; }
 
@@ -259,4 +262,16 @@ table.mk td.star { width: 34px; padding-right: 0; }
   .scenario-inputs .field { flex: 1 1 130px; }
   .h2 { flex-wrap: wrap; }
   .h2 .meta { margin-left: 0; }
+}
+
+/* 좁은 화면: 결과 표를 가로로 자르지 않고 줄마다 카드로 쌓는다 (첫 칸은 카드 제목) */
+@media (max-width: 600px) {
+  table.results[data-labeled] thead { display: none; }
+  table.results[data-labeled], table.results[data-labeled] tbody { display: block; }
+  table.results[data-labeled] tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  table.results[data-labeled] td { display: flex; justify-content: space-between; gap: 12px; padding: 3px 2px; border: 0; white-space: normal; text-align: right; }
+  table.results[data-labeled] td::before { content: attr(data-label); color: var(--mute); text-align: left; word-break: keep-all; }
+  table.results[data-labeled] td:first-child { font-weight: 800; font-size: 14px; }
+  table.results[data-labeled] td:first-child::before { content: none; }
+  .result-scroll:has(table.results[data-labeled]) { overflow: visible; }
 }
