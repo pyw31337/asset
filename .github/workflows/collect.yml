@@ -89,6 +89,27 @@ jobs:
       - name: 인텔리전스 가공 (상장주식 부자 순위 · 프라임 부동산 · 주요 공시 · 그날의 이야기)
         run: python3 scripts/intel/build_intel.py
         continue-on-error: true
+      # ---- 지도·보조지표 (경계·인구·정비사업) — 공개 자료만 쓴다 ----
+      - name: 행정구역 경계 (통계청 SGIS · 공개 GeoJSON 단순화)
+        run: python3 scripts/geo/collect_bounds.py
+        continue-on-error: true
+        timeout-minutes: 6
+      - name: 주민등록 인구·세대 (행안부 · 구/동 월별)
+        run: python3 scripts/realestate/collect_population.py --months 12
+        continue-on-error: true
+        timeout-minutes: 15
+      - name: 서울시 정비사업 추진현황 (열린데이터광장 OA-22856) + 철도 링크 확인
+        run: python3 scripts/realestate/collect_dev_news.py
+        continue-on-error: true
+        timeout-minutes: 10
+      - name: 회사 로고 (공식 파비콘 → 64px WebP)
+        run: python3 scripts/media/collect_logos.py
+        continue-on-error: true
+        timeout-minutes: 10
+      - name: 단지 사진 (Wikimedia Commons 자유 라이선스만 · 0건이면 그대로 둔다)
+        run: python3 scripts/media/collect_apt_photos.py --per-gu 6
+        continue-on-error: true
+        timeout-minutes: 10
       - name: 실행 관측 원장 기록 (LetsHub latest.json)
         run: python3 scripts/record_observability.py
         continue-on-error: true
@@ -97,7 +118,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/intel data/observability/intel.json data/observability/dart.json data/observability/backfill.json data/observability/latest.json data/raw/world_bank_kr_gdp.json 2>/dev/null || true
+          git add data/intel data/geo data/dev data/img data/observability/intel.json data/observability/dart.json data/observability/backfill.json data/observability/latest.json data/raw/world_bank_kr_gdp.json 2>/dev/null || true
           git diff --staged --quiet && exit 0
           git commit -m "data(intel): $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') 부자 순위·부동산 원장·공시·이야기 갱신 [skip ci]"
           for _ in 1 2 3; do
