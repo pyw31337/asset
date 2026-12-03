@@ -1,0 +1,122 @@
+// 표시 형식 — 숫자·퍼센트·금액·날짜. 음수 부호는 U+2212 로 통일한다.
+
+export const MINUS = '\u2212';
+
+export function esc(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+export function n(v, dec = 0) {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  const s = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return v < 0 ? MINUS + s : s;
+}
+
+export function pct(v, dec = 2, sign = true) {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  const s = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const mark = v < 0 ? MINUS : (sign && v > 0 ? '+' : '');
+  return mark + s + '%';
+}
+
+export function cls(v) {
+  if (v === null || v === undefined || Number.isNaN(v) || v === 0) return 'flat';
+  return v > 0 ? 'up' : 'down';
+}
+
+export function pctS(v, dec = 2) {
+  return `<span class="${cls(v)}">${pct(v, dec)}</span>`;
+}
+
+// 만원 단위 부동산 금액 → 8억 3,500만
+export function eok(man, short = false) {
+  if (man === null || man === undefined || Number.isNaN(man)) return '—';
+  man = Number(man);
+  if (man < 0) return MINUS + eok(-man, short);
+  if (man >= 10000) {
+    const e = man / 10000;
+    if (short) return `${e.toLocaleString('en-US', { maximumFractionDigits: 2 })}억`;
+    const ei = Math.floor(e);
+    const m = Math.round(man - ei * 10000);
+    return m ? `${ei}억 ${m.toLocaleString('en-US')}만` : `${ei}억`;
+  }
+  return `${man.toLocaleString('en-US', { maximumFractionDigits: 0 })}만`;
+}
+
+export function wonShort(v, dec = 2) {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  const s = v < 0 ? MINUS : '';
+  v = Math.abs(v);
+  if (v >= 1e12) return `${s}${n(v / 1e12, dec)}조`;
+  if (v >= 1e8) return `${s}${n(v / 1e8, v / 1e8 < 10 ? 1 : 0)}억`;
+  if (v >= 1e4) return `${s}${n(v / 1e4, 0)}만`;
+  return `${s}${n(v, 0)}`;
+}
+
+export function dShort(d) { return d ? d.slice(5).replace('-', '.') : '—'; }
+export function dDot(d) { return d ? d.replace(/-/g, '.') : '—'; }
+export function dd(s) {
+  if (!s) return '—';
+  const v = String(s);
+  if (/^\d{8}$/.test(v)) return `${v.slice(0, 4)}.${v.slice(4, 6)}.${v.slice(6, 8)}`;
+  return v.replace(/-/g, '.');
+}
+
+export function dKr(d) { return d ? `${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일` : '—'; }
+export function ymKr(ym) { return `${ym.slice(0, 4)}.${ym.slice(4, 6)}`; }
+
+// ---------- 통화 표시 ----------
+export const cur = { mode: 'KRW', fx: null };   // fx = 원/달러
+
+export function setFx(rate) {
+  if (rate && rate > 0) cur.fx = rate;
+}
+
+// native: 'KRW' | 'USD' | null(지수·pt 등 통화 없음)
+export function money(v, native = 'KRW', dec) {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  if (!native) return n(v, dec ?? (Math.abs(v) < 10 ? 2 : 2));
+  if (native === 'KRW') {
+    if (cur.mode === 'USD' && cur.fx) return '$' + n(v / cur.fx, dec ?? 2);
+    return n(v, dec ?? 0) + '원';
+  }
+  // USD
+  if (cur.mode === 'KRW' && cur.fx) return n(v * cur.fx, dec ?? 0) + '원';
+  return '$' + n(v, dec ?? 2);
+}
+
+export function big(v, native = 'KRW') {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  if (native === 'KRW') {
+    if (cur.mode === 'USD' && cur.fx) return '$' + usdBig(v / cur.fx);
+    return wonShort(v);
+  }
+  if (cur.mode === 'KRW' && cur.fx) return wonShort(v * cur.fx);
+  return '$' + usdBig(v);
+}
+
+function usdBig(v) {
+  const s = v < 0 ? MINUS : '';
+  v = Math.abs(v);
+  if (v >= 1e9) return `${s}${n(v / 1e9, 2)}B`;
+  if (v >= 1e6) return `${s}${n(v / 1e6, 1)}M`;
+  if (v >= 1e3) return `${s}${n(v / 1e3, 1)}K`;
+  return `${s}${n(v, 2)}`;
+}
+
+export function compact(v, native = 'KRW') { return big(v, native); }
+
+export const icon = {
+  arrow: '<svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>',
+  back: '<svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  chev: '<svg class="ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  star: '<svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9z"/></svg>',
+  starFill: '<svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6L12 17l-5.38 2.85 1.03-6L3.3 9.6l6-.9z"/></svg>',
+  ext: '<svg class="ic" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>',
+};
+
+// 시장 이름
+export const MARKET_LABEL = {
+  KOSPI: '코스피', KOSDAQ: '코스닥', NASDAQ: '나스닥', NYSE: '뉴욕',
+  AMEX: '아멕스', US_ETF: '미국 ETF', ETF: 'ETF', KR: '국내', US: '미국',
+};

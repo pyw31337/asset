@@ -1,0 +1,178 @@
+// 앱 셸 — 라우팅, 관제 헤더(시장온도·통화·내 동네), 통합 검색, 별표(관심).
+import { snapshot, marketTemp, itemCur } from './data.js';
+import { prefs, savePrefs, watch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt } from './store.js';
+import { setFx, cur as curState, n, dDot, esc, icon, pct } from './fmt.js';
+import { errBox } from './ui.js';
+import { mountHeaderSearch, renderSearch } from './views/search.js';
+import * as today from './views/today.js';
+import * as cross from './views/cross.js';
+import * as capital from './views/capital.js';
+import * as hood from './views/hood.js';
+import * as record from './views/record.js';
+import * as watchView from './views/watch.js';
+import * as detail from './views/detail.js';
+
+const NAV = [['today', '오늘'], ['cross', '교차 환산'], ['capital', '자본·공시'], ['hood', '내 동네'], ['record', '기록']];
+const app = document.getElementById('app');
+let gen = 0;
+
+curState.mode = prefs.mode;
+
+function paintNav(active) {
+  const items = NAV.map(([k, label]) => `<a href="#/${k}" class="${active === k ? 'on' : ''}">${label}</a>`).join('');
+  const wn = watch.symbols.length + watch.hoods.length + watch.apts.length;
+  const w = `<a href="#/watch" class="watch ${active === 'watch' ? 'on' : ''}"><span class="star">★</span><span class="wlabel">관심</span>${wn ? `<span class="wcount"> ${wn}</span>` : ''}</a>`;
+  document.getElementById('nav').innerHTML = items + w;
+  document.querySelectorAll('[data-nav]').forEach((el) => { el.innerHTML = items + w; });
+}
+
+function parseRoute() {
+  const raw = location.hash.replace(/^#/, '') || '/today';
+  const [path, query] = raw.split('?');
+  const seg = path.split('/').filter(Boolean).map((s) => { try { return decodeURIComponent(s); } catch { return s; } });
+  const q = new URLSearchParams(query || '').get('q') || '';
+  if (seg[0] === 's' && seg[1]) return { name: 'detail', symbol: seg.slice(1).join('/') };
+  if (seg[0] === 'hood') {
+    if (seg[1] === 'r') return { name: 'hood', code: seg[2], umd: seg[3] ? seg.slice(3).join('/') : null };
+    if (seg[1] === 'a') return { name: 'hood', code: seg[2], apt: seg.slice(3).join('/') || null };
+    return { name: 'hood', code: null };
+  }
+  if (seg[0] === 'search') return { name: 'search', q };
+  const known = ['today', 'cross', 'capital', 'record', 'watch'];
+  return { name: known.includes(seg[0]) ? seg[0] : 'today' };
+}
+
+async function route() {
+  const my = ++gen;
+  const r = parseRoute();
+  paintNav(r.name === 'search' ? 'search' : r.name);
+  app.innerHTML = '<div class="loading">불러오는 중…</div>';
+  window.scrollTo(0, 0);
+  try {
+    if (r.name === 'today') await today.render(app);
+    else if (r.name === 'cross') await cross.render(app);
+    else if (r.name === 'capital') await capital.render(app);
+    else if (r.name === 'hood') await hood.render(app, { code: r.code, umd: r.umd, apt: r.apt });
+    else if (r.name === 'record') await record.render(app);
+    else if (r.name === 'watch') await watchView.render(app);
+    else if (r.name === 'detail') await detail.render(app, { symbol: r.symbol });
+    else if (r.name === 'search') await renderSearch(app, { q: r.q });
+  } catch (e) {
+    if (my !== gen) return;
+    console.error(e);
+    app.innerHTML = errBox(e);
+  }
+  if (my !== gen) return;
+  const titles = { today: '오늘', cross: '교차 환산', capital: '자본·공시', hood: '내 동네', record: '기록', watch: '내 관심', detail: '종목', search: '검색' };
+  document.title = `렛츠에셋 — ${titles[r.name] || '오늘'}`;
+}
+
+// ---------- 헤더 ----------
+async function header() {
+  try {
+    const snap = await snapshot();
+    const t = marketTemp(snap);
+    const fx = snap._idx.get('KRW=X');
+    if (fx) setFx(fx.last);
+    const txt = `시장온도 <b>${t.temp ?? '—'}°</b>`;
+    document.getElementById('temp').innerHTML = txt;
+    document.querySelectorAll('[data-temp]').forEach((el) => { el.innerHTML = txt; });
+    document.getElementById('footasof').textContent = `시세 ${dDot(snap.updated_at.slice(0, 10))} ${snap.updated_at.slice(11, 16)} · ${n(snap.items.length)}개 자산`;
+  } catch {
+    document.getElementById('temp').innerHTML = '시장온도 <b>—</b>';
+  }
+  paintLoc();
+  paintCur();
+}
+
+function paintCur() {
+  const b1 = document.getElementById('curbtn');
+  b1.innerHTML = `<b>원화</b><em>/</em><span>달러</span>`;
+  b1.classList.toggle('usd', prefs.mode === 'USD');
+  const b2 = document.getElementById('curbtn-m');
+  b2.innerHTML = prefs.mode === 'USD' ? '<b>$ 달러</b>' : '<b>원화</b>';
+  curState.mode = prefs.mode;
+}
+
+function paintLoc() {
+  const label = prefs.hood.umd || prefs.hood.name || '오류동';
+  document.getElementById('locname').textContent = label;
+  document.querySelectorAll('[data-locname]').forEach((el) => { el.textContent = label; });
+}
+
+function toggleCur() {
+  prefs.mode = prefs.mode === 'USD' ? 'KRW' : 'USD';
+  savePrefs();
+  paintCur();
+  route();
+}
+
+function locPanel(anchor) {
+  document.querySelectorAll('.pop').forEach((p) => p.remove());
+  const el = document.createElement('div');
+  el.className = 'pop';
+  const w = watch.hoods.map((h) => `<button class="opt" type="button" data-hood="${h.code}" data-name="${esc(h.name)}" data-group="${esc(h.group || '')}" data-umd="${esc(h.umd || '')}">
+      <span>${esc(h.umd || h.name)}</span><small>${esc(h.name)}</small></button>`).join('');
+  el.innerHTML = `<div class="hd2">내 동네</div>
+    <button class="opt on" type="button" data-set="current"><span>${esc(prefs.hood.umd || prefs.hood.name)}</span><small>${esc(prefs.hood.name)}</small></button>
+    ${w ? `<div class="hd2">관심 동네</div>${w}` : `<div class="empty">별표한 동네가 여기에 모입니다</div>`}
+    <div class="foot2"><a href="#/hood/r/${prefs.hood.code}${prefs.hood.umd ? '/' + encodeURIComponent(prefs.hood.umd) : ''}">내 동네 화면 열기 ${icon.arrow}</a></div>`;
+  document.body.appendChild(el);
+  const rect = anchor.getBoundingClientRect();
+  el.style.position = 'fixed';
+  el.style.top = rect.bottom + 8 + 'px';
+  el.style.right = Math.max(12, Math.min(window.innerWidth - rect.right, window.innerWidth - el.offsetWidth - 12)) + 'px';
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.set === 'current') {
+      location.hash = `#/hood/r/${prefs.hood.code}${prefs.hood.umd ? '/' + encodeURIComponent(prefs.hood.umd) : ''}`;
+    } else if (b.dataset.hood) {
+      prefs.hood = { code: b.dataset.hood, name: b.dataset.name || b.dataset.hood, group: b.dataset.group || '', umd: b.dataset.umd || null };
+      savePrefs(); paintLoc();
+      location.hash = `#/hood/r/${prefs.hood.code}${prefs.hood.umd ? '/' + encodeURIComponent(prefs.hood.umd) : ''}`;
+    }
+    el.remove();
+  });
+  setTimeout(() => {
+    document.addEventListener('pointerdown', function off(ev) {
+      if (!el.contains(ev.target) && !anchor.contains(ev.target)) { el.remove(); document.removeEventListener('pointerdown', off); }
+    });
+  }, 0);
+}
+
+// ---------- 별표 ----------
+function refreshNav() { paintNav(parseRoute().name); }
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-star]');
+  if (!b) return;
+  const type = b.dataset.star;
+  let added = false;
+  if (type === 'symbol') {
+    added = toggleSymbol({ k: b.dataset.k, n: b.dataset.n, m: b.dataset.m });
+  } else if (type === 'hood') {
+    const h = { code: b.dataset.code, name: b.dataset.name, group: b.dataset.group, umd: b.dataset.umd || null };
+    added = toggleHood(h);
+    if (added) { prefs.hood = { ...h }; savePrefs(); paintLoc(); }
+  } else if (type === 'apt') {
+    added = toggleApt({ code: b.dataset.code, region: b.dataset.region, apt: b.dataset.apt, umd: b.dataset.umd });
+  }
+  b.classList.toggle('on', added);
+  b.setAttribute('aria-pressed', String(added));
+  b.innerHTML = added ? icon.starFill : icon.star;
+  refreshNav();
+});
+
+// ---------- 부팅 ----------
+document.getElementById('curbtn').addEventListener('click', toggleCur);
+document.getElementById('curbtn-m').addEventListener('click', toggleCur);
+document.getElementById('locbtn').addEventListener('click', (e) => locPanel(e.currentTarget));
+document.getElementById('locbtn-m').addEventListener('click', (e) => locPanel(e.currentTarget));
+window.addEventListener('hashchange', route);
+mountHeaderSearch();
+header();
+route();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}

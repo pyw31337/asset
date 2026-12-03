@@ -1,0 +1,205 @@
+// 데이터 접근 — 저장소의 수집 산출물(JSON)을 그대로 읽는다. 가공은 화면에서만.
+const ROOT = new URL('../../', import.meta.url).href;
+
+const cache = new Map();
+
+export function json(path) {
+  if (cache.has(path)) return cache.get(path);
+  const p = fetch(ROOT + path, { cache: 'no-cache' }).then(async (r) => {
+    if (!r.ok) throw Object.assign(new Error(`${path} ${r.status}`), { status: r.status });
+    return r.json();
+  }).catch((e) => { cache.delete(path); throw e; });
+  cache.set(path, p);
+  return p;
+}
+
+export async function optional(path) {
+  try { return await json(path); } catch (e) { if (e.status === 404) return null; throw e; }
+}
+
+// ---------- 시세 ----------
+export async function snapshot() {
+  const s = await json('data/market/snapshot.json');
+  if (!s._idx) {
+    s._idx = new Map(s.items.map((i) => [i.y, i]));
+    s._byCode = new Map();
+    for (const i of s.items) s._byCode.set(String(i.y).replace(/\.(KS|KQ)$/, ''), i);
+  }
+  return s;
+}
+
+export async function universe() {
+  const u = await json('data/market/universe.json');
+  if (!u._rows) {
+    u._rows = u.items.map((r) => ({
+      k: r[0], n: r[1], m: r[2], t: r[3], p: r[4], c: r[5], cap: r[6], tv: r[7], nav: r[9],
+    }));
+    u._byBase = new Map(u._rows.map((r) => [uniBase(r.k), r]));
+  }
+  return u;
+}
+
+const histCache = new Map();
+export function histKey(sym) { return String(sym).replace(/[^A-Za-z0-9._-]/g, '_'); }
+
+export function hist(sym) {
+  const key = histKey(sym);
+  if (histCache.has(key)) return histCache.get(key);
+  const p = optional(`data/market/hist/${key}.json`).then((d) => {
+    if (!d) return null;
+    const rows = d.d.map((r) => ({ d: r[0], v: +r[1], n: r[2] == null ? null : +r[2] }));
+    return { sym: d.s, rows };
+  });
+  histCache.set(key, p);
+  return p;
+}
+
+// ---------- 인텔 ----------
+export const disclosures = () => json('data/intel/disclosures.json');
+export const insiders = () => json('data/intel/insider_trades.json');
+export const richList = () => json('data/intel/rich_list.json');
+export const fundamentals = () => json('data/intel/fundamentals.json');
+export const lawyers = () => json('data/intel/lawyers.json');
+export const primeLand = () => json('data/intel/prime_land.json');
+export const rentSummary = () => json('data/intel/rent_summary.json');
+export const stories = () => json('data/intel/stories/index.json');
+
+// ---------- 부동산 ----------
+export const reSummary = () => json('data/realestate/summary.json');
+let aptIndexP = null;
+export function aptIndex() {
+  if (!aptIndexP) {
+    aptIndexP = json('data/realestate/apt_index.json').then((rows) => rows.map(
+      (r) => ({ code: r[0], apt: r[1], umd: r[2], n: r[3], last: r[4] }),
+    ));
+  }
+  return aptIndexP;
+}
+export const reApt = (code) => optional(`data/realestate/apt/${code}.json`);
+export const reRecent = (code) => optional(`data/realestate/recent/${code}.json`);
+
+// ---------- 계산 도우미 ----------
+export function lastAt(rows, d) {
+  // rows: [{d, v}] 오름차순 — d 이하 마지막 값
+  let lo = 0, hi = rows.length - 1, best = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (rows[mid].d <= d) { best = mid; lo = mid + 1; } else hi = mid - 1;
+  }
+  return best >= 0 ? rows[best] : null;
+}
+
+export function valueAt(rows, d) { return lastAt(rows, d)?.v ?? null; }
+
+export function shiftDays(dateStr, days) {
+  const t = new Date(dateStr + 'T00:00:00Z');
+  t.setUTCDate(t.getUTCDate() + days);
+  return t.toISOString().slice(0, 10);
+}
+
+export function shiftMonths(dateStr, months) {
+  const t = new Date(dateStr + 'T00:00:00Z');
+  const day = t.getUTCDate();
+  t.setUTCDate(1);
+  t.setUTCMonth(t.getUTCMonth() + months);
+  const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+  t.setUTCDate(Math.min(day, last));
+  return t.toISOString().slice(0, 10);
+}
+
+export function median(xs) {
+  const a = xs.filter((x) => x !== null && x !== undefined && !Number.isNaN(x)).sort((x, y) => x - y);
+  if (!a.length) return null;
+  const m = a.length >> 1;
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+
+export function sum(xs) { return xs.reduce((a, b) => a + (b || 0), 0); }
+
+export function fxSeries() {
+  return hist('KRW=X');
+}
+
+// 자산 통화: KRW | USD | null(지수·금리·비율 등 통화 단위 없음)
+export function itemCur(item) {
+  if (!item) return 'KRW';
+  const g = item.group;
+  if (g === 'kr_index' || g === 'kr_stock') return 'KRW';
+  if (g === 'fx') return item.y === 'KRW=X' ? 'KRW' : (item.unit === '원' ? 'KRW' : null);
+  if (g === 'us_index' || g === 'rate' || g === 'ratio' || g === 'world_index') return null;
+  if (g === 'commodity') return 'USD';
+  if (g === 'crypto') return 'USD';
+  if (g === 'us_stock' || g === 'etf') return 'USD';
+  return 'KRW';
+}
+
+export function marketTemp(snap) {
+  const rows = snap.items.filter((i) => i.dma20 !== null && i.dma20 !== undefined);
+  const up = rows.filter((i) => i.dma20 > 0).length;
+  return { n: rows.length, up, temp: rows.length ? Math.round((up / rows.length) * 100) : null };
+}
+
+export function uniBase(k) { return String(k).replace(/\.(KS|KQ|O|N|A|K)$/i, ''); }
+
+// 종목 상세용 — 스냅샷·유니버스에서 심볼 찾기
+export function findSymbol(snap, uni, key) {
+  let item = snap._idx.get(key);
+  if (item) return { item, key, uni: uni?._rows.find((r) => r.k === key) || uni?._byBase?.get(uniBase(key)) || null };
+  const code = String(key).replace(/\.(KS|KQ)$/, '');
+  const u = uni?._rows.find((r) => r.k === key) || uni?._byBase?.get(uniBase(key)) || uni?._rows.find((r) => r.k === code);
+  if (u) {
+    const snapKey = u.m === 'KOSPI' || u.m === 'KOSDAQ' ? (snap._byCode.get(u.k)?.y || `${u.k}.${u.m === 'KOSDAQ' ? 'KQ' : 'KS'}`) : u.k;
+    item = snap._idx.get(snapKey) || snap._idx.get(uniBase(u.k)) || null;
+    return { item, key: item ? item.y : snapKey, uni: u };
+  }
+  return { item: null, key, uni: null };
+}
+
+// 통합 검색 색인
+export async function searchIndex() {
+  const [uni, apts, sum, discl] = await Promise.all([universe(), aptIndex(), reSummary(), disclosures()]);
+  const regs = new Map();
+  for (const r of sum.regions) regs.set(r.code, { code: r.code, name: r.name, group: r.group_label });
+  const dongs = new Map();
+  for (const a of apts) {
+    const k = a.code + '|' + a.umd;
+    if (!dongs.has(k)) dongs.set(k, { code: a.code, umd: a.umd, region: regs.get(a.code)?.name || '' });
+  }
+  const corps = new Map();
+  for (const it of discl.items) {
+    if (it.code && !corps.has(it.code)) corps.set(it.code, { code: it.code, name: it.corp, market: it.market });
+  }
+  return {
+    stocks: uni._rows,
+    apts: apts,
+    regions: [...regs.values()],
+    dongs: [...dongs.values()],
+    corps: [...corps.values()],
+  };
+}
+
+// 기간 수익률 — 원래 통화와 원화 환산을 함께 계산한다.
+// rows: hist rows, fxRows: 원/달러 hist rows, months: 되돌아볼 개월
+// fromKRW: 자산 통화가 KRW 인지(=환산 불필요)
+export function returns(rows, fxRows, months, fromKRW = false) {
+  if (!rows || rows.length < 2) return null;
+  const last = rows[rows.length - 1];
+  const then = shiftMonths(last.d, -months);
+  const p0 = valueAt(rows, then);
+  if (!p0) return null;
+  const native = (last.v / p0 - 1) * 100;
+  let krw = native;
+  if (!fromKRW) {
+    const f0 = valueAt(fxRows, then), f1 = valueAt(fxRows, last.d);
+    if (f0 && f1) krw = ((last.v * f1) / (p0 * f0) - 1) * 100;
+  }
+  return { native, krw, p0, p1: last.v, d0: then, d1: last.d };
+}
+
+// 관심 지역·단지의 최신 실거래 요약 (관심 화면에서 소량 사용)
+export async function regionBrief(code) {
+  const [sum, rent] = await Promise.all([reSummary(), rentSummary()]);
+  const r = sum.regions.find((x) => x.code === code) || null;
+  const rr = rent.regions.find((x) => x.code === code) || null;
+  return { region: r, rent: rr };
+}

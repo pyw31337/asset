@@ -1,0 +1,180 @@
+// 종목·ETF 상세 — 차트(40일선 기본) + 원화/달러 수익률 + DART 공시·5%·임원·재무·지분.
+import { snapshot, universe, hist, fxSeries, disclosures, insiders, richList, fundamentals, returns, findSymbol, itemCur, valueAt, shiftMonths } from '../data.js';
+import { sec, star, srcLink, empty, tag } from '../ui.js';
+import { chart } from '../chart.js';
+import { n, pct, pctS, cls, money, big, wonShort, dDot, dd, esc, icon, MARKET_LABEL, eok, cur as curState } from '../fmt.js';
+import { watch, toggleSymbol, sameSymbol } from '../store.js';
+
+const PERIODS = [[1, '1개월'], [3, '3개월'], [6, '6개월'], [12, '1년'], [36, '3년']];
+
+function priceParts(v, native) {
+  if (v === null || v === undefined || Number.isNaN(v)) return { num: '—', unit: '' };
+  if (!native) return { num: n(v, 2), unit: '' };
+  if (native === 'KRW') {
+    if (curState.mode === 'USD' && curState.fx) return { num: '$' + n(v / curState.fx, 2), unit: '' };
+    return { num: n(v), unit: '원' };
+  }
+  if (curState.mode === 'KRW' && curState.fx) return { num: n(v * curState.fx), unit: '원' };
+  return { num: '$' + n(v, 2), unit: '' };
+}
+
+export async function render(root, route) {
+  const [snap, uni, fx] = await Promise.all([snapshot(), universe(), fxSeries()]);
+  const found = findSymbol(snap, uni, route.symbol);
+  const { item, key, uni: u } = found;
+  const h = await hist(key);
+  const name = item?.name || u?.n || route.symbol;
+  const g = item?.group || '';
+  const isEtf = g === 'etf' || u?.t === 'etf';
+  const market = g === 'kr_stock' ? (u?.m || 'KOSPI')
+    : g === 'us_stock' ? (u?.m || 'NASDAQ')
+      : isEtf ? ((u?.m === 'KOSPI' || u?.m === 'KOSDAQ') ? '국내 ETF' : '미국 ETF')
+        : (MARKET_LABEL[g] || g || u?.m || '');
+  const cur = item ? itemCur(item) : (u && (u.m === 'KOSPI' || u.m === 'KOSDAQ') ? 'KRW' : 'USD');
+  const code = String(key).replace(/\.(KS|KQ)$/, '');
+  const isKR = (u?.m === 'KOSPI' || u?.m === 'KOSDAQ') || g === 'kr_stock';
+  const price = item?.last ?? u?.p ?? null;
+  const chg = item?.chg1d ?? u?.c ?? null;
+  const watched = watch.symbols.some((s) => sameSymbol(s, { k: key }));
+
+  let disc = null, ins = null, fun = null, rich = null;
+  if (isKR) {
+    [disc, ins, fun, rich] = await Promise.all([
+      disclosures().catch(() => null), insiders().catch(() => null),
+      fundamentals().catch(() => null), richList().catch(() => null),
+    ]);
+  }
+
+  const pRev = priceParts(price, cur);
+  const priceTxt = pRev.num + (pRev.unit ? `<span class="u">${pRev.unit}</span>` : '');
+  const capTxt = u?.cap ? big(u.cap * (u.m === 'KOSPI' || u.m === 'KOSDAQ' ? 1e8 : 1e6), cur === 'KRW' ? 'KRW' : 'USD') : '—';
+  const rsi = item?.rsi14;
+
+  // 수익률 표
+  const retRows = [];
+  if (h) {
+    for (const [m, label] of PERIODS) {
+      const r = returns(h.rows, fx.rows, m, cur === 'KRW');
+      if (!r) continue;
+      retRows.push({ label, ...r });
+    }
+  }
+  const oneY = retRows.find((r) => r.label === '1년');
+
+  const myDisc = disc?.items.filter((d) => d.code === code) || [];
+  const myM5 = ins?.major_5pct.filter((d) => d.code === code) || [];
+  const myIns = ins?.insider.filter((d) => d.code === code) || [];
+  const f = fun?.items.find((x) => x.code === code) || null;
+  const holders = (rich?.people || []).filter((p) => p.holdings.some((x) => x.code === code)).slice(0, 6);
+
+  root.innerHTML = `
+  <div class="crumb" style="margin-top:12px"><a href="#/today">오늘</a><span class="csep">›</span><span>${esc(market)}</span><span class="csep">›</span><span>${esc(name)}</span></div>
+  <section class="dhead">
+    <div class="kick"><span>${isEtf ? 'ETF' : (isKR ? '국내 종목' : '해외 종목')}</span><span class="now">${esc(market)} · ${dDot(item?.asof || '')} 종가</span></div>
+    <div class="dtitle" style="margin-top:12px">
+      <h1>${esc(name)}</h1><span class="tick">${esc(code || key)}</span>
+      ${star(watched, `data-star="symbol" data-k="${esc(key)}" data-n="${esc(name)}" data-m="${esc(market)}"`, name)}
+    </div>
+    <div class="dprice"><span class="p">${priceTxt}</span><span class="c ${cls(chg)}">${pct(chg)}</span>
+      <span class="when">${item ? `${n(item.chg1w, 2)}% (1주) · ${n(item.chg1y, 2)}% (1년)` : '일봉 미수집'}</span></div>
+    <div class="kv">
+      <div><span class="k">52주 최고</span><div class="v">${item?.hi52 ? (cur ? money(item.hi52, cur) : n(item.hi52, 2)) : '—'}</div><div class="d">${item?.offhi52 === null || item?.offhi52 === undefined ? '' : pct(item.offhi52)}</div></div>
+      <div><span class="k">52주 최저</span><div class="v">${item?.lo52 ? (cur ? money(item.lo52, cur) : n(item.lo52, 2)) : '—'}</div><div class="d">${item?.offlo52 === null || item?.offlo52 === undefined ? '' : pct(item.offlo52)}</div></div>
+      <div><span class="k">시가총액</span><div class="v">${capTxt}</div><div class="d">${u ? (u.m === 'KOSPI' || u.m === 'KOSDAQ' ? '억원 기준' : '백만 달러 기준') : '—'}</div></div>
+      <div><span class="k">RSI 14</span><div class="v">${rsi === null || rsi === undefined ? '—' : n(rsi, 1)}</div><div class="d">${rsi >= 70 ? '과열' : rsi <= 30 ? '침체' : '중립'} · 20일선 ${pct(item?.dma20)}</div></div>
+    </div>
+  </section>
+
+  ${sec('01', '시세 차트', h ? `일봉 ${h.rows.length}개 · ${dDot(h.rows[0].d)} – ${dDot(h.rows[h.rows.length - 1].d)}` : '일봉 자료 없음',
+    h ? `<div id="detail-chart"></div>
+      <p class="note cnote">기본 40일 이동평균선. <b>지표 · 기간</b>에서 20·60·120·200일선, 볼린저밴드, RSI, 거래량을 켜고 기간을 바꿉니다.
+        ${cur === 'USD' ? '달러 자산이라 차트는 달러 기준입니다. 원화 환산 수익률은 아래 표에 있습니다.' : ''}</p>`
+      : `<div class="empty"><b>${esc(name)}</b>의 일봉이 아직 수집되지 않았습니다. 검색·시세는 되지만 차트는 일봉 수집 대상 종목만 그립니다.
+         <br>시세·차트는 네이버 증권에서도 볼 수 있습니다. ${srcLink(u ? `https://m.stock.naver.com/domestic/stock/${u.k}` : 'https://finance.naver.com', '네이버 증권')}</div>`)}
+
+  ${sec('02', '원화·달러 수익률', cur === 'USD' ? '같은 기간, 다른 통화' : '원화 자산',
+    retRows.length ? `<div class="tw"><table class="tbl">
+      <thead><tr><th>기간</th><th class="r">${cur === 'USD' ? '달러' : '원화'}</th>${cur === 'USD' ? '<th class="r">원화 환산</th><th class="r hide-m">환율 효과</th>' : ''}<th class="r hide-m">시작일</th></tr></thead>
+      <tbody>${retRows.map((r) => `<tr><td>${r.label}</td><td class="n r">${pct(r.native)}</td>
+        ${cur === 'USD' ? `<td class="n r">${pct(r.krw)}</td><td class="dim r hide-m">${pct(r.krw - r.native)}</td>` : ''}
+        <td class="dim r hide-m">${dDot(r.d0)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="quad" style="margin-top:22px">
+        <div><span class="k">오늘 가격</span><div class="v" style="font-size:22px">${priceTxt}</div><div class="d">${cur === 'USD' ? `원/달러 ${n(fx.rows[fx.rows.length - 1].v, 2)} 기준` : '원화 자산'}</div></div>
+        <div><span class="k">1년 전</span><div class="v" style="font-size:22px">${oneY ? (cur ? money(oneY.p0, cur) : n(oneY.p0, 2)) : '—'}</div><div class="d">${oneY ? dDot(oneY.d0) : ''}</div></div>
+        <div><span class="k">1년 수익률</span><div class="v" style="font-size:22px">${oneY ? pct(oneY.native) : '—'}</div><div class="d">${cur === 'USD' && oneY ? `원화 ${pct(oneY.krw)}` : '배당·세금 제외'}</div></div>
+        <div><span class="k">거래대금</span><div class="v" style="font-size:22px">${u?.tv ? big(u.tv * (u.m === 'KOSPI' || u.m === 'KOSDAQ' ? 1e6 : 1e3), cur === 'KRW' ? 'KRW' : 'USD') : '—'}</div><div class="d">최근 거래일</div></div>
+      </div>`
+      : empty('수익률을 계산할 일봉이 없습니다.'))}
+
+  ${isKR ? sec('03', 'DART 공시', myDisc.length ? `${myDisc.length}건 · 원문 링크` : '최근 500건 안에 없음',
+    myDisc.length ? `${myDisc.slice(0, 12).map((d) => `<div class="disc">
+        <span class="dt">${dd(d.date)}</span>
+        <span class="tt">${tag(d.tag)}${esc(d.report)}<small>${d.filer ? esc(d.filer) + ' · ' : ''}접수 ${esc(d.rcept_no)}</small></span>
+        <span class="lnk">${srcLink(d.url, 'DART 원문')}</span></div>`).join('')}
+      <p class="note" style="margin-top:12px">최근 공시 500건 중 이 회사 것만 골랐습니다. 전체는 자본·공시 화면에서 볼 수 있습니다.</p>`
+      : empty(`최근 공시 500건 안에 ${esc(name)}의 공시가 없습니다. DART에서 직접 찾을 수 있습니다. ${srcLink(`https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=${encodeURIComponent(name)}`, 'DART 검색')}`))
+    : ''}
+
+  ${isKR ? sec('04', '5% 대량보유', myM5.length ? `${myM5.length}건` : '기록 없음',
+    myM5.length ? `<div class="tw"><table class="tbl">
+      <thead><tr><th>보고자</th><th class="r">지분</th><th class="r">변동</th><th class="r hide-m">사유</th><th class="r"></th></tr></thead>
+      <tbody>${myM5.map((x) => `<tr><td><span class="nm">${esc(x.reporter)}</span><div class="sub">${dDot(x.date)} · ${esc(x.type || '')}</div></td>
+        <td class="n r">${n(x.pct, 2)}%</td><td class="n r">${pct(x.pct_change, 2)}p</td>
+        <td class="dim r hide-m" style="max-width:220px;white-space:normal">${esc((x.reason || '').slice(0, 46))}</td>
+        <td class="r">${srcLink(x.url, '원문')}</td></tr>`).join('')}</tbody></table></div>`
+      : empty('최근 45일 안에 5% 대량보유 보고가 없습니다.')) : ''}
+
+  ${isKR ? sec('05', '임원·주요주주 매매', myIns.length ? `${myIns.length}건 · 최근 45일 · 금액 큰 순` : '기록 없음',
+    myIns.length ? `<div class="tw"><table class="tbl">
+      <thead><tr><th>보고자</th><th class="r">증감</th><th class="r">지분</th><th class="r">추정 금액</th><th class="r"></th></tr></thead>
+      <tbody>${[...myIns].sort((a, b) => Math.abs(b.value_krw || 0) - Math.abs(a.value_krw || 0)).slice(0, 12).map((t) => `<tr><td><span class="nm">${esc(t.reporter)}</span><div class="sub">${dDot(t.date)} · ${esc(t.major_holder || '')} ${esc(t.position || '')}</div></td>
+        <td class="n r ${cls(t.change)}">${t.change > 0 ? '+' : ''}${n(t.change)}주</td>
+        <td class="n r">${n(t.pct_after, 2)}%</td><td class="n r">${t.value_krw ? wonShort(t.value_krw) : '—'}</td>
+        <td class="r">${srcLink(t.url, '원문')}</td></tr>`).join('')}</tbody></table></div>
+      <p class="note" style="margin-top:10px">${myIns.length > 12 ? `금액 큰 12건만 보여줍니다. 전체 ${myIns.length}건은 자본·공시 화면에서 볼 수 있습니다.` : ''}</p>`
+      : empty('최근 45일 안에 임원·주요주주 매매 보고가 없습니다.')) : ''}
+
+  ${isKR ? sec('06', '재무·지분', f ? `${f.annual || ''} 연간 · ${f.quarter || ''} 분기` : '자료 없음',
+    f ? `<div class="grid2">
+      <div><h3 class="h3">손익·재무</h3>
+        <table class="tbl mini">
+          <tr><td>매출</td><td class="n r">${wonShort(f.revenue)}</td><td class="dim r">${f.rev_yoy_q === null ? '' : '전년동기 ' + pct(f.rev_yoy_q, 1)}</td></tr>
+          <tr><td>영업이익</td><td class="n r">${wonShort(f.op)}</td><td class="dim r">${f.op_yoy_q === null ? '' : '전년동기 ' + pct(f.op_yoy_q, 1)}</td></tr>
+          <tr><td>순이익</td><td class="n r">${wonShort(f.net)}</td><td class="dim r"></td></tr>
+          <tr><td>자본</td><td class="n r">${wonShort(f.equity)}</td><td class="dim r"></td></tr>
+          <tr><td>부채</td><td class="n r">${wonShort(f.liabilities)}</td><td class="dim r">부채비율 ${f.debt_ratio === null ? '—' : n(f.debt_ratio, 1) + '%'}</td></tr>
+        </table></div>
+      <div><h3 class="h3">지표</h3>
+        <table class="tbl mini">
+          <tr><td>PER</td><td class="n r">${f.per === null ? '적자·산출불가' : n(f.per, 1)}</td><td class="dim r">${f.fs === 'CFS' ? '연결' : '별도'}</td></tr>
+          <tr><td>PBR</td><td class="n r">${n(f.pbr, 2)}</td><td class="dim r"></td></tr>
+          <tr><td>ROE</td><td class="n r">${f.roe === null ? '—' : n(f.roe, 1) + '%'}</td><td class="dim r"></td></tr>
+          <tr><td>영업이익률</td><td class="n r">${f.op_margin === null ? '—' : n(f.op_margin, 1) + '%'}</td><td class="dim r"></td></tr>
+          <tr><td>시가총액</td><td class="n r">${wonShort(f.cap_krw)}</td><td class="dim r">${dDot(f.quarter?.slice(0, 4) ? '' : '')}</td></tr>
+        </table></div>
+    </div>
+    <h3 class="h3" style="margin-top:26px">주요주주 — 상장주식 평가</h3>
+    ${holders.length ? `<table class="tbl mini">${holders.map((p) => {
+      const hd = p.holdings.find((x) => x.code === code);
+      return `<tr><td><span class="nm">${esc(p.name)}</span><div class="sub">${esc(hd.relation || '')}</div></td>
+        <td class="dim r">${n(hd.pct, 2)}%</td><td class="n r">${wonShort(hd.value_krw)}</td></tr>`;
+    }).join('')}</table>` : '<p class="note">DART 정기보고서의 최대주주·특수관계인 명단에서 확인된 인물이 없습니다.</p>'}
+    <p class="note" style="margin-top:10px">출처: ${esc(fun?.source || '')} · ${esc(fun?.note || '')}. 재무 값은 연결 우선이며 적자면 PER을 비웁니다.</p>`
+      : empty('재무 자료가 아직 없습니다.')) : ''}
+
+  ${!isKR ? sec('03', '공시·지분', '해외 종목',
+    `<p class="note">DART 공시·5% 대량보유·임원 매매는 <b>국내 상장사</b>만 대상입니다. 해외 종목은 이 화면에서 차트와 원화 환산 수익률만 보여줍니다.
+      ${srcLink('https://www.sec.gov/edgar/search/', 'SEC EDGAR')}에서 미국 공시를 직접 볼 수 있습니다.</p>`) : ''}
+
+  <p class="note" style="padding:20px 0 30px">시세 ${dDot(item?.asof || '')} · ${item ? '네이버 증권·야후 파이낸스' : '네이버 증권'} · 판단하지 않습니다.</p>`;
+
+  if (h) {
+    chart(root.querySelector('#detail-chart'), {
+      key: `stock:${key}`,
+      series: h.rows,
+      height: 340,
+      fmtV: (v) => (cur ? money(v, cur) : n(v, 2)),
+      source: `${name} 일봉 · ${cur === 'USD' ? '달러' : '원'}`,
+    });
+  }
+}
