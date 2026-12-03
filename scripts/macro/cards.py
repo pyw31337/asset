@@ -48,6 +48,9 @@ def line_chart(series, marks=(), w=960, h=640, color=ACC):
         x, y = X(i), Y(v)
         anchor = 'end' if x > w * 0.7 else 'start' if x < w * 0.3 else 'middle'
         ty = y + 62 if below else y - 34
+        if label == '최근' and x > w * 0.7:  # 오른쪽 끝 최근값은 선과 겹치지 않게 점 위쪽 빈 공간에 둠
+            ty = min(ty, y - 250)
+            out.append(f'<line x1="{x:.0f}" y1="{ty + 12:.0f}" x2="{x:.0f}" y2="{y - 16:.0f}" stroke="{col}" stroke-width="2" stroke-dasharray="4 6"/>')
         out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="12" fill="{col}" stroke="#0b1020" stroke-width="4"/>')
         out.append(f'<text x="{x:.0f}" y="{ty:.0f}" text-anchor="{anchor}" class="mk" fill="{col}" stroke="#0b1020" stroke-width="10" paint-order="stroke">{esc(label)} {fmt(v)}</text>')
     out.append('</svg>')
