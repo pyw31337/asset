@@ -383,6 +383,8 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 }
 @media(max-width:560px){
   .hm2 .temp{display:none}
+  .kick{flex-wrap:wrap;gap:2px 10px}
+  .kick .now{text-align:left}
 }
 @media(max-width:380px){
   .wrap{padding:0 14px}
