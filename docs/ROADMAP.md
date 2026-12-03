@@ -1,0 +1,129 @@
+# 렛츠에셋 로드맵 — 단계·스펙·병행 규칙
+
+이 문서는 **여러 에이전트가 같은 저장소에서 병행 작업**하기 위한 단일 기준 문서입니다.
+작업 전에 이 문서와 `docs/DATA_CATALOG.md`를 읽고, 아래 "병행 규칙"의 손대지 말아야 할 파일을 확인하세요.
+
+- 서비스: <https://pyw31337.github.io/asset/>
+- 저장소: `pyw31337/asset` (main → GitHub Pages)
+- 현재 기준 커밋: Phase 1 `52fc42d`
+
+---
+
+## 1. 프로젝트 목표
+
+한국 투자자를 위한 **멀티에셋 도구**. 국내·미국 주식과 ETF, 아파트 실거래, DART 공시를 한 화면에서 보고,
+같은 차트 엔진(40일 이동평균선 기본)으로 이어서 추적합니다. 판단(매수·매도 추천)은 하지 않고,
+**모든 값에 기준일과 출처**를 적어 원문(DART·국토부·공시 고시)으로 돌아갈 수 있게 합니다.
+
+5개 메뉴가 축입니다: **오늘 · 교차 환산 · 자본·공시 · 내 동네 · 기록** (+ `내 관심`).
+
+---
+
+## 2. 디자인 원칙 — v3 탈박스 에디토리얼
+
+| 항목 | 규칙 |
+| --- | --- |
+| 배경/잉크 | 라이트 전용 `#FAFAF8` 배경, 잉크 `#111`, 보조 `#666`/`#8E8E86` |
+| 구분 | `#E4E4DF` 1px 선·여백·굵은 타이포로만 나눈다. **카드 테두리·그림자·라운드 금지** |
+| 컬러 | 상승 `#D92D20` / 하락 `#1570EF` **에만** 색을 쓴다. 포인트 컬러 남발 금지 |
+| 다크모드 | **지원하지 않는다** (사용자가 명시적으로 싫어함) |
+| 헤더 | 공통 관제 헤더(통합 검색·시장온도·원화/달러·내 동네). 새 화면도 이 셸을 쓴다 |
+| 반응형 | 320 / 390 / 768 / 1280px에서 **가로 넘침 0**(`scrollWidth == innerWidth`), 그리드 깨짐 0 |
+| 네이티브 UI | OS 기본 `<select>`, `alert`, `confirm` 금지. 커스텀 팝오버·칩·토글을 쓴다 |
+| 타이포 | Pretendard, 제목 `clamp()`·`-0.05em` 자간·800 굵기, 숫자는 tabular-nums |
+| 접근성 | 키보드 포커스 링, `aria-pressed`/`aria-expanded`, `prefers-reduced-motion` 존중 |
+
+### 2-1. 시각·미디어 강화 (2026-12-04 지시 `#25995`)
+
+정제된 톤은 유지하되 **밋밋하지 않게** 만든다.
+
+- **이미지**: 종목·ETF 회사 로고, 아파트 단지 사진을 수집해 목록·검색·관심·상세·교차 환산·지도 핀 팝업에 표시.
+  - 로고: 공식 로고/파비콘/위키미디어/네이버/야후 등 공개 소스. 없으면 **모노그램 SVG 폴백**.
+  - 단지 사진: 공개 가능한 대표 이미지. 실패·미수집은 **건축 SVG 폴백**.
+  - 저장: 저장소 비대화 방지를 위해 **경량 WebP**(로고 ≤ 6KB, 사진 ≤ 40KB) + `data/img/index.json` 매니페스트.
+    큰 원본은 커밋하지 않는다(R2 `asset` 버킷 필요 시 `R2_*` 환경변수 사용).
+- **아이콘·인포그래픽**: 선형(stroke) SVG 아이콘 세트, 섹션별 시각화(도넛·스택 바·게이지·비교 스케일 바·
+  인구 흐름 인포그래픽·호재 타임라인).
+- **마이크로 인터랙션**: 숫자 카운트업, 차트/막대 드로잉 트랜지션, 탭/토글 슬라이드 인디케이터,
+  호버·포커스 상태. 절제된 120~320ms, `prefers-reduced-motion: reduce`에서는 즉시 표시.
+
+---
+
+## 3. 단계별 현황
+
+### Phase 1 — 완료 (`52fc42d`)
+
+- 5메뉴 개편: 오늘 / 교차 환산 / 자본·공시 / 내 동네 / 기록 (+ 내 관심).
+- 국내·미국·ETF **11,550종** 통합 검색(종목·단지·동네·공시).
+- 관심종목/동네/단지 (`localStorage`).
+- 공통 차트 엔진 `js/asset/chart.js`: **40일 이동평균선 기본**, 20/60/120/200일선, 볼린저밴드(20,2), RSI(14), 거래량, 기간 1개월~전체, 호버/터치 값.
+- 종목 상세: DART 공시·지분·임원 매매·부자 순위.
+- 부동산: 구·동·단지 실거래 시세변동, 동별 84㎡ 중위, 전세가율, 단지 상세.
+
+### Phase 2 — 진행 중 (이 작업)
+
+1. **모노톤 지도** (`views/hood.js`): 구/동 경계 + 주요 단지 핀. 자체 경계 데이터(공개 GeoJSON 단순화)로
+   외부 타일·CORS·라이선스 의존 없이 SVG로 그린다. 320px까지 넘침 0.
+2. **보조지표 레이어**: 지도 위에서 켜고 끄는 레이어.
+   - **인구유입/순이동 레이어** — `scripts/realestate/collect_population.py` → `data/geo/population.json`
+     (구·동별 인구, 전월 대비, 순이동, 12개월 추이). 공공 소스 우선, 미수집 구간은 출처·수집 상태를 정직히 표기.
+   - **개발호재 레이어** — `scripts/realestate/collect_dev_news.py` → `data/dev/projects.json`
+     (정비사업·철도/교통·지구단위계획, 반경·상태·고시 원문 링크, 링크 생존 확인일).
+3. **지도 → 차트 연결**: 동네/단지 핀 클릭 → 40일선 실거래 차트·요약으로 이동.
+4. **교차 환산 기준 선택** (`views/cross.js`): "구로구 84㎡" 고정을 풀고 커스텀 선택 UI(OS `<select>` 금지)로
+   기준 동네·단지·관심 종목을 바꿔 교차 환산.
+5. **이미지 파이프라인**: `scripts/media/collect_logos.py`, `scripts/media/collect_apt_photos.py`.
+6. **시각 강화**: 인포그래픽·아이콘·마이크로 인터랙션(위 2-1).
+7. **수집 워크플로 연동**: 기존 `collect.yml`의 `[skip ci]`·캐시·타임아웃 규칙을 깨지 않고 신규 수집 추가.
+
+### Phase 3 — 예정 (다른 에이전트 병행 가능)
+
+- **이해관계 × 경제 흐름**: `pyw31337/people`(렛츠피플)의 학연·지연·혈연·경력 관계 데이터와
+  `asset`의 DART 지분·임원 매매를 교차 분석 → **매일 1편 자동 생성 파이프라인** + 전용 코너.
+  - 입력: `people` 저장소의 관계 JSON(공개 배포분), `data/intel/disclosures.json`, `insider_trades.json`, `rich_list.json`.
+  - 출력: `data/intel/interests/YYYY-MM-DD.json` + `index.json`(날짜 색인), 화면은 `기록`/`자본·공시` 코너.
+  - 원칙: 관계 추정은 근거(공시·보도·공개 프로필)를 함께 적고, 사실과 추정을 구분한다.
+- **`기록` 탭 사건 백필**: `data/intel`의 과거 공시·신고가 사건을 일자별로 채운다.
+- **미국/ETF 일봉 확대**: `config/market_universe.json` 대상 확장(캐시 용량·수집 시간 한도 확인).
+- **전관/취업심사 1,367문서 원천 확인**: 인사혁신처 누리집은 해외 IP를 막으므로 **한국 IP(집 아이맥 러너 `korea`)**에서만.
+
+---
+
+## 4. 데이터 지도 (요약)
+
+| 자료 | 경로 | 수집기 |
+| --- | --- | --- |
+| 시세 스냅샷·일봉 | `data/market/` | `scripts/market/collect_market.py`, `collect_universe.py` |
+| 아파트 매매 실거래 | `data/realestate/` | `scripts/realestate/collect_apt_trades.py` |
+| 전월세·전세가율 | `data/intel/rent_summary.json` | `scripts/realestate/collect_apt_rent.py` |
+| DART 공시·지분·부자 | `data/intel/` | `scripts/intel/collect_dart.py`, `build_intel.py` |
+| 행정구역 경계 | `data/geo/bounds.json` | `scripts/geo/collect_bounds.py` |
+| 인구·순이동 | `data/geo/population.json` | `scripts/realestate/collect_population.py` |
+| 개발호재·정비사업 | `data/dev/projects.json` | `scripts/realestate/collect_dev_news.py` |
+| 로고·단지 사진 | `data/img/` + `index.json` | `scripts/media/collect_logos.py`, `collect_apt_photos.py` |
+
+화면은 별도 빌드 없이 이 JSON을 런타임에 읽습니다. 수집 작업이 갱신 → Pages 배포가 그대로 실립니다.
+
+---
+
+## 5. 병행 작업 및 안전 규칙
+
+1. **UI 셸은 Phase 2 완료 전까지 잠금** — 다른 에이전트는 아래 파일을 수정하지 말 것.
+   `js/asset/views/hood.js`, `js/asset/views/cross.js`, `js/asset/app.js`, `css/asset.css`, `index.html`
+2. **병행 가능 영역** — 수집기(`scripts/**/collect_*.py`), `data/**` 파이프라인, `docs/**`,
+   `people` 연계 스크립트, `기록` 백필, 미국/ETF 유니버스 확장.
+   단, Phase 2가 쓰는 `data/geo/*`, `data/dev/*`, `data/img/*` 스키마는 이 문서의 형식을 따른다.
+3. **기존 워크플로 보존** — `.github/workflows/`의 `[skip ci]` 커밋 메시지, Actions 캐시 키/경로,
+   `timeout-minutes`, `continue-on-error` 규칙을 깨지 않는다. 새 수집기는 `continue-on-error: true`로 붙인다.
+4. **저장소 용량** — 일봉·원본 이미지는 커밋하지 않는다. 캐시/Actions 아티팩트 또는 R2.
+   `data/img`는 WebP 경량본과 매니페스트만.
+5. **삭제 금지** — 기존 자원·레포·워크플로 삭제는 의존성 역매핑과 사용자 승인 없이 하지 않는다.
+6. **배포 전 검사** — `scripts/package_site.py` → `scripts/check_site.py --directory <out>` 통과 후 push.
+   배포 뒤 1280/390/320px 스크린샷으로 넘침 0을 확인한다.
+
+---
+
+## 6. 커밋 메시지 규칙
+
+`feat(asset): …` / `fix(asset): …` / `data(…): …` / `docs(asset): …` — 한국어 요약, 본문에 근거·수치.
+수집 봇 커밋은 기존과 같이 `[skip ci]`를 붙인다.
