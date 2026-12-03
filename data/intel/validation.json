@@ -1,276 +1,14 @@
 {
- "updated_at": "2026-12-03T10:05:53+09:00",
+ "updated_at": "2026-12-04T06:30:24+09:00",
  "price_yahoo_vs_naver": {
-  "checked": 103,
-  "ok": 74,
-  "mismatch": [
-   {
-    "symbol": "005930.KS",
-    "name": "삼성전자",
-    "yahoo": 195500.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 192000.0,
-    "diff_pct": 1.82,
-    "ok": false
-   },
-   {
-    "symbol": "000660.KS",
-    "name": "SK하이닉스",
-    "yahoo": 1291000.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 1265000.0,
-    "diff_pct": 2.06,
-    "ok": false
-   },
-   {
-    "symbol": "005935.KS",
-    "name": "삼성전자우",
-    "yahoo": 158800.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 156100.0,
-    "diff_pct": 1.73,
-    "ok": false
-   },
-   {
-    "symbol": "402340.KS",
-    "name": "SK스퀘어",
-    "yahoo": 836000.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 817000.0,
-    "diff_pct": 2.33,
-    "ok": false
-   },
-   {
-    "symbol": "009150.KS",
-    "name": "삼성전기",
-    "yahoo": 995000.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 969000.0,
-    "diff_pct": 2.68,
-    "ok": false
-   },
-   {
-    "symbol": "032830.KS",
-    "name": "삼성생명",
-    "yahoo": 280000.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 277000.0,
-    "diff_pct": 1.08,
-    "ok": false
-   },
-   {
-    "symbol": "005380.KS",
-    "name": "현대차",
-    "yahoo": 273500.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 270500.0,
-    "diff_pct": 1.11,
-    "ok": false
-   },
-   {
-    "symbol": "034730.KS",
-    "name": "SK",
-    "yahoo": 554000.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 543000.0,
-    "diff_pct": 2.03,
-    "ok": false
-   },
-   {
-    "symbol": "034020.KS",
-    "name": "두산에너빌리티",
-    "yahoo": 48700.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 47950.0,
-    "diff_pct": 1.56,
-    "ok": false
-   },
-   {
-    "symbol": "329180.KS",
-    "name": "HD현대중공업",
-    "yahoo": 261500.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 258500.0,
-    "diff_pct": 1.16,
-    "ok": false
-   },
-   {
-    "symbol": "035420.KS",
-    "name": "NAVER",
-    "yahoo": 166200.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 164500.0,
-    "diff_pct": 1.03,
-    "ok": false
-   },
-   {
-    "symbol": "066570.KS",
-    "name": "LG전자",
-    "yahoo": 151700.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 149900.0,
-    "diff_pct": 1.2,
-    "ok": false
-   },
-   {
-    "symbol": "010120.KS",
-    "name": "LS ELECTRIC",
-    "yahoo": 151700.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 149900.0,
-    "diff_pct": 1.2,
-    "ok": false
-   },
-   {
-    "symbol": "298040.KS",
-    "name": "효성중공업",
-    "yahoo": 2116000.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 2082000.0,
-    "diff_pct": 1.63,
-    "ok": false
-   },
-   {
-    "symbol": "267260.KS",
-    "name": "HD현대일렉트릭",
-    "yahoo": 493000.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 486000.0,
-    "diff_pct": 1.44,
-    "ok": false
-   },
-   {
-    "symbol": "018260.KS",
-    "name": "삼성에스디에스",
-    "yahoo": 216000.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 213500.0,
-    "diff_pct": 1.17,
-    "ok": false
-   },
-   {
-    "symbol": "042700.KS",
-    "name": "한미반도체",
-    "yahoo": 176500.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 171900.0,
-    "diff_pct": 2.68,
-    "ok": false
-   },
-   {
-    "symbol": "042660.KS",
-    "name": "한화오션",
-    "yahoo": 49150.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 48550.0,
-    "diff_pct": 1.24,
-    "ok": false
-   },
-   {
-    "symbol": "017670.KS",
-    "name": "SK텔레콤",
-    "yahoo": 69300.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 68300.0,
-    "diff_pct": 1.46,
-    "ok": false
-   },
-   {
-    "symbol": "277810.KQ",
-    "name": "레인보우로보틱스",
-    "yahoo": 567000.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 558000.0,
-    "diff_pct": 1.61,
-    "ok": false
-   },
-   {
-    "symbol": "036930.KQ",
-    "name": "주성엔지니어링",
-    "yahoo": 165500.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 161200.0,
-    "diff_pct": 2.67,
-    "ok": false
-   },
-   {
-    "symbol": "222800.KQ",
-    "name": "심텍",
-    "yahoo": 117600.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 114400.0,
-    "diff_pct": 2.8,
-    "ok": false
-   },
-   {
-    "symbol": "108490.KQ",
-    "name": "로보티즈",
-    "yahoo": 295500.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 289000.0,
-    "diff_pct": 2.25,
-    "ok": false
-   },
-   {
-    "symbol": "058470.KQ",
-    "name": "리노공업",
-    "yahoo": 53600.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 52600.0,
-    "diff_pct": 1.9,
-    "ok": false
-   },
-   {
-    "symbol": "240810.KQ",
-    "name": "원익IPS",
-    "yahoo": 74500.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 72500.0,
-    "diff_pct": 2.76,
-    "ok": false
-   },
-   {
-    "symbol": "403870.KQ",
-    "name": "HPSP",
-    "yahoo": 43750.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 42950.0,
-    "diff_pct": 1.86,
-    "ok": false
-   },
-   {
-    "symbol": "031980.KQ",
-    "name": "피에스케이홀딩스",
-    "yahoo": 149500.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 145100.0,
-    "diff_pct": 3.03,
-    "ok": false
-   },
-   {
-    "symbol": "095340.KQ",
-    "name": "ISC",
-    "yahoo": 135100.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 132800.0,
-    "diff_pct": 1.73,
-    "ok": false
-   },
-   {
-    "symbol": "319660.KQ",
-    "name": "피에스케이",
-    "yahoo": 91000.0,
-    "yahoo_date": "2026-12-02",
-    "naver": 88300.0,
-    "diff_pct": 3.06,
-    "ok": false
-   }
-  ],
+  "checked": 105,
+  "ok": 105,
+  "mismatch": [],
   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"
  },
  "holdings_report_vs_insider": {
-  "checked": 131,
-  "same": 97,
+  "checked": 132,
+  "same": 98,
   "changed": [
    {
     "name": "이재용",
@@ -514,7 +252,7 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 6183,
+  "duplicate_rows": 6185,
   "over_5x_region_ppy": 8,
   "samples": [
    {
@@ -585,7 +323,7 @@
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."
  },
  "photos": {
-  "checked": 150,
+  "checked": 151,
   "with_photo": 16,
   "match_corp": 19,
   "match_biz_only": 21
@@ -596,9 +334,9 @@
   "firm_confirmed": 1
  },
  "fundamentals_sanity": {
-  "companies": 2602,
+  "companies": 2579,
   "per_over_1000": 18,
-  "pbr_over_50": 18,
+  "pbr_over_50": 17,
   "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"
  }
 }

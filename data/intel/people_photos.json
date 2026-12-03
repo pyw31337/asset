@@ -1048,5 +1048,12 @@
   "photo": null,
   "desc": null,
   "match": null
+ },
+ "박기순": {
+  "checked_at": "2026-12-04T06:30:24+09:00",
+  "qid": null,
+  "photo": null,
+  "desc": null,
+  "match": null
  }
 }
