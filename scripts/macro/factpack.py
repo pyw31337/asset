@@ -11,7 +11,7 @@ verify.py 가 본문 숫자를 이 묶음과 대조한다. 값이 없으면 그 
 출력
   --out    fact pack JSON
 """
-import argparse, csv, datetime as dt, io, json, os, urllib.request
+import argparse, csv, datetime as dt, io, json, os, subprocess
 
 FRED_IDS = {  # 미 연준 FRED — 키 없이 받을 수 있는 CSV
     'DGS10': ('미국 10년물 국채 금리', '%'),
@@ -37,8 +37,9 @@ def fred_series(sid, cache_dir):
     if path and os.path.exists(path):
         text = open(path, encoding='utf-8').read()
     else:
-        req = urllib.request.Request(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}', headers={'User-Agent': 'LetsAsset-macro'})
-        text = urllib.request.urlopen(req, timeout=60).read().decode('utf-8')
+        # FRED 는 파이썬 기본 요청에 응답을 미루는 경우가 있어(2026.12 확인) 시스템 curl 로 받는다
+        url = f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}'
+        text = subprocess.run(['curl', '-sfL', '-m', '60', url], check=True, capture_output=True, text=True).stdout
         if path:
             open(path, 'w', encoding='utf-8').write(text)
     rows = list(csv.reader(io.StringIO(text)))[1:]
