@@ -1,0 +1,278 @@
+[
+ {
+  "page": "apt-hanmaeul",
+  "w": 1280,
+  "overflow": 0,
+  "stars": 31,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [
+   "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%89%EB%8F%99%20%EA%B0%9C%EB%B4%89%ED%95%9C%EB%A7%88%EC%9D%84",
+   "https://map.naver.com/p?lat=37.495499&lng=126.863057&zoom=18",
+   "https://fin.land.naver.com/map?center=3zcQ7U-2AJ4hE&zoom=16&q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%89%EB%8F%99%20%EA%B0%9C%EB%B4%89%ED%95%9C%EB%A7%88%EC%9D%84"
+  ],
+  "errors": []
+ },
+ {
+  "page": "apt-donga",
+  "w": 1280,
+  "overflow": 0,
+  "stars": 31,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [
+   "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B3%A0%EC%B2%99%EB%8F%99%20%EA%B3%A0%EC%B2%99%EB%8F%99%EC%95%84%ED%95%9C%EC%8B%A0",
+   "https://map.naver.com/p?lat=37.50102&lng=126.865143&zoom=18",
+   "https://fin.land.naver.com/map?center=3zcVym-2AJiE8&zoom=16&q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B3%A0%EC%B2%99%EB%8F%99%20%EA%B3%A0%EC%B2%99%EB%8F%99%EC%95%84%ED%95%9C%EC%8B%A0"
+  ],
+  "errors": []
+ },
+ {
+  "page": "hood",
+  "w": 1280,
+  "overflow": 0,
+  "stars": 34,
+  "badStars": [],
+  "glyphs": [
+   {
+    "t": "+",
+    "dx": 0,
+    "dy": -0.9
+   },
+   {
+    "t": "−",
+    "dx": 0,
+    "dy": -0.9
+   },
+   {
+    "t": "내 동네",
+    "dx": -0.0,
+    "dy": -0.0
+   }
+  ],
+  "naver": [
+   "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%98%A4%EB%A5%981%EB%8F%99",
+   "https://map.naver.com/p?lat=37.4938&lng=126.8439&zoom=18",
+   "https://fin.land.naver.com/map?center=3zc2i4-2AIZRC&zoom=16&q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%98%A4%EB%A5%981%EB%8F%99"
+  ],
+  "errors": []
+ },
+ {
+  "page": "dong",
+  "w": 1280,
+  "overflow": 0,
+  "stars": 31,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [
+   "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%891%EB%8F%99",
+   "https://map.naver.com/p?lat=37.4974&lng=126.8525&zoom=18",
+   "https://fin.land.naver.com/map?center=3zcoFa-2AJ9eg&zoom=16&q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%891%EB%8F%99"
+  ],
+  "errors": []
+ },
+ {
+  "page": "stock",
+  "w": 1280,
+  "overflow": 0,
+  "stars": 1,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [],
+  "errors": []
+ },
+ {
+  "page": "today",
+  "w": 1280,
+  "overflow": 0,
+  "stars": 0,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [],
+  "errors": []
+ },
+ {
+  "page": "apt-hanmaeul",
+  "w": 390,
+  "overflow": 0,
+  "stars": 31,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [
+   "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%89%EB%8F%99%20%EA%B0%9C%EB%B4%89%ED%95%9C%EB%A7%88%EC%9D%84",
+   "https://map.naver.com/p?lat=37.495499&lng=126.863057&zoom=18",
+   "https://fin.land.naver.com/map?center=3zcQ7U-2AJ4hE&zoom=16&q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%89%EB%8F%99%20%EA%B0%9C%EB%B4%89%ED%95%9C%EB%A7%88%EC%9D%84"
+  ],
+  "errors": []
+ },
+ {
+  "page": "apt-donga",
+  "w": 390,
+  "overflow": 0,
+  "stars": 31,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [
+   "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B3%A0%EC%B2%99%EB%8F%99%20%EA%B3%A0%EC%B2%99%EB%8F%99%EC%95%84%ED%95%9C%EC%8B%A0",
+   "https://map.naver.com/p?lat=37.50102&lng=126.865143&zoom=18",
+   "https://fin.land.naver.com/map?center=3zcVym-2AJiE8&zoom=16&q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B3%A0%EC%B2%99%EB%8F%99%20%EA%B3%A0%EC%B2%99%EB%8F%99%EC%95%84%ED%95%9C%EC%8B%A0"
+  ],
+  "errors": []
+ },
+ {
+  "page": "hood",
+  "w": 390,
+  "overflow": 0,
+  "stars": 34,
+  "badStars": [],
+  "glyphs": [
+   {
+    "t": "+",
+    "dx": 0,
+    "dy": -0.6
+   },
+   {
+    "t": "−",
+    "dx": 0,
+    "dy": -0.6
+   },
+   {
+    "t": "내 동네",
+    "dx": -0.0,
+    "dy": -0.0
+   }
+  ],
+  "naver": [
+   "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%98%A4%EB%A5%981%EB%8F%99",
+   "https://map.naver.com/p?lat=37.4938&lng=126.8439&zoom=18",
+   "https://fin.land.naver.com/map?center=3zc2i4-2AIZRC&zoom=16&q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%98%A4%EB%A5%981%EB%8F%99"
+  ],
+  "errors": []
+ },
+ {
+  "page": "dong",
+  "w": 390,
+  "overflow": 0,
+  "stars": 31,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [
+   "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%891%EB%8F%99",
+   "https://map.naver.com/p?lat=37.4974&lng=126.8525&zoom=18",
+   "https://fin.land.naver.com/map?center=3zcoFa-2AJ9eg&zoom=16&q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%891%EB%8F%99"
+  ],
+  "errors": []
+ },
+ {
+  "page": "stock",
+  "w": 390,
+  "overflow": 0,
+  "stars": 1,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [],
+  "errors": []
+ },
+ {
+  "page": "today",
+  "w": 390,
+  "overflow": 0,
+  "stars": 0,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [],
+  "errors": []
+ },
+ {
+  "page": "apt-hanmaeul",
+  "w": 320,
+  "overflow": 0,
+  "stars": 31,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [
+   "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%89%EB%8F%99%20%EA%B0%9C%EB%B4%89%ED%95%9C%EB%A7%88%EC%9D%84",
+   "https://map.naver.com/p?lat=37.495499&lng=126.863057&zoom=18",
+   "https://fin.land.naver.com/map?center=3zcQ7U-2AJ4hE&zoom=16&q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%89%EB%8F%99%20%EA%B0%9C%EB%B4%89%ED%95%9C%EB%A7%88%EC%9D%84"
+  ],
+  "errors": []
+ },
+ {
+  "page": "apt-donga",
+  "w": 320,
+  "overflow": 0,
+  "stars": 31,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [
+   "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B3%A0%EC%B2%99%EB%8F%99%20%EA%B3%A0%EC%B2%99%EB%8F%99%EC%95%84%ED%95%9C%EC%8B%A0",
+   "https://map.naver.com/p?lat=37.50102&lng=126.865143&zoom=18",
+   "https://fin.land.naver.com/map?center=3zcVym-2AJiE8&zoom=16&q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B3%A0%EC%B2%99%EB%8F%99%20%EA%B3%A0%EC%B2%99%EB%8F%99%EC%95%84%ED%95%9C%EC%8B%A0"
+  ],
+  "errors": []
+ },
+ {
+  "page": "hood",
+  "w": 320,
+  "overflow": 0,
+  "stars": 34,
+  "badStars": [],
+  "glyphs": [
+   {
+    "t": "+",
+    "dx": 0,
+    "dy": -0.6
+   },
+   {
+    "t": "−",
+    "dx": 0,
+    "dy": -0.6
+   },
+   {
+    "t": "내 동네",
+    "dx": -0.0,
+    "dy": -0.0
+   }
+  ],
+  "naver": [
+   "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%98%A4%EB%A5%981%EB%8F%99",
+   "https://map.naver.com/p?lat=37.4938&lng=126.8439&zoom=18",
+   "https://fin.land.naver.com/map?center=3zc2i4-2AIZRC&zoom=16&q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%98%A4%EB%A5%981%EB%8F%99"
+  ],
+  "errors": []
+ },
+ {
+  "page": "dong",
+  "w": 320,
+  "overflow": 0,
+  "stars": 31,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [
+   "https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%891%EB%8F%99",
+   "https://map.naver.com/p?lat=37.4974&lng=126.8525&zoom=18",
+   "https://fin.land.naver.com/map?center=3zcoFa-2AJ9eg&zoom=16&q=%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EA%B0%9C%EB%B4%891%EB%8F%99"
+  ],
+  "errors": []
+ },
+ {
+  "page": "stock",
+  "w": 320,
+  "overflow": 0,
+  "stars": 1,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [],
+  "errors": []
+ },
+ {
+  "page": "today",
+  "w": 320,
+  "overflow": 0,
+  "stars": 0,
+  "badStars": [],
+  "glyphs": [],
+  "naver": [],
+  "errors": []
+ }
+]
