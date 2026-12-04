@@ -73,7 +73,7 @@ export async function render(root, route) {
   root.innerHTML = `
   <div class="crumb" style="margin-top:12px"><a href="#/today">오늘</a><span class="csep">›</span><span>${esc(market)}</span><span class="csep">›</span><span>${esc(name)}</span></div>
   <section class="dhead">
-    <div class="kick"><span>${isEtf ? 'ETF' : (isKR ? '국내 종목' : '해외 종목')}</span><span class="now">${esc(market)} · ${dDot(item?.asof || '')} 종가</span></div>
+    <div class="kick"><span>${isEtf ? 'ETF' : (isKR ? '국내 종목' : '해외 종목')}</span><span class="now">${esc(market)} · ${dDot(item?.asof || '')} ${item?.quote_status === 'intraday' ? '장중' : '종가'}</span></div>
     <div class="dtitle" style="margin-top:12px">
       ${logo(key, name, 'lg-xl')}<h1>${esc(name)}</h1><span class="tick">${esc(code || key)}</span>
       ${star(watched, `data-star="symbol" data-k="${esc(key)}" data-n="${esc(name)}" data-m="${esc(market)}"`, name)}

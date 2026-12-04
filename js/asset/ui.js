@@ -91,6 +91,14 @@ export function srcLink(url, label = '원문') {
 
 export function tag(t) { return `<span class="tag">${esc(t)}</span>`; }
 
+// 시세 상태 — '종가'가 아니라 '장중'(아직 열려 있는 시장의 수집 시점 값)임을 값 옆에서 바로 알린다.
+// 스냅샷의 quote_status 를 그대로 쓰고, 확인된 종가(closed·previous)에는 아무 표시도 붙이지 않는다.
+export function liveTag(status, at = '') {
+  if (status !== 'intraday') return '';
+  const when = at ? ` ${esc(at)} 수집 시점` : '';
+  return `<span class="tag live" title="이 시장은 아직 열려 있습니다.${when}의 값이며 종가가 아닙니다">장중</span>`;
+}
+
 // ---------- 네이버 연계 (지도 · 거리뷰 · 부동산) ----------
 // 네이버 지도 검색: 구·동·단지명을 함께 넣어야 '한마을' 같은 흔한 이름이 같은 구 안에서 먼저 나온다.
 // 좌표 링크는 map.naver.com/p?lat=&lng=&zoom= (2026-12-04 실측),

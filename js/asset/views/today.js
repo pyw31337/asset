@@ -1,10 +1,10 @@
 // 오늘 — 시장의 결론부터. 코스피 1년 위치·달러/원화 수익률·오늘의 시그널·자산 온도.
 import { snapshot, hist, fxSeries, returns, marketTemp, lastAt, shiftMonths, valueAt, insiders, disclosures, itemCur } from '../data.js';
-import { sec, posBar, srcLink, empty, logo } from '../ui.js';
+import { sec, posBar, srcLink, empty, logo, liveTag } from '../ui.js';
 import { spark, assetTable } from '../lists.js';
 import { ic } from '../icons.js';
 import { chart } from '../chart.js';
-import { n, pct, pctS, cls, dKr, dDot, money, big, icon, MARKET_LABEL, wonShort, esc } from '../fmt.js';
+import { n, pct, pctS, cls, dKr, dDot, dd, money, big, icon, MARKET_LABEL, wonShort, esc } from '../fmt.js';
 
 const CURATED = [
   ['^KS11', '코스피'], ['^KQ11', '코스닥'], ['^GSPC', 'S&P 500'], ['^IXIC', '나스닥 종합'],
@@ -27,6 +27,10 @@ export async function render(root) {
   const lastD = rows.length ? rows[rows.length - 1].d : ks?.asof;
   const temp = marketTemp(snap);
   const usd = S.get('KRW=X');
+  // 아직 열려 있는 시장(미국·유럽·원자재·환율·가상자산)은 수집 시점의 '장중' 값이다 — 종가처럼 보이지 않게 표시한다.
+  const intradayN = snap.items.filter((i) => i.quote_status === 'intraday').length;
+  const snapAt = `${dDot(snap.updated_at.slice(0, 10))} ${snap.updated_at.slice(11, 16)}`;
+  const liveBit = intradayN ? ` · 해외 ${intradayN}개 장중` : '';
 
   const year = rows.filter((r) => r.d >= shiftMonths(lastD, -12));
   const hi = year.reduce((a, b) => (b.v > a.v ? b : a), year[0] || { v: 0, d: lastD });
@@ -83,7 +87,7 @@ export async function render(root) {
 
   root.innerHTML = `
   <section class="hero">
-    <div class="kick"><span>오늘 · 시장</span><span class="now">시세 ${dDot(ks.asof)} 종가 · 공시 ${disc ? dDot(disc.updated_at.slice(0, 10)) : '—'}</span></div>
+    <div class="kick"><span>오늘 · 시장</span><span class="now">시세 ${dDot(ks.asof)} ${ks.quote_status === 'intraday' ? '장중' : '종가'} · 공시 ${disc ? dDot(disc.updated_at.slice(0, 10)) : '—'}${liveBit}</span></div>
     <h1 class="big">${esc(head1)}<br>${esc(head2)}</h1>
     <p class="lede">${dKr(ks.asof)} ${esc(ks.name)}는 <b>${n(ks.last, 2)}</b>으로 마감했습니다.
       ${streak >= 2 ? `${streak}거래일 연속 ${ks.chg1d >= 0 ? '상승' : '하락'}, ` : ''}오늘 ${snap.items.length}개 자산 가운데 ${upCount}개가 올랐습니다.
@@ -143,10 +147,10 @@ export async function render(root) {
       </div>
     </div>`)}
 
-  ${sec('03', '오늘의 시그널', `시세 ${dDot(lastD)} 종가 · 매수·공시는 각자의 신고일`,
+  ${sec('03', '오늘의 시그널', `시세 ${dDot(lastD)} 종가${liveBit} · 매수·공시는 각자의 신고일`,
     `<div class="list">${signals.map(([kind, title, sub, href, sd]) => {
       const k = ['상승', '매수'].includes(kind) ? 'up' : (['하락', '매도'].includes(kind) ? 'down' : '');
-      return `<a class="row" href="${esc(href)}"><span class="dt">${dDot(sd || lastD).slice(5)}</span>
+      return `<a class="row" href="${esc(href)}"><span class="dt">${dd(sd || lastD).slice(5)}</span>
         <span class="tt"><span class="kind ${k}">${kind}</span>${esc(title)}<small>${esc(sub)}</small></span>
         <span class="vv">${icon.chev}</span></a>`;
     }).join('')}</div>`)}
@@ -168,7 +172,7 @@ export async function render(root) {
         return `<tr>
           <td class="rankcell">${logo(sym, label)}</td>
           <td><a href="#/s/${encodeURIComponent(sym)}"><span class="nm">${esc(label)}</span></a><div class="sub">${MARKET_LABEL[i.group] || ''}</div></td>
-          <td class="n r">${i.group === 'kr_index' || i.group === 'world_index' || i.group === 'us_index' || i.group === 'rate' ? n(i.last, 2) : money(i.last, itemCur(i))}</td>
+          <td class="n r">${i.group === 'kr_index' || i.group === 'world_index' || i.group === 'us_index' || i.group === 'rate' ? n(i.last, 2) : money(i.last, itemCur(i))}${liveTag(i.quote_status, snapAt)}</td>
           <td class="n r">${i.chg1d === 0 && i.group === 'rate' ? '<span class="dim" title="전일과 같은 값입니다. 갱신 대기일 수 있어 원문 확인이 필요합니다">변동 없음</span>' : pctS(i.chg1d)}</td><td class="n r hide-s">${pctS(i.chg1w)}</td><td class="n r">${pctS(i.chg1y, 1)}</td>
           <td class="hide-m posc"><div class="pos ${cls(i.chg1y)}" title="52주 위치 ${pos === null ? '—' : Math.round(pos) + '%'}"><b style="left:${pos === null ? 50 : pos}%"></b></div></td>
           <td class="spkcell">${spark(i.spark, { w: 92, h: 26 })}</td></tr>`;
@@ -176,7 +180,7 @@ export async function render(root) {
     </table></div>
     <p class="note" style="margin-top:12px">시장 온도 ${temp.temp}°는 ${temp.n}개 자산 중 ${temp.up}개가 20일선 위에 있다는 비율입니다(지수 하나가 아님). 52주 위치는 1년 최저~최고 사이에서 오늘 가격의 자리이고, 오른쪽 선은 최근 3개월 종가 흐름입니다.</p>`)}
 
-  <p class="note" style="padding:22px 0 30px">자료 갱신 ${dDot(snap.updated_at.slice(0, 10))} ${snap.updated_at.slice(11, 16)} · 종목 ${snap.items.length}개 · 공시 ${disc ? disc.items.length : '—'}건. 렛츠에셋은 판단하지 않고 기록을 보여줍니다.</p>`;
+  <p class="note" style="padding:22px 0 30px">자료 갱신 ${snapAt} · 종목 ${snap.items.length}개 · 공시 ${disc ? disc.items.length : '—'}건${intradayN ? ` · 해외 ${intradayN}개는 그 시장이 열려 있을 때 받은 장중 값이라 종가와 다를 수 있습니다` : ''}. 렛츠에셋은 판단하지 않고 기록을 보여줍니다.</p>`;
 
   mountToday(root, snap);
 }

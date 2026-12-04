@@ -289,6 +289,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 .disc .lnk{font-size:11.5px;color:var(--sub);white-space:nowrap}
 .disc .lnk:hover{color:var(--ink)}
 .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--sub);border:1px solid var(--hair);padding:1px 5px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+.tag.live{color:#8A5A00;border-color:#EBD9A8;background:#FFF9E8;margin:0 0 0 5px}
 
 @media(max-width:1080px){
   .wrap{padding:0 30px}

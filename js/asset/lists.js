@@ -2,7 +2,7 @@
 // 표를 숫자만 남기지 않고, 한 행에서 흐름이 먼저 보이게 한다.
 import { n, pctS, esc, money } from './fmt.js';
 import { itemCur } from './data.js';
-import { logo } from './ui.js';
+import { logo, liveTag } from './ui.js';
 
 // vals: 숫자 배열. 상승/하락은 첫값 대비 마지막값으로만 색을 정한다.
 export function spark(vals, { w = 72, h = 22, fill = true, dot = true, cls: extra = '' } = {}) {
@@ -32,7 +32,7 @@ export function assetRow(i, { rank } = {}) {
     <td class="rankcell">${rank ? `<span class="rk">${rank}</span>` : ''}${logo(i.y, i.name)}</td>
     <td><a href="#/s/${encodeURIComponent(i.y)}"><span class="nm">${esc(i.name)}</span></a>
       <div class="sub">${esc(i.group === 'kr_etf' ? '국내 ETF' : i.group === 'etf' ? '미국 ETF' : (i.market || ''))} ${esc(String(i.y).replace(/\.(KS|KQ)$/, ''))}</div></td>
-    <td class="n r">${price}</td>
+    <td class="n r">${price}${liveTag(i.quote_status)}</td>
     <td class="n r">${pctS(i.chg1d)}</td>
     <td class="n r hide-s">${pctS(i.chg1w)}</td>
     <td class="n r">${pctS(i.chg1y, 1)}</td>

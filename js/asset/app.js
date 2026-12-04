@@ -120,7 +120,8 @@ async function header() {
     document.getElementById('temp').innerHTML = txt;
     document.querySelectorAll('[data-temp]').forEach((el) => { el.innerHTML = txt; });
     const ageH = (Date.now() - new Date(snap.updated_at).getTime()) / 36e5;
-    const late = ageH > 30 ? ` · 수집이 ${Math.floor(ageH / 24) >= 1 ? Math.floor(ageH / 24) + '일' : Math.floor(ageH) + '시간'} 늦어졌습니다` : '';
+    // 시장 수집은 한 시간 간격으로 돈다 — 6시간이 넘게 묵었으면 수집이 멈춘 것이다.
+    const late = ageH > 6 ? ` · 수집이 ${Math.floor(ageH / 24) >= 1 ? Math.floor(ageH / 24) + '일' : Math.floor(ageH) + '시간'} 늦어졌습니다` : '';
     const foot = document.getElementById('footasof');
     foot.textContent = `시세 ${dDot(snap.updated_at.slice(0, 10))} ${snap.updated_at.slice(11, 16)} · ${n(snap.items.length)}개 자산${late}`;
     if (late) {
