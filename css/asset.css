@@ -700,3 +700,8 @@ table.tbl.assets tr.me td{background:#F4F4EE}
   .mpin .dot{width:7px;height:7px}
   .mpin.on .dot{transform:scale(1.6)}
 }
+
+@media(max-width:560px){
+  .mpin .dot{width:8px;height:8px}
+  .apin{width:15px;height:15px}
+}

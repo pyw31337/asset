@@ -28,6 +28,7 @@ export async function render(root, route) {
   const name = item?.name || u?.n || route.symbol;
   const g = item?.group || '';
   const isEtf = g === 'etf' || g === 'kr_etf' || u?.t === 'etf';
+  const isKrEtf = g === 'kr_etf';
   const market = g === 'kr_stock' ? (u?.m || 'KOSPI')
     : g === 'us_stock' ? (u?.m || 'NASDAQ')
       : isEtf ? (g === 'kr_etf' || (u?.m === 'KOSPI' || u?.m === 'KOSDAQ') ? '국내 ETF' : '미국 ETF')
@@ -135,7 +136,7 @@ export async function render(root, route) {
       : empty(`최근 공시 500건 안에 ${esc(name)}의 공시가 없습니다. DART에서 직접 찾을 수 있습니다. ${srcLink(`https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=${encodeURIComponent(name)}`, 'DART 검색')}`))
     : ''}
 
-  ${isKR ? sec('04', '5% 대량보유', myM5.length ? `${myM5.length}건` : '기록 없음',
+  ${isKR && !isKrEtf ? sec('04', '5% 대량보유', myM5.length ? `${myM5.length}건` : '기록 없음',
     myM5.length ? `<div class="tw"><table class="tbl">
       <thead><tr><th>보고자</th><th class="r">지분</th><th class="r">변동</th><th class="r hide-m">사유</th><th class="r"></th></tr></thead>
       <tbody>${myM5.map((x) => `<tr><td><span class="nm">${esc(x.reporter)}</span><div class="sub">${dDot(x.date)} · ${esc(x.type || '')}</div></td>
@@ -144,7 +145,7 @@ export async function render(root, route) {
         <td class="r">${srcLink(x.url, '원문')}</td></tr>`).join('')}</tbody></table></div>`
       : empty('최근 45일 안에 5% 대량보유 보고가 없습니다.')) : ''}
 
-  ${isKR ? sec('05', '임원·주요주주 매매', myIns.length ? `${myIns.length}건 · 최근 45일 · 금액 큰 순` : '기록 없음',
+  ${isKR && !isKrEtf ? sec('05', '임원·주요주주 매매', myIns.length ? `${myIns.length}건 · 최근 45일 · 금액 큰 순` : '기록 없음',
     myIns.length ? `<div class="tw"><table class="tbl">
       <thead><tr><th>보고자</th><th class="r">증감</th><th class="r">지분</th><th class="r">추정 금액</th><th class="r"></th></tr></thead>
       <tbody>${[...myIns].sort((a, b) => Math.abs(b.value_krw || 0) - Math.abs(a.value_krw || 0)).slice(0, 12).map((t) => `<tr><td><span class="nm">${esc(t.reporter)}</span><div class="sub">${dDot(t.date)} · ${esc(t.major_holder || '')} ${esc(t.position || '')}</div></td>
@@ -154,7 +155,7 @@ export async function render(root, route) {
       <p class="note" style="margin-top:10px">${myIns.length > 12 ? `금액 큰 12건만 보여줍니다. 전체 ${myIns.length}건은 자본·공시 화면에서 볼 수 있습니다.` : ''}</p>`
       : empty('최근 45일 안에 임원·주요주주 매매 보고가 없습니다.')) : ''}
 
-  ${isKR ? sec('06', '재무·지분', f ? `${f.annual || ''} 연간 · ${f.quarter || ''} 분기` : '자료 없음',
+  ${isKR && !isKrEtf ? sec('06', '재무·지분', f ? `${f.annual || ''} 연간 · ${f.quarter || ''} 분기` : '자료 없음',
     f ? `<div class="grid2">
       <div><h3 class="h3">손익·재무</h3>
         <table class="tbl mini">
@@ -182,7 +183,20 @@ export async function render(root, route) {
     <p class="note" style="margin-top:10px">출처: ${esc(fun?.source || '')} · ${esc(fun?.note || '')}. 재무 값은 연결 우선이며 적자면 PER을 비웁니다.</p>`
       : empty('재무 자료가 아직 없습니다.')) : ''}
 
-  ${!isKR ? sec('03', '공시·지분', '해외 종목',
+  ${isKrEtf ? sec('07', 'ETF 안내', '운용사 · 원문', (() => {
+    const issuer = name.startsWith('KODEX') ? { n: '삼성자산운용', u: 'https://www.kodex.com/' }
+      : name.startsWith('TIGER') ? { n: '미래에셋자산운용', u: 'https://www.tigeretf.com/' } : null;
+    return `<div class="grid2 even">
+      <div><h3 class="h3">운용사</h3>
+        <p class="lead">${issuer ? `<b>${esc(issuer.n)}</b> — ETF의 구성 종목·총보수·분배 일정은 운용사 페이지가 원문입니다. 이 화면은 시세와 수익률만 옮깁니다.` : 'ETF 운용사 정보를 이름에서 확인하지 못했습니다. 상장 보고서를 참고하세요.'}</p>
+        ${issuer ? `<p style="margin-top:10px">${srcLink(issuer.u, issuer.n + ' ETF 페이지')}</p>` : ''}</div>
+      <div><h3 class="h3">읽는 법</h3>
+        <p class="note">ETF는 개별 기업이 아니라 <b>지수(바스켓)</b>입니다. 그래서 5% 대량보유·임원 매매·재무제표 항목을 이 화면에서 채우지 않습니다.
+          분배금은 DART 공시로, 추적 지수와 총보수는 운용사 페이지로 확인합니다. 같은 지수를 따르는 ETF끼리는 위 ‘같은 ETF와 비교’에서 나란히 봅니다.</p></div>
+    </div>`;
+  })()) : ''}
+
+  ${!isKR && !isEtf ? sec('03', '공시·지분', '해외 종목',
     `<p class="note">DART 공시·5% 대량보유·임원 매매는 <b>국내 상장사</b>만 대상입니다. 해외 종목은 이 화면에서 차트와 원화 환산 수익률만 보여줍니다.
       ${srcLink('https://www.sec.gov/edgar/search/', 'SEC EDGAR')}에서 미국 공시를 직접 볼 수 있습니다.</p>`) : ''}
 
