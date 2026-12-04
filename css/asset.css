@@ -441,6 +441,16 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 .at.lead img{object-fit:cover}
 .apthero{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:start;margin-top:16px}
 .apthero .dtitle h1{font-size:clamp(24px,3vw,36px)}
+/* 단지 KPI는 사진 옆 좌은 칼럼에 들어가므로 2×2로 두어 금액이 한 줄에 들어가게 한다 */
+.apthero .sig.q4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.apthero .sig.q4 > div:nth-child(2n){border-right:0;padding-right:0}
+.apthero .sig.q4 > div:nth-child(n+3){border-top:1px solid var(--hair2);padding-top:16px}
+.apthero .sig.q4 > div:nth-child(3){padding-left:0}
+@media(max-width:720px){
+  .apthero .sig.q4{grid-template-columns:minmax(0,1fr)}
+  .apthero .sig.q4 > div:nth-child(n+3){border-top:0;padding-top:13px}
+  .apthero .sig.q4 > div:nth-child(3){padding-left:0}
+}
 
 /* ---------- 지도 ---------- */
 .mapsec{border-top:2px solid var(--ink)}
