@@ -281,11 +281,11 @@ function mountMapSection(body, region, trades, ctx) {
       <span>${ic.crane()}정비구역 <b>${devs.length}</b>곳</span>`;
   };
 
-  const mount = () => {
-    mapApi = mountMap(box, {
+  const mount = async () => {
+    mapApi = await mountMap(box, {
       bounds: ctx.bounds, population: ctx.pop, dev: ctx.dev, metro: ctx.metro,
       regionCode: region.code, regionLabel: region.name, umd: state.umd,
-      legalOf, initialView: 'dong',
+      legalOf, initialView: 'region',
       layers: state, aptsByDong,
       onPick: (p) => {
         if (p.type === 'gu') { location.hash = `#/hood/r/${p.code}`; return; }

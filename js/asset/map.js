@@ -54,10 +54,12 @@ function tint(v, cap = 3) {
 }
 
 // ---------- 진입점 ----------
+const nextFrame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
 export async function mountMap(box, ctx) {
   try {
     const L = await loadLeaflet();
-    return mountTiled(L, box, ctx);
+    return await mountTiled(L, box, ctx);
   } catch (e) {
     console.warn('[map] 타일 지도를 열지 못해 경계 도면으로 대체합니다', e);
     return mountFallback(box, ctx);
@@ -65,7 +67,7 @@ export async function mountMap(box, ctx) {
 }
 
 // ---------- 실제 타일 지도 ----------
-function mountTiled(L, box, ctx) {
+async function mountTiled(L, box, ctx) {
   const {
     bounds, population, dev, regionCode, regionLabel, umd, layers, metro,
     aptsByDong = {}, onPick, initialView,
@@ -99,6 +101,9 @@ function mountTiled(L, box, ctx) {
   const wrap = box.querySelector('.mapwrap');
   const el = box.querySelector('.lmap');
   const chips = box.querySelector('#mapchips');
+
+  // 레이아웃(폭·높이)이 확정된 뒤에 지도를 만든다 — 0×0 에서 만들면 타일 원점이 어긋난다
+  await nextFrame();
 
   const center = region?.center || [126.888, 37.525];
   const map = L.map(el, {
@@ -310,7 +315,18 @@ function mountTiled(L, box, ctx) {
     map.fitBounds([[region.bbox[1], region.bbox[0]], [region.bbox[3], region.bbox[2]]], { padding: [22, 22], maxZoom: 15 });
   }
   paintChips(selected);
-  setTimeout(() => { map.invalidateSize(); declutter(); }, 80);
+  // 크기가 늦게 확정되는 환경(폰트·그리드)에서도 타일 원점을 다시 맞춘다
+  const relayout = (fit) => {
+    map.invalidateSize();
+    if (fit && region) map.fitBounds([[region.bbox[1], region.bbox[0]], [region.bbox[3], region.bbox[2]]], { padding: [22, 22], maxZoom: 15 });
+    declutter();
+  };
+  setTimeout(() => relayout(true), 120);
+  setTimeout(() => relayout(false), 700);
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => map.invalidateSize());
+    ro.observe(el);
+  }
 
   function devCard(p) {
     return `<div class="mpop-h"><b>${esc(p.name)}</b><span>${esc(p.gu || '')} ${esc(p.dong || '')}</span></div>
