@@ -220,8 +220,13 @@ def main() -> int:
         matched = 0
         for (name, umd), t in trades.items():
             c = best_match(name, umd, complex_rows)
+            old = prev_items.get(f"{code}|{name}|{umd}") or {}
             base = {"name": name, "umd": umd, "trades": t["n"], "last": t["last"],
                     "build": builds.get((name, umd)) or t.get("build")}
+            # 좌표는 다른 수집기(collect_apt_coords)가 채운다 — 다시 만들 때 지우지 않는다
+            for f in ("lat", "lon", "geo", "osm"):
+                if old.get(f) is not None:
+                    base[f] = old[f]
             if not c:
                 out["items"][f"{code}|{name}|{umd}"] = base
                 continue
@@ -264,9 +269,11 @@ def main() -> int:
                                 "matched": matched, "trades_complexes": len(trades)}
 
     save(CACHE, cache)
-    # 이전 항목 중 이번에 다루지 않은 지역은 유지
+    # 이전 항목·지역 요약 중 이번에 다루지 않은 것은 유지
     for k, v in prev_items.items():
         out["items"].setdefault(k, v)
+    for k, v in (prev.get("regions") or {}).items():
+        out["regions"].setdefault(k, v)
     out["count"] = len(out["items"])
     save(OUT, out)
     print(f"apt_info: {len(codes)}개 시군구 · 단지 {out['count']}곳 · K-apt 호출 {calls}회 · "
