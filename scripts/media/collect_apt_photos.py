@@ -80,13 +80,15 @@ def main() -> int:
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
+    # 다른 수집기(로고·인물·지도 썸네일)가 같은 파일에 쓰는 sections 를 지우지 않도록 통째로 이어받는다.
     index = {"updated_at": "2026-12-04", "source": "각 사 공식 웹사이트 파비콘", "items": {}, "apt": {}}
     if INDEX.exists():
         try:
-            index.update({k: v for k, v in json.loads(INDEX.read_text()).items() if k in ("items", "apt")})
+            index = {**index, **json.loads(INDEX.read_text())}
         except Exception:
             pass
     index.setdefault("apt", {})
+    index["count"] = len(index.get("items") or {})
 
     apt_dir = ROOT / "data/realestate/apt"
     got = tried = 0
