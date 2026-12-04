@@ -70,7 +70,7 @@ export async function mountMap(box, ctx) {
 async function mountTiled(L, box, ctx) {
   const {
     bounds, population, dev, regionCode, regionLabel, umd, layers, metro,
-    aptsByDong = {}, onPick, initialView,
+    aptsByDong = {}, aptPoints = [], onPick, initialView,
   } = ctx;
   const sgg = (bounds?.sgg || []).filter((s) => s.legal);
   const region = sgg.find((s) => s.legal === regionCode) || null;
@@ -199,6 +199,30 @@ async function mountTiled(L, box, ctx) {
     pillMarkers.push(mk);
   });
 
+  // ---------- 단지 핀 (좌표가 확보된 단지) ----------
+  // 줌 15 이상에서만 보인다 — 동 배지가 읽히는 배율을 해치지 않게. 가격은 84㎡ 중위(최근 전체 거래).
+  const aptLayer = L.layerGroup().addTo(map);
+  aptPoints.forEach((a) => {
+    const label = a.p84 ? eok(a.p84, true) : (a.n ? `${n(a.n)}건` : '');
+    const meta = [a.units ? `${n(a.units)}세대` : '', a.year ? `${a.year}년` : ''].filter(Boolean).join(' · ');
+    const mk = L.marker([a.lat, a.lon], {
+      icon: L.divIcon({
+        className: 'amark',
+        html: `<i></i><span class="lb"><b>${esc(a.apt)}</b>${label ? `<em>${esc(label)}</em>` : ''}${meta ? `<small>${esc(meta)}</small>` : ''}</span>`,
+        iconSize: [0, 0], iconAnchor: [0, 0],
+      }),
+      keyboard: true, title: `${a.apt}${label ? ' · ' + label : ''}`, riseOnHover: true, zIndexOffset: 300,
+    });
+    mk.on('click', () => onPick?.({ type: 'apt', apt: a.apt, umd: a.umd }));
+    mk.aptName = a.apt;
+    mk.priority = 300 + Math.min(200, (a.n || 0) / 2);
+    mk.addTo(aptLayer);
+  });
+  const syncApt = () => {
+    const show = map.getZoom() >= 15;
+    aptLayer.eachLayer((m) => m.getElement()?.classList.toggle('hide', !show));
+  };
+
   // ---------- 지하철역 ----------
   const stationLayer = L.layerGroup().addTo(map);
   stations.forEach((s) => {
@@ -243,35 +267,36 @@ async function mountTiled(L, box, ctx) {
     raf = requestAnimationFrame(() => {
       const z = map.getZoom();
       const items = [];
-      for (const m of [...markerLayer.getLayers(), ...stationLayer.getLayers()]) {
+      for (const m of [...markerLayer.getLayers(), ...stationLayer.getLayers(), ...(map.getZoom() >= 15 ? aptLayer.getLayers() : [])]) {
         const node = m.getElement();
         const lb = node?.querySelector('.lb');
         if (!lb) continue;
         lb.classList.remove('off'); // 다시 재기 전에 전부 펴 둔다
         const pt = map.latLngToContainerPoint(m.getLatLng());
-        items.push({ m, lb, x: pt.x, y: pt.y, pr: m.priority || 0, station: m.stationName != null });
+        items.push({ m, lb, x: pt.x, y: pt.y, pr: m.priority || 0, station: m.stationName != null, apt: m.aptName != null });
       }
       items.sort((a, b) => b.pr - a.pr);
       const boxes = [];
-      let shownDong = 0, shownSt = 0;
+      let shownDong = 0, shownSt = 0, shownApt = 0;
       const capDong = z >= 15 ? 999 : z >= 14 ? 70 : z >= 13 ? 34 : z >= 12 ? 16 : 6;
       const capSt = z >= 16 ? 60 : z >= 15 ? 34 : z >= 14 ? 16 : 0;
+      const capApt = z >= 17 ? 80 : z >= 16 ? 48 : z >= 15 ? 26 : 0;
       const W = el.clientWidth, H = el.clientHeight;
       for (const o of items) {
-        const cap = o.station ? capSt : capDong;
-        const used = o.station ? shownSt : shownDong;
+        const cap = o.apt ? capApt : o.station ? capSt : capDong;
+        const used = o.apt ? shownApt : o.station ? shownSt : shownDong;
         const w = o.lb.offsetWidth || 54, h = o.lb.offsetHeight || 15;
         const box = { x1: o.x + 3, y1: o.y - 18, x2: o.x + 3 + w + 6, y2: o.y - 18 + h + 4 };
-        const forced = !o.station && o.m.dongName === selected; // 고른 동은 항상 보이게
+        const forced = !o.station && !o.apt && o.m.dongName === selected; // 고른 동은 항상 보이게
         let show = forced || (used < cap && o.x > -50 && o.x < W + 50 && o.y > -30 && o.y < H + 30);
         if (show && !forced && boxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2))) show = false;
-        if (show) { boxes.push(box); if (o.station) shownSt += 1; else shownDong += 1; }
+        if (show) { boxes.push(box); if (o.apt) shownApt += 1; else if (o.station) shownSt += 1; else shownDong += 1; }
         o.lb.classList.toggle('off', !show);
       }
     });
   }
-  map.on('zoomend moveend', declutter);
-  map.whenReady(() => setTimeout(declutter, 80));
+  map.on('zoomend moveend', () => { syncApt(); declutter(); });
+  map.whenReady(() => { syncApt(); setTimeout(declutter, 80); });
 
   // ---------- 선택 ----------
   function select(name, { notify = true } = {}) {
@@ -288,7 +313,7 @@ async function mountTiled(L, box, ctx) {
     if (notify) onPick?.({ type: 'dong', umd: name });
   }
 
-  // 선택한 동의 단지 — 지도 아래 알약 목록(좌표 자료가 없어 지도 위에 찍지 않는다)
+  // 선택한 동의 단지 — 지도 아래 알약 목록(좌표가 없는 단지도 여기서 찾는다)
   function paintChips(name) {
     const list = name ? (aptsByDong[legalOf(name)] || []) : [];
     if (!name || !list.length) { chips.hidden = true; chips.innerHTML = ''; return; }

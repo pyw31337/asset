@@ -1,7 +1,7 @@
 // 인물·관계 — 렛츠피플의 관계 기록과 렛츠에셋의 지분·공시를 교차한 '오늘의 1편'.
 // 관계망은 노드·연결선으로, 자본 이동은 원문(DART) 링크와 함께. 판단은 하지 않는다.
-import { interestsIndex, interestBrief, snapshot } from '../data.js';
-import { sec, srcLink, empty } from '../ui.js';
+import { interestsIndex, interestBrief, snapshot, imageIndex } from '../data.js';
+import { sec, srcLink, empty, avatar, avatarUrl, hasAvatar, setImgIndex } from '../ui.js';
 import { n, dDot, esc, wonShort, icon } from '../fmt.js';
 
 const TYPE_KO = { school: '학연', family: '혈연', corp: '한 회사', region: '지연' };
@@ -21,6 +21,8 @@ export async function render(root, route = {}) {
   }
   const days = idx.days.slice(0, 12);
   const t = brief.theme?.type;
+  const img = await imageIndex().catch(() => null);
+  setImgIndex(img);
 
   root.innerHTML = `
   <section class="hero">
@@ -52,7 +54,7 @@ export async function render(root, route = {}) {
     brief.flows.length ? `<div class="tw"><table class="tbl flow">
       <thead><tr><th>인물 · 회사</th><th>구분</th><th class="r">지분·변동</th><th class="r hide-m">평가액·금액</th><th class="r hide-m">신고일</th><th class="r"></th></tr></thead>
       <tbody>${brief.flows.map((f) => `<tr>
-        <td><span class="nm">${esc(f.person)}</span><div class="sub">${esc(f.corp || '')}${f.code ? ' · ' + esc(f.code) : ''}</div></td>
+        <td><div class="nmrow">${avatar(f.person, 'xs')}<div><span class="nm">${esc(f.person)}</span><div class="sub">${esc(f.corp || '')}${f.code ? ' · ' + esc(f.code) : ''}</div></div></div></td>
         <td data-l="구분">${esc(f.kind)}<div class="sub">${esc((f.basis || '').slice(0, 46))}</div></td>
         <td class="n r" data-l="지분">${f.pct === null || f.pct === undefined ? '—' : n(f.pct, 2) + '%'}${f.pct_change ? `<div class="sub">${f.pct_change > 0 ? '+' : ''}${n(f.pct_change, 2)}p</div>` : ''}</td>
         <td class="n r hide-m" data-l="금액">${f.value_krw ? wonShort(f.value_krw) : (f.shares ? n(f.shares) + '주' : '—')}</td>
@@ -143,16 +145,22 @@ function mountGraph(box, side, brief) {
     const label = p.kind === 'hub' ? p.name : p.kind === 'context' ? `${p.name}` : p.name;
     const sub = p.kind === 'person' ? wonShort(p.cap_krw) : p.kind === 'context' ? p.rel : `${p.count}명`;
     const labelY = q.y + r + 15;
+    const ph = p.kind === 'person' ? avatarUrl(p.name) : null;
+    const cx = q.x.toFixed(1), cy = q.y.toFixed(1);
     return `<g class="${cls}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.name)} 상세 보기" style="--i:${p.i}">
       ${p.kind === 'hub'
-        ? `<circle class="ring" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${r + 7}"></circle>
-           <circle class="dot" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${r}"></circle>
-           <text class="hl" x="${q.x.toFixed(1)}" y="${(q.y + 4).toFixed(1)}" text-anchor="middle">${esc(p.name.length > 5 ? p.name.slice(0, 5) : p.name)}</text>
-           <text class="sb" x="${q.x.toFixed(1)}" y="${(q.y + r + 17).toFixed(1)}" text-anchor="middle">${esc(sub || '')}</text>`
-        : `<circle class="dot" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${r}"></circle>
-           <text class="ini" x="${q.x.toFixed(1)}" y="${(q.y + 4).toFixed(1)}" text-anchor="middle">${esc(p.name.slice(0, 1))}</text>
-           <text class="lb" x="${q.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle">${esc(label)}</text>
-           <text class="sb" x="${q.x.toFixed(1)}" y="${(labelY + 13).toFixed(1)}" text-anchor="middle">${esc(sub || '')}</text>`}
+        ? `<circle class="ring" cx="${cx}" cy="${cy}" r="${r + 7}"></circle>
+           <circle class="dot" cx="${cx}" cy="${cy}" r="${r}"></circle>
+           <text class="hl" x="${cx}" y="${(q.y + 4).toFixed(1)}" text-anchor="middle">${esc(p.name.length > 5 ? p.name.slice(0, 5) : p.name)}</text>
+           <text class="sb" x="${cx}" y="${(q.y + r + 17).toFixed(1)}" text-anchor="middle">${esc(sub || '')}</text>`
+        : `${ph ? `<defs><clipPath id="pav${p.i}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs>
+             <circle class="dot photo" cx="${cx}" cy="${cy}" r="${r}"></circle>
+             <image class="pimg" href="${ph}" x="${(q.x - r).toFixed(1)}" y="${(q.y - r).toFixed(1)}" width="${r * 2}" height="${r * 2}"
+               clip-path="url(#pav${p.i})" preserveAspectRatio="xMidYMid slice"></image>`
+           : `<circle class="dot" cx="${cx}" cy="${cy}" r="${r}"></circle>
+              <text class="ini" x="${cx}" y="${(q.y + 4).toFixed(1)}" text-anchor="middle">${esc(p.name.slice(0, 1))}</text>`}
+           <text class="lb" x="${cx}" y="${labelY.toFixed(1)}" text-anchor="middle">${esc(label)}</text>
+           <text class="sb" x="${cx}" y="${(labelY + 13).toFixed(1)}" text-anchor="middle">${esc(sub || '')}</text>`}
     </g>`;
   }).join('');
 
@@ -209,13 +217,13 @@ function detail(p, brief, overview = false) {
       <b>${esc(other?.name || '')}</b><em>${esc(e.label)}</em></button>`;
   }).join('');
   if (p.kind === 'context') {
-    return `<div class="is-h"><span class="k">가족 · 참고 인물</span><b>${esc(p.name)}</b>
-      <p class="note">${esc(p.desc)}</p></div>
+    return `<div class="is-h withav">${avatar(p.name, 'md')}<div class="tx"><span class="k">가족 · 참고 인물</span><b>${esc(p.name)}</b>
+      <p class="note">${esc(p.desc)}</p></div></div>
       <div class="is-rel">${rel}</div>
       <p class="note">이 사람은 가족 기록에만 있어 지분·매매 자료가 없습니다. 관계를 보여주기 위해 함께 표시했습니다.</p>`;
   }
-  return `<div class="is-h"><span class="k">${esc(p.role || '인물')}</span><b>${esc(p.name)}</b>
-      <p class="note">${esc(p.desc || '')}</p></div>
+  return `<div class="is-h withav">${avatar(p.name, 'md')}<div class="tx"><span class="k">${esc(p.role || '인물')}</span><b>${esc(p.name)}</b>
+      <p class="note">${esc(p.desc || '')}</p></div></div>
     <div class="is-kv">
       <div><span>신고 지분</span><b>${p.cap_krw ? wonShort(p.cap_krw) : '—'}</b></div>
       <div><span>대표 보유</span><b>${esc(p.top_corp || '—')}</b></div>

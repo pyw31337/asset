@@ -1,6 +1,6 @@
 // 자본·공시 — DART 기록을 원문 링크와 함께. 판단하지 않고 누가 사고팔았는지만 적는다.
-import { disclosures, insiders, richList, lawyers, snapshot, interestsIndex, interestBrief } from '../data.js';
-import { sec, bar, srcLink, empty, tag } from '../ui.js';
+import { disclosures, insiders, richList, lawyers, snapshot, interestsIndex, interestBrief, imageIndex } from '../data.js';
+import { sec, bar, srcLink, empty, tag, avatar, setImgIndex } from '../ui.js';
 import { n, pct, pctS, wonShort, dDot, dd, esc, icon, big } from '../fmt.js';
 
 export async function render(root) {
@@ -8,7 +8,8 @@ export async function render(root) {
     disclosures().catch(() => null), insiders().catch(() => null),
     richList().catch(() => null), lawyers().catch(() => null),
   ]);
-  const ii = await interestsIndex().catch(() => null);
+  const [ii, img] = await Promise.all([interestsIndex().catch(() => null), imageIndex().catch(() => null)]);
+  setImgIndex(img);
   const ib = ii?.days?.length ? await interestBrief(ii.days[0].date).catch(() => null) : null;
   if (!disc) { root.innerHTML = '<div class="err"><b>공시 자료를 불러오지 못했습니다.</b></div>'; return; }
 
@@ -64,7 +65,7 @@ export async function render(root) {
       </a>
       <div class="iminibox">
         ${ib.graph.nodes.filter((x) => x.kind === 'person').slice(0, 4).map((p) => `<a class="iminichip" href="#/interests/${ib.date}">
-          <b>${esc(p.name)}</b><i>${p.cap_krw ? wonShort(p.cap_krw) : esc(p.role || '관계')}</i></a>`).join('')}
+          ${avatar(p.name, 'xs')}<b>${esc(p.name)}</b><i>${p.cap_krw ? wonShort(p.cap_krw) : esc(p.role || '관계')}</i></a>`).join('')}
         <p class="note">관계 ${ib.stats.edges}개 · 인물 ${ib.stats.people}명 · 매일 1편 자동 생성</p>
       </div>
     </div>`)}` : ''}
@@ -86,12 +87,12 @@ export async function render(root) {
     `<div class="grid2 even">
       <div><h3 class="h3">많이 산 곳</h3>
         ${topBuy.length ? `<table class="tbl mini">${topBuy.map((t) => `<tr>
-          <td><span class="nm">${esc(t.corp)}</span><div class="sub">${esc(t.reporter)} · ${dDot(t.date)}</div></td>
+          <td><div class="nmrow">${avatar(t.reporter, 'xs')}<div><span class="nm">${esc(t.corp)}</span><div class="sub">${esc(t.reporter)} · ${dDot(t.date)}</div></div></div></td>
           <td class="n r">${wonShort(t.value_krw)}</td>
           <td class="r">${srcLink(t.url, '')}</td></tr>`).join('')}</table>` : empty('매수 기록이 없습니다.')}</div>
       <div><h3 class="h3">많이 판 곳</h3>
         ${topSell.length ? `<table class="tbl mini">${topSell.map((t) => `<tr>
-          <td><span class="nm">${esc(t.corp)}</span><div class="sub">${esc(t.reporter)} · ${dDot(t.date)}</div></td>
+          <td><div class="nmrow">${avatar(t.reporter, 'xs')}<div><span class="nm">${esc(t.corp)}</span><div class="sub">${esc(t.reporter)} · ${dDot(t.date)}</div></div></div></td>
           <td class="n r">${wonShort(t.value_krw)}</td>
           <td class="r">${srcLink(t.url, '')}</td></tr>`).join('')}</table>` : empty('매도 기록이 없습니다.')}</div>
     </div>
@@ -118,7 +119,7 @@ export async function render(root) {
       <thead><tr><th>순위</th><th>이름</th><th>대표 보유</th><th class="r">평가액</th><th class="r hide-m">전일</th></tr></thead>
       <tbody>${top8.map((p, i) => `<tr>
         <td class="dim">${i + 1}</td>
-        <td><span class="nm">${esc(p.name)}</span><div class="sub">${p.homonym_risk ? '동명이인 위험' : ''}</div></td>
+        <td><div class="nmrow">${avatar(p.name, 'xs')}<div><span class="nm">${esc(p.name)}</span><div class="sub">${p.homonym_risk ? '동명이인 위험' : ''}</div></div></div></td>
         <td>${esc(p.top_corp || '')}</td>
         <td class="n r">${wonShort(p.value_krw)}</td>
         <td class="dim r hide-m">${p.chg1d_pct === null || p.chg1d_pct === undefined ? '' : pct(p.chg1d_pct, 2)}</td></tr>`).join('')}</tbody>

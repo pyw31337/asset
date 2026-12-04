@@ -2,7 +2,7 @@
 // 주식과 같은 차트 엔진(40일선 기본)을 쓴다.
 import {
   reSummary, rentSummary, reApt, reRecent, shiftMonths, median,
-  geoBounds, population, devProjects, imageIndex, metroStations,
+  geoBounds, population, devProjects, imageIndex, metroStations, aptInfo,
 } from '../data.js';
 import { sec, star, empty, setImgIndex, logo, aptThumb } from '../ui.js';
 import { chart } from '../chart.js';
@@ -24,7 +24,7 @@ const ADMIN_TO_LEGAL = {
 const legalOf = (umd) => ADMIN_TO_LEGAL[umd] || umd;
 
 export async function render(root, route) {
-  const [sum, rent, bounds, pop, dev, img, metro] = await Promise.all([
+  const [sum, rent, bounds, pop, dev, img, metro, info] = await Promise.all([
     reSummary(),
     rentSummary().catch(() => null),
     geoBounds().catch(() => null),
@@ -32,6 +32,7 @@ export async function render(root, route) {
     devProjects().catch(() => null),
     imageIndex().catch(() => null),
     metroStations().catch(() => null),
+    aptInfo().catch(() => null),
   ]);
   setImgIndex(img);
   const regions = sum.regions.filter((r) => r.months && r.n3);
@@ -44,15 +45,16 @@ export async function render(root, route) {
   const rentR = rent?.regions.find((r) => r.code === code) || null;
   const trades = flatten(aptData, recentData);
   const dongs = [...new Set(trades.map((t) => t.umd).filter(Boolean))].sort();
-  const ctx = { bounds, pop, dev, img, metro };
+  const ctx = { bounds, pop, dev, img, metro, info };
+  const infoOf = (apt, umd) => info?.items?.[`${code}|${apt}|${umd}`] || null;
 
-  if (route.apt) return renderApt(root, route, { region, rent: rentR, aptData, trades, ctx });
-  if (route.umd) return renderScope(root, { region, rent: rentR, trades, scope: { type: 'dong', umd: route.umd }, regions, aptData, ctx });
+  if (route.apt) return renderApt(root, route, { region, rent: rentR, aptData, trades, ctx, infoOf });
+  if (route.umd) return renderScope(root, { region, rent: rentR, trades, scope: { type: 'dong', umd: route.umd }, regions, aptData, ctx, infoOf });
 
   root.innerHTML = regionShell(region, rentR, regions);
   const body = root.querySelector('#hood-body');
   body.innerHTML = regionBody(region, rentR, trades, dongs, ctx);
-  mountRegion(body, region, trades, dongs, regions, ctx);
+  mountRegion(body, region, trades, dongs, regions, ctx, infoOf);
 }
 
 // ---------- 지역 화면 ----------
@@ -186,7 +188,11 @@ function mountMapSection(body, region, trades, ctx) {
     if (t.cancel) continue;
     if (!aptsByDong[t.umd]) aptsByDong[t.umd] = new Map();
     const m = aptsByDong[t.umd];
-    if (!m.has(t.apt)) m.set(t.apt, { apt: t.apt, code: region.code, n: 0, p: [] });
+    if (!m.has(t.apt)) {
+      const info = ctx.info?.items?.[`${region.code}|${t.apt}|${t.umd}`] || null;
+      m.set(t.apt, { apt: t.apt, umd: t.umd, code: region.code, n: 0, p: [],
+        lat: info?.lat ?? null, lon: info?.lon ?? null, units: info?.units ?? null, year: info?.use_date ? +info.use_date.slice(0, 4) : (info?.build ?? null) });
+    }
     const a = m.get(t.apt);
     a.n++;
     if (t.area >= 80 && t.area <= 95) a.p.push(t.price);
@@ -196,6 +202,7 @@ function mountMapSection(body, region, trades, ctx) {
       .map((a) => ({ ...a, p84: a.p.length >= 2 ? Math.round(median(a.p)) : null }))
       .sort((a, b) => (b.p84 ? 1 : 0) - (a.p84 ? 1 : 0) || b.n - a.n);
   }
+  const aptPoints = Object.values(aptsByDong).flat().filter((a) => a.lat && a.lon);
 
   const state = {
     pop: !!prefs.map?.pop,
@@ -214,7 +221,8 @@ function mountMapSection(body, region, trades, ctx) {
     items.push(`<span><i class="sw base"></i>동 배지 = 84㎡ 중위가</span>`);
     if (state.pop) items.push(`<span><i class="sw up"></i>인구 증가 <i class="sw down"></i>감소 (12개월)</span>`);
     if (state.dev) items.push(`<span><i class="dot dev"></i>정비구역 <i class="ring"></i>철도 반경</span>`);
-    items.push(`<span class="dim">단지는 지도 아래 알약 목록 · 역명 © OpenStreetMap</span>`);
+    items.push(`<span><i class="pin"></i>단지 = 좌표 확보분(줌 15+) · 아래 알약 목록</span>`);
+    items.push(`<span class="dim">지도·역명 © OpenStreetMap</span>`);
     leg.innerHTML = items.join('');
   };
 
@@ -286,7 +294,7 @@ function mountMapSection(body, region, trades, ctx) {
       bounds: ctx.bounds, population: ctx.pop, dev: ctx.dev, metro: ctx.metro,
       regionCode: region.code, regionLabel: region.name, umd: state.umd,
       legalOf, initialView: 'region',
-      layers: state, aptsByDong,
+      layers: state, aptsByDong, aptPoints,
       onPick: (p) => {
         if (p.type === 'gu') { location.hash = `#/hood/r/${p.code}`; return; }
         if (p.type === 'apt') { location.hash = `#/hood/a/${region.code}/${encodeURIComponent(p.apt)}`; return; }
@@ -313,7 +321,7 @@ function mountMapSection(body, region, trades, ctx) {
   mount();
 }
 
-function mountRegion(body, region, trades, dongs, regions, ctx) {
+function mountRegion(body, region, trades, dongs, regions, ctx, infoOf) {
   mountMapSection(body, region, trades, ctx || {});
 
   let band = '84';
@@ -350,7 +358,7 @@ function mountRegion(body, region, trades, dongs, regions, ctx) {
       <thead><tr><th class="s"></th><th>단지</th><th class="r">84㎡ 중위</th><th class="r hide-s">거래</th><th class="r hide-m">최근</th><th class="spkcell hide-m">6개월</th></tr></thead>
       <tbody>${rows.map((a) => `<tr>
         <td class="s">${star(watch.apts.some((x) => sameApt(x, { code: region.code, apt: a.apt, umd: a.umd })), `data-star="apt" data-code="${region.code}" data-region="${esc(region.name)}" data-apt="${esc(a.apt)}" data-umd="${esc(a.umd)}"`, a.apt)}</td>
-        <td><div class="cellico">${aptThumb(region.code, a.apt, 'xs')}<div class="tx"><a href="#/hood/a/${region.code}/${encodeURIComponent(a.apt)}"><span class="nm">${esc(a.apt)}</span></a>
+        <td><div class="cellico">${aptThumb(region.code, a.apt, 'xs', infoOf ? infoOf(a.apt, a.umd) : null)}<div class="tx"><a href="#/hood/a/${region.code}/${encodeURIComponent(a.apt)}"><span class="nm">${esc(a.apt)}</span></a>
           <div class="sub">${esc(a.umd)} · ${a.n}건 전체</div></div></div></td>
         <td class="n r">${a.p84 ? eok(a.p84) : '—'}</td>
         <td class="dim r hide-s">${n(a.n)}</td>
@@ -396,7 +404,7 @@ function mountRegion(body, region, trades, dongs, regions, ctx) {
 }
 
 // ---------- 동·단지 화면 ----------
-async function renderScope(root, { region, rent, trades, scope, ctx }) {
+async function renderScope(root, { region, rent, trades, scope, ctx, infoOf }) {
   const rows = trades.filter((t) => t.umd === legalOf(scope.umd) && !t.cancel);
   const prices84 = rows.filter((t) => t.area >= 80 && t.area <= 95 && t.date >= sixMonthsAgo(trades)).map((t) => t.price);
   const med = prices84.length >= 5 ? Math.round(median(prices84)) : null;
@@ -431,12 +439,12 @@ async function renderScope(root, { region, rent, trades, scope, ctx }) {
         <td class="dim r">${n(t.area, 1)}㎡</td><td class="dim r">${t.floor || '—'}</td>
         <td class="n r">${eok(t.price)}</td></tr>`).join('')}</tbody></table></div>`
       : empty('이 동의 실거래가 아직 없습니다.'))}
-  ${sec('03', '이 동의 단지', '별표로 관심에 담기', aptListFor(rows, region, scope.umd))}`;
+  ${sec('03', '이 동의 단지', '별표로 관심에 담기', aptListFor(rows, region, scope.umd, infoOf))}`;
 
   mountScope(root, trades, scope, region);
 }
 
-function aptListFor(rows, region, umd) {
+function aptListFor(rows, region, umd, infoOf) {
   const map = new Map();
   for (const t of rows) {
     if (!map.has(t.apt)) map.set(t.apt, { apt: t.apt, n: 0, last: t.date, p: [] });
@@ -450,10 +458,37 @@ function aptListFor(rows, region, umd) {
     <thead><tr><th class="s"></th><th>단지</th><th class="r">84㎡ 중위</th><th class="r hide-s">거래</th><th class="r hide-m">최근</th><th class="spkcell hide-m">6개월</th></tr></thead>
     <tbody>${list.map((a) => `<tr>
       <td class="s">${star(watch.apts.some((x) => sameApt(x, { code: region.code, apt: a.apt, umd })), `data-star="apt" data-code="${region.code}" data-region="${esc(region.name)}" data-apt="${esc(a.apt)}" data-umd="${esc(umd)}"`, a.apt)}</td>
-      <td><a href="#/hood/a/${region.code}/${encodeURIComponent(a.apt)}"><span class="nm">${esc(a.apt)}</span></a><div class="sub">${a.n}건</div></td>
+      <td><div class="cellico">${aptThumb(region.code, a.apt, 'xs', infoOf ? infoOf(a.apt, umd) : null)}<div class="tx"><a href="#/hood/a/${region.code}/${encodeURIComponent(a.apt)}"><span class="nm">${esc(a.apt)}</span></a><div class="sub">${a.n}건${aptSpec(infoOf ? infoOf(a.apt, umd) : null)}</div></div></div></td>
       <td class="n r">${a.p84 ? eok(a.p84) : '—'}</td><td class="dim r">${n(a.n)}</td>
       <td class="dim r hide-m">${dShort(a.last)}</td>
       <td class="spkcell hide-m">${spark(dailySeries(rows.filter((t) => t.apt === a.apt), '84', 30).slice(-18).map((x) => x.v), { w: 84, h: 24 })}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+// 단지 기본정보(K-apt) — 세대수·사용승인일·동수·주소. 자료가 없으면 비워 두고 추정하지 않는다.
+function aptFacts(info) {
+  if (!info) return '';
+  const road = info.road ? String(info.road).replace(/^서울특별시\s*/, '').replace(/^경기도\s*/, '') : null;
+  const jibun = info.addr ? String(info.addr).replace(/^서울특별시\s*/, '').replace(/^경기도\s*/, '') : null;
+  const parts = [];
+  if (info.units) parts.push(`<span><b>${n(info.units)}</b>세대</span>`);
+  if (info.dongs) parts.push(`<span><b>${n(info.dongs)}</b>개 동</span>`);
+  if (info.use_date) parts.push(`<span><b>${info.use_date.slice(0, 4)}</b>년 준공 <i>${dDot(info.use_date)}</i></span>`);
+  else if (info.build) parts.push(`<span><b>${info.build}</b>년 준공</span>`);
+  const addr = road || jibun;
+  return `<div class="aptfacts">
+    ${parts.length ? `<div class="row">${parts.join('')}</div>` : ''}
+    ${addr ? `<div class="ad">${esc(addr)}${info.code ? ` <span class="dim">K-apt ${esc(info.code)}</span>` : ''}</div>` : ''}
+    ${!info.units ? `<p class="note">K-apt 기본정보에 이 단지가 없어 세대수는 비웁니다.</p>` : ''}
+  </div>`;
+}
+
+function aptSpec(info) {
+  if (!info) return '';
+  const bits = [];
+  if (info.units) bits.push(`${n(info.units)}세대`);
+  if (info.use_date) bits.push(`${info.use_date.slice(0, 4)}년 준공`);
+  else if (info.build) bits.push(`${info.build}년 준공`);
+  return bits.length ? ` · ${bits.join(' · ')}` : '';
 }
 
 function mountScope(root, trades, scope, region) {
@@ -475,7 +510,7 @@ function mountScope(root, trades, scope, region) {
 }
 
 // ---------- 단지 화면 ----------
-function renderApt(root, route, { region, rent, aptData, trades }) {
+function renderApt(root, route, { region, rent, aptData, trades, infoOf }) {
   const name = route.apt;
   const rows = trades.filter((t) => t.apt === name && !t.cancel);
   if (!rows.length) {
@@ -485,6 +520,7 @@ function renderApt(root, route, { region, rent, aptData, trades }) {
     return;
   }
   const umd = rows[0].umd;
+  const info = infoOf ? infoOf(name, umd) : null;
   const areas = [...new Set(rows.map((t) => Math.round(t.area)))].sort((a, b) => a - b);
   const p84 = rows.filter((t) => t.area >= 80 && t.area <= 95).map((t) => t.price);
   const last = rows[rows.length - 1];
@@ -498,11 +534,12 @@ function renderApt(root, route, { region, rent, aptData, trades }) {
   <section class="hero" style="padding-top:22px">
     <div class="kick"><span>내 동네 · 단지</span><span class="now">실거래 ${dDot(last.date)}</span></div>
     <div class="apthero">
-      ${aptThumb(region.code, name, 'lead')}
+      ${aptThumb(region.code, name, 'lead', info)}
       <div>
         <div class="dtitle" style="margin-top:0"><h1>${esc(name)}</h1>
           ${star(watched, `data-star="apt" data-code="${region.code}" data-region="${esc(region.name)}" data-apt="${esc(name)}" data-umd="${esc(umd)}"`, '이 단지')}
           <span class="tick">${esc(umd)} · ${n(rows.length)}건</span></div>
+        ${aptFacts(info)}
         <div class="sig q4" style="margin-top:20px">
           <div><span class="k">최근 거래</span><span class="v">${eok(last.price)}</span><span class="d">${dDot(last.date)} · ${n(last.area, 1)}㎡ ${last.floor ? last.floor + '층' : ''}</span></div>
           <div><span class="k">84㎡ 중위</span><span class="v">${p84.length >= 2 ? eok(Math.round(median(p84))) : '—'}</span><span class="d">${p84.length}건</span></div>
@@ -523,7 +560,7 @@ function renderApt(root, route, { region, rent, aptData, trades }) {
         <td class="dim r">${t.floor || '—'}</td><td class="n r">${eok(t.price)}</td>
         <td class="dim r hide-m">${n(Math.round(t.price / (t.area / 3.305785)))}만</td></tr>`).join('')}</tbody></table></div>
      <p class="note" style="margin-top:10px">출처: 국토교통부 아파트 매매 실거래가. 해제 거래는 뺐습니다. 단지 사진이 없으면 이름으로 그린 <b>단지 도식</b>을 씁니다(자유 라이선스 사진만 수집).</p>`)}
-  ${sec('03', '같은 동의 다른 단지', esc(umd), aptListFor(trades.filter((t) => t.umd === umd && !t.cancel), region, umd))}`;
+  ${sec('03', '같은 동의 다른 단지', esc(umd), aptListFor(trades.filter((t) => t.umd === umd && !t.cancel), region, umd, infoOf))}`;
 
   let band = bandDefault;
   const draw = () => {

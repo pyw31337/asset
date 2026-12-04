@@ -15,16 +15,45 @@ export function logo(sym, name, cls = '') {
     onerror="this.parentNode.dataset.ph=1;this.remove()">${fallback}</span>`;
 }
 
-// 단지 썸네일 — 자유 라이선스 사진이 있으면 사진, 없으면 단지 도식
-export function aptThumb(code, apt, cls = '') {
+// 단지 썸네일 — ① 좌표가 있으면 OSM 미니 지도 ② 자유 라이선스 사진 ③ 세대수·준공 스펙 도식 ④ 건물 도식
+export function aptThumb(code, apt, cls = '', info = null) {
+  const map = IMG?.aptmap?.[`${code}|${apt}`];
+  if (map?.f) {
+    return `<span class="at map ${cls}" title="${esc(apt)} 위치 · © OpenStreetMap contributors"><img src="${root}data/img/aptmap/${esc(map.f)}" alt="${esc(apt)} 위치 지도" loading="lazy" width="420" height="280"></span>`;
+  }
   const it = IMG?.apt?.[`${code}|${apt}`];
   if (it?.f) {
     const credit = [it.artist, it.license].filter(Boolean).join(' · ');
     return `<span class="at ${cls}" title="${esc(credit)}"><img src="${root}data/img/apt/${esc(it.f)}" alt="${esc(apt)} 단지 사진" loading="lazy" width="420" height="280"></span>`;
   }
+  if (info && (info.units || info.use_date)) {
+    const year = info.use_date ? info.use_date.slice(0, 4) : (info.build ? String(info.build) : null);
+    return `<span class="at ph spec ${cls}" title="${esc([info.units ? info.units + '세대' : '', year ? year + '년 준공' : ''].filter(Boolean).join(' · '))}">
+      ${info.units ? `<strong>${n(info.units)}</strong><em>세대</em>` : (year ? `<strong>${year}</strong><em>준공</em>` : '')}
+      ${info.units && year ? `<span>${year}년 준공</span>` : ''}
+      ${info.dongs ? `<span>${info.dongs}개 동</span>` : ''}</span>`;
+  }
   return `<span class="at ph ${cls}">${bldg(apt)}<i>도식</i></span>`;
 }
 
+
+// 인물 아바타 — 렛츠피플·위키데이터 사진이 있으면 원형 썸네일, 없으면 모노그램
+export function avatar(name, cls = '') {
+  const it = IMG?.people?.[name];
+  const mono = `<span class="mono">${esc(String(name || '').slice(0, 1))}</span>`;
+  if (!it?.f) return `<span class="pav ph ${cls}" aria-hidden="true">${mono}</span>`;
+  const credit = [it.artist, it.license].filter(Boolean).join(' · ');
+  return `<span class="pav ${cls}" title="${esc(credit || name)}" aria-hidden="true">
+    <img src="${root}data/img/people/${esc(it.f)}" alt="" width="96" height="96" loading="lazy"
+      onerror="this.parentNode.classList.add('ph');this.remove()">${mono}</span>`;
+}
+export function hasAvatar(name) {
+  return !!(IMG?.people?.[name]?.f);
+}
+export function avatarUrl(name) {
+  const f = IMG?.people?.[name]?.f;
+  return f ? `${root}data/img/people/${f}` : null;
+}
 
 export function sec(no, title, meta, body, cls = '') {
   return `<section class="sec ${cls}">
