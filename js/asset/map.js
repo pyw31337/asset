@@ -140,7 +140,7 @@ async function mountTiled(L, box, ctx) {
     const dp = dongPop[name];
     const r = layers.pop ? rate(dp?.pop) : null;
     return {
-      color: on ? '#111' : '#55554F', weight: on ? 1.5 : 0.9, opacity: on ? 0.62 : 0.22,
+      color: on ? '#111' : '#55554F', weight: on ? 1.6 : 1, opacity: on ? 0.7 : 0.28,
       fill: true, fillColor: r === null || r === undefined ? '#111' : (r >= 0 ? '#D92D20' : '#1570EF'),
       fillOpacity: layers.pop ? (r === null ? 0 : 0.14 + Math.min(0.22, Math.abs(r) / 12)) : (on ? 0.05 : 0),
       dashArray: on ? null : '3 4',
@@ -156,7 +156,7 @@ async function mountTiled(L, box, ctx) {
   // 우리 구 경계 — 동 경계보다 진하게 한 겹
   if (region) {
     L.polygon(region.rings.map((ring) => ring.map(([lon, lat]) => [lat, lon])), {
-      color: '#111', weight: 1.6, opacity: 0.5, fill: false, interactive: false,
+      color: '#111', weight: 2, opacity: 0.6, fill: false, interactive: false,
     }).addTo(map);
   }
   // 이웃 구 — 같은 톤의 옅은 선만

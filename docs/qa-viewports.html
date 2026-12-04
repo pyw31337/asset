@@ -10,7 +10,9 @@ pre{color:#0f0;padding:8px;margin:0;white-space:pre-wrap}</style></head><body>
 </div>
 <pre id="out">측정 중…</pre>
 <script>
-const lines = [];
+const route = new URLSearchParams(location.search).get('r') || 'hood';
+const lines = [`route #/${route}`];
+document.querySelectorAll('iframe').forEach((f) => { f.src = `../index.html?v=qa#/${route}`; });
 window.addEventListener('load', () => {
   setTimeout(() => {
     for (const f of document.querySelectorAll('iframe')) {
