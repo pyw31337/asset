@@ -11,6 +11,7 @@ pre{color:#0f0;padding:8px;margin:0;white-space:pre-wrap}</style></head><body>
 <pre id="out">측정 중…</pre>
 <script>
 const route = new URLSearchParams(location.search).get('r') || 'hood';
+const scrollY = Number(new URLSearchParams(location.search).get('y') || 0);
 const lines = [`route #/${route}`];
 document.querySelectorAll('iframe').forEach((f) => { f.src = `../index.html?v=qa#/${route}`; });
 window.addEventListener('load', () => {
@@ -23,6 +24,7 @@ window.addEventListener('load', () => {
       lines.push(`${w}px → scrollWidth ${sw} / innerWidth ${iw} · 넘침 ${sw > iw ? 'O' : '없음'}${over.length ? ' · ' + over.join(', ') : ''}`);
     }
     document.getElementById('out').textContent = lines.join('\n');
+    if (scrollY) document.querySelectorAll('iframe').forEach((f) => { f.contentWindow.scrollTo(0, scrollY); });
   }, 6000);
 });
 </script></body></html>
