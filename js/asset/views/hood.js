@@ -472,7 +472,7 @@ function aptFacts(info) {
   const parts = [];
   if (info.units) parts.push(`<span><b>${n(info.units)}</b>세대</span>`);
   if (info.dongs) parts.push(`<span><b>${n(info.dongs)}</b>개 동</span>`);
-  if (info.use_date) parts.push(`<span><b>${info.use_date.slice(0, 4)}</b>년 준공 <i>${dDot(info.use_date)}</i></span>`);
+  if (info.use_date) parts.push(`<span><b>${info.use_date.slice(0, 4)}.${info.use_date.slice(5, 7)}.${info.use_date.slice(8, 10)}</b> 준공</span>`);
   else if (info.build) parts.push(`<span><b>${info.build}</b>년 준공</span>`);
   const addr = road || jibun;
   return `<div class="aptfacts">

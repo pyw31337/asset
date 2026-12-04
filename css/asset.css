@@ -803,6 +803,7 @@ table.tbl.assets tr.me td{background:#F4F4EE}
 .amark .lb b{font-size:11px;font-weight:800;letter-spacing:-.03em}
 .amark .lb em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--sub)}
 .amark .lb small{font-size:9.5px;color:var(--sub2);font-weight:600}
+.mapwrap:not(.apt-spec) .amark .lb small{display:none}
 .amark .lb.off small,.amark .lb.off em{display:none}
 .amark .lb.off b{max-width:72px;overflow:hidden;text-overflow:ellipsis}
 .amark:hover .lb{background:#111;color:#fff;border-color:#111}

@@ -221,6 +221,8 @@ async function mountTiled(L, box, ctx) {
   const syncApt = () => {
     const show = map.getZoom() >= 15;
     aptLayer.eachLayer((m) => m.getElement()?.classList.toggle('hide', !show));
+    // 세대수·준공은 줌 17 이상에서만 — 좁은 화면에서 이름·가격이 먼저 읽히게
+    wrap.classList.toggle('apt-spec', map.getZoom() >= 17);
   };
 
   // ---------- 지하철역 ----------
@@ -280,7 +282,9 @@ async function mountTiled(L, box, ctx) {
       let shownDong = 0, shownSt = 0, shownApt = 0;
       const capDong = z >= 15 ? 999 : z >= 14 ? 70 : z >= 13 ? 34 : z >= 12 ? 16 : 6;
       const capSt = z >= 16 ? 60 : z >= 15 ? 34 : z >= 14 ? 16 : 0;
-      const capApt = z >= 17 ? 80 : z >= 16 ? 48 : z >= 15 ? 26 : 0;
+      const narrow = el.clientWidth < 560;
+      const capApt = narrow ? (z >= 17 ? 12 : z >= 16 ? 7 : z >= 15 ? 4 : 0)
+        : (z >= 17 ? 80 : z >= 16 ? 48 : z >= 15 ? 26 : 0);
       const W = el.clientWidth, H = el.clientHeight;
       for (const o of items) {
         const cap = o.apt ? capApt : o.station ? capSt : capDong;
@@ -316,7 +320,8 @@ async function mountTiled(L, box, ctx) {
   // 선택한 동의 단지 — 지도 아래 알약 목록(좌표가 없는 단지도 여기서 찾는다)
   function paintChips(name) {
     const list = name ? (aptsByDong[legalOf(name)] || []) : [];
-    if (!name || !list.length) { chips.hidden = true; chips.innerHTML = ''; return; }
+    // 좁은 화면에서는 지도 아래 목록이 지도를 가리므로 핀·아래 단지 표에 맡긴다
+    if (!name || !list.length || el.clientWidth < 560) { chips.hidden = true; chips.innerHTML = ''; return; }
     chips.hidden = false;
     chips.innerHTML = `<div class="ch"><span class="k">${esc(name)} 단지</span>
       <div class="row">${list.slice(0, 12).map((a) => `<a class="apill" href="#/hood/a/${esc(regionCode || '')}/${encodeURIComponent(a.apt)}">
