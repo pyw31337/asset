@@ -112,12 +112,15 @@ async function mountTiled(L, box, ctx) {
   const center = region?.center || [126.888, 37.525];
   const map = L.map(el, {
     center: [center[1], center[0]],
-    zoom: 14,
+    zoom: 13,
     zoomControl: false,
     attributionControl: true,
     preferCanvas: false,
     minZoom: 7,
     maxZoom: 19,
+    zoomAnimation: false,       // 타일이 겹쳐 보이거나 원점이 어긋나는 것을 막는다
+    fadeAnimation: false,
+    markerZoomAnimation: false,
   });
   map.attributionControl.setPrefix(false);
   const tile = (key) => {
@@ -292,8 +295,7 @@ async function mountTiled(L, box, ctx) {
       if (k === 'in') map.zoomIn();
       else if (k === 'out') map.zoomOut();
       else {
-        if (region) map.fitBounds([[region.bbox[1], region.bbox[0]], [region.bbox[3], region.bbox[2]]], { padding: [20, 20], maxZoom: 14 });
-        else map.setView([center[1], center[0]], 14);
+        fitRegion(true);
         if (selected) setTimeout(() => onPick?.({ type: 'dong', umd: selected }), 10);
       }
     });
@@ -311,18 +313,32 @@ async function mountTiled(L, box, ctx) {
     });
   });
 
+  // 구 전체가 들어오는 배율 — 타일 배율 공식으로 직접 계산한다
+  function fitRegion(animate = false) {
+    if (!region) { map.setView([center[1], center[0]], 13, { animate }); return; }
+    const b = region.bbox;
+    const W = Math.max(320, el.clientWidth), H = Math.max(240, el.clientHeight);
+    const lat = (b[1] + b[3]) / 2;
+    const mPerPx = 156543.03392 * Math.cos(lat * Math.PI / 180);
+    const wm = Math.abs(b[2] - b[0]) * 111320 * Math.cos(lat * Math.PI / 180);
+    const hm = Math.abs(b[3] - b[1]) * 110574;
+    const z = Math.min(15, Math.max(10, Math.floor(Math.log2((mPerPx * Math.min(W / wm, H / hm)) || 13))));
+    map.setView([lat, (b[0] + b[2]) / 2], z, { animate });
+  }
+  map.invalidateSize(false);
+
   // 처음 화면 — 내 동네가 있으면 그 동, 없으면 구 전체
   if (initialView === 'dong' && selected) {
     const d = dongs.find((x) => x.name === selected);
-    map.setView([d.center[1], d.center[0]], 15);
-  } else if (region) {
-    map.fitBounds([[region.bbox[1], region.bbox[0]], [region.bbox[3], region.bbox[2]]], { padding: [20, 20], maxZoom: 14 });
+    map.setView([d.center[1], d.center[0]], 15, { animate: false });
+  } else {
+    fitRegion();
   }
   paintChips(selected);
   // 크기가 늦게 확정되는 환경(폰트·그리드)에서도 타일 원점을 다시 맞춘다
   const relayout = (fit) => {
-    map.invalidateSize();
-    if (fit && region) map.fitBounds([[region.bbox[1], region.bbox[0]], [region.bbox[3], region.bbox[2]]], { padding: [20, 20], maxZoom: 14 });
+    map.invalidateSize(false);
+    if (fit) fitRegion();
     declutter();
   };
   setTimeout(() => relayout(true), 120);
