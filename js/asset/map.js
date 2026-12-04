@@ -79,7 +79,11 @@ async function mountTiled(L, box, ctx) {
   const regionPop = population?.regions || {};
   const projects = (dev?.projects || []).filter((p) => p.lat && p.lon);
   const rail = (dev?.rail || []).filter((r) => r.lat && r.lon);
-  const stations = (metro?.stations || []).filter((s) => s.lat && s.lon);
+  const near = region
+    ? (s) => s.lat > region.bbox[1] - 0.045 && s.lat < region.bbox[3] + 0.045
+        && s.lon > region.bbox[0] - 0.045 && s.lon < region.bbox[2] + 0.045
+    : () => true;
+  const stations = (metro?.stations || []).filter((s) => s.lat && s.lon && near(s));
 
   let selected = umd && dongs.some((d) => d.name === umd) ? umd : null;
   let baseKey = 'osm';
@@ -133,10 +137,10 @@ async function mountTiled(L, box, ctx) {
     const dp = dongPop[name];
     const r = layers.pop ? rate(dp?.pop) : null;
     return {
-      color: on ? '#111' : '#3A3A36', weight: on ? 1.6 : 0.8, opacity: on ? 0.9 : 0.32,
+      color: on ? '#111' : '#55554F', weight: on ? 1.4 : 0.8, opacity: on ? 0.55 : 0.16,
       fill: true, fillColor: r === null || r === undefined ? '#111' : (r >= 0 ? '#D92D20' : '#1570EF'),
-      fillOpacity: layers.pop ? (r === null ? 0 : 0.10 + Math.min(0.22, Math.abs(r) / 12)) : (on ? 0.03 : 0.008),
-      dashArray: null,
+      fillOpacity: layers.pop ? (r === null ? 0 : 0.14 + Math.min(0.22, Math.abs(r) / 12)) : (on ? 0.04 : 0),
+      dashArray: on ? null : '3 4',
     };
   };
   const dongLayer = L.geoJSON(geojson, {
@@ -149,7 +153,7 @@ async function mountTiled(L, box, ctx) {
   // 이웃 구 — 같은 톤의 옅은 선만
   (sgg.filter((s) => s.legal !== regionCode)).forEach((s) => {
     L.polygon(s.rings.map((ring) => ring.map(([lon, lat]) => [lat, lon])), {
-      color: '#3A3A36', weight: 0.7, opacity: 0.16, fill: false, interactive: false,
+      color: '#55554F', weight: 0.7, opacity: 0.10, fill: false, interactive: false, dashArray: '2 5',
     }).addTo(map);
   });
 
@@ -288,7 +292,7 @@ async function mountTiled(L, box, ctx) {
       if (k === 'in') map.zoomIn();
       else if (k === 'out') map.zoomOut();
       else {
-        if (region) map.fitBounds([[region.bbox[1], region.bbox[0]], [region.bbox[3], region.bbox[2]]], { padding: [24, 24], maxZoom: 15 });
+        if (region) map.fitBounds([[region.bbox[1], region.bbox[0]], [region.bbox[3], region.bbox[2]]], { padding: [20, 20], maxZoom: 14 });
         else map.setView([center[1], center[0]], 14);
         if (selected) setTimeout(() => onPick?.({ type: 'dong', umd: selected }), 10);
       }
@@ -312,13 +316,13 @@ async function mountTiled(L, box, ctx) {
     const d = dongs.find((x) => x.name === selected);
     map.setView([d.center[1], d.center[0]], 15);
   } else if (region) {
-    map.fitBounds([[region.bbox[1], region.bbox[0]], [region.bbox[3], region.bbox[2]]], { padding: [22, 22], maxZoom: 15 });
+    map.fitBounds([[region.bbox[1], region.bbox[0]], [region.bbox[3], region.bbox[2]]], { padding: [20, 20], maxZoom: 14 });
   }
   paintChips(selected);
   // 크기가 늦게 확정되는 환경(폰트·그리드)에서도 타일 원점을 다시 맞춘다
   const relayout = (fit) => {
     map.invalidateSize();
-    if (fit && region) map.fitBounds([[region.bbox[1], region.bbox[0]], [region.bbox[3], region.bbox[2]]], { padding: [22, 22], maxZoom: 15 });
+    if (fit && region) map.fitBounds([[region.bbox[1], region.bbox[0]], [region.bbox[3], region.bbox[2]]], { padding: [20, 20], maxZoom: 14 });
     declutter();
   };
   setTimeout(() => relayout(true), 120);
