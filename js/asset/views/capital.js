@@ -14,8 +14,13 @@ export async function render(root) {
 
   const m5 = ins?.major_5pct || [];
   const it = ins?.insider || [];
-  const buys = it.filter((t) => t.change > 0 && t.value_krw);
-  const sells = it.filter((t) => t.change < 0 && t.value_krw);
+  // 임원 본인의 매매(시장 신호)와 10% 이상·사실상 지배주주의 보유 변동(블록딜·지분 이전·기업 행위 포함)을 나눈다
+  const isHolder = (t) => t.major_holder && t.major_holder !== '-';
+  const traded = it.filter((t) => t.value_krw);
+  const buys = traded.filter((t) => t.change > 0 && !isHolder(t));
+  const sells = traded.filter((t) => t.change < 0 && !isHolder(t));
+  const holderMoves = traded.filter(isHolder).sort((a, b) => Math.abs(b.value_krw) - Math.abs(a.value_krw));
+  const holderNet = holderMoves.reduce((a, b) => a + b.value_krw, 0);
   const buySum = buys.reduce((a, b) => a + b.value_krw, 0);
   const sellSum = Math.abs(sells.reduce((a, b) => a + b.value_krw, 0));
   const net = buySum - sellSum;
@@ -41,9 +46,9 @@ export async function render(root) {
       <div><span class="k">5% 대량보유</span><span class="v">${n(m5.length)}<small>건</small></span>
         <span class="d">신규·증가 ${m5.filter((x) => x.pct_change > 0).length} · 감소 ${m5.filter((x) => x.pct_change < 0).length}</span></div>
       <div><span class="k">임원·주주 매매</span><span class="v">${n(it.length)}<small>건</small></span>
-        <span class="d">매수 ${buys.length} · 매도 ${sells.length} (최근 45일)</span></div>
-      <div><span class="k">순매수</span><span class="v">${net >= 0 ? '+' : ''}${wonShort(net)}</span>
-        <span class="d">매수 ${wonShort(buySum)} · 매도 ${wonShort(sellSum)}</span></div>
+        <span class="d">임원 매수 ${buys.length} · 매도 ${sells.length} · 주주 변동 ${holderMoves.length} (45일)</span></div>
+      <div><span class="k">임원 순매수 (추정)</span><span class="v">${net >= 0 ? '+' : ''}${wonShort(net)}</span>
+        <span class="d">매수 ${wonShort(buySum)} · 매도 ${wonShort(sellSum)} · 주주 보유 변동 ${holderNet >= 0 ? '+' : ''}${wonShort(holderNet)} 별도</span></div>
       <div><span class="k">상장주식 부자</span><span class="v">${n(people.length)}<small>명</small></span>
         <span class="d">${richest ? `1위 ${esc(richest.name)} ${wonShort(richest.value_krw)}` : '—'}</span></div>
     </div>
@@ -77,7 +82,7 @@ export async function render(root) {
       <p class="note" style="margin-top:12px">5%를 넘으면 보유 목적·수량을 신고해야 합니다. ‘변동’은 직전 보고 대비 지분율 변화입니다.</p>`
       : empty('5% 대량보유 공시가 아직 없습니다.') )}
 
-  ${sec('02', '임원·주요주주는 어디로', '최근 45일 · 증감 주식 수 × 전일 종가(추정)',
+  ${sec('02', '임원은 어디로', '최근 45일 · 임원 본인의 매매 · 증감 주식 수 × 전일 종가(추정)',
     `<div class="grid2 even">
       <div><h3 class="h3">많이 산 곳</h3>
         ${topBuy.length ? `<table class="tbl mini">${topBuy.map((t) => `<tr>
@@ -90,7 +95,12 @@ export async function render(root) {
           <td class="n r">${wonShort(t.value_krw)}</td>
           <td class="r">${srcLink(t.url, '')}</td></tr>`).join('')}</table>` : empty('매도 기록이 없습니다.')}</div>
     </div>
-    <p class="note" style="margin-top:14px">국민연금공단처럼 10% 이상 주주 보고는 매매가 아니라 <b>보유 변동 신고</b>일 수 있습니다. 값은 증감 주식 수에 전일 종가를 곱한 추정치입니다.</p>`)}
+    <h3 class="h3" style="margin-top:30px">주요주주 보유 변동 <small class="dim">매매가 아닐 수 있음</small></h3>
+    ${holderMoves.length ? `<table class="tbl mini">${holderMoves.slice(0, 6).map((t) => `<tr>
+      <td><span class="nm">${esc(t.corp)}</span><div class="sub">${esc(t.reporter)} · ${esc(t.major_holder)} · ${dDot(t.date)}</div></td>
+      <td class="n r">${t.change > 0 ? '+' : '−'}${wonShort(Math.abs(t.value_krw))}</td>
+      <td class="r">${srcLink(t.url, '')}</td></tr>`).join('')}</table>` : empty('주주 보유 변동 기록이 없습니다.')}
+    <p class="note" style="margin-top:14px">10% 이상·사실상 지배주주의 보고는 시장 매매가 아니라 블록딜·특수관계인 간 지분 이전·상속·증여·기업 행위일 수 있어 <b>임원 매매와 합치지 않았습니다.</b> 값은 증감 주식 수에 전일 종가를 곱한 추정치입니다.</p>`)}
 
   ${sec('03', '공시의 구성', `최근 ${disc.items.length}건`,
     `<div class="tw"><table class="tbl">

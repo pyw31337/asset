@@ -119,7 +119,15 @@ async function header() {
     const txt = `시장온도 <b>${t.temp ?? '—'}°</b>`;
     document.getElementById('temp').innerHTML = txt;
     document.querySelectorAll('[data-temp]').forEach((el) => { el.innerHTML = txt; });
-    document.getElementById('footasof').textContent = `시세 ${dDot(snap.updated_at.slice(0, 10))} ${snap.updated_at.slice(11, 16)} · ${n(snap.items.length)}개 자산`;
+    const ageH = (Date.now() - new Date(snap.updated_at).getTime()) / 36e5;
+    const late = ageH > 30 ? ` · 수집이 ${Math.floor(ageH / 24) >= 1 ? Math.floor(ageH / 24) + '일' : Math.floor(ageH) + '시간'} 늦어졌습니다` : '';
+    const foot = document.getElementById('footasof');
+    foot.textContent = `시세 ${dDot(snap.updated_at.slice(0, 10))} ${snap.updated_at.slice(11, 16)} · ${n(snap.items.length)}개 자산${late}`;
+    if (late) {
+      foot.classList.add('late');
+      const bar = document.getElementById('latebar');
+      if (bar) { bar.hidden = false; bar.textContent = `시세 갱신이 ${late.slice(3)}. 화면의 값은 ${dDot(snap.updated_at.slice(0, 10))} 기준입니다.`; }
+    }
   } catch {
     document.getElementById('temp').innerHTML = '시장온도 <b>—</b>';
   }

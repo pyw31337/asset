@@ -920,3 +920,15 @@ table.tbl.assets tr.me td{background:#F4F4EE}
   .igraph .lb{font-size:11px}
   .is-kv{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ---- 도구 링크·더 보기·수집 지연 안내 (분석 개선 2026-12-04) ---- */
+.toollinks{margin:14px 0 4px;font-size:13px;font-weight:600}
+.toollinks a{display:inline-flex;gap:6px;align-items:center;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.toollinks a:hover{color:var(--accent,#1570EF);border-color:currentColor}
+.morewrap{margin-top:14px}
+.morebtn{width:100%;padding:13px 0;border:1px solid var(--ink);background:transparent;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.morebtn:hover{background:var(--ink);color:#fff}
+.latebar{background:#FFF4D6;color:#6B4E00;font-size:12.5px;font-weight:600;text-align:center;padding:8px 16px;border-bottom:1px solid #E8D59A}
+.latebar[hidden]{display:none}
+.foot .late{color:#B54708;font-weight:600}
+.list .row[hidden]{display:none}
