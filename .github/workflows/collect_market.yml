@@ -2,9 +2,7 @@ name: 시장 데이터 수집
 
 on:
   schedule:
-    - cron: '40 7 * * 1-5'     # 평일 16:40 KST
-    - cron: '30 22 * * 0-4'    # 평일 07:30 KST
-    - cron: '10 3 * * 0,6'     # 주말 12:10 KST
+    - cron: '20 * * * *'     # hourly KST 20min past
   workflow_dispatch:
 
 permissions:
