@@ -1,23 +1,23 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-04",
- "generated_at": "2026-12-04T09:23:59+09:00",
- "title": "HD현대 — 지분이 겹치는 3명, 3.3조",
+ "generated_at": "2026-12-04T20:47:42+09:00",
+ "title": "한국앤컴퍼니 — 지분이 겹치는 3명, 1.4조",
  "kicker": "한 회사 · 자본",
- "lede": "렛츠에셋 DART 자료에 <b>HD현대</b> 지분·매매가 함께 나오는 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>3.3조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>1건</b>입니다.",
+ "lede": "렛츠에셋 DART 자료에 <b>한국앤컴퍼니</b> 지분·매매가 함께 나오는 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>1.4조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
  "theme": {
   "type": "corp",
   "type_label": "한 회사",
-  "key": "HD현대",
-  "label": "HD현대",
+  "key": "한국앤컴퍼니",
+  "label": "한국앤컴퍼니",
   "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
   "shared_corp": []
  },
  "stats": {
   "people": 3,
-  "cap_krw": 3347563200500,
-  "flows": 4,
-  "dated_flows": 1,
+  "cap_krw": 1354475741980,
+  "flows": 6,
+  "dated_flows": 2,
   "edges": 10,
   "family_pairs": 4,
   "corp_pairs": 3
@@ -29,7 +29,7 @@
   },
   {
    "label": "신고된 상장주식",
-   "value": "3.3조"
+   "value": "1.4조"
   },
   {
    "label": "가족 연결",
@@ -43,196 +43,195 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:HD현대",
+    "id": "h:한국앤컴퍼니",
     "kind": "hub",
     "type": "한 회사",
-    "name": "HD현대",
+    "name": "한국앤컴퍼니",
     "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
     "count": 3,
     "total": null
    },
    {
-    "id": "p:김명수",
+    "id": "p:조현범",
     "kind": "person",
-    "name": "김명수",
-    "role": "임원",
-    "desc": "South Korean businessperson",
-    "cap_krw": 0,
-    "rank": null,
-    "top_corp": "HD현대",
-    "pct": null,
+    "name": "조현범",
+    "role": "지분 · 5%",
+    "desc": "대한민국의 기업인, 한국타이어 타이어부문 사장",
+    "cap_krw": 794845270320,
+    "rank": 46,
+    "top_corp": "한국앤컴퍼니",
+    "pct": 42.03,
     "photo": null,
-    "qid": "Q31178947",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EB%AA%85%EC%88%98",
-    "source": "https://www.wikidata.org/wiki/Q31178947",
-    "educations": [
-     "경복고등학교"
-    ],
+    "qid": "Q56805962",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A1%B0%ED%98%84%EB%B2%94",
+    "source": "https://www.wikidata.org/wiki/Q56805962",
+    "educations": [],
+    "birth": [],
+    "family": {
+     "father": [
+      "조양래"
+     ],
+     "mother": [
+      "홍문자"
+     ],
+     "spouse": [
+      "이수연"
+     ]
+    }
+   },
+   {
+    "id": "p:조현식",
+    "kind": "person",
+    "name": "조현식",
+    "role": "지분 · 5%",
+    "desc": "대한민국의 기업인, 한국타이어 지주부문 사장",
+    "cap_krw": 358059410400,
+    "rank": 109,
+    "top_corp": "한국앤컴퍼니",
+    "pct": 18.93,
+    "photo": null,
+    "qid": "Q56805915",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A1%B0%ED%98%84%EC%8B%9D",
+    "source": "https://www.wikidata.org/wiki/Q56805915",
+    "educations": [],
+    "birth": [],
+    "family": {
+     "father": [
+      "조양래"
+     ],
+     "mother": [
+      "홍문자"
+     ],
+     "spouse": [
+      "차진영"
+     ]
+    }
+   },
+   {
+    "id": "p:조희경",
+    "kind": "person",
+    "name": "조희경",
+    "role": "지분",
+    "desc": "기업가 조양래의 자녀",
+    "cap_krw": 201571061260,
+    "rank": 178,
+    "top_corp": "한국타이어앤테크놀로지",
+    "pct": 2.69,
+    "photo": null,
+    "qid": "Q56812348",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A1%B0%ED%9D%AC%EA%B2%BD",
+    "source": "https://www.wikidata.org/wiki/Q56812348",
+    "educations": [],
     "birth": [],
     "family": {}
    },
    {
-    "id": "p:정기선",
-    "kind": "person",
-    "name": "정기선",
-    "role": "지분",
-    "desc": "대한민국의 기업인",
-    "cap_krw": 989195965500,
-    "rank": 36,
-    "top_corp": "HD현대",
-    "pct": 9.67,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Kisun.jpg?width=320",
-    "qid": "Q55734052",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EA%B8%B0%EC%84%A0",
-    "source": "https://www.wikidata.org/wiki/Q55734052",
-    "educations": [
-     "Stanford Graduate School of Business"
-    ],
-    "birth": [],
-    "family": {
-     "father": [
-      "정몽준"
-     ],
-     "mother": [
-      "김영명"
-     ]
-    }
-   },
-   {
-    "id": "p:정몽준",
-    "kind": "person",
-    "name": "정몽준",
-    "role": "지분",
-    "desc": "정치인 가문이며, 기업인",
-    "cap_krw": 2358367235000,
-    "rank": 13,
-    "top_corp": "HD현대",
-    "pct": 23.05,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Mong-joon_%283x4_cropped%29.jpg?width=320",
-    "qid": "Q490114",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EC%A4%80",
-    "source": "https://www.wikidata.org/wiki/Q490114",
-    "educations": [
-     "서울대학교",
-     "매사추세츠 공과대학교",
-     "MIT Sloan School of Management",
-     "존스 홉킨스 대학교"
-    ],
-    "birth": [
-     "부산광역시"
-    ],
-    "family": {
-     "father": [
-      "정주영"
-     ],
-     "mother": [
-      "변중석"
-     ],
-     "spouse": [
-      "김영명"
-     ]
-    }
-   },
-   {
-    "id": "c:김영명",
+    "id": "c:조양래",
     "kind": "context",
-    "name": "김영명",
-    "rel": "모",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
-   },
-   {
-    "id": "c:정주영",
-    "kind": "context",
-    "name": "정주영",
+    "name": "조양래",
     "rel": "부",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:변중석",
+    "id": "c:홍문자",
     "kind": "context",
-    "name": "변중석",
+    "name": "홍문자",
     "rel": "모",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:이수연",
+    "kind": "context",
+    "name": "이수연",
+    "rel": "배우자",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:차진영",
+    "kind": "context",
+    "name": "차진영",
+    "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:HD현대",
-    "b": "p:김명수",
+    "a": "h:한국앤컴퍼니",
+    "b": "p:조현범",
     "type": "한 회사",
-    "label": "HD현대",
+    "label": "한국앤컴퍼니",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:HD현대",
-    "b": "p:정기선",
+    "a": "h:한국앤컴퍼니",
+    "b": "p:조현식",
     "type": "한 회사",
-    "label": "HD현대",
+    "label": "한국앤컴퍼니",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:HD현대",
-    "b": "p:정몽준",
+    "a": "h:한국앤컴퍼니",
+    "b": "p:조희경",
     "type": "한 회사",
-    "label": "HD현대",
+    "label": "한국앤컴퍼니",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "p:정기선",
-    "b": "p:정몽준",
-    "type": "가족",
-    "label": "부",
-    "evidence": "위키데이터 가족 기록",
-    "conf": "사실"
-   },
-   {
-    "a": "p:김명수",
-    "b": "p:정기선",
+    "a": "p:조현범",
+    "b": "p:조현식",
     "type": "공동 지분",
-    "label": "HD현대",
-    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
+    "label": "한국앤컴퍼니",
+    "evidence": "DART 공시에 두 사람의 한국앤컴퍼니 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:김명수",
-    "b": "p:정몽준",
+    "a": "p:조현범",
+    "b": "p:조희경",
     "type": "공동 지분",
-    "label": "HD현대",
-    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
+    "label": "한국앤컴퍼니",
+    "evidence": "DART 공시에 두 사람의 한국앤컴퍼니 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:정기선",
-    "b": "p:정몽준",
+    "a": "p:조현식",
+    "b": "p:조희경",
     "type": "공동 지분",
-    "label": "HD현대",
-    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
+    "label": "한국앤컴퍼니",
+    "evidence": "DART 공시에 두 사람의 한국앤컴퍼니 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:정기선",
-    "b": "c:김영명",
-    "type": "가족",
-    "label": "모",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   },
-   {
-    "a": "p:정몽준",
-    "b": "c:정주영",
+    "a": "p:조현범",
+    "b": "c:조양래",
     "type": "가족",
     "label": "부",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:정몽준",
-    "b": "c:변중석",
+    "a": "p:조현범",
+    "b": "c:홍문자",
     "type": "가족",
     "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:조현범",
+    "b": "c:이수연",
+    "type": "가족",
+    "label": "배우자",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:조현식",
+    "b": "c:차진영",
+    "type": "가족",
+    "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    }
@@ -240,57 +239,84 @@
  },
  "flows": [
   {
-   "person": "김명수",
-   "kind": "임원·주요주주",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 883,
-   "pct": 0.0,
+   "person": "조현범",
+   "kind": "5% 대량보유",
+   "corp": "한국앤컴퍼니",
+   "code": "000240",
+   "shares": 0,
+   "pct": 47.25,
    "pct_change": 0.0,
-   "value_krw": 114348500,
-   "date": "2026-12-01",
-   "basis": "부사장",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000069",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
+   "value_krw": null,
+   "date": "2026-11-25",
+   "basis": "5% 대량보유 · 보유주식에 관한 계약의 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000589",
+   "naver": "https://m.stock.naver.com/domestic/stock/000240"
   },
   {
-   "person": "정몽준",
-   "kind": "지분",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 18211330,
-   "pct": 23.05,
-   "value_krw": 2358367235000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
+   "person": "조현식",
+   "kind": "5% 대량보유",
+   "corp": "한국앤컴퍼니",
+   "code": "000240",
+   "shares": -53340,
+   "pct": 30.33,
+   "pct_change": -0.05,
+   "value_krw": null,
+   "date": "2026-11-30",
+   "basis": "5% 대량보유 · 특별관계자 보유주식수 변동",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001336",
+   "naver": "https://m.stock.naver.com/domestic/stock/000240"
   },
   {
-   "person": "정기선",
+   "person": "조현범",
    "kind": "지분",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 7637985,
-   "pct": 9.67,
-   "value_krw": 989119057500,
+   "corp": "한국앤컴퍼니",
+   "code": "000240",
+   "shares": 39901871,
+   "pct": 42.03,
+   "value_krw": 794845270320,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%95%9C%EA%B5%AD%EC%95%A4%EC%BB%B4%ED%8D%BC%EB%8B%88",
+   "naver": "https://m.stock.naver.com/domestic/stock/000240"
   },
   {
-   "person": "정기선",
+   "person": "조현식",
    "kind": "지분",
-   "corp": "HD현대일렉트릭",
-   "code": "267260",
-   "shares": 156,
-   "pct": 0.0,
-   "value_krw": 76908000,
+   "corp": "한국앤컴퍼니",
+   "code": "000240",
+   "shares": 17974870,
+   "pct": 18.93,
+   "value_krw": 358059410400,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD",
-   "naver": "https://m.stock.naver.com/domestic/stock/267260"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%95%9C%EA%B5%AD%EC%95%A4%EC%BB%B4%ED%8D%BC%EB%8B%88",
+   "naver": "https://m.stock.naver.com/domestic/stock/000240"
+  },
+  {
+   "person": "조희경",
+   "kind": "지분",
+   "corp": "한국타이어앤테크놀로지",
+   "code": "161390",
+   "shares": 3331681,
+   "pct": 2.69,
+   "value_krw": 186240967900,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%95%9C%EA%B5%AD%ED%83%80%EC%9D%B4%EC%96%B4%EC%95%A4%ED%85%8C%ED%81%AC%EB%86%80%EB%A1%9C%EC%A7%80",
+   "naver": "https://m.stock.naver.com/domestic/stock/161390"
+  },
+  {
+   "person": "조희경",
+   "kind": "지분",
+   "corp": "한국앤컴퍼니",
+   "code": "000240",
+   "shares": 769583,
+   "pct": 0.81,
+   "value_krw": 15330093360,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%95%9C%EA%B5%AD%EC%95%A4%EC%BB%B4%ED%8D%BC%EB%8B%88",
+   "naver": "https://m.stock.naver.com/domestic/stock/000240"
   }
  ],
  "sources": [
@@ -311,10 +337,10 @@
  ],
  "inputs": {
   "rich_people": 300,
-  "insider_rows": 597,
-  "major5_rows": 237,
+  "insider_rows": 603,
+  "major5_rows": 244,
   "disclosures": 500
  },
- "theme_key": "corp:HD현대",
+ "theme_key": "corp:한국앤컴퍼니",
  "backfill": false
 }

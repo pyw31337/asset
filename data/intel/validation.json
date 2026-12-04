@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-12-04T06:30:24+09:00",
+ "updated_at": "2026-12-04T20:14:26+09:00",
  "price_yahoo_vs_naver": {
-  "checked": 105,
-  "ok": 105,
+  "checked": 117,
+  "ok": 117,
   "mismatch": [],
   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"
  },
  "holdings_report_vs_insider": {
-  "checked": 132,
-  "same": 98,
+  "checked": 133,
+  "same": 96,
   "changed": [
    {
     "name": "이재용",
@@ -67,13 +67,6 @@
     "insider_date": "2026-10-08"
    },
    {
-    "name": "조원태",
-    "corp": "한진칼",
-    "report_shares": 3866745,
-    "insider_shares": 3869612,
-    "insider_date": "2026-08-11"
-   },
-   {
     "name": "정용지",
     "corp": "케어젠",
     "report_shares": 34024329,
@@ -95,6 +88,13 @@
     "insider_date": "2026-03-05"
    },
    {
+    "name": "조원태",
+    "corp": "한진칼",
+    "report_shares": 3866745,
+    "insider_shares": 3869612,
+    "insider_date": "2026-08-11"
+   },
+   {
     "name": "정몽윤",
     "corp": "현대해상",
     "report_shares": 19672910,
@@ -107,6 +107,13 @@
     "report_shares": 6420667,
     "insider_shares": 7532506,
     "insider_date": "2026-08-03"
+   },
+   {
+    "name": "김승연",
+    "corp": "한화머시너리앤서비스홀딩스",
+    "report_shares": 10341558,
+    "insider_shares": 12132361,
+    "insider_date": "2026-08-28"
    },
    {
     "name": "박지원",
@@ -130,11 +137,18 @@
     "insider_date": "2026-08-03"
    },
    {
-    "name": "최광수",
-    "corp": "스피어",
-    "report_shares": 13991769,
-    "insider_shares": 14734992,
-    "insider_date": "2026-05-11"
+    "name": "김동관",
+    "corp": "한화머시너리앤서비스홀딩스",
+    "report_shares": 8919932,
+    "insider_shares": 3206409,
+    "insider_date": "2026-11-05"
+   },
+   {
+    "name": "김동선",
+    "corp": "한화머시너리앤서비스홀딩스",
+    "report_shares": 4908642,
+    "insider_shares": 29935147,
+    "insider_date": "2026-12-02"
    },
    {
     "name": "박석원",
@@ -151,6 +165,13 @@
     "insider_date": "2026-03-05"
    },
    {
+    "name": "최광수",
+    "corp": "스피어",
+    "report_shares": 13991769,
+    "insider_shares": 14734992,
+    "insider_date": "2026-05-11"
+   },
+   {
     "name": "진양곤",
     "corp": "HLB",
     "report_shares": 9497926,
@@ -163,6 +184,13 @@
     "report_shares": 255375,
     "insider_shares": 259854,
     "insider_date": "2026-12-01"
+   },
+   {
+    "name": "김동원",
+    "corp": "한화머시너리앤서비스홀딩스",
+    "report_shares": 4908642,
+    "insider_shares": 1527642,
+    "insider_date": "2026-11-05"
    },
    {
     "name": "성도경",
@@ -179,18 +207,18 @@
     "insider_date": "2025-09-05"
    },
    {
-    "name": "박성식",
-    "corp": "제주반도체",
-    "report_shares": 3566420,
-    "insider_shares": 3849456,
-    "insider_date": "2026-05-22"
-   },
-   {
     "name": "한상열",
     "corp": "인제니아테라퓨틱스",
     "report_shares": 6377495,
     "insider_shares": 8503295,
     "insider_date": "2026-11-17"
+   },
+   {
+    "name": "박성식",
+    "corp": "제주반도체",
+    "report_shares": 3566420,
+    "insider_shares": 3849456,
+    "insider_date": "2026-05-22"
    },
    {
     "name": "원종석",
@@ -214,27 +242,6 @@
     "insider_date": "2026-10-30"
    },
    {
-    "name": "이환철",
-    "corp": "엘앤씨바이오",
-    "report_shares": 5499114,
-    "insider_shares": 11856044,
-    "insider_date": "2026-10-30"
-   },
-   {
-    "name": "김남용",
-    "corp": "큐리옥스바이오시스템즈",
-    "report_shares": 2810368,
-    "insider_shares": 2240368,
-    "insider_date": "2026-10-30"
-   },
-   {
-    "name": "박동현",
-    "corp": "메지온",
-    "report_shares": 1854723,
-    "insider_shares": 1860263,
-    "insider_date": "2026-10-29"
-   },
-   {
     "name": "양홍석",
     "corp": "대신증권",
     "report_shares": 5547326,
@@ -247,6 +254,20 @@
     "report_shares": 130,
     "insider_shares": 5574253,
     "insider_date": "2026-11-30"
+   },
+   {
+    "name": "이환철",
+    "corp": "엘앤씨바이오",
+    "report_shares": 5499114,
+    "insider_shares": 11856044,
+    "insider_date": "2026-10-30"
+   },
+   {
+    "name": "박동현",
+    "corp": "메지온",
+    "report_shares": 1854723,
+    "insider_shares": 1860263,
+    "insider_date": "2026-10-29"
    }
   ],
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
@@ -323,7 +344,7 @@
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."
  },
  "photos": {
-  "checked": 151,
+  "checked": 154,
   "with_photo": 16,
   "match_corp": 19,
   "match_biz_only": 21
@@ -334,9 +355,9 @@
   "firm_confirmed": 1
  },
  "fundamentals_sanity": {
-  "companies": 2579,
+  "companies": 2602,
   "per_over_1000": 18,
-  "pbr_over_50": 17,
+  "pbr_over_50": 18,
   "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"
  }
 }

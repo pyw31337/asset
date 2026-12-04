@@ -1055,5 +1055,26 @@
   "photo": null,
   "desc": null,
   "match": null
+ },
+ "허진수": {
+  "checked_at": "2026-12-04T20:14:26+09:00",
+  "qid": null,
+  "photo": null,
+  "desc": null,
+  "match": null
+ },
+ "조희원": {
+  "checked_at": "2026-12-04T20:14:26+09:00",
+  "qid": null,
+  "photo": null,
+  "desc": null,
+  "match": null
+ },
+ "구본상": {
+  "checked_at": "2026-12-04T20:14:26+09:00",
+  "qid": null,
+  "photo": null,
+  "desc": null,
+  "match": null
  }
 }
