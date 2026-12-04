@@ -59,7 +59,7 @@ export async function render(root) {
       </a>
       <div class="iminibox">
         ${ib.graph.nodes.filter((x) => x.kind === 'person').slice(0, 4).map((p) => `<a class="iminichip" href="#/interests/${ib.date}">
-          <b>${esc(p.name)}</b><i>${wonShort(p.cap_krw || 0)}</i></a>`).join('')}
+          <b>${esc(p.name)}</b><i>${p.cap_krw ? wonShort(p.cap_krw) : esc(p.role || '관계')}</i></a>`).join('')}
         <p class="note">관계 ${ib.stats.edges}개 · 인물 ${ib.stats.people}명 · 매일 1편 자동 생성</p>
       </div>
     </div>`)}` : ''}
