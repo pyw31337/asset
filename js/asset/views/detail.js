@@ -80,6 +80,7 @@ export async function render(root, route) {
     </div>
     <div class="dprice"><span class="p">${priceTxt}</span><span class="c ${cls(chg)}">${pct(chg)}</span>
       <span class="when">${item ? `${n(item.chg1w, 2)}% (1주) · ${n(item.chg1y, 2)}% (1년)` : '일봉 미수집'}</span></div>
+    <p class="toollinks"><a href="compare.html?assets=${encodeURIComponent(key)}&period=1y">다른 자산과 비교 · 원화/달러 · CSV 내려받기 ${icon.arrow}</a></p>
     <div class="kv">
       <div><span class="k">52주 최고</span><div class="v">${item?.hi52 ? (cur ? money(item.hi52, cur) : n(item.hi52, 2)) : '—'}</div><div class="d">${item?.offhi52 === null || item?.offhi52 === undefined ? '' : pct(item.offhi52)}</div></div>
       <div><span class="k">52주 최저</span><div class="v">${item?.lo52 ? (cur ? money(item.lo52, cur) : n(item.lo52, 2)) : '—'}</div><div class="d">${item?.offlo52 === null || item?.offlo52 === undefined ? '' : pct(item.offlo52)}</div></div>
@@ -123,7 +124,7 @@ export async function render(root, route) {
         <div><span class="k">오늘 가격</span><div class="v" style="font-size:22px">${priceTxt}</div><div class="d">${cur === 'USD' ? `원/달러 ${n(fx.rows[fx.rows.length - 1].v, 2)} 기준` : '원화 자산'}</div></div>
         <div><span class="k">1년 전</span><div class="v" style="font-size:22px">${oneY ? (cur ? money(oneY.p0, cur) : n(oneY.p0, 2)) : '—'}</div><div class="d">${oneY ? dDot(oneY.d0) : ''}</div></div>
         <div><span class="k">1년 수익률</span><div class="v" style="font-size:22px">${oneY ? pct(oneY.native) : '—'}</div><div class="d">${cur === 'USD' && oneY ? `원화 ${pct(oneY.krw)}` : '배당·세금 제외'}</div></div>
-        <div><span class="k">거래대금</span><div class="v" style="font-size:22px">${u?.tv ? big(u.tv * (u.m === 'KOSPI' || u.m === 'KOSDAQ' ? 1e6 : 1e3), cur === 'KRW' ? 'KRW' : 'USD') : '—'}</div><div class="d">최근 거래일</div></div>
+        <div><span class="k">거래대금</span><div class="v" style="font-size:22px">${u?.tv ? big(u.tv * (u.m === 'KOSPI' || u.m === 'KOSDAQ' ? 1e6 : 1e3), cur === 'KRW' ? 'KRW' : 'USD') : (() => { const vv = h?.rows?.[h.rows.length - 1]; return vv?.n ? n(vv.n) + '주' : '—'; })()}</div><div class="d">${u?.tv ? '최근 거래일' : (h?.rows?.[h.rows.length - 1]?.n ? '최근 거래량 · 거래대금 자료 없음' : '자료 없음')}</div></div>
       </div>`
       : empty('수익률을 계산할 일봉이 없습니다.'))}
 

@@ -88,6 +88,7 @@ export async function render(root) {
        <span class="dt">${dDot(e.d)}</span>
        <span class="tt"><span class="kind ${e.kind === '고점' || e.kind === '매수' || e.kind === '신고가' || e.kind === '최고가 거래' ? 'up' : (e.kind === '저점' || e.kind === '매도' ? 'down' : '')}">${esc(e.cat || '')} ${esc(e.kind)}</span>${esc(e.title)}<small>${esc(e.sub)}${e.close ? ` · 그날 코스피 ${n(e.close, 2)}` : ''}</small></span>
        <span class="vv">${e.src ? srcLink(e.src, '원문') : ''}</span></div>`).join('')}</div>
+     <div class="morewrap"><button type="button" class="morebtn" id="rec-more" hidden></button></div>
      <p class="note" style="margin-top:14px">사건은 수집 자료에서 자동으로 뽑습니다 — 임원 매매 5억 이상, 5% 보고 0.5%p 이상 변동, 최대주주 변경·합병·공개매수 같은 주요 공시, 아파트 신고가·최고가 거래, 코스피·코스닥 52주 고점·저점. 하루 상한을 두어 눈에 띄는 것만 남기고, 같은 사건은 한 번만 쌓습니다.</p>`)}
 
   ${sec('02', '이 기록이 쌓이는 곳', '수집된 자료의 크기',
@@ -109,16 +110,33 @@ export async function render(root) {
 
   <p class="note" style="padding:20px 0 30px">기록은 IT다. 렛츠에셋은 시세·공시·실거래를 읽고, 판단하지 않습니다.</p>`;
 
-  // 분류 칩 — 목록만 거른다(차트는 1년 전체를 유지)
+  // 분류 칩 + 더 보기 — 목록만 거른다(차트는 1년 전체를 유지). 처음에는 24건만, 모바일 스크롤이 길어지지 않게
   const chipBox = root.querySelector('#rec-chips');
   const listBox = root.querySelector('#rec-list');
+  const moreBtn = root.querySelector('#rec-more');
+  const STEP = 24;
+  let cat = '전체';
+  let limit = STEP;
+  const apply = () => {
+    let shown = 0, total = 0;
+    listBox.querySelectorAll('.row').forEach((r) => {
+      const match = cat === '전체' || r.dataset.cat === cat;
+      if (match) total += 1;
+      const vis = match && shown < limit;
+      if (vis) shown += 1;
+      r.hidden = !vis;
+    });
+    if (total > shown) { moreBtn.hidden = false; moreBtn.textContent = `더 보기 · ${n(total - shown)}건 남음`; }
+    else moreBtn.hidden = true;
+  };
   chipBox?.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-cat]');
     if (!b) return;
     chipBox.querySelectorAll('button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
-    const cat = b.dataset.cat;
-    listBox.querySelectorAll('.row').forEach((r) => { r.hidden = cat !== '전체' && r.dataset.cat !== cat; });
+    cat = b.dataset.cat; limit = STEP; apply();
   });
+  moreBtn?.addEventListener('click', () => { limit += STEP; apply(); });
+  apply();
 
   const box = root.querySelector('#rec-chart');
   chart(box, {
