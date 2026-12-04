@@ -82,6 +82,7 @@ export const reRecent = (code) => optional(`data/realestate/recent/${code}.json`
 export const geoBounds = () => optional('data/geo/bounds.json');
 export const population = () => optional('data/geo/population.json');
 export const devProjects = () => optional('data/dev/projects.json');
+export const metroStations = () => optional('data/geo/metro_stations.json');
 export const imageIndex = () => optional('data/img/index.json');
 
 // 이미지 경로 — 매니페스트에 없으면 null(화면은 SVG 폴백을 쓴다)

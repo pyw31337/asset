@@ -2,7 +2,7 @@
 // 주식과 같은 차트 엔진(40일선 기본)을 쓴다.
 import {
   reSummary, rentSummary, reApt, reRecent, shiftMonths, median,
-  geoBounds, population, devProjects, imageIndex,
+  geoBounds, population, devProjects, imageIndex, metroStations,
 } from '../data.js';
 import { sec, star, empty, setImgIndex, logo, aptThumb } from '../ui.js';
 import { chart } from '../chart.js';
@@ -24,13 +24,14 @@ const ADMIN_TO_LEGAL = {
 const legalOf = (umd) => ADMIN_TO_LEGAL[umd] || umd;
 
 export async function render(root, route) {
-  const [sum, rent, bounds, pop, dev, img] = await Promise.all([
+  const [sum, rent, bounds, pop, dev, img, metro] = await Promise.all([
     reSummary(),
     rentSummary().catch(() => null),
     geoBounds().catch(() => null),
     population().catch(() => null),
     devProjects().catch(() => null),
     imageIndex().catch(() => null),
+    metroStations().catch(() => null),
   ]);
   setImgIndex(img);
   const regions = sum.regions.filter((r) => r.months && r.n3);
@@ -43,7 +44,7 @@ export async function render(root, route) {
   const rentR = rent?.regions.find((r) => r.code === code) || null;
   const trades = flatten(aptData, recentData);
   const dongs = [...new Set(trades.map((t) => t.umd).filter(Boolean))].sort();
-  const ctx = { bounds, pop, dev, img };
+  const ctx = { bounds, pop, dev, img, metro };
 
   if (route.apt) return renderApt(root, route, { region, rent: rentR, aptData, trades, ctx });
   if (route.umd) return renderScope(root, { region, rent: rentR, trades, scope: { type: 'dong', umd: route.umd }, regions, aptData, ctx });
@@ -156,7 +157,7 @@ function mapSection(region, ctx) {
   const has = ctx.bounds && ctx.bounds.sgg.some((s) => s.legal === region.code);
   return `<section class="sec mapsec" id="mapsec">
     <div class="sh"><span class="no">00</span><h2>지도로 보는 ${esc(region.name)}</h2>
-      <span class="meta">경계 통계청 · 인구 행안부 주민등록 · 호재 서울시 정비사업</span></div>
+      <span class="meta">지도 OpenStreetMap · 경계 통계청 · 인구 행안부 · 호재 서울시 정비사업</span></div>
     ${has ? `
     <div class="mapbar">
       <div class="layers" role="group" aria-label="지도 레이어">
@@ -210,10 +211,10 @@ function mountMapSection(body, region, trades, ctx) {
   let mapApi = null;
   const paintLegend = () => {
     const items = [];
-    items.push(`<span><i class="sw base"></i>${esc(region.name)} 경계 · 동</span>`);
+    items.push(`<span><i class="sw base"></i>동 배지 = 84㎡ 중위가</span>`);
     if (state.pop) items.push(`<span><i class="sw up"></i>인구 증가 <i class="sw down"></i>감소 (12개월)</span>`);
     if (state.dev) items.push(`<span><i class="dot dev"></i>정비구역 <i class="ring"></i>철도 반경</span>`);
-    items.push(`<span class="dim">단지 핀은 동 중심 근사</span>`);
+    items.push(`<span class="dim">단지는 지도 아래 알약 목록 · 역명 © OpenStreetMap</span>`);
     leg.innerHTML = items.join('');
   };
 
@@ -282,8 +283,9 @@ function mountMapSection(body, region, trades, ctx) {
 
   const mount = () => {
     mapApi = mountMap(box, {
-      bounds: ctx.bounds, population: ctx.pop, dev: ctx.dev,
+      bounds: ctx.bounds, population: ctx.pop, dev: ctx.dev, metro: ctx.metro,
       regionCode: region.code, regionLabel: region.name, umd: state.umd,
+      legalOf, initialView: 'dong',
       layers: state, aptsByDong,
       onPick: (p) => {
         if (p.type === 'gu') { location.hash = `#/hood/r/${p.code}`; return; }
@@ -304,7 +306,8 @@ function mountMapSection(body, region, trades, ctx) {
       b.classList.toggle('on', state[k]);
       prefs.map = { pop: state.pop, dev: state.dev };
       savePrefs();
-      mount();
+      if (mapApi?.setLayers) mapApi.setLayers(state); else mount();
+      paintLegend(); paintStat();
     });
   });
   mount();
