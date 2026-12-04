@@ -262,8 +262,9 @@ async function mountTiled(L, box, ctx) {
         const used = o.station ? shownSt : shownDong;
         const w = o.lb.offsetWidth || 54, h = o.lb.offsetHeight || 15;
         const box = { x1: o.x + 3, y1: o.y - 18, x2: o.x + 3 + w + 6, y2: o.y - 18 + h + 4 };
-        let show = used < cap && o.x > -50 && o.x < W + 50 && o.y > -30 && o.y < H + 30;
-        if (show && boxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2))) show = false;
+        const forced = !o.station && o.m.dongName === selected; // 고른 동은 항상 보이게
+        let show = forced || (used < cap && o.x > -50 && o.x < W + 50 && o.y > -30 && o.y < H + 30);
+        if (show && !forced && boxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2))) show = false;
         if (show) { boxes.push(box); if (o.station) shownSt += 1; else shownDong += 1; }
         o.lb.classList.toggle('off', !show);
       }
@@ -276,7 +277,10 @@ async function mountTiled(L, box, ctx) {
   function select(name, { notify = true } = {}) {
     selected = name;
     dongLayer.eachLayer((l) => l.setStyle(styleFor(l.feature.properties.name)));
-    markerLayer.eachLayer((m) => m.getElement()?.querySelector('.lb')?.parentElement?.classList.toggle('on', m.dongName === name));
+    markerLayer.eachLayer((m) => {
+      m.getElement()?.querySelector('.lb')?.parentElement?.classList.toggle('on', m.dongName === name);
+      m.setZIndexOffset(m.dongName === name ? 900 : 400);
+    });
     map.panInside([dongs.find((d) => d.name === name)?.center[1] || map.getCenter().lat,
       dongs.find((d) => d.name === name)?.center[0] || map.getCenter().lng], { padding: [60, 60] });
     paintChips(name);
