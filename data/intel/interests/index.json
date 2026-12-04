@@ -1,0 +1,37 @@
+{
+ "updated_at": "2026-12-04T09:23:59+09:00",
+ "count": 3,
+ "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
+ "days": [
+  {
+   "date": "2026-12-04",
+   "title": "HD현대 — 지분이 겹치는 3명, 3.3조",
+   "theme_type": "corp",
+   "theme_label": "HD현대",
+   "theme_key": "corp:HD현대",
+   "people": 3,
+   "cap_krw": 3347563200500,
+   "flows": 4
+  },
+  {
+   "date": "2026-12-03",
+   "title": "구광모 · 구본능 — 한 집안이 든 상장주식 2.9조",
+   "theme_type": "family",
+   "theme_label": "구광모 · 구본능",
+   "theme_key": "family:구광모+구본능",
+   "people": 2,
+   "cap_krw": 2864695656000,
+   "flows": 3
+  },
+  {
+   "date": "2026-12-02",
+   "title": "신일고등학교 동문 2명의 상장주식 7.8조",
+   "theme_type": "school",
+   "theme_label": "신일고등학교",
+   "theme_key": "school:신일고등학교",
+   "people": 2,
+   "cap_krw": 7849547213200,
+   "flows": 7
+  }
+ ]
+}

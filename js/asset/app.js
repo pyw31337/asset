@@ -9,10 +9,11 @@ import * as cross from './views/cross.js';
 import * as capital from './views/capital.js';
 import * as hood from './views/hood.js';
 import * as record from './views/record.js';
+import * as interests from './views/interests.js';
 import * as watchView from './views/watch.js';
 import * as detail from './views/detail.js';
 
-const NAV = [['today', '오늘'], ['cross', '교차 환산'], ['capital', '자본·공시'], ['hood', '내 동네'], ['record', '기록']];
+const NAV = [['today', '오늘'], ['cross', '교차 환산'], ['capital', '자본·공시'], ['interests', '인물·관계'], ['hood', '내 동네'], ['record', '기록']];
 const app = document.getElementById('app');
 let gen = 0;
 
@@ -37,8 +38,9 @@ function parseRoute() {
     if (seg[1] === 'a') return { name: 'hood', code: seg[2], apt: seg.slice(3).join('/') || null };
     return { name: 'hood', code: null };
   }
+  if (seg[0] === 'interests') return { name: 'interests', date: seg[1] || null };
   if (seg[0] === 'search') return { name: 'search', q };
-  const known = ['today', 'cross', 'capital', 'record', 'watch'];
+  const known = ['today', 'cross', 'capital', 'interests', 'record', 'watch'];
   return { name: known.includes(seg[0]) ? seg[0] : 'today' };
 }
 
@@ -53,6 +55,7 @@ async function route() {
     else if (r.name === 'cross') await cross.render(app);
     else if (r.name === 'capital') await capital.render(app);
     else if (r.name === 'hood') await hood.render(app, { code: r.code, umd: r.umd, apt: r.apt });
+    else if (r.name === 'interests') await interests.render(app, { date: r.date });
     else if (r.name === 'record') await record.render(app);
     else if (r.name === 'watch') await watchView.render(app);
     else if (r.name === 'detail') await detail.render(app, { symbol: r.symbol });
@@ -64,7 +67,7 @@ async function route() {
   }
   if (my !== gen) return;
   animate(app);
-  const titles = { today: '오늘', cross: '교차 환산', capital: '자본·공시', hood: '내 동네', record: '기록', watch: '내 관심', detail: '종목', search: '검색' };
+  const titles = { today: '오늘', cross: '교차 환산', capital: '자본·공시', interests: '인물·관계', hood: '내 동네', record: '기록', watch: '내 관심', detail: '종목', search: '검색' };
   document.title = `렛츠에셋 — ${titles[r.name] || '오늘'}`;
 }
 

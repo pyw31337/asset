@@ -1,0 +1,295 @@
+{
+ "schema": "lets_asset_interests_v1",
+ "date": "2026-12-02",
+ "generated_at": "2026-12-04T09:23:58+09:00",
+ "title": "신일고등학교 동문 2명의 상장주식 7.8조",
+ "kicker": "학연 · 자본",
+ "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>신일고등학교</b>이 있는 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>7.8조</b>입니다. 이 가운데 <b>3쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>3건</b>입니다.",
+ "theme": {
+  "type": "school",
+  "type_label": "학연",
+  "key": "신일고등학교",
+  "label": "신일고등학교",
+  "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
+  "shared_corp": []
+ },
+ "stats": {
+  "people": 2,
+  "cap_krw": 7849547213200,
+  "flows": 7,
+  "dated_flows": 3,
+  "edges": 5,
+  "family_pairs": 3,
+  "corp_pairs": 0
+ },
+ "facts": [
+  {
+   "label": "관계로 묶인 사람",
+   "value": "2명"
+  },
+  {
+   "label": "신고된 상장주식",
+   "value": "7.8조"
+  },
+  {
+   "label": "가족 연결",
+   "value": "3쌍"
+  },
+  {
+   "label": "공동 지분",
+   "value": "—"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "h:신일고등학교",
+    "kind": "hub",
+    "type": "학연",
+    "name": "신일고등학교",
+    "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
+    "count": 2,
+    "total": 8
+   },
+   {
+    "id": "p:구본식",
+    "kind": "person",
+    "name": "구본식",
+    "role": "지분",
+    "desc": "South Korean executive (born 1958)",
+    "cap_krw": 658031580400,
+    "rank": 58,
+    "top_corp": "LG",
+    "pct": 4.66,
+    "photo": null,
+    "qid": "Q55736658",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EB%B3%B8%EC%8B%9D",
+    "source": "https://www.wikidata.org/wiki/Q55736658",
+    "educations": [
+     "신일고등학교"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:최태원",
+    "kind": "person",
+    "name": "최태원",
+    "role": "지분 · 임원 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 7191515632800,
+    "rank": 4,
+    "top_corp": "SK",
+    "pct": 17.9,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Korea_Portuguese_Business_Forum_01_%28cropped%29.jpg?width=320",
+    "qid": "Q84040",
+    "people": "https://pyw31337.github.io/people/?q=%EC%B5%9C%ED%83%9C%EC%9B%90",
+    "source": "https://www.wikidata.org/wiki/Q84040",
+    "educations": [
+     "고려대학교",
+     "신일고등학교",
+     "고려대학교 물리학 학사",
+     "시카고 대학교 대학원 경제학 석·박사과정"
+    ],
+    "birth": [
+     "수원시",
+     "경기도"
+    ],
+    "family": {
+     "father": [
+      "최종현"
+     ],
+     "mother": [
+      "박계희"
+     ],
+     "spouse": [
+      "노소영"
+     ]
+    }
+   },
+   {
+    "id": "c:최종현",
+    "kind": "context",
+    "name": "최종현",
+    "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:박계희",
+    "kind": "context",
+    "name": "박계희",
+    "rel": "모",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:노소영",
+    "kind": "context",
+    "name": "노소영",
+    "rel": "배우자",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   }
+  ],
+  "edges": [
+   {
+    "a": "h:신일고등학교",
+    "b": "p:구본식",
+    "type": "학연",
+    "label": "신일고등학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:신일고등학교",
+    "b": "p:최태원",
+    "type": "학연",
+    "label": "신일고등학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:최태원",
+    "b": "c:최종현",
+    "type": "가족",
+    "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:최태원",
+    "b": "c:박계희",
+    "type": "가족",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:최태원",
+    "b": "c:노소영",
+    "type": "가족",
+    "label": "배우자",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "person": "최태원",
+   "kind": "임원·주요주주",
+   "corp": "SK",
+   "code": "034730",
+   "shares": -1653924,
+   "pct": 15.49,
+   "pct_change": -2.8,
+   "value_krw": -916273896000,
+   "date": "2026-11-05",
+   "basis": "대표이사(회장)",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000332",
+   "naver": "https://m.stock.naver.com/domestic/stock/034730"
+  },
+  {
+   "person": "최태원",
+   "kind": "5% 대량보유",
+   "corp": "SK",
+   "code": "034730",
+   "shares": -1775521,
+   "pct": 23.2,
+   "pct_change": -2.45,
+   "value_krw": null,
+   "date": "2026-11-05",
+   "basis": "5% 대량보유 · 보유주식등의 수 변동, 특별관계자 변동,\n보유주식등에 관한 계약의 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000317",
+   "naver": "https://m.stock.naver.com/domestic/stock/034730"
+  },
+  {
+   "person": "최태원",
+   "kind": "5% 대량보유",
+   "corp": "SK",
+   "code": "034730",
+   "shares": 0,
+   "pct": 25.65,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-10-23",
+   "basis": "5% 대량보유 · 보유주식등에 관한 계약의 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261023000447",
+   "naver": "https://m.stock.naver.com/domestic/stock/034730"
+  },
+  {
+   "person": "최태원",
+   "kind": "지분",
+   "corp": "SK",
+   "code": "034730",
+   "shares": 12975472,
+   "pct": 17.9,
+   "value_krw": 7188411488000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SK",
+   "naver": "https://m.stock.naver.com/domestic/stock/034730"
+  },
+  {
+   "person": "구본식",
+   "kind": "지분",
+   "corp": "LG",
+   "code": "003550",
+   "shares": 7045306,
+   "pct": 4.66,
+   "value_krw": 658031580400,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG",
+   "naver": "https://m.stock.naver.com/domestic/stock/003550"
+  },
+  {
+   "person": "최태원",
+   "kind": "지분",
+   "corp": "SK디스커버리",
+   "code": "006125",
+   "shares": 42200,
+   "pct": 3.43,
+   "value_krw": 1679560000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SK%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC",
+   "naver": "https://m.stock.naver.com/domestic/stock/006125"
+  },
+  {
+   "person": "최태원",
+   "kind": "지분",
+   "corp": "SK디스커버리",
+   "code": "006120",
+   "shares": 21816,
+   "pct": 0.13,
+   "value_krw": 1424584800,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SK%EB%94%94%EC%8A%A4%EC%BB%A4%EB%B2%84%EB%A6%AC",
+   "naver": "https://m.stock.naver.com/domestic/stock/006120"
+  }
+ ],
+ "sources": [
+  {
+   "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
+   "url": "https://pyw31337.github.io/people/"
+  },
+  {
+   "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
+   "url": "https://dart.fss.or.kr"
+  }
+ ],
+ "caveats": [
+  "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
+  "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
+  "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
+  "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
+ ],
+ "inputs": {
+  "rich_people": 300,
+  "insider_rows": 597,
+  "major5_rows": 237,
+  "disclosures": 500
+ },
+ "theme_key": "school:신일고등학교",
+ "backfill": true
+}
