@@ -110,6 +110,25 @@ jobs:
         run: python3 scripts/media/collect_apt_photos.py --per-gu 6
         continue-on-error: true
         timeout-minutes: 10
+      # ---- 단지 기본정보·좌표·지도 썸네일, 인물 썸네일 (2026-12-04 보강) ----
+      - name: 단지 기본정보 (K-apt 세대수·사용승인일·주소 — 실거래 단지명과 매칭)
+        run: python3 scripts/realestate/collect_apt_info.py
+        env:
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+        continue-on-error: true
+        timeout-minutes: 15
+      - name: 단지 좌표 (OpenStreetMap 단지 폴리곤 이름 · 같은 법정동 안에서만)
+        run: python3 scripts/realestate/collect_apt_coords.py
+        continue-on-error: true
+        timeout-minutes: 20
+      - name: 단지 지도 썸네일 (좌표 주변 OSM 타일 · 시군구별 거래 상위 8곳)
+        run: python3 scripts/media/collect_apt_mapthumbs.py --per-gu 8
+        continue-on-error: true
+        timeout-minutes: 15
+      - name: 인물 썸네일 (위키미디어 사진 → 128px WebP)
+        run: python3 scripts/media/collect_people_thumbs.py
+        continue-on-error: true
+        timeout-minutes: 10
       # ---- Phase 3 — 인물·관계(매일 1편) · 기록 사건 원장 · 지하철역 좌표 ----
       - name: 기록 사건 원장 (시장·부동산·자본 사건을 data/intel 에서 자동 추출·누적)
         run: python3 scripts/intel/build_record_events.py
@@ -131,7 +150,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/intel data/geo data/dev data/img data/observability/intel.json data/observability/dart.json data/observability/backfill.json data/observability/latest.json data/raw/world_bank_kr_gdp.json 2>/dev/null || true
+          git add data/intel data/geo data/dev data/img data/observability/intel.json data/observability/dart.json data/observability/backfill.json data/observability/latest.json data/raw/world_bank_kr_gdp.json data/raw/apt_basis.json data/raw/apt_osm.json 2>/dev/null || true
+          git add -f data/realestate/apt_info.json 2>/dev/null || true
           git diff --staged --quiet && exit 0
           git commit -m "data(intel): $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') 부자 순위·부동산 원장·공시·이야기 갱신 [skip ci]"
           for _ in 1 2 3; do
