@@ -115,6 +115,9 @@ jobs:
       - name: 수집된 자료에서 최초 공개 기록 구성
         if: ${{ hashFiles('data/intel/stories/index.json') == '' }}
         run: python3 scripts/intel/build_intel.py --cached-only
+      - name: 관리 화면(/admin) 상태 계산 — 캐시로 복원한 시세·실거래까지 실제로 열어 센다
+        continue-on-error: true
+        run: python3 scripts/admin_status.py
       - name: 공개 파일 조립 및 검증
         run: |
           python3 scripts/package_site.py _site
