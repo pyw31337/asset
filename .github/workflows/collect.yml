@@ -110,6 +110,19 @@ jobs:
         run: python3 scripts/media/collect_apt_photos.py --per-gu 6
         continue-on-error: true
         timeout-minutes: 10
+      # ---- Phase 3 — 인물·관계(매일 1편) · 기록 사건 원장 · 지하철역 좌표 ----
+      - name: 기록 사건 원장 (시장·부동산·자본 사건을 data/intel 에서 자동 추출·누적)
+        run: python3 scripts/intel/build_record_events.py
+        continue-on-error: true
+        timeout-minutes: 5
+      - name: 인물·관계 오늘의 1편 (렛츠피플 관계 × DART 지분·공시)
+        run: python3 scripts/intel/build_relation_brief.py
+        continue-on-error: true
+        timeout-minutes: 20
+      - name: 지하철역 좌표 (위키데이터 P625 — 지도 역명 보조 레이어)
+        run: python3 scripts/geo/collect_metro_stations.py
+        continue-on-error: true
+        timeout-minutes: 8
       - name: 실행 관측 원장 기록 (LetsHub latest.json)
         run: python3 scripts/record_observability.py
         continue-on-error: true
