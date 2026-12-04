@@ -1,0 +1,22 @@
+{
+ "schema": "lets_observability_v1",
+ "service_id": "asset",
+ "source": "mpm_ethics_board",
+ "observed_at": "2026-12-04T05:08:23+00:00",
+ "duration_s": 518.3,
+ "counts": {
+  "calls": 286,
+  "ok": 286,
+  "failed": 0,
+  "posts_seen": 111,
+  "posts_new": 111,
+  "files": 146,
+  "files_text": 145,
+  "rows": 5135,
+  "posts_total": 111
+ },
+ "found_list": true,
+ "errors": [
+  "변환 실패 홈페이지_게시_25년 3월 취업심사 결과 공개.pdf argument of type 'NumberObject' is not iterable"
+ ]
+}
