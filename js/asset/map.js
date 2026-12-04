@@ -122,8 +122,9 @@ export function mountMap(box, ctx) {
     canvas.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(regionLabel || '서울')} 지도">${parts.join('')}</svg>`;
     // 축척 — 화면 80px에 해당하는 거리를 100/200/500/1000m로 반올림
     const mpp = fx.metersPerPx;
-    const nice = [100, 200, 500, 1000, 2000, 5000].find((v) => v >= 80 * mpp) || 5000;
-    const sw = Math.max(24, Math.round(nice / mpp));
+    const cands = [100, 200, 300, 500, 1000, 2000, 3000, 5000, 10000];
+    const nice = [...cands].reverse().find((v) => v / mpp <= 84) || 100;
+    const sw = Math.max(22, Math.round(nice / mpp));
     const label = nice >= 1000 ? `${nice / 1000}km` : `${nice}m`;
     canvas.insertAdjacentHTML('beforeend', `<span class="mscale"><i style="width:${sw}px"></i>${label}</span>`);
 
