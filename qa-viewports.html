@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>렛츠에셋 뷰포트 검수</title>
+<style>body{margin:0;background:#555;font:12px/1.5 monospace;color:#fff}
+.row{display:flex;gap:8px;padding:8px}
+.cell{background:#000;padding:4px}
+iframe{border:0;background:#fff;display:block}
+pre{color:#0f0;padding:8px;margin:0;white-space:pre-wrap}</style></head><body>
+<div class="row">
+  <div class="cell"><div>390</div><iframe id="f390" data-w="390" src="./index.html?v=qa#/hood" width="390" height="1500"></iframe></div>
+  <div class="cell"><div>320</div><iframe id="f320" data-w="320" src="./index.html?v=qa#/hood" width="320" height="1500"></iframe></div>
+</div>
+<pre id="out">측정 중…</pre>
+<script>
+const lines = [];
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    for (const f of document.querySelectorAll('iframe')) {
+      const inner = f.contentDocument;
+      const w = f.dataset.w;
+      const sw = inner.documentElement.scrollWidth, iw = inner.contentWindow.innerWidth;
+      const over = [...inner.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > iw + 1).slice(0, 6).map(e => e.tagName + '.' + (e.className || ''));
+      lines.push(`${w}px → scrollWidth ${sw} / innerWidth ${iw} · 넘침 ${sw > iw ? 'O' : '없음'}${over.length ? ' · ' + over.join(', ') : ''}`);
+    }
+    document.getElementById('out').textContent = lines.join('\n');
+  }, 6000);
+});
+</script></body></html>

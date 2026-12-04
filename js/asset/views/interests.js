@@ -124,7 +124,7 @@ function mountGraph(box, side, brief) {
   }
 
   const maxCap = Math.max(...people.map((p) => p.cap_krw || 0), 1);
-  const rad = (p) => (p.kind === 'hub' ? 34 : p.kind === 'context' ? 15 : 20 + Math.round(Math.sqrt((p.cap_krw || 0) / maxCap) * 8));
+  const rad = (p) => (p.kind === 'hub' ? 42 : p.kind === 'context' ? 15 : 20 + Math.round(Math.sqrt((p.cap_krw || 0) / maxCap) * 8));
 
   const edgeSvg = brief.graph.edges.map((e, i) => {
     const a = pos.get(e.a), b = pos.get(e.b);
@@ -147,11 +147,12 @@ function mountGraph(box, side, brief) {
       ${p.kind === 'hub'
         ? `<circle class="ring" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${r + 7}"></circle>
            <circle class="dot" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${r}"></circle>
-           <text class="hl" x="${q.x.toFixed(1)}" y="${(q.y + 4).toFixed(1)}" text-anchor="middle">${esc(p.name.length > 6 ? p.name.slice(0, 6) : p.name)}</text>`
+           <text class="hl" x="${q.x.toFixed(1)}" y="${(q.y + 4).toFixed(1)}" text-anchor="middle">${esc(p.name.length > 5 ? p.name.slice(0, 5) : p.name)}</text>
+           <text class="sb" x="${q.x.toFixed(1)}" y="${(q.y + r + 17).toFixed(1)}" text-anchor="middle">${esc(sub || '')}</text>`
         : `<circle class="dot" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${r}"></circle>
-           <text class="ini" x="${q.x.toFixed(1)}" y="${(q.y + 4).toFixed(1)}" text-anchor="middle">${esc(p.name.slice(0, 1))}</text>`}
-      <text class="lb" x="${q.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle">${esc(label)}</text>
-      <text class="sb" x="${q.x.toFixed(1)}" y="${(labelY + 13).toFixed(1)}" text-anchor="middle">${esc(sub || '')}</text>
+           <text class="ini" x="${q.x.toFixed(1)}" y="${(q.y + 4).toFixed(1)}" text-anchor="middle">${esc(p.name.slice(0, 1))}</text>
+           <text class="lb" x="${q.x.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle">${esc(label)}</text>
+           <text class="sb" x="${q.x.toFixed(1)}" y="${(labelY + 13).toFixed(1)}" text-anchor="middle">${esc(sub || '')}</text>`}
     </g>`;
   }).join('');
 
@@ -216,7 +217,7 @@ function detail(p, brief, overview = false) {
   return `<div class="is-h"><span class="k">${esc(p.role || '인물')}</span><b>${esc(p.name)}</b>
       <p class="note">${esc(p.desc || '')}</p></div>
     <div class="is-kv">
-      <div><span>신고 지분</span><b>${wonShort(p.cap_krw || 0)}</b></div>
+      <div><span>신고 지분</span><b>${p.cap_krw ? wonShort(p.cap_krw) : '—'}</b></div>
       <div><span>대표 보유</span><b>${esc(p.top_corp || '—')}</b></div>
     </div>
     ${p.educations?.length ? `<div class="is-row"><span class="k">학력</span><div>${p.educations.map(esc).join(' · ')}</div></div>` : ''}

@@ -28,8 +28,10 @@ export async function render(root) {
     d: e.date, kind: e.kind, title: e.title, sub: e.sub, src: e.url, cat: e.category,
     value: e.value, close: valueAt(rows, e.date), id: e.id,
   }));
-  push({ d: hi.d, kind: '고점', title: `코스피 ${n(hi.v, 2)}`, sub: '1년 최고 · 이후 하락의 기준점', src: 'https://m.stock.naver.com/domestic/index/KOSPI', close: hi.v });
-  push({ d: lo.d, kind: '저점', title: `코스피 ${n(lo.v, 2)}`, sub: '1년 최저 · 반등의 시작', src: 'https://m.stock.naver.com/domestic/index/KOSPI', close: lo.v });
+  if (!ledgerEvents.some((e) => e.cat === '시장')) {
+    push({ d: hi.d, kind: '고점', title: `코스피 ${n(hi.v, 2)}`, sub: '1년 최고 · 이후 하락의 기준점', src: 'https://m.stock.naver.com/domestic/index/KOSPI', close: hi.v });
+    push({ d: lo.d, kind: '저점', title: `코스피 ${n(lo.v, 2)}`, sub: '1년 최저 · 반등의 시작', src: 'https://m.stock.naver.com/domestic/index/KOSPI', close: lo.v });
+  }
 
   if (!ledgerEvents.length && ins) {
     const m5 = [...ins.major_5pct].filter((x) => Math.abs(x.pct_change || 0) >= 3).sort((a, b) => Math.abs(b.pct_change) - Math.abs(a.pct_change)).slice(0, 3);
@@ -82,7 +84,7 @@ export async function render(root) {
        ${[['전체', events.length], ['시장', events.filter((e) => e.cat === '시장').length], ['자본', events.filter((e) => e.cat === '자본').length], ['부동산', events.filter((e) => e.cat === '부동산').length]]
          .map(([k, c], i) => `<button type="button" data-cat="${k}" class="${i === 0 ? 'on' : ''}" aria-pressed="${i === 0}">${k}<span class="count">${n(c)}</span></button>`).join('')}
      </div>
-     <div class="list" id="rec-list">${events.slice().reverse().map((e) => `<div class="row" data-cat="${esc(e.cat || (['고점', '저점', '오늘'].includes(e.kind) ? '시장' : '자본'))}">
+     <div class="list" id="rec-list">${events.slice(-140).reverse().map((e) => `<div class="row" data-cat="${esc(e.cat || (['고점', '저점', '오늘'].includes(e.kind) ? '시장' : '자본'))}">
        <span class="dt">${dDot(e.d)}</span>
        <span class="tt"><span class="kind ${e.kind === '고점' || e.kind === '매수' || e.kind === '신고가' || e.kind === '최고가 거래' ? 'up' : (e.kind === '저점' || e.kind === '매도' ? 'down' : '')}">${esc(e.cat || '')} ${esc(e.kind)}</span>${esc(e.title)}<small>${esc(e.sub)}${e.close ? ` · 그날 코스피 ${n(e.close, 2)}` : ''}</small></span>
        <span class="vv">${e.src ? srcLink(e.src, '원문') : ''}</span></div>`).join('')}</div>

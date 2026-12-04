@@ -5,7 +5,7 @@
 
 - 서비스: <https://pyw31337.github.io/asset/>
 - 저장소: `pyw31337/asset` (main → GitHub Pages)
-- 현재 기준 커밋: Phase 1 `52fc42d`
+- 현재 기준 커밋: Phase 3 (2026-12-04)
 
 ---
 
@@ -95,16 +95,50 @@
 자료: 경계 79개 구/808개 동, 인구 193개 시군구·구로구 16개 행정동(2025-12~2026-11), 정비사업 496곳(2026-06), 로고 57종.
 검수: 라이브 1280/390/320 스크린샷 `screenshots/asset-phase2/` — 가로 넘침 0·콘솔 오류 0.
 
-### Phase 3 — 예정 (다른 에이전트 병행 가능)
+### Phase 3 — 완료 (2026-12-04)
 
-- **이해관계 × 경제 흐름**: `pyw31337/people`(렛츠피플)의 학연·지연·혈연·경력 관계 데이터와
-  `asset`의 DART 지분·임원 매매를 교차 분석 → **매일 1편 자동 생성 파이프라인** + 전용 코너.
-  - 입력: `people` 저장소의 관계 JSON(공개 배포분), `data/intel/disclosures.json`, `insider_trades.json`, `rich_list.json`.
-  - 출력: `data/intel/interests/YYYY-MM-DD.json` + `index.json`(날짜 색인), 화면은 `기록`/`자본·공시` 코너.
-  - 원칙: 관계 추정은 근거(공시·보도·공개 프로필)를 함께 적고, 사실과 추정을 구분한다.
-- **`기록` 탭 사건 백필**: `data/intel`의 과거 공시·신고가 사건을 일자별로 채운다.
-- **미국/ETF 일봉 확대**: `config/market_universe.json` 대상 확장(캐시 용량·수집 시간 한도 확인).
+#### 3-0. 지도 전면 개편 (사용자 피드백 `#26146`·`#26157` — "지도모양 왜 저따구야" · "실제 네이버 지도 같이")
+
+1. **실제 지도 타일**: Leaflet 1.9.4(CDN) + OpenStreetMap 표준 타일(한국어 지명·도로·하천·철도·역명·건물 구획).
+   CSS `filter: saturate(.42) contrast(.9) brightness(1.07)` 로 라이트 파스텔 톤(네이버 지도 느낌).
+   `모노톤` 타일(CARTO Positron light_all)로 전환 가능(지도 우측 상단). 타일·Leaflet 실패 시 기존 경계 도면(SVG)으로 자동 대체.
+2. **배율·원점**: 컨테이너 크기가 확정된 뒤(2프레임) 지도를 만들고, 구 bbox·화면 폭으로 배율을 직접 계산해 `setView`
+   (fitBounds 가 0×0 컨테이너에서 어긋나 타일이 두 덩어리로 그려지던 문제). `zoomAnimation`·`fadeAnimation` 끔, ResizeObserver 로 재계산.
+3. **배지(네이버 부동산식)**: 동마다 알약 `오류1동 · 6.2억`(84㎡ 중위가). 줌·겹침에 따라 라벨만 접고 점은 유지(그리디 충돌 회피),
+   선택한 동은 검정 알약으로 강조. 단지 좌표 자료가 없어 단지는 지도 아래 알약 목록(`한마을 8.9억` → 단지 화면)으로 표시.
+4. **경계**: 동 경계 회색 점선(0.22)·선택 동 0.62+옅은 채움, 구 경계 한 겹(0.5). 실제 도로·필지를 가리지 않게.
+5. **지하철역**: `scripts/geo/collect_metro_stations.py` → `data/geo/metro_stations.json` (위키데이터 P625 · 601곳).
+   내 구 주변(±0.045°)만 그려 역명을 보강(줌 14+).
+6. **조작**: 우측 하단 `+ / − / 내 동네`(구 전체), 축척·출처 표기. 인구·개발호재 레이어는 `setLayers` 로 다시 그리지 않고 갱신.
+
+#### 3-1. 이해관계 × 경제 흐름 — 오늘의 1편 (`#/interests`)
+
+- `scripts/intel/build_relation_brief.py`: 렛츠피플 공개 자료(검색 색인·프로필: 학력 P69·출생지 P19·가족 P22/P25/P26/P40)와
+  `data/intel/rich_list.json`·`insider_trades.json`·`disclosures.json` 을 **QID 기준**으로 맞춘다.
+  이름만 겹치는 사람은 그래프에서 제외(동명이인), 회사명이 설명에 나오는 이름 일치까지만 허용. 위키데이터 판별 결과는 `qid_cache.json` 에 캐시.
+- 테마(요일 순환): 학연 · 혈연 · 한 회사 · 지연. 최근 10일 테마는 피하고, 점수(인물 수·자본 규모·공동 지분)로 고른다.
+- 출력: `data/intel/interests/<날짜>.json`(그래프 노드·연결선, 자본 이동, 근거·한계), `index.json`(날짜 색인, 400일 보존).
+- 화면: 관계망 SVG(허브·노드·가족/공동지분/학연 연결선, 클릭 시 학력·출생지·가족·자본 기록 패널), 자본 이동 표(DART 원문 링크),
+  근거와 한계, 지난 편. 상단 메뉴 `인물·관계` + 자본·공시 최상단 teaser.
+- 사실(관계 기록·공시)과 추정(평가액)을 구분해 표기하고 판단은 하지 않는다.
+
+#### 3-2. `기록` 탭 자동 사건 원장
+
+- `scripts/intel/build_record_events.py`: DART 주요 공시 태그(최대주주 변경·합병·공개매수·자사주·유상증자·횡령배임 등),
+  임원 매매 5억 이상, 5% 보고 0.5%p 이상, 아파트 신고가·최고가 거래, 코스피·코스닥 52주 고/저점을 날짜·원문과 함께 추출.
+  같은 사건은 id(접수번호·단지·종목)로 한 번만, 하루 상한(시장 3·자본 9·부동산 4), 400일 보존.
+- `data/intel/events/index.json` → 기록 화면의 사건 타임라인(분류 칩: 전체/시장/자본/부동산). 수동 목록 없음.
+
+#### 3-3. 자동화
+
+`collect.yml`(4시간마다)에 `build_record_events.py` → `build_relation_brief.py` → `collect_metro_stations.py` 단계 추가
+(`continue-on-error`, 개별 timeout). GitHub App 에 `workflows` 권한이 없어 git push 가 거부되어 **웹 업로드**로 커밋했다(`b6fe346`).
+
+#### 3-4. 남은 과제
+
+- **미국/ETF 일봉 확대**: `config/market_universe.json` 확장(캐시 용량·수집 시간 한도 확인).
 - **전관/취업심사 1,367문서 원천 확인**: 인사혁신처 누리집은 해외 IP를 막으므로 **한국 IP(집 아이맥 러너 `korea`)**에서만.
+- **단지 좌표**: 공개 API 키 없이 단지 위치를 얻지 못해 지도에는 동 배지 + 단지 목록으로 표시 중. 좌표 원천(지번·K-apt) 확보 시 단지 배지로 승격.
 
 ---
 
@@ -121,6 +155,9 @@
 | 개발호재·정비사업 | `data/dev/projects.json` | `scripts/realestate/collect_dev_news.py` |
 | 로고·단지 사진 | `data/img/` + `index.json` | `scripts/media/collect_logos.py`, `collect_apt_photos.py` |
 | 국내 ETF 일봉 | `data/market/hist/<코드>.KS.json` | `scripts/market/collect_market.py` (`kr_etf` 그룹) |
+| 지하철역 좌표 | `data/geo/metro_stations.json` | `scripts/geo/collect_metro_stations.py` |
+| 인물·관계 1편 | `data/intel/interests/` | `scripts/intel/build_relation_brief.py` (렛츠피플 × DART) |
+| 기록 사건 원장 | `data/intel/events/index.json` | `scripts/intel/build_record_events.py` |
 
 화면은 별도 빌드 없이 이 JSON을 런타임에 읽습니다. 수집 작업이 갱신 → Pages 배포가 그대로 실립니다.
 
