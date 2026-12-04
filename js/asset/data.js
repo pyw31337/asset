@@ -63,6 +63,11 @@ export const lawyers = () => json('data/intel/lawyers.json');
 export const primeLand = () => json('data/intel/prime_land.json');
 export const rentSummary = () => json('data/intel/rent_summary.json');
 export const stories = () => json('data/intel/stories/index.json');
+// 인물·관계 — 매일 1편 (렛츠피플 관계 × DART 지분·공시)
+export const interestsIndex = () => json('data/intel/interests/index.json');
+export const interestBrief = (date) => json(`data/intel/interests/${date}.json`);
+// 기록 — data/intel 에서 자동으로 쌓은 사건 원장
+export const recordEvents = () => json('data/intel/events/index.json');
 
 // ---------- 부동산 ----------
 export const reSummary = () => json('data/realestate/summary.json');
