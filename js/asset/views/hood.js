@@ -4,7 +4,7 @@ import {
   reSummary, rentSummary, reApt, reRecent, shiftMonths, median,
   geoBounds, population, devProjects, imageIndex, metroStations, aptInfo,
 } from '../data.js';
-import { sec, star, empty, setImgIndex, logo, aptThumb } from '../ui.js';
+import { sec, star, empty, setImgIndex, logo, aptThumb, naverRow, naverLandUrl } from '../ui.js';
 import { chart } from '../chart.js';
 import { mountMap, flowBars } from '../map.js';
 import { ic } from '../icons.js';
@@ -47,8 +47,10 @@ export async function render(root, route) {
   const dongs = [...new Set(trades.map((t) => t.umd).filter(Boolean))].sort();
   const ctx = { bounds, pop, dev, img, metro, info };
   const infoOf = (apt, umd) => info?.items?.[`${code}|${apt}|${umd}`] || null;
+  // 단지 스펙(K-apt 상세)은 apt_info.json 의 spec 블록에 있다.
+  const specOf = (apt, umd) => info?.spec?.items?.[`${code}|${apt}|${umd}`] || null;
 
-  if (route.apt) return renderApt(root, route, { region, rent: rentR, aptData, trades, ctx, infoOf });
+  if (route.apt) return renderApt(root, route, { region, rent: rentR, aptData, trades, ctx, infoOf, specOf });
   if (route.umd) return renderScope(root, { region, rent: rentR, trades, scope: { type: 'dong', umd: route.umd }, regions, aptData, ctx, infoOf });
 
   root.innerHTML = regionShell(region, rentR, regions);
@@ -238,9 +240,11 @@ function mountMapSection(body, region, trades, ctx) {
       const m = dp?.pop?.length > 1 ? { delta: dp.pop[dp.pop.length - 1] - dp.pop[dp.pop.length - 2], pct: (dp.pop[dp.pop.length - 1] / dp.pop[dp.pop.length - 2] - 1) * 100 } : null;
       const r12 = dp?.pop?.length > 1 ? (dp.pop[dp.pop.length - 1] / dp.pop[0] - 1) * 100 : null;
       const p84 = rows.filter((t) => t.area >= 80 && t.area <= 95).map((t) => t.price);
+      const dgeo = ctx.bounds?.dong?.[region.code]?.find((x) => x.name === state.umd);
       side.innerHTML = `
         <div class="ms-h"><div><span class="ms-k">선택한 동</span><b>${esc(state.umd)}</b></div>
           <a class="ms-go" href="#/hood/r/${region.code}/${encodeURIComponent(state.umd)}">동 화면 ${ic.arrowR()}</a></div>
+        ${naverRow({ query: `${region.name} ${state.umd}`, lat: dgeo?.center?.[1] || null, lon: dgeo?.center?.[0] || null, small: true })}
         <div class="ms-kv">
           <div><span>인구</span><b>${dp?.pop ? n(dp.pop[dp.pop.length - 1]) : '—'}</b><i>${p?.months?.slice(-1)[0] || ''}</i></div>
           <div><span>전월</span><b class="${m && m.delta > 0 ? 'up' : m && m.delta < 0 ? 'down' : ''}">${m ? (m.delta > 0 ? '+' : '') + n(m.delta) : '—'}</b><i>${m ? pct(m.pct, 2) : ''}</i></div>
@@ -273,6 +277,7 @@ function mountMapSection(body, region, trades, ctx) {
       const t = trades.filter((x) => !x.cancel);
       side.innerHTML = `
         <div class="ms-h"><div><span class="ms-k">${esc(region.name)}</span><b>${n(t.length)}건 실거래</b></div></div>
+        ${naverRow({ query: region.name, lat: region.center?.[1] || null, lon: region.center?.[0] || null, small: true })}
         ${rp?.pop?.length ? `<div class="ms-flow">${flowBars(p.months, rp.pop)}<span class="ms-cap">구 인구 12개월 · ${r12 === null ? '—' : pct(r12, 1)}</span></div>` : ''}
         <div class="ms-dev"><div class="ms-k">정비사업 <span>${devs.length}</span></div>
           ${devs.slice(0, 5).map((x) => `<div class="row"><b>${esc(x.name)}</b><span>${esc(x.stage)}</span></div>`).join('') || '<p class="note">자료 없음</p>'}</div>
@@ -411,6 +416,7 @@ async function renderScope(root, { region, rent, trades, scope, ctx, infoOf }) {
   const watched = watch.hoods.some((h) => sameHood(h, { code: region.code, umd: scope.umd }));
   const dp = ctx?.pop?.dongs?.[region.code]?.dongs?.[scope.umd] || null;
   const r12 = dp?.pop?.length > 1 ? (dp.pop[dp.pop.length - 1] / dp.pop[0] - 1) * 100 : null;
+  const dgeo = ctx?.bounds?.dong?.[region.code]?.find((x) => x.name === scope.umd);
   root.innerHTML = `
   <div class="crumb" style="margin-top:12px"><a href="#/hood">${esc(region.group_label)} ${esc(region.name)}</a><span class="csep">›</span><span>${esc(scope.umd)}</span></div>
   <section class="hero" style="padding-top:22px">
@@ -418,6 +424,7 @@ async function renderScope(root, { region, rent, trades, scope, ctx, infoOf }) {
     <div class="dtitle" style="margin-top:12px"><h1>${esc(scope.umd)}</h1>
       ${star(watched, `data-star="hood" data-code="${region.code}" data-name="${esc(region.name)}" data-group="${esc(region.group_label)}" data-umd="${esc(scope.umd)}"`, '이 동')}
     </div>
+    ${naverRow({ query: `${region.name} ${scope.umd}`, lat: dgeo?.center?.[1] || null, lon: dgeo?.center?.[0] || null })}
     <div class="sig q4">
       <div><span class="k">84㎡ 중위</span><span class="v">${med ? eok(med) : '—'}</span><span class="d">최근 6개월 · ${prices84.length}건</span></div>
       <div><span class="k">인구</span><span class="v">${dp?.pop ? n(dp.pop[dp.pop.length - 1]) : '—'}</span><span class="d">행안부 주민등록 · 12개월 ${r12 === null ? '—' : pct(r12, 1)}</span></div>
@@ -458,7 +465,7 @@ function aptListFor(rows, region, umd, infoOf) {
     <thead><tr><th class="s"></th><th>단지</th><th class="r">84㎡ 중위</th><th class="r hide-s">거래</th><th class="r hide-m">최근</th><th class="spkcell hide-m">6개월</th></tr></thead>
     <tbody>${list.map((a) => `<tr>
       <td class="s">${star(watch.apts.some((x) => sameApt(x, { code: region.code, apt: a.apt, umd })), `data-star="apt" data-code="${region.code}" data-region="${esc(region.name)}" data-apt="${esc(a.apt)}" data-umd="${esc(umd)}"`, a.apt)}</td>
-      <td><div class="cellico">${aptThumb(region.code, a.apt, 'xs', infoOf ? infoOf(a.apt, umd) : null)}<div class="tx"><a href="#/hood/a/${region.code}/${encodeURIComponent(a.apt)}"><span class="nm">${esc(a.apt)}</span></a><div class="sub">${a.n}건${aptSpec(infoOf ? infoOf(a.apt, umd) : null)}</div></div></div></td>
+      <td><div class="cellico">${aptThumb(region.code, a.apt, 'xs', infoOf ? infoOf(a.apt, umd) : null)}<div class="tx"><a href="#/hood/a/${region.code}/${encodeURIComponent(a.apt)}"><span class="nm">${esc(a.apt)}</span></a><div class="sub">${a.n}건${aptSpecLine(infoOf ? infoOf(a.apt, umd) : null)}</div></div></div></td>
       <td class="n r">${a.p84 ? eok(a.p84) : '—'}</td><td class="dim r">${n(a.n)}</td>
       <td class="dim r hide-m">${dShort(a.last)}</td>
       <td class="spkcell hide-m">${spark(dailySeries(rows.filter((t) => t.apt === a.apt), '84', 30).slice(-18).map((x) => x.v), { w: 84, h: 24 })}</td></tr>`).join('')}</tbody></table></div>`;
@@ -482,13 +489,89 @@ function aptFacts(info) {
   </div>`;
 }
 
-function aptSpec(info) {
+function aptSpecLine(info) {
   if (!info) return '';
   const bits = [];
   if (info.units) bits.push(`${n(info.units)}세대`);
   if (info.use_date) bits.push(`${info.use_date.slice(0, 4)}년 준공`);
   else if (info.build) bits.push(`${info.build}년 준공`);
   return bits.length ? ` · ${bits.join(' · ')}` : '';
+}
+
+// ---------- 단지 스펙 (K-apt 기본·상세 정보) ----------
+const SIZE_BUCKETS = [['size_le60', '60㎡ 이하'], ['size_60_85', '60~85㎡'], ['size_85_135', '85~135㎡'], ['size_gt135', '135㎡ 초과']];
+
+function specGrid(info) {
+  const items = [];
+  const add = (k, v, d = '') => { if (v) items.push(`<div><span class="k">${k}</span><b>${v}${d ? `<small>${d}</small>` : ''}</b></div>`); };
+  // 회사명은 '중앙건설,벽산건설'처럼 쉼표로 이어져 온다 — 읽기 좋게 띄어 쓴다
+  const corp = (s) => esc(String(s).split(',').map((x) => x.trim()).filter(Boolean).join(', '));
+  if (info.builder && info.developer && info.builder !== info.developer) {
+    add('시공사', corp(info.builder));
+    add('시행사', corp(info.developer));
+  } else if (info.builder || info.developer) {
+    add('시공·시행', corp(info.builder || info.developer));
+  }
+  add('분양형태', esc(info.sale_type));
+  add('난방방식', esc(info.heat_type));
+  add('복도유형', esc(info.hall_type));
+  add('관리방식', esc(info.mgr_type));
+  if (info.park_total) {
+    const per = info.park_per_unit || (info.units ? Math.round(info.park_total / info.units * 100) / 100 : null);
+    add('주차', `${n(info.park_total)}대`, per ? `세대당 ${per}대` : '');
+  }
+  if (info.elev_cnt) add('승강기', `${n(info.elev_cnt)}대`);
+  if (info.top_floor) add('최고층', `${n(info.top_floor)}층`);
+  add('건물구조', esc(info.structure));
+  if (info.mgr_company) add('관리업체', esc(info.mgr_company), info.mgr_cnt ? `인원 ${n(info.mgr_cnt)}명` : '');
+  if (info.cctv_cnt) add('CCTV', `${n(info.cctv_cnt)}대`);
+  if (info.ev_charger) add('전기차 충전기', `${n(info.ev_charger)}기`);
+  return items.length ? `<div class="aspec">${items.join('')}</div>` : '';
+}
+
+function sizeBlock(info, rows) {
+  const buckets = SIZE_BUCKETS.map(([k, label]) => ({ label, n: Number(info?.[k]) || 0 }));
+  const total = buckets.reduce((s, b) => s + b.n, 0);
+  if (!total) return '';
+  const segs = buckets.map((b) => `<i style="width:${(b.n / total * 100).toFixed(2)}%" title="${b.label} ${n(b.n)}세대"></i>`).join('');
+  const leg = buckets.filter((b) => b.n > 0).map((b) => `<span><i class="sw b${buckets.indexOf(b) + 1}"></i>${b.label} <b>${n(b.n)}</b></span>`).join('');
+  // 최근 거래의 전용면적 분포 — 같은 구간으로 나눈 막대
+  const t = [0, 0, 0, 0];
+  for (const r of rows) {
+    const a = r.area;
+    if (!a) continue;
+    if (a <= 60) t[0]++; else if (a <= 85) t[1]++; else if (a <= 135) t[2]++; else t[3]++;
+  }
+  const tn = t.reduce((a, b) => a + b, 0);
+  const tsegs = tn ? t.map((c, i) => `<i style="width:${(c / tn * 100).toFixed(2)}%" title="${buckets[i].label} ${n(c)}건"></i>`).join('') : '';
+  return `<div class="asize">
+    <div class="hrow"><span class="k">전용면적 분포<small>K-apt · ${n(total)}세대</small></span></div>
+    <div class="abars" role="img" aria-label="전용면적별 세대수 분포">${segs}</div>
+    <div class="aleg">${leg}</div>
+    ${tn ? `<div class="hrow" style="margin-top:14px"><span class="k">최근 거래의 면적<small>실거래 ${n(tn)}건</small></span></div>
+      <div class="abars thin" role="img" aria-label="최근 실거래의 전용면적 분포">${tsegs}</div>
+      <div class="aleg tiny">${t.map((c, i) => (c ? `<span>${buckets[i].label} <b>${n(c)}</b></span>` : '')).join('')}</div>` : ''}
+    <p class="sub2">막대 길이는 세대수·거래건수의 비율입니다. K-apt 전용면적 구간(60·85·135㎡)을 그대로 씁니다.</p>
+  </div>`;
+}
+
+function facilityRows(info) {
+  const rows = [];
+  const subway = [info.subway_line, info.subway_station && `${info.subway_station}역`].filter(Boolean).join(' ');
+  if (subway) rows.push(['교통', `${subway}${info.subway_time ? ` · 도보 ${info.subway_time}` : ''}${info.bus_time ? ` · 버스 ${info.bus_time}` : ''}`]);
+  if (info.education) rows.push(['학군', info.education]);
+  if (info.welfare) rows.push(['부대시설', info.welfare]);
+  if (info.convenience) rows.push(['주변', info.convenience]);
+  return rows.length ? `<div class="afac">${rows.map(([k, v]) => `<div class="r"><span class="k">${k}</span><span>${esc(v)}</span></div>`).join('')}</div>` : '';
+}
+
+function aptInfoSection(spec, info, rows, { aptQuery, lat, lon }) {
+  if (!spec) return '';
+  const body = `${specGrid(spec)}${sizeBlock(spec, rows)}${facilityRows(spec)}
+    <p class="note" style="margin-top:14px">출처: 국토교통부 K-apt 공동주택 기본·상세 정보${spec.code ? ` (${esc(spec.code)})` : ''}. K-apt에 값이 없는 항목은 비워 두고 추정하지 않습니다.
+      사진·평면도·실거주 후기는 저작권이 있어 이 화면에 복제하지 않고 네이버 부동산에서 원문으로 엽니다.</p>
+    <p class="nvone"><a href="${esc(naverLandUrl(aptQuery, lat, lon))}" target="_blank" rel="noopener">네이버 부동산에서 사진·평면도·실거주 후기 보기 ${icon.ext}</a></p>`;
+  return sec('01', '단지 정보', `${n(info?.units || spec.units || 0)}세대${info?.dongs ? ` · ${n(info.dongs)}개 동` : ''} · K-apt`, body);
 }
 
 function mountScope(root, trades, scope, region) {
@@ -510,7 +593,7 @@ function mountScope(root, trades, scope, region) {
 }
 
 // ---------- 단지 화면 ----------
-function renderApt(root, route, { region, rent, aptData, trades, infoOf }) {
+function renderApt(root, route, { region, rent, aptData, trades, infoOf, specOf }) {
   const name = route.apt;
   const rows = trades.filter((t) => t.apt === name && !t.cancel);
   if (!rows.length) {
@@ -521,6 +604,7 @@ function renderApt(root, route, { region, rent, aptData, trades, infoOf }) {
   }
   const umd = rows[0].umd;
   const info = infoOf ? infoOf(name, umd) : null;
+  const spec = specOf ? specOf(name, umd) : null;
   const areas = [...new Set(rows.map((t) => Math.round(t.area)))].sort((a, b) => a - b);
   const p84 = rows.filter((t) => t.area >= 80 && t.area <= 95).map((t) => t.price);
   const last = rows[rows.length - 1];
@@ -528,6 +612,9 @@ function renderApt(root, route, { region, rent, aptData, trades, infoOf }) {
   const bandDefault = p84.length >= 3 ? '84' : String(areas[0]);
   const recent = [...rows].reverse().slice(0, 8);
   const high = rows.reduce((a, b) => (b.price > a.price ? b : a), rows[0]);
+  const navQuery = `${region.name} ${umd} ${info?.kapt || name}`.trim();
+  const infoSec = aptInfoSection(spec, info, rows, { aptQuery: navQuery, lat: info?.lat || null, lon: info?.lon || null });
+  const no1 = infoSec ? '02' : '01';
 
   root.innerHTML = `
   <div class="crumb" style="margin-top:12px"><a href="#/hood">${esc(region.group_label)} ${esc(region.name)}</a><span class="csep">›</span><a href="#/hood/r/${region.code}/${encodeURIComponent(umd)}">${esc(umd)}</a><span class="csep">›</span><span>${esc(name)}</span></div>
@@ -540,6 +627,7 @@ function renderApt(root, route, { region, rent, aptData, trades, infoOf }) {
           ${star(watched, `data-star="apt" data-code="${region.code}" data-region="${esc(region.name)}" data-apt="${esc(name)}" data-umd="${esc(umd)}"`, '이 단지')}
           <span class="tick">${esc(umd)} · ${n(rows.length)}건</span></div>
         ${aptFacts(info)}
+        ${naverRow({ query: navQuery, lat: info?.lat || null, lon: info?.lon || null })}
         <div class="sig q4" style="margin-top:20px">
           <div><span class="k">최근 거래</span><span class="v">${eok(last.price)}</span><span class="d">${dDot(last.date)} · ${n(last.area, 1)}㎡ ${last.floor ? last.floor + '층' : ''}</span></div>
           <div><span class="k">84㎡ 중위</span><span class="v">${p84.length >= 2 ? eok(Math.round(median(p84))) : '—'}</span><span class="d">${p84.length}건</span></div>
@@ -549,18 +637,19 @@ function renderApt(root, route, { region, rent, aptData, trades, infoOf }) {
       </div>
     </div>
   </section>
-  ${sec('01', `${esc(name)} 시세변동`, `실거래 · ${dShort(rows[0].date)} – ${dShort(last.date)}`,
+  ${infoSec}
+  ${sec(no1, `${esc(name)} 시세변동`, `실거래 · ${dShort(rows[0].date)} – ${dShort(last.date)}`,
     `<div class="chips" id="band-chips">${BANDS.map(([k, l]) => `<button type="button" data-band="${k}" class="${k === bandDefault ? 'on' : ''}">${l}</button>`).join('')}</div>
      <div id="hood-chart"></div>
      <p class="note cnote">같은 단지·같은 면적대의 실거래만 씁니다. 거래가 드물어 <b>최근 45일 거래의 중위가</b>를 이어 그리고, <b>40일 이동평균선</b>이 기본입니다. 지표 · 기간에서 보조지표를 켜고 기간을 바꿀 수 있습니다.</p>`)}
-  ${sec('02', '최근 거래', `${recent.length}건`,
+  ${sec(no1 === '02' ? '03' : '02', '최근 거래', `${recent.length}건`,
     `<div class="tw"><table class="tbl">
       <thead><tr><th>날짜</th><th class="r">전용</th><th class="r">층</th><th class="r">거래가</th><th class="r hide-m">평당</th></tr></thead>
       <tbody>${recent.map((t) => `<tr><td class="dim">${dDot(t.date)}</td><td class="dim r">${n(t.area, 1)}㎡</td>
         <td class="dim r">${t.floor || '—'}</td><td class="n r">${eok(t.price)}</td>
         <td class="dim r hide-m">${n(Math.round(t.price / (t.area / 3.305785)))}만</td></tr>`).join('')}</tbody></table></div>
      <p class="note" style="margin-top:10px">출처: 국토교통부 아파트 매매 실거래가. 해제 거래는 뺐습니다. 단지 사진이 없으면 이름으로 그린 <b>단지 도식</b>을 씁니다(자유 라이선스 사진만 수집).</p>`)}
-  ${sec('03', '같은 동의 다른 단지', esc(umd), aptListFor(trades.filter((t) => t.umd === umd && !t.cancel), region, umd, infoOf))}`;
+  ${sec(no1 === '02' ? '04' : '03', '같은 동의 다른 단지', esc(umd), aptListFor(trades.filter((t) => t.umd === umd && !t.cancel), region, umd, infoOf))}`;
 
   let band = bandDefault;
   const draw = () => {

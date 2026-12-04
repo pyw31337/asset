@@ -91,6 +91,40 @@ export function srcLink(url, label = '원문') {
 
 export function tag(t) { return `<span class="tag">${esc(t)}</span>`; }
 
+// ---------- 네이버 연계 (지도 · 거리뷰 · 부동산) ----------
+// 네이버 지도 검색: 구·동·단지명을 함께 넣어야 '한마을' 같은 흔한 이름이 같은 구 안에서 먼저 나온다.
+// 좌표 링크는 map.naver.com/p?lat=&lng=&zoom= (2026-12-04 실측),
+// 네이버 부동산은 fin.land.naver.com/map?center=<경도>-<위도>&zoom= (좌표는 62진수 압축 — 126.9779692 → 3zhF48).
+const B62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function pack(v) {
+  let n = Math.round(v * 1e7) + 2000000000;
+  let s = '';
+  while (n > 0) { s = B62[n % 62] + s; n = Math.floor(n / 62); }
+  return s || '0';
+}
+export function naverMapUrl(q) {
+  return `https://map.naver.com/p/search/${encodeURIComponent(q)}`;
+}
+export function naverStreetUrl(q, lat, lon) {
+  if (lat && lon) return `https://map.naver.com/p?lat=${lat}&lng=${lon}&zoom=18`;
+  return naverMapUrl(q);
+}
+export function naverLandUrl(q, lat, lon) {
+  if (lat && lon) return `https://fin.land.naver.com/map?center=${pack(lon)}-${pack(lat)}&zoom=16&q=${encodeURIComponent(q)}`;
+  return `https://fin.land.naver.com/search?q=${encodeURIComponent(q)}`;
+}
+// 단지·동 공통 — 좌표가 없으면 검색 링크로 물러난다(추정 좌표를 만들지 않는다).
+export function naverRow({ query, lat = null, lon = null, small = false }) {
+  if (!query) return '';
+  const a = (href, label, sub) => `<a class="nvbtn${small ? ' sm' : ''}" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(sub)}">${label} ${icon.ext}</a>`;
+  return `<div class="nvrow${small ? ' sm' : ''}" aria-label="네이버에서 보기">
+    <span class="nv-k">네이버</span>
+    ${a(naverMapUrl(query), '지도', `${query} · 네이버 지도`)}
+    ${a(naverStreetUrl(query, lat, lon), '거리뷰', lat ? '이 위치의 네이버 거리뷰' : '네이버 지도에서 거리뷰')}
+    ${a(naverLandUrl(query, lat, lon), '부동산', `${query} · 네이버 부동산`)}
+  </div>`;
+}
+
 export function empty(body) { return `<div class="empty">${body}</div>`; }
 
 export function errBox(e) {

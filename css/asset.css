@@ -16,7 +16,7 @@ input{font:inherit}
 h1,h2,h3,h4,p{margin:0}
 ul{margin:0;padding:0;list-style:none}
 .wrap{max-width:1320px;margin:0 auto;padding:0 48px}
-.ic{flex:0 0 auto;display:block}
+.ic{flex:0 0 auto;display:inline-block;vertical-align:middle}
 .up{color:var(--up-text)} .down{color:var(--down-text)} .flat{color:var(--sub)}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-0.04em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -35,7 +35,7 @@ ul{margin:0;padding:0;list-style:none}
 .menu a:hover{color:var(--ink)}
 .menu a.on{color:var(--ink);font-weight:800;border-bottom-color:var(--ink)}
 .menu a.watch{color:var(--sub)}
-.menu a.watch .star{font-size:13px;margin-right:3px;transform:translateY(-1px)}
+.menu a.watch .star{font-size:13px;margin-right:3px}
 .tools{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--sub);white-space:nowrap}
 .tools .sep{width:1px;height:11px;background:#D8D8D1}
 .searchbox{position:relative}
@@ -143,8 +143,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 .tbl.mini th{font-size:11px}
 .tbl tbody tr.rowlink{cursor:pointer}
 .tbl tbody tr.rowlink:hover td{background:#F4F4EF}
-.tbl .star{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:#B9B9B2;font-size:15px;line-height:1}
-.tbl .star.on{color:var(--ink)}
+.tbl .star{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:#B9B9B2;font-size:15px;line-height:1}.tbl .star.on{color:var(--ink)}
 .tbl .star:hover{color:var(--ink)}
 .tbl th.s, .tbl td.s{width:30px;text-align:center;padding-right:2px}
 .tbl th.posc, .tbl td.posc{padding-left:28px;width:120px}
@@ -263,8 +262,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 .dtitle{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .dtitle h1{font-size:clamp(27px,3.6vw,42px);font-weight:800;letter-spacing:-0.05em;line-height:1.15}
 .dtitle .tick{font-size:13.5px;color:var(--sub);letter-spacing:0;font-weight:600;margin-top:3px}
-.dtitle .star{width:34px;height:34px;border:1px solid var(--hair);color:var(--sub);font-size:17px;margin-top:6px}
-.dtitle .star.on{border-color:var(--ink);color:var(--ink)}
+.dtitle .star{width:34px;height:34px;border:1px solid var(--hair);color:var(--sub);font-size:17px;margin-top:6px}.dtitle .star.on{border-color:var(--ink);color:var(--ink)}
 .starbtn{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);border:1px solid var(--hair);padding:5px 10px;margin-top:4px;white-space:nowrap}
 .starbtn:hover{border-color:#B9B9B2;color:var(--ink)}
 .starbtn.on{border-color:var(--ink);color:var(--ink);font-weight:700}
@@ -993,3 +991,71 @@ table.tbl.assets tr.me td{background:#F4F4EE}
 .latebar[hidden]{display:none}
 .foot .late{color:#B54708;font-weight:600}
 .list .row[hidden]{display:none}
+
+/* ============================================================
+   2026-12-04 — 별표 버튼 아이콘 정중앙, 네이버 연계, 단지 스펙·면적 분포
+   ============================================================ */
+
+/* 별표 버튼 — SVG를 flex 중앙에 둔다. (block 아이콘은 박스 좌상단에 붙었다) */
+.star{display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0}
+.star .ic{display:block}
+.dtitle .star .ic{width:15px;height:15px}
+.tbl .star .ic{width:14px;height:14px}
+.menu a.watch .star{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+
+/* 네이버 연계 — 지도 · 거리뷰 · 부동산 */
+.nvrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.nvrow .nv-k{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--sub2);margin-right:1px}
+.nvbtn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--hair);padding:4px 9px;
+  font-size:12px;font-weight:600;line-height:1.2;color:var(--ink2);white-space:nowrap}
+.nvbtn .ic{width:10px;height:10px;color:var(--sub2)}
+.nvbtn:hover{border-color:var(--ink);color:var(--ink)}
+.nvbtn:hover .ic{color:var(--ink)}
+.nvbtn.sm{padding:3px 7px;font-size:11.5px}
+.nvrow.sm{margin-top:10px;gap:5px}
+@media(max-width:720px){
+  .nvbtn{padding:5px 9px;font-size:11.5px}
+}
+
+/* 단지 스펙 — K-apt 기본·상세 정보 */
+.aspec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 26px;
+  border-top:1px solid var(--ink);padding-top:16px;margin-top:2px}
+.aspec > div{min-width:0}
+.aspec .k{display:block;font-size:11.5px;font-weight:600;color:var(--sub)}
+.aspec b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.02em;margin-top:2px;line-height:1.42;overflow-wrap:anywhere}
+.aspec b small{font-size:12px;font-weight:600;color:var(--sub);letter-spacing:0;margin-left:3px}
+@media(max-width:900px){.aspec{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px}}
+@media(max-width:380px){.aspec{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 14px}.aspec b{font-size:13.5px}}
+
+/* 면적 분포 — 세대( K-apt )와 최근 거래(국토부) */
+.asize{margin-top:24px;border-top:1px solid var(--hair);padding-top:15px}
+.asize .hrow{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.asize .k{font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--ink2)}
+.asize .k small{font-weight:600;color:var(--sub);letter-spacing:0;margin-left:5px}
+.abars{display:flex;height:12px;margin-top:9px;background:#F1F1EB;overflow:hidden}
+.abars i{display:block;height:100%}
+.abars i:nth-child(1){background:#111}
+.abars i:nth-child(2){background:#555}
+.abars i:nth-child(3){background:#8E8E86}
+.abars i:nth-child(4){background:#C9C9C2}
+.abars.thin{height:6px;margin-top:6px}
+.aleg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:9px;font-size:12px;color:var(--sub)}
+.aleg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.aleg .sw{width:9px;height:9px;display:inline-block;flex:0 0 auto}
+.aleg .sw.b1{background:#111}.aleg .sw.b2{background:#555}.aleg .sw.b3{background:#8E8E86}.aleg .sw.b4{background:#C9C9C2}
+.aleg b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.asize .sub2{font-size:11.5px;color:var(--sub2);margin-top:7px}
+
+/* 단지 시설·교통·학군 */
+.afac{margin-top:20px;border-top:1px solid var(--hair2);padding-top:13px;display:grid;gap:7px}
+.afac .r{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;font-size:12.5px;color:var(--body);line-height:1.62}
+.afac .r .k{font-size:11px;font-weight:700;color:var(--sub);padding-top:2px;letter-spacing:.02em}
+@media(max-width:380px){.afac .r{grid-template-columns:minmax(0,1fr);gap:1px}}
+.asize .aleg.tiny{margin-top:6px;font-size:11.5px;color:var(--sub2);gap:3px 12px}
+.asize .aleg.tiny b{color:var(--ink2)}
+.nvone{margin-top:12px}
+.nvone a{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;
+  border-bottom:1px solid var(--ink);padding-bottom:2px}
+.nvone a:hover{color:#0F62D6;border-color:#0F62D6}
+.asize .hrow{line-height:1.35}
+.asize .k{line-height:1.35}

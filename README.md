@@ -9,7 +9,7 @@
 | 오늘 | 오늘 시장은 어떻게 됐나 | 코스피 1년 위치 차트(40일선 기본), 시장 온도, 달러/원화 수익률, 오늘의 시그널, **ETF·종목 보드(국내/미국 × ETF/주식)**, 주요 자산 온도표(스파크라인) |
 | 교차 환산 | 내 동네 한 채로 무엇을 살 수 있나 | **기준을 구·동·관심 단지로 바꿔** 삼성전자·S&P 500·금·월급으로 나눈 수량, 1년 전 대비, 집값 대비 %p, 계산 기준과 가정 |
 | 자본·공시 | 누가 사고 누가 팔았나 | 5% 대량보유, 임원·주요주주 매매, 공시 구성, 상장주식 부자, 전관(판검사 경력) 실측 |
-| 내 동네 | 우리 동네 시세는 | **모노톤 지도(구·동 경계 + 동 핀 + 단지 핀)** 에 **인구 유입·개발호재 레이어**를 켜고 끄기, 동 핀 → 40일선 차트·요약, 동별 84㎡ 중위, 단지 목록·상세, 전세가율 |
+| 내 동네 | 우리 동네 시세는 | **모노톤 지도(구·동 경계 + 동 핀 + 단지 핀)** 에 **인구 유입·개발호재 레이어**를 켜고 끄기, 동 핀 → 40일선 차트·요약, 동별 84㎡ 중위, 단지 목록·상세, 전세가율. 단지 상세에는 **K-apt 스펙·전용면적 분포·네이버 지도/거리뷰/부동산 연계** |
 | 기록 | 가격은 무엇을 기억하나 | 코스피 1년 차트 위에 DART 공시·신고가를 점선으로 표시한 사건 타임라인 |
 | 내 관심 | 담아 둔 것 | 종목·ETF·동네·단지를 한곳에. 별표는 브라우저(localStorage)에 저장 |
 
@@ -25,7 +25,7 @@
 
 - 시세: `data/market/snapshot.json`(149개 자산 요약·기술지표), `data/market/hist/<심볼>.json`(일봉), `data/market/universe.json`(11,550개 상장 종목 시세·시총)
 - 공시·지분: `data/intel/disclosures.json`, `insider_trades.json`, `rich_list.json`, `fundamentals.json`, `lawyers.json`
-- 부동산: `data/realestate/summary.json`(지역·월), `apt/<시군구>.json`(단지별 실거래), `apt_index.json`(단지 색인), `data/intel/rent_summary.json`(전월세·전세가율)
+- 부동산: `data/realestate/summary.json`(지역·월), `apt/<시군구>.json`(단지별 실거래), `apt_index.json`(단지 색인), `apt_info.json`(K-apt 세대수·시공사·난방·주차·면적 분포 등 단지 스펙 + OSM 좌표), `data/intel/rent_summary.json`(전월세·전세가율)
 - 지도·보조지표: `data/geo/bounds.json`(구·동 경계, 통계청 SGIS 단순화), `data/geo/population.json`(행안부 주민등록 인구·세대 월별), `data/dev/projects.json`(서울시 정비사업 추진현황 + 철도)
 - 이미지: `data/img/index.json` + `logo/*.webp`(각 사 공식 파비콘 64px), `apt/*.webp`(Wikimedia Commons 자유 라이선스만). 없으면 모노그램·단지 도식 SVG
 - 화면은 이 파일들을 런타임에 읽습니다. 별도 빌드 단계는 없고, 수집 작업이 갱신한 파일이 다음 배포에 그대로 실립니다.

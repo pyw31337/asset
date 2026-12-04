@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""아파트 단지 기본정보 수집기 — 국토교통부 K-apt 단지 목록·기본 정보(공공데이터포털).
+"""아파트 단지 기본정보 수집기 — 국토교통부 K-apt 단지 목록·기본 정보·상세 정보(공공데이터포털).
 
 실거래 자료에는 단지명·동·면적·가격만 있어, 화면에 세대수·사용승인일·주소를 함께 보여주지 못했다.
 이 수집기는 시군구 단위로 K-apt 단지 목록을 받아 우리 실거래 단지명과 맞추고, 맞은 단지의
-기본정보(세대수·사용승인일·도로명주소·동수)를 붙인다.
+기본정보(세대수·사용승인일·도로명주소·동수·시공사·난방·복도·관리방식·분양형태·면적별 세대수)와
+상세정보(총주차·승강기·관리업체·경비·청소·건물구조·CCTV·부대복리시설·교통·학군)를 붙인다.
 
   DATA_GO_KR_SERVICE_KEY=... python3 scripts/realestate/collect_apt_info.py
   python3 scripts/realestate/collect_apt_info.py --regions 11530 --refresh-days 30
@@ -11,9 +12,12 @@
 결과
   data/realestate/apt_info.json
     regions: { "11530": {"name": "구로구", "kapt_count": 181} }
-    items:   { "11530|한마을": {name, umd, kapt, code, units, use_date, addr, road, dongs, build} }
+    items:   { "11530|한마을|개봉동": {name, umd, kapt, code, units, use_date, addr, road, dongs, build} }
+    spec:    { "items": { "11530|한마을|개봉동": {sale_type, heat_type, mgr_type, hall_type, builder, developer,
+             size_le60, size_60_85, size_85_135, size_gt135, park_ground, park_under, park_total,
+             park_per_unit, elev_cnt, mgr_company, structure, subway_station, education, ...} } }
 
-- 기본정보 호출 수를 줄이려고 `data/raw/apt_basis.json` 에 kaptCode 별 응답을 캐시한다(기본 30일).
+- 기본정보·상세정보 호출 수를 줄이려고 `data/raw/apt_basis.json` 에 kaptCode 별 응답을 캐시한다(기본 30일).
 - K-apt 는 가입 단지만 담는다. 실거래에는 있으나 K-apt 에 없는 단지는 이름만 남기고 값은 비운다(추정으로 채우지 않는다).
 """
 
@@ -35,6 +39,7 @@ CACHE = ROOT / "data/raw/apt_basis.json"
 KST = timezone(timedelta(hours=9))
 LIST_API = "https://apis.data.go.kr/1613000/AptListService4/getSigunguAptList4"
 BASIS_API = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/getAphusBassInfoV5"
+DETAIL_API = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/getAphusDtlInfoV5"
 UA = "LetsAsset/1.0 (realestate apt info; contact pyw213@naver.com)"
 
 
@@ -143,8 +148,8 @@ def list_complexes(key: str, code: str) -> list[dict]:
     return rows
 
 
-def basis(key: str, kapt: str) -> dict | None:
-    d = api(BASIS_API, {"kaptCode": kapt}, key)
+def one(url: str, key: str, kapt: str) -> dict | None:
+    d = api(url, {"kaptCode": kapt}, key)
     if not d:
         return None
     body = (d.get("response") or {}).get("body") or {}
@@ -152,6 +157,100 @@ def basis(key: str, kapt: str) -> dict | None:
     if isinstance(item, list):
         item = item[0] if item else None
     return item
+
+
+def basis(key: str, kapt: str) -> dict | None:
+    return one(BASIS_API, key, kapt)
+
+
+def detail(key: str, kapt: str) -> dict | None:
+    return one(DETAIL_API, key, kapt)
+
+
+def num(v):
+    """K-apt 는 숫자를 문자열·실수로 섞어 준다. 빈 값은 None."""
+    if v in (None, "", " ", "0", 0, "0.0", 0.0):
+        return None
+    try:
+        f = float(str(v).replace(",", "").strip())
+        return int(f) if f == int(f) else f
+    except (TypeError, ValueError):
+        return None
+
+
+def txt(v) -> str | None:
+    s = str(v or "").strip()
+    return s or None
+
+
+def spec_fields(b: dict | None, d: dict | None) -> dict:
+    """기본정보(V5) + 상세정보(V5)에서 화면에 쓸 스펙만 골라 정규화한다."""
+    b = b or {}
+    d = d or {}
+    units = num(b.get("kaptdaCnt")) or num(b.get("hoCnt"))
+    park_g = num(d.get("kaptdPcnt"))      # 지상 주차대수
+    park_u = num(d.get("kaptdPcntu"))     # 지하 주차대수
+    park_total = (park_g or 0) + (park_u or 0) if (park_g or park_u) else None
+    out = {
+        # 기본 정보
+        "apt_type": txt(b.get("codeAptNm")),          # 아파트/주상복합 등
+        "sale_type": txt(b.get("codeSaleNm")),        # 분양형태
+        "heat_type": txt(b.get("codeHeatNm")),        # 난방방식
+        "hall_type": txt(b.get("codeHallNm")),        # 복도유형
+        "mgr_type": txt(b.get("codeMgrNm")),          # 관리방식
+        "builder": txt(b.get("kaptBcompany")),        # 시공사
+        "developer": txt(b.get("kaptAcompany")),      # 시행사
+        "tel": txt(b.get("kaptTel")),
+        "homepage": txt(b.get("kaptUrl")),
+        "units": units,
+        "size_le60": num(b.get("kaptMparea60")),      # 전용 60㎡ 이하
+        "size_60_85": num(b.get("kaptMparea85")),     # 60~85㎡
+        "size_85_135": num(b.get("kaptMparea135")),   # 85~135㎡
+        "size_gt135": num(b.get("kaptMparea136")),    # 135㎡ 초과
+        "area_total": num(b.get("kaptTarea")),        # 연면적(㎡)
+        "area_private": num(b.get("privArea")),       # 전용면적 합(㎡)
+        "top_floor": num(b.get("kaptTopFloor")),
+        "base_floor": num(b.get("kaptBaseFloor")),
+        "elev_cnt": num(b.get("kaptdEcntp")),         # 승강기 수
+        "zipcode": txt(b.get("zipcode")),
+        # 상세 정보
+        "park_ground": park_g,
+        "park_under": park_u,
+        "park_total": park_total,
+        "park_per_unit": round(park_total / units, 2) if park_total and units else None,
+        "elev_cnt_detail": num(d.get("kaptdEcnt")),
+        "elev_capa": num(d.get("kaptdEcapa")),         # 승강기 1대당 정원(명)
+        "elev_type": txt(d.get("codeElev")),
+        "mgr_company": txt(d.get("kaptCcompany")),     # 위탁관리업체
+        "mgr_cnt": num(d.get("kaptMgrCnt")),
+        "sec_type": txt(d.get("codeSec")),
+        "guard_cnt": num(d.get("kaptdScnt")),
+        "clean_type": txt(d.get("codeClean")),
+        "clean_cnt": num(d.get("kaptdClcnt")),
+        "garbage_type": txt(d.get("codeGarbage")),
+        "disinf_type": txt(d.get("codeDisinf")),
+        "structure": txt(d.get("codeStr")),
+        "water_type": txt(d.get("codeWsupply")),
+        "cctv_cnt": num(d.get("kaptdCccnt")),
+        "net_type": txt(d.get("codeNet")),
+        "welfare": txt(d.get("welfareFacility")),
+        "subway_line": txt(d.get("subwayLine")),
+        "subway_station": txt(d.get("subwayStation")),
+        "subway_time": txt(d.get("kaptdWtimesub")),
+        "bus_time": txt(d.get("kaptdWtimebus")),
+        "convenience": txt(d.get("convenienceFacility")),
+        "education": txt(d.get("educationFacility")),
+        "ev_charger": (num(d.get("groundElChargerCnt")) or 0) + (num(d.get("undergroundElChargerCnt")) or 0) or None,
+    }
+    # 0으로만 채워진 면적 구간은 의미 없다 — 합이 총세대수와 맞을 때만 남긴다
+    buckets = [out["size_le60"], out["size_60_85"], out["size_85_135"], out["size_gt135"]]
+    if not any(v for v in buckets if v):
+        for k in ("size_le60", "size_60_85", "size_85_135", "size_gt135"):
+            out[k] = None
+    # 주차는 상세(주차대수)와 기본(세대수)을 함께 봐야 세대당 대수가 나온다
+    if out.get("park_total") and out.get("units") and not out.get("park_per_unit"):
+        out["park_per_unit"] = round(out["park_total"] / out["units"], 2)
+    return {k: v for k, v in out.items() if v is not None}
 
 
 def ymd(v) -> str | None:
@@ -190,8 +289,10 @@ def main() -> int:
     prev = load(OUT, {})
     prev_items = prev.get("items") or {}
     today = date.today()
-    out = {"updated_at": today.isoformat(), "source": "국토교통부 K-apt 단지목록·기본정보 (공공데이터포털)",
-           "regions": {}, "items": {}}
+    out = {"updated_at": today.isoformat(), "source": "국토교통부 K-apt 단지목록·기본정보·상세정보 (공공데이터포털)",
+           "regions": {}, "items": {}, "spec": {"source": "국토교통부 K-apt 공동주택 기본·상세 정보 (공공데이터포털)",
+                                                "updated_at": today.isoformat(), "count": 0, "items": {}}}
+    spec_out = out["spec"]["items"]
     calls = 0
     for code in codes:
         apts = load(apt_dir / f"{code}.json", {})
@@ -234,11 +335,14 @@ def main() -> int:
             entry = cache.get(kapt) or {}
             fetched = entry.get("_at")
             fresh = fetched and (today - date.fromisoformat(fetched[:10])).days < ar.refresh_days
-            if not fresh:
+            # 예전 캐시(원본 응답 보관) → 정규화 spec 으로 한 번만 바꿔 둔다(재호출 없이)
+            if not entry.get("spec") and (entry.get("_basis") or entry.get("_detail")):
+                entry["spec"] = {**spec_fields(entry.get("_basis"), None), **spec_fields(None, entry.get("_detail"))}
+            if not fresh or not entry.get("spec"):
                 b = basis(key, kapt)
                 calls += 1
                 if b:
-                    entry = {
+                    entry.update({
                         "_at": datetime.now(KST).isoformat(timespec="seconds"),
                         "units": b.get("kaptdaCnt"),
                         "use_date": ymd(b.get("kaptUsedate")),
@@ -247,21 +351,40 @@ def main() -> int:
                         "dongs": b.get("kaptDongCnt"),
                         "name": b.get("kaptName"),
                         "bjd": b.get("bjdCode"),
-                    }
+                        "spec": {**entry.get("spec", {}), **spec_fields(b, None)},
+                    })
                     cache[kapt] = entry
-                else:
-                    entry = entry or {}
                 time.sleep(0.05)
+            # 상세정보는 아직 캐시에 없거나 오래됐을 때만 부른다(같은 30일 규칙)
+            detail_old = entry.get("_detail_at") and (today - date.fromisoformat(entry["_detail_at"][:10])).days >= ar.refresh_days
+            if entry.get("units") and (not entry.get("_detail_at") or detail_old):
+                d = detail(key, kapt)
+                calls += 1
+                if d:
+                    entry["spec"] = {**entry.get("spec", {}), **spec_fields(None, d)}
+                    entry["_detail_at"] = datetime.now(KST).isoformat(timespec="seconds")
+                    cache[kapt] = entry
+                time.sleep(0.05)
+            # 원본 응답은 캐시에 두지 않는다(저장소 크기) — 정규화한 spec 만 남긴다.
+            entry.pop("_basis", None)
+            entry.pop("_detail", None)
             base.update({
                 "kapt": c.get("kaptName"),
                 "code": kapt,
                 "bjd": c.get("bjdCode"),
                 "addr": entry.get("addr") or " ".join(x for x in (c.get("as1"), c.get("as2"), c.get("as3"), c.get("as4")) if x),
                 "road": entry.get("road"),
-                "units": int(float(entry["units"])) if entry.get("units") not in (None, "") else None,
+                "units": num(entry.get("units")),
                 "use_date": entry.get("use_date"),
-                "dongs": int(float(entry["dongs"])) if entry.get("dongs") not in (None, "") else None,
+                "dongs": num(entry.get("dongs")),
             })
+            # 스펙은 단지 상세에서만 쓰지만, 야간 수집이 한 파일로 커밋하도록 apt_info.json 안에 둔다(배포 파일 1개).
+            spec = entry.get("spec") or {}
+            if spec and spec.get("park_total") and spec.get("units") and not spec.get("park_per_unit"):
+                spec = {**spec, "park_per_unit": round(spec["park_total"] / spec["units"], 2)}
+                entry["spec"] = spec
+            if spec:
+                spec_out[f"{code}|{name}|{umd}"] = {"kapt": c.get("kaptName"), "code": kapt, **spec}
             if base.get("units") or base.get("use_date"):
                 matched += 1
             out["items"][f"{code}|{name}|{umd}"] = base
@@ -269,14 +392,19 @@ def main() -> int:
                                 "matched": matched, "trades_complexes": len(trades)}
 
     save(CACHE, cache)
-    # 이전 항목·지역 요약 중 이번에 다루지 않은 것은 유지
+    # 이전 항목·지역·스펙 중 이번에 다루지 않은 것은 유지
+    prev_spec = (prev.get("spec") or {}).get("items") or {}
     for k, v in prev_items.items():
         out["items"].setdefault(k, v)
+    for k, v in prev_spec.items():
+        spec_out.setdefault(k, v)
     for k, v in (prev.get("regions") or {}).items():
         out["regions"].setdefault(k, v)
     out["count"] = len(out["items"])
+    out["spec"]["count"] = len(spec_out)
+    out["spec"]["updated_at"] = today.isoformat()
     save(OUT, out)
-    print(f"apt_info: {len(codes)}개 시군구 · 단지 {out['count']}곳 · K-apt 호출 {calls}회 · "
+    print(f"apt_info: {len(codes)}개 시군구 · 단지 {out['count']}곳 · 스펙 {len(spec_out)}곳 · K-apt 호출 {calls}회 · "
           f"세대수/사용승인일 확보 {sum(1 for v in out['items'].values() if v.get('units'))}곳")
     return 0
 

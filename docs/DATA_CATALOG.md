@@ -35,7 +35,7 @@
 | `data/dart/dividends/<종목코드>.json` | 사업보고서 배당(주당 현금배당금 등) → 부자 순위 `dividend_krw`(연간 배당 추정) | `collect_dart.py` | DART | X |
 | `data/intel/rent_summary.json` | **전월세·전세가율**: 시군구별 최근 6개월 전세 중위가(59/84㎡)·월세 비중·갱신 비중, 같은 면적대 매매 중위가와 맞춘 전세가율, 전세가율 높은 단지·100% 초과 단지 | `scripts/realestate/collect_apt_rent.py` (매일 `collect_rent.yml`) | 국토교통부 전월세·매매 실거래가 | O |
 | `data/intel/fundamentals.json` | **상장사 재무 지표 ~2,700곳**: 매출·영업이익·순이익·자본·부채(직전 사업연도, 연결 우선) + PER·PBR·ROE·영업이익률·부채비율, 최신 분기 누적 매출·영업이익 전년 대비 증가율 | `collect_dart.py` 다중회사 주요계정(100곳씩) → `build_intel.py` | DART + 네이버 시가총액 | O |
-| `data/realestate/apt_info.json` | **단지 기본정보·좌표**: `{시군구\|단지\|법정동: {name, umd, trades, build, kapt, code, units(세대수), use_date(사용승인일), dongs, addr(지번), road(도로명), lat, lon, geo}}` | `scripts/realestate/collect_apt_info.py` (K-apt) · `collect_apt_coords.py` (OSM) | 국토교통부 K-apt · © OpenStreetMap contributors | O (K-apt 호출 한도 보호용 `data/raw/apt_basis.json` 캐시 포함) |
+| `data/realestate/apt_info.json` | **단지 기본정보·스펙·좌표**: `items{시군구\|단지\|법정동: {name, umd, trades, build, kapt, code, units(세대수), use_date(사용승인일), dongs, addr(지번), road(도로명), lat, lon, geo}}` + `spec{같은 키: {kapt, code, apt_type, sale_type(분양형태), heat_type(난방), hall_type(복도), mgr_type(관리방식), builder(시공사), developer(시행사), size_le60·size_60_85·size_85_135·size_gt135(전용면적 구간별 세대수), park_ground·park_under·park_total·park_per_unit(주차), elev_cnt, structure, mgr_company, cctv_cnt, subway_line·subway_station·subway_time, education, welfare, convenience, ev_charger}}` (578곳) | `scripts/realestate/collect_apt_info.py` (K-apt 기본·상세 V5) · `collect_apt_coords.py` (OSM) | 국토교통부 K-apt · © OpenStreetMap contributors | O (K-apt 호출 한도 보호용 `data/raw/apt_basis.json` 캐시 포함) |
 | `data/img/logo/*.webp` | 종목·ETF 로고 162종(64px WebP, 각 사 공식 아이콘) | `scripts/media/collect_logos.py` | 각 사 공식 사이트 파비콘·터치 아이콘 | O |
 | `data/img/people/*.webp` | 인물 썸네일 16명(128px 원형 WebP) | `scripts/media/collect_people_thumbs.py` | 위키미디어 공용 (위키데이터 P18) | O |
 | `data/img/aptmap/*.webp` | 단지 위치 미니 지도 32장(420×280, 좌표 주변 OSM 타일) | `scripts/media/collect_apt_mapthumbs.py` | © OpenStreetMap contributors (ODbL) | O |
@@ -43,7 +43,8 @@
 
 참고:
 - 단지 세대수·사용승인일은 K-apt 가입 단지만 있다. 단지명이 실거래 이름과 달라(예: '개봉한마을' ↔ '한마을') 자동 매칭이 안 되면 값을 비우며, 추정으로 채우지 않는다.
-- 바로가기 주소 규칙: 국내 종목 `https://m.stock.naver.com/domestic/stock/<6자리>`, 미국 `…/worldstock/stock/<reutersCode>`, 아파트 `https://m.land.naver.com/search/result/<단지명>`, 공시 `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=<접수번호>`.
+- 단지 사진은 위키미디어 공용(자유 라이선스)과 OSM 위치 미니 지도만 저장한다. 네이버 부동산·호갱노노 등의 사진·평면도·실거주 후기는 저작권이 있어 복제·재호스팅하지 않고, 화면의 **네이버 연계 버튼**(지도·거리뷰·부동산)으로 원문을 연다.
+- 바로가기 주소 규칙: 국내 종목 `https://m.stock.naver.com/domestic/stock/<6자리>`, 미국 `…/worldstock/stock/<reutersCode>`, 아파트 검색 `https://map.naver.com/p/search/<구 동 단지명>` · 위치 `https://map.naver.com/p?lat=&lng=&zoom=18` · 매물 `https://fin.land.naver.com/map?center=<경도62진수>-<위도62진수>&zoom=16&q=<단지명>`, 공시 `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=<접수번호>`.
 - 부자 순위는 **상장주식 평가액만**(비상장·부동산·현금 제외)이며 같은 이름은 한 사람으로 합칩니다(`homonym_risk`).
 - 전국 부동산·DART 최대주주는 하루 호출 한도 안에서 며칠에 걸쳐 채워집니다(최근 달·시총 큰 회사부터). 진행은 `data/observability/realestate.json`, `dart.json` 에서 확인.
 
