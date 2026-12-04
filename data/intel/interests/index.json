@@ -1,8 +1,18 @@
 {
- "updated_at": "2026-12-04T20:47:42+09:00",
- "count": 3,
+ "updated_at": "2026-12-05T07:27:00+09:00",
+ "count": 4,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
+  {
+   "date": "2026-12-05",
+   "title": "이서현 · 이재용 · 홍라희 — 한 집안이 든 상장주식 40.6조",
+   "theme_type": "family",
+   "theme_label": "이서현 · 이재용 · 홍라희",
+   "theme_key": "family:이서현+이재용+홍라희",
+   "people": 3,
+   "cap_krw": 40587481855900,
+   "flows": 7
+  },
   {
    "date": "2026-12-04",
    "title": "한국앤컴퍼니 — 지분이 겹치는 3명, 1.4조",
