@@ -144,8 +144,17 @@ export function mountMap(box, ctx) {
         </button>`);
       });
       if (layers.dev) {
+        const seen = new Map();
         for (const p of popProjects) {
-          const [px, py] = [fx(p.lon), fy(p.lat)];
+          let [px, py] = [fx(p.lon), fy(p.lat)];
+          // 같은 좌표(같은 동 중심)에 겹치는 구역은 조금씩 밀어 보이게 한다
+          const key = `${Math.round(px / 4)}:${Math.round(py / 4)}`;
+          const k = seen.get(key) || 0;
+          seen.set(key, k + 1);
+          if (k) {
+            const ang = k * 2.4, rad = 7 + Math.floor(k / 3) * 5;
+            px += Math.cos(ang) * rad; py += Math.sin(ang) * rad;
+          }
           const work = p.stage === '착공';
           pins.push(`<button class="dvin${work ? ' work' : ''}" type="button" data-dev="${esc(p.id)}" style="left:${(px / W * 100).toFixed(2)}%;top:${(py / H * 100).toFixed(2)}%" title="${esc(p.name)} · ${esc(p.stage)}" aria-label="${esc(p.name)} ${esc(p.stage)}"></button>`);
         }
