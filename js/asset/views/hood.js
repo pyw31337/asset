@@ -603,8 +603,10 @@ function renderApt(root, route, { region, rent, aptData, trades, infoOf, specOf 
     return;
   }
   const umd = rows[0].umd;
-  const info = infoOf ? infoOf(name, umd) : null;
+  const info0 = infoOf ? infoOf(name, umd) : null;
   const spec = specOf ? specOf(name, umd) : null;
+  // 기본정보에 세대수가 비어도 상세정보(spec)에 있으면 채운다.
+  const info = info0 ? { ...info0, units: info0.units ?? spec?.units ?? null } : null;
   const areas = [...new Set(rows.map((t) => Math.round(t.area)))].sort((a, b) => a - b);
   const p84 = rows.filter((t) => t.area >= 80 && t.area <= 95).map((t) => t.price);
   const last = rows[rows.length - 1];

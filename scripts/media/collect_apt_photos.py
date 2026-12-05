@@ -74,6 +74,15 @@ def save(url: str, dest: Path) -> bool:
     return dest.stat().st_size <= 60_000
 
 
+def watch_keys() -> set[str]:
+    """즐겨찾기 우선 목록(config/watch_apts.json) → {"시군구|단지명"}."""
+    try:
+        d = json.loads((ROOT / "config/watch_apts.json").read_text())
+        return {f"{a['code']}|{a['apt']}" for a in d.get("apts", [])}
+    except Exception:
+        return set()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-gu", type=int, default=12)
@@ -95,7 +104,10 @@ def main() -> int:
     for path in sorted(apt_dir.glob("*.json")):
         code = path.stem
         data = json.loads(path.read_text())
-        ranked = sorted(data.items(), key=lambda kv: -len(kv[1]))[: args.per_gu]
+        favs = watch_keys()
+        ordered = sorted(data.items(), key=lambda kv: -len(kv[1]))
+        # 즐겨찾기 단지는 거래 순위와 무관하게 먼저, 그다음 거래 상위 per_gu 곳.
+        ranked = [kv for kv in ordered if f"{code}|{kv[0]}" in favs] + ordered[: args.per_gu]
         for apt, rows in ranked:
             umd = next((r[6] for r in rows if len(r) > 6), "") or ""
             key = f"{code}|{apt}"
@@ -103,6 +115,8 @@ def main() -> int:
                 continue
             tried += 1
             hits = search(f'{apt} 아파트')
+            if f"{code}|{apt}" in favs:  # 즐겨찾기는 질의를 넓혀 한 번 더 찾는다(띄어쓰기·지명 변형)
+                hits += search(apt) + search(f'{umd} {apt}')
             best = None
             for p in hits:
                 info = p["imageinfo"][0]
