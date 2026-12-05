@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-05T19:08:16+09:00",
+ "updated_at": "2026-12-05T20:23:09+09:00",
  "count": 4,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
   {
    "date": "2026-12-05",
-   "title": "경복고등학교 동문 4명의 상장주식 33.5조",
-   "theme_type": "school",
-   "theme_label": "경복고등학교",
-   "theme_key": "school:경복고등학교",
-   "people": 4,
-   "cap_krw": 33483410268075,
-   "flows": 11
+   "title": "이서현 · 이재용 · 홍라희 — 한 집안이 든 상장주식 40.6조",
+   "theme_type": "family",
+   "theme_label": "이서현 · 이재용 · 홍라희",
+   "theme_key": "family:이서현+이재용+홍라희",
+   "people": 3,
+   "cap_krw": 40587481855900,
+   "flows": 7
   },
   {
    "date": "2026-12-04",

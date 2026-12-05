@@ -1,35 +1,35 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-05",
- "generated_at": "2026-12-05T19:08:16+09:00",
- "title": "경복고등학교 동문 4명의 상장주식 33.5조",
- "kicker": "학연 · 자본",
- "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>경복고등학교</b>이 있는 사람 중 <b>4명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>33.5조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
+ "generated_at": "2026-12-05T20:23:09+09:00",
+ "title": "이서현 · 이재용 · 홍라희 — 한 집안이 든 상장주식 40.6조",
+ "kicker": "혈연 · 자본",
+ "lede": "렛츠피플에 기록된 가족 관계(위키데이터 P22·P25·P26·P40)로 이어진 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>40.6조</b>입니다. 최근 45일 안에 남긴 공시 기록은 <b>1건</b>입니다.",
  "theme": {
-  "type": "school",
-  "type_label": "학연",
-  "key": "경복고등학교",
-  "label": "경복고등학교",
-  "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
+  "type": "family",
+  "type_label": "혈연",
+  "key": "이서현+이재용+홍라희",
+  "label": "이서현 · 이재용 · 홍라희",
+  "basis": "위키데이터 가족 기록(P22·P25·P26·P40) — 렛츠피플 프로필",
   "shared_corp": []
  },
  "stats": {
-  "people": 4,
-  "cap_krw": 33483410268075,
-  "flows": 11,
-  "dated_flows": 2,
-  "edges": 8,
+  "people": 3,
+  "cap_krw": 40587481855900,
+  "flows": 7,
+  "dated_flows": 1,
+  "edges": 9,
   "family_pairs": 4,
   "corp_pairs": 0
  },
  "facts": [
   {
    "label": "관계로 묶인 사람",
-   "value": "4명"
+   "value": "3명"
   },
   {
    "label": "신고된 상장주식",
-   "value": "33.5조"
+   "value": "40.6조"
   },
   {
    "label": "가족 연결",
@@ -43,33 +43,45 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:경복고등학교",
+    "id": "h:이서현+이재용+홍라희",
     "kind": "hub",
-    "type": "학연",
-    "name": "경복고등학교",
-    "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
-    "count": 4,
-    "total": 97
+    "type": "혈연",
+    "name": "이서현 · 이재용 · 홍라희",
+    "desc": "위키데이터 가족 기록(P22·P25·P26·P40) — 렛츠피플 프로필",
+    "count": 3,
+    "total": null
    },
    {
-    "id": "p:김명수",
+    "id": "p:이서현",
     "kind": "person",
-    "name": "김명수",
-    "role": "임원",
-    "desc": "South Korean businessperson",
-    "cap_krw": 0,
-    "rank": null,
-    "top_corp": "HD현대",
-    "pct": null,
+    "name": "이서현",
+    "role": "지분",
+    "desc": "기업인",
+    "cap_krw": 627211056000,
+    "rank": 62,
+    "top_corp": "삼성생명",
+    "pct": 1.15,
     "photo": null,
-    "qid": "Q31178947",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EB%AA%85%EC%88%98",
-    "source": "https://www.wikidata.org/wiki/Q31178947",
+    "qid": "Q12611701",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%84%9C%ED%98%84",
+    "source": "https://www.wikidata.org/wiki/Q12611701",
     "educations": [
-     "경복고등학교"
+     "서울예술고등학교"
     ],
-    "birth": [],
-    "family": {}
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {
+     "father": [
+      "이건희"
+     ],
+     "mother": [
+      "홍라희"
+     ],
+     "spouse": [
+      "김재열"
+     ]
+    }
    },
    {
     "id": "p:이재용",
@@ -108,62 +120,35 @@
     }
    },
    {
-    "id": "p:이재현",
+    "id": "p:홍라희",
     "kind": "person",
-    "name": "이재현",
+    "name": "홍라희",
     "role": "지분",
-    "desc": "CJ 그룹 회장",
-    "cap_krw": 1604537512075,
-    "rank": 22,
-    "top_corp": "CJ",
-    "pct": 42.07,
-    "photo": null,
-    "qid": "Q16091081",
-    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%9E%AC%ED%98%84",
-    "source": "https://www.wikidata.org/wiki/Q16091081",
+    "desc": "기업인, 전 삼성미술관 리움 관장",
+    "cap_krw": 13932408133500,
+    "rank": 2,
+    "top_corp": "삼성전자",
+    "pct": 1.25,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hong_Ra-hee%2C_Edaily_TV%2C_2021-09-27.png?width=320",
+    "qid": "Q12625359",
+    "people": "https://pyw31337.github.io/people/?q=%ED%99%8D%EB%9D%BC%ED%9D%AC",
+    "source": "https://www.wikidata.org/wiki/Q12625359",
     "educations": [
-     "고려대학교",
-     "경복고등학교"
+     "경기여자고등학교",
+     "서울덕수초등학교"
     ],
     "birth": [
-     "서울특별시"
+     "전북특별자치도"
     ],
     "family": {
      "father": [
-      "이맹희"
-     ],
-     "spouse": [
-      "김희재"
-     ]
-    }
-   },
-   {
-    "id": "p:정몽구",
-    "kind": "person",
-    "name": "정몽구",
-    "role": "지분",
-    "desc": "대한민국의 기업인, 현대자동차그룹의 회장",
-    "cap_krw": 5851010089600,
-    "rank": 6,
-    "top_corp": "현대자동차",
-    "pct": 5.6,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Mong-Koo.jpg?width=320",
-    "qid": "Q488446",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EA%B5%AC",
-    "source": "https://www.wikidata.org/wiki/Q488446",
-    "educations": [
-     "한양대학교",
-     "경복고등학교"
-    ],
-    "birth": [
-     "강원특별자치도"
-    ],
-    "family": {
-     "father": [
-      "정주영"
+      "홍진기"
      ],
      "mother": [
-      "변중석"
+      "김윤남"
+     ],
+     "spouse": [
+      "이건희"
      ]
     }
    },
@@ -175,10 +160,10 @@
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:홍라희",
+    "id": "c:김재열",
     "kind": "context",
-    "name": "홍라희",
-    "rel": "모",
+    "name": "김재열",
+    "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
@@ -189,48 +174,56 @@
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:이맹희",
+    "id": "c:홍진기",
     "kind": "context",
-    "name": "이맹희",
+    "name": "홍진기",
     "rel": "부",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:경복고등학교",
-    "b": "p:김명수",
-    "type": "학연",
-    "label": "경복고등학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:이서현+이재용+홍라희",
+    "b": "p:이서현",
+    "type": "혈연",
+    "label": "이서현 · 이재용 · 홍라희",
+    "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
     "conf": "사실"
    },
    {
-    "a": "h:경복고등학교",
+    "a": "h:이서현+이재용+홍라희",
     "b": "p:이재용",
-    "type": "학연",
-    "label": "경복고등학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "type": "혈연",
+    "label": "이서현 · 이재용 · 홍라희",
+    "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
     "conf": "사실"
    },
    {
-    "a": "h:경복고등학교",
-    "b": "p:이재현",
-    "type": "학연",
-    "label": "경복고등학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "h:경복고등학교",
-    "b": "p:정몽구",
-    "type": "학연",
-    "label": "경복고등학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:이서현+이재용+홍라희",
+    "b": "p:홍라희",
+    "type": "혈연",
+    "label": "이서현 · 이재용 · 홍라희",
+    "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
     "conf": "사실"
    },
    {
     "a": "p:이재용",
+    "b": "p:홍라희",
+    "type": "모",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이서현",
+    "b": "p:홍라희",
+    "type": "모",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이서현",
     "b": "c:이건희",
     "type": "가족",
     "label": "부",
@@ -238,10 +231,10 @@
     "conf": "사실"
    },
    {
-    "a": "p:이재용",
-    "b": "c:홍라희",
+    "a": "p:이서현",
+    "b": "c:김재열",
     "type": "가족",
-    "label": "모",
+    "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
@@ -254,8 +247,8 @@
     "conf": "사실"
    },
    {
-    "a": "p:이재현",
-    "b": "c:이맹희",
+    "a": "p:홍라희",
+    "b": "c:홍진기",
     "type": "가족",
     "label": "부",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
@@ -279,20 +272,6 @@
    "naver": "https://m.stock.naver.com/domestic/stock/005930"
   },
   {
-   "person": "김명수",
-   "kind": "임원·주요주주",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 883,
-   "pct": 0.0,
-   "pct_change": 0.0,
-   "value_krw": 114348500,
-   "date": "2026-12-01",
-   "basis": "부사장",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000069",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
-  },
-  {
    "person": "이재용",
    "kind": "지분",
    "corp": "삼성전자",
@@ -300,6 +279,19 @@
    "shares": 97414196,
    "pct": 1.67,
    "value_krw": 18596370016400,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "홍라희",
+   "kind": "지분",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 72978700,
+   "pct": 1.25,
+   "value_krw": 13931633830000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
    "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
@@ -319,32 +311,6 @@
    "naver": "https://m.stock.naver.com/domestic/stock/032830"
   },
   {
-   "person": "정몽구",
-   "kind": "지분",
-   "corp": "현대자동차",
-   "code": "005380",
-   "shares": 11395859,
-   "pct": 5.6,
-   "value_krw": 3088277789000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8",
-   "naver": "https://m.stock.naver.com/domestic/stock/005380"
-  },
-  {
-   "person": "정몽구",
-   "kind": "지분",
-   "corp": "현대모비스",
-   "code": "012330",
-   "shares": 6778966,
-   "pct": 7.55,
-   "value_krw": 2338743270000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EB%AA%A8%EB%B9%84%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/012330"
-  },
-  {
    "person": "이재용",
    "kind": "지분",
    "corp": "삼성에스디에스",
@@ -358,56 +324,30 @@
    "naver": "https://m.stock.naver.com/domestic/stock/018260"
   },
   {
-   "person": "이재현",
+   "person": "이서현",
    "kind": "지분",
-   "corp": "CJ",
-   "code": "001040",
-   "shares": 12275574,
-   "pct": 42.07,
-   "value_krw": 1562680570200,
+   "corp": "삼성생명",
+   "code": "032830",
+   "shares": 2305923,
+   "pct": 1.15,
+   "value_krw": 627211056000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=CJ",
-   "naver": "https://m.stock.naver.com/domestic/stock/001040"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
+   "naver": "https://m.stock.naver.com/domestic/stock/032830"
   },
   {
-   "person": "정몽구",
+   "person": "홍라희",
    "kind": "지분",
-   "corp": "현대제철",
-   "code": "004020",
-   "shares": 15761674,
-   "pct": 11.81,
-   "value_krw": 423989030600,
+   "corp": "삼성에스디에스",
+   "code": "018260",
+   "shares": 3233,
+   "pct": 0.0,
+   "value_krw": 774303500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EC%A0%9C%EC%B2%A0",
-   "naver": "https://m.stock.naver.com/domestic/stock/004020"
-  },
-  {
-   "person": "이재현",
-   "kind": "지분",
-   "corp": "CJ ENM",
-   "code": "035760",
-   "shares": 398243,
-   "pct": 1.82,
-   "value_krw": 20947581800,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=CJ%20ENM",
-   "naver": "https://m.stock.naver.com/domestic/stock/035760"
-  },
-  {
-   "person": "이재현",
-   "kind": "지분",
-   "corp": "CJ제일제당",
-   "code": "097950",
-   "shares": 70931,
-   "pct": 0.43,
-   "value_krw": 13327934900,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=CJ%EC%A0%9C%EC%9D%BC%EC%A0%9C%EB%8B%B9",
-   "naver": "https://m.stock.naver.com/domestic/stock/097950"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/018260"
   }
  ],
  "sources": [
@@ -432,6 +372,6 @@
   "major5_rows": 235,
   "disclosures": 500
  },
- "theme_key": "school:경복고등학교",
+ "theme_key": "family:이서현+이재용+홍라희",
  "backfill": false
 }
