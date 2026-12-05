@@ -11,7 +11,7 @@ def package(target: Path):
     target.mkdir(parents=True, exist_ok=False)
     for name in ("index.html", "history.html", "compare.html", "sw.js", "manifest.webmanifest"):
         copy2(ROOT / name, target / name)
-    for name in ("css", "js", "config", "data", "docs", "admin"):
+    for name in ("css", "js", "config", "data", "docs", "admin", "listings"):
         copytree(
             ROOT / name,
             target / name,

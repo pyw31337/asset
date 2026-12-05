@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "렛츠에셋 · 관심단지 호가 기록",
+  "version": "0.1.0",
+  "description": "내 크롬에서 하루 한 번 관심단지의 매물 호가를 기록해 비공개 서버와 이 컴퓨터에 저장합니다.",
+  "permissions": ["storage", "unlimitedStorage", "alarms", "tabs", "downloads"],
+  "host_permissions": ["https://*.land.naver.com/*", "https://*.workers.dev/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_scripts": [
+    { "matches": ["https://*.land.naver.com/*"], "js": ["inject.js"], "run_at": "document_start", "world": "MAIN", "all_frames": false },
+    { "matches": ["https://*.land.naver.com/*"], "js": ["content.js"], "run_at": "document_start", "all_frames": false }
+  ],
+  "options_page": "options.html",
+  "action": { "default_title": "렛츠에셋 호가 기록", "default_popup": "options.html" }
+}
