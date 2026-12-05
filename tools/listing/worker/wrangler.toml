@@ -10,6 +10,6 @@ ALLOW_ORIGIN = "https://pyw31337.github.io"
 [[d1_databases]]
 binding = "DB"
 database_name = "lets-asset-listings"
-database_id = "FILL_ME"
+database_id = "fe4c4616-a4b9-4477-8d7f-4298d7fb0455"
 
 # 비밀값(코드·저장소에 넣지 않는다): wrangler secret put VIEW_PASSWORD / INGEST_TOKEN / SESSION_SECRET
