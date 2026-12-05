@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 비공개 호가 서버를 내 Cloudflare 계정에 한 번 만든다(D1 데이터베이스 + Worker + 비밀값).
+# 비공개 호가 서버를 내 Cloudflare 계정에 한 번 만든다(R2 저장소 + Worker + 비밀값).
 # 사용: bash tools/listing/setup.sh   (맥 터미널 · Node 18+ 필요 · 처음엔 브라우저 로그인 창이 한 번 뜬다)
 set -euo pipefail
 cd "$(dirname "$0")/worker"
@@ -12,14 +12,8 @@ if $W whoami 2>&1 | grep -q "not authenticated"; then
 fi
 $W whoami 2>&1 | grep -q "not authenticated" && { echo "로그인이 끝나지 않았습니다. 다시 실행해 주세요."; exit 1; }
 
-echo "▶ 2/5 데이터베이스 만들기"
-if grep -q 'FILL_ME' wrangler.toml; then
-  OUT=$($W d1 create lets-asset-listings 2>&1 || true)
-  ID=$(printf '%s' "$OUT" | grep -Eo '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | head -1 || true)
-  [ -n "$ID" ] || { echo "데이터베이스 ID를 찾지 못했습니다:"; echo "$OUT"; exit 1; }
-  sed -i.bak "s/FILL_ME/$ID/" wrangler.toml && rm -f wrangler.toml.bak
-fi
-$W d1 execute lets-asset-listings --remote --file=schema.sql
+echo "▶ 2/5 저장소(R2 버킷) 만들기"
+$W r2 bucket create lets-asset-listings 2>&1 | grep -vi "already exists" || true
 
 echo "▶ 3/5 서버 올리기"
 DEPLOY=$($W deploy 2>&1 | tee /dev/stderr)

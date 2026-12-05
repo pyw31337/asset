@@ -1,28 +1,22 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DatabaseSync } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
 import worker from '../src/index.js';
 import { parsePrice, summarize, cleanIngest, signToken, verifyToken } from '../src/lib.js';
 
-// node:sqlite 를 D1 처럼 보이게 하는 얇은 껍데기
-function d1() {
-  const db = new DatabaseSync(':memory:');
-  db.exec(readFileSync(new URL('../schema.sql', import.meta.url), 'utf8'));
-  const wrap = (sql) => {
-    let args = [];
-    const st = {
-      bind: (...a) => { args = a; return st; },
-      run: async () => { db.prepare(sql).run(...args); return { success: true }; },
-      all: async () => ({ results: db.prepare(sql).all(...args) }),
-      first: async () => db.prepare(sql).get(...args) ?? null,
-      _exec: () => db.prepare(sql).run(...args),
-    };
-    return st;
+// R2 처럼 보이는 메모리 껍데기(etag 조건부 쓰기 포함)
+function r2() {
+  const m = new Map(); let n = 0;
+  return {
+    _m: m,
+    get: async (k) => { const v = m.get(k); return v ? { etag: v.etag, json: async () => JSON.parse(v.body) } : null; },
+    put: async (k, body, opt = {}) => {
+      const cur = m.get(k);
+      if (opt.onlyIf?.etagMatches && cur?.etag !== opt.onlyIf.etagMatches) return null;
+      m.set(k, { body, etag: 'e' + (++n) }); return { etag: 'e' + n };
+    },
   };
-  return { prepare: wrap, batch: async (ss) => { db.exec('BEGIN'); try { ss.forEach((s) => s._exec()); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; } return []; }, _db: db };
 }
-const env = () => ({ DB: d1(), ALLOW_ORIGIN: 'https://pyw31337.github.io', VIEW_PASSWORD: 'pw-test', INGEST_TOKEN: 'ing-token', SESSION_SECRET: 'sess-secret' });
+const env = () => ({ BUCKET: r2(), ALLOW_ORIGIN: 'https://pyw31337.github.io', VIEW_PASSWORD: 'pw-test', INGEST_TOKEN: 'ing-token', SESSION_SECRET: 'sess-secret' });
 const call = (e, path, { method = 'GET', body, token } = {}) => worker.fetch(new Request('https://w.example' + path, {
   method, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}), Origin: 'https://pyw31337.github.io' },
   body: body ? JSON.stringify(body) : undefined }), e);
@@ -140,10 +134,19 @@ test('즐겨찾기 동기화 → 확장이 목록을 받아 단지 번호를 채
   assert.equal((await call(e, '/api/diag', { method: 'POST', token, body: { entries: [] } })).status, 401);
 });
 
-test('저장소가 막혀도 로그인은 된다(시도 제한은 보조)', async () => {
+test('로그인 시도 기록 저장소가 실패해도 로그인은 된다(시도 제한은 보조)', async () => {
   const e = env();
-  const real = e.DB.prepare;
-  e.DB.prepare = (sql) => (/login_fail/.test(sql) ? { bind: () => ({ first: async () => { throw new Error('D1 limit'); }, run: async () => { throw new Error('D1 limit'); } }) } : real(sql));
+  const g = e.BUCKET.get, p = e.BUCKET.put;
+  e.BUCKET.get = async (k) => { if (k.startsWith('auth/')) throw new Error('down'); return g(k); };
+  e.BUCKET.put = async (k, ...r) => { if (k.startsWith('auth/')) throw new Error('down'); return p(k, ...r); };
   assert.equal((await call(e, '/api/login', { method: 'POST', body: { password: 'pw-test' } })).status, 200);
   assert.equal((await call(e, '/api/login', { method: 'POST', body: { password: 'bad' } })).status, 401);
+});
+
+test('동시에 같은 파일을 고치면 충돌을 감지해 다시 합친다', async () => {
+  const e = env();
+  const mk = (no) => call(e, '/api/ingest', { method: 'POST', token: 'ing-token', body: { day: '2026-12-01', complexNo: no, name: 'C' + no, complete: true, covered: ['A1'], articles: [art('9' + no + '001', 50000)] } });
+  await Promise.all([mk('101'), mk('102'), mk('103')]);
+  const { token } = await (await call(e, '/api/login', { method: 'POST', body: { password: 'pw-test' } })).json();
+  assert.equal((await (await call(e, '/api/overview', { token })).json()).complexes.length, 3);
 });
