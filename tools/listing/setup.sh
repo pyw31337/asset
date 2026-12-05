@@ -6,12 +6,16 @@ cd "$(dirname "$0")/worker"
 W="npx --yes wrangler@4"
 
 echo "▶ 1/5 Cloudflare 로그인 확인"
-$W whoami >/dev/null 2>&1 || $W login
+if $W whoami 2>&1 | grep -q "not authenticated"; then
+  echo "  로그인이 필요합니다. 브라우저 창이 열리면 허용(Allow)을 눌러 주세요."
+  $W login
+fi
+$W whoami 2>&1 | grep -q "not authenticated" && { echo "로그인이 끝나지 않았습니다. 다시 실행해 주세요."; exit 1; }
 
 echo "▶ 2/5 데이터베이스 만들기"
 if grep -q 'FILL_ME' wrangler.toml; then
   OUT=$($W d1 create lets-asset-listings 2>&1 || true)
-  ID=$(printf '%s' "$OUT" | grep -Eo '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | head -1)
+  ID=$(printf '%s' "$OUT" | grep -Eo '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | head -1 || true)
   [ -n "$ID" ] || { echo "데이터베이스 ID를 찾지 못했습니다:"; echo "$OUT"; exit 1; }
   sed -i.bak "s/FILL_ME/$ID/" wrangler.toml && rm -f wrangler.toml.bak
 fi
