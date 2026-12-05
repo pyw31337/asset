@@ -27,17 +27,18 @@ async function ingestOk(env, req) { const t = bearer(req); return Boolean(env.IN
 async function login(env, req) {
   const ip = req.headers.get('CF-Connecting-IP') || 'unknown';
   const now = Math.floor(Date.now() / 1000);
-  const row = await env.DB.prepare('SELECT n, at FROM login_fail WHERE ip=?1').bind(ip).first();
+  // 시도 제한은 보조 장치 — 저장소(D1)가 한도·장애로 막혀도 로그인 자체는 돼야 한다.
+  const row = await env.DB.prepare('SELECT n, at FROM login_fail WHERE ip=?1').bind(ip).first().catch(() => null);
   if (row && now - row.at < FAIL_WINDOW && row.n >= MAX_FAILS) return json(env, req, { error: '시도가 너무 많습니다. 잠시 후 다시 해 주세요.' }, 429);
   let pw = '';
   try { pw = String((await req.json()).password || ''); } catch { /* 빈 값 */ }
   if (!env.VIEW_PASSWORD || !pw || !(await safeEqual(pw, env.VIEW_PASSWORD))) {
     const fresh = !row || now - row.at >= FAIL_WINDOW;
     await env.DB.prepare('INSERT INTO login_fail(ip,n,at) VALUES(?1,1,?2) ON CONFLICT(ip) DO UPDATE SET n=?3, at=?2')
-      .bind(ip, now, fresh ? 1 : row.n + 1).run();
+      .bind(ip, now, fresh ? 1 : row.n + 1).run().catch(() => {});
     return json(env, req, { error: '비밀번호가 맞지 않습니다.' }, 401);
   }
-  await env.DB.prepare('DELETE FROM login_fail WHERE ip=?1').bind(ip).run();
+  await env.DB.prepare('DELETE FROM login_fail WHERE ip=?1').bind(ip).run().catch(() => {});
   return json(env, req, { token: await signToken(env.SESSION_SECRET, SESSION_TTL) });
 }
 

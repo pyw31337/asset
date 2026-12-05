@@ -139,3 +139,11 @@ test('즐겨찾기 동기화 → 확장이 목록을 받아 단지 번호를 채
   assert.equal((await call(e, '/api/diag', { method: 'POST', token: 'ing-token', body: { entries: [{ key: 'a/b', shape: {} }] } })).status, 200);
   assert.equal((await call(e, '/api/diag', { method: 'POST', token, body: { entries: [] } })).status, 401);
 });
+
+test('저장소가 막혀도 로그인은 된다(시도 제한은 보조)', async () => {
+  const e = env();
+  const real = e.DB.prepare;
+  e.DB.prepare = (sql) => (/login_fail/.test(sql) ? { bind: () => ({ first: async () => { throw new Error('D1 limit'); }, run: async () => { throw new Error('D1 limit'); } }) } : real(sql));
+  assert.equal((await call(e, '/api/login', { method: 'POST', body: { password: 'pw-test' } })).status, 200);
+  assert.equal((await call(e, '/api/login', { method: 'POST', body: { password: 'bad' } })).status, 401);
+});
