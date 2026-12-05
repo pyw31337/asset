@@ -19,6 +19,36 @@ let gen = 0;
 
 curState.mode = prefs.mode;
 
+// ---------- 다크 모드 (밝은 화면을 반전하고 사진·지도는 되돌린다) ----------
+const THEME_KEY = 'ls_theme';
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+  document.querySelectorAll('[data-themebtn]').forEach((b) => { b.textContent = t === 'dark' ? '라이트' : '다크'; b.setAttribute('aria-pressed', String(t === 'dark')); });
+}
+function currentTheme() { try { return localStorage.getItem(THEME_KEY) || 'light'; } catch { return 'light'; } }
+function toggleTheme() {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem(THEME_KEY, next); } catch { /* 저장 불가 환경 */ }
+  applyTheme(next);
+}
+applyTheme(currentTheme());
+
+// ---------- 모바일에서 긴 화면 접기 ----------
+function foldLong(root, name) {
+  if (!window.matchMedia || !window.matchMedia('(max-width: 640px)').matches) return;
+  if (!['today', 'record', 'capital'].includes(name)) return;
+  const secs = [...root.querySelectorAll('.sec')];
+  secs.slice(name === 'today' ? 3 : 2).forEach((s) => {
+    s.classList.add('fold');
+    const sh = s.querySelector('.sh');
+    if (!sh) return;
+    sh.setAttribute('role', 'button'); sh.setAttribute('tabindex', '0'); sh.setAttribute('aria-expanded', 'false');
+    const flip = () => { const open = s.classList.toggle('open'); sh.setAttribute('aria-expanded', String(open)); };
+    sh.addEventListener('click', flip);
+    sh.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
+}
+
 function paintNav(active) {
   const items = NAV.map(([k, label]) => `<a href="#/${k}" class="${active === k ? 'on' : ''}">${label}</a>`).join('');
   const wn = watch.symbols.length + watch.hoods.length + watch.apts.length;
@@ -67,6 +97,7 @@ async function route() {
   }
   if (my !== gen) return;
   animate(app);
+  foldLong(app, r.name);
   const titles = { today: '오늘', cross: '교차 환산', capital: '자본·공시', interests: '인물·관계', hood: '내 동네', record: '기록', watch: '내 관심', detail: '종목', search: '검색' };
   document.title = `렛츠에셋 — ${titles[r.name] || '오늘'}`;
 }
@@ -119,6 +150,13 @@ async function header() {
     const txt = `시장온도 <b>${t.temp ?? '—'}°</b>`;
     document.getElementById('temp').innerHTML = txt;
     document.querySelectorAll('[data-temp]').forEach((el) => { el.innerHTML = txt; });
+    // 관심 종목이 하루에 5% 이상 움직였으면 알린다(이 브라우저 안에서만 계산)
+    const moved = watch.symbols.map((w) => snap._idx.get(w.k) || snap._byCode.get(String(w.k).replace(/\.(KS|KQ)$/, ''))).filter((i) => i && Number.isFinite(i.chg1d) && Math.abs(i.chg1d) >= 5);
+    const ab = document.getElementById('alertbar');
+    if (ab && moved.length) {
+      ab.hidden = false;
+      ab.innerHTML = `관심 종목 ${moved.length}개가 하루에 크게 움직였습니다 — ${moved.slice(0, 3).map((i) => `<b>${esc(i.name)} ${pct(i.chg1d)}</b>`).join(' · ')}${moved.length > 3 ? ' 외' : ''} <a href="#/watch">관심 보기</a>`;
+    }
     const ageH = (Date.now() - new Date(snap.updated_at).getTime()) / 36e5;
     // 시장 수집은 한 시간 간격으로 돈다 — 6시간이 넘게 묵었으면 수집이 멈춘 것이다.
     const late = ageH > 6 ? ` · 수집이 ${Math.floor(ageH / 24) >= 1 ? Math.floor(ageH / 24) + '일' : Math.floor(ageH) + '시간'} 늦어졌습니다` : '';
@@ -216,6 +254,8 @@ document.addEventListener('click', (e) => {
 });
 
 // ---------- 부팅 ----------
+document.querySelectorAll('[data-themebtn]').forEach((b) => b.addEventListener('click', toggleTheme));
+applyTheme(currentTheme());
 document.getElementById('curbtn').addEventListener('click', toggleCur);
 document.getElementById('curbtn-m').addEventListener('click', toggleCur);
 document.getElementById('locbtn').addEventListener('click', (e) => locPanel(e.currentTarget));
