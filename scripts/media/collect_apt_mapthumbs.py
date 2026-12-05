@@ -123,7 +123,14 @@ def main() -> int:
     made = kept = failed = 0
     for code, items in by_region.items():
         items.sort(key=lambda kv: -(kv[1].get("trades") or 0))
-        for key, v in items[: args.per_gu]:
+        favs = set()
+        try:
+            favs = {f"{a['code']}|{a['apt']}" for a in json.loads((ROOT / "config/watch_apts.json").read_text()).get("apts", [])}
+        except Exception:
+            pass
+        top = items[: args.per_gu]
+        top += [kv for kv in items[args.per_gu:] if f"{code}|{kv[1]['name']}" in favs]  # ★ 단지는 순위 밖이어도 포함
+        for key, v in top:
             short = f"{code}|{v['name']}"  # 화면은 시군구|단지명 으로 찾는다
             h = hashlib.sha1(key.encode()).hexdigest()[:8]
             dest = OUT / f"{code}-{h}.webp"

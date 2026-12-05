@@ -6,10 +6,9 @@ compatibility_date = "2026-11-01"
 [vars]
 ALLOW_ORIGIN = "https://pyw31337.github.io"
 
-# `wrangler d1 create lets-asset-listings` 로 만든 뒤 아래 database_id 를 채운다.
-[[d1_databases]]
-binding = "DB"
-database_name = "lets-asset-listings"
-database_id = "fe4c4616-a4b9-4477-8d7f-4298d7fb0455"
+# 저장소: R2 버킷(JSON 파일). D1 무료 한도(계정 전체 공유)와 무관하다.
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "lets-asset-listings"
 
 # 비밀값(코드·저장소에 넣지 않는다): wrangler secret put VIEW_PASSWORD / INGEST_TOKEN / SESSION_SECRET

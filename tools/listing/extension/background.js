@@ -1,6 +1,6 @@
 // 하루 한 번(알람 30분마다 점검) 내 크롬이 관심단지 화면을 열어 호가를 기록하고,
 // 이 컴퓨터(다운로드/lets_listings)와 비공개 서버에 저장한다. 차단(429/403)되면 그날은 멈춘다.
-import { kstDay, normalizeArticles, complexNoFromUrl, coveredFromUrl, extractComplexes, shape } from './parse.js';
+import { kstDay, normalizeArticles, complexNoFromUrl, coveredFromUrl, extractComplexes, shape, extractMeta, mergeMeta } from './parse.js';
 
 const CFG = {
   urlTemplate: 'https://new.land.naver.com/complexes/{no}',
@@ -103,13 +103,13 @@ function openAndWait(url, ms) {
 }
 
 async function crawlOne(c, cfg, day) {
-  cur = { no: c.no, arts: new Map(), covered: new Set(), gotList: false, tabId: null, name: c.name };
+  cur = { no: c.no, arts: new Map(), covered: new Set(), gotList: false, tabId: null, name: c.name, meta: null };
   const url = cfg.urlTemplate.replace('{no}', c.no) + '#lets-crawl';
   const { reason, c: st } = await openAndWait(url, COMPLEX_TIMEOUT_MS);
   const articles = st ? [...st.arts.values()].map(({ complexNo, ...a }) => a) : [];
   const payload = {
     day, complexNo: c.no, name: c.name || c.no, complete: reason === 'end' && !!st?.gotList,
-    covered: st ? [...st.covered] : [], articles,
+    covered: st ? [...st.covered] : [], articles, meta: st?.meta || null,
   };
   return { reason, payload };
 }
@@ -203,6 +203,7 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
         await logDiscovery(m.url, m.status, m.body);
         if (cur?.resolve && sender.tab?.id === cur.tabId) { cur.found.push(...extractComplexes(m.body)); cur.urls.push(m.page); }
         else if (cur && sender.tab?.id === cur.tabId) {
+          cur.meta = mergeMeta(cur.meta, extractMeta(m.body));
           const list = normalizeArticles(m.body, cur.no);
           if (list.length || /articles|article\/list/.test(m.url)) {
             cur.gotList = true; clearTimeout(cur.watch);

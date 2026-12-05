@@ -2,7 +2,7 @@
 // 주식과 같은 차트 엔진(40일선 기본)을 쓴다.
 import {
   reSummary, rentSummary, reApt, reRecent, shiftMonths, median,
-  geoBounds, population, devProjects, imageIndex, metroStations, aptInfo,
+  geoBounds, population, devProjects, imageIndex, metroStations, aptInfo, aptBldg,
 } from '../data.js';
 import { sec, star, empty, setImgIndex, logo, aptThumb, naverRow, naverLandUrl } from '../ui.js';
 import { chart } from '../chart.js';
@@ -24,7 +24,7 @@ const ADMIN_TO_LEGAL = {
 const legalOf = (umd) => ADMIN_TO_LEGAL[umd] || umd;
 
 export async function render(root, route) {
-  const [sum, rent, bounds, pop, dev, img, metro, info] = await Promise.all([
+  const [sum, rent, bounds, pop, dev, img, metro, info, bldg] = await Promise.all([
     reSummary(),
     rentSummary().catch(() => null),
     geoBounds().catch(() => null),
@@ -33,6 +33,7 @@ export async function render(root, route) {
     imageIndex().catch(() => null),
     metroStations().catch(() => null),
     aptInfo().catch(() => null),
+    route.apt ? aptBldg().catch(() => null) : null,
   ]);
   setImgIndex(img);
   const regions = sum.regions.filter((r) => r.months && r.n3);
@@ -50,7 +51,7 @@ export async function render(root, route) {
   // 단지 스펙(K-apt 상세)은 apt_info.json 의 spec 블록에 있다.
   const specOf = (apt, umd) => info?.spec?.items?.[`${code}|${apt}|${umd}`] || null;
 
-  if (route.apt) return renderApt(root, route, { region, rent: rentR, aptData, trades, ctx, infoOf, specOf });
+  if (route.apt) return renderApt(root, route, { bldgOf: (apt, umd) => bldg?.items?.[`${code}|${apt}|${umd}`] || null, region, rent: rentR, aptData, trades, ctx, infoOf, specOf });
   if (route.umd) return renderScope(root, { region, rent: rentR, trades, scope: { type: 'dong', umd: route.umd }, regions, aptData, ctx, infoOf });
 
   root.innerHTML = regionShell(region, rentR, regions);
@@ -593,7 +594,7 @@ function mountScope(root, trades, scope, region) {
 }
 
 // ---------- 단지 화면 ----------
-function renderApt(root, route, { region, rent, aptData, trades, infoOf, specOf }) {
+function renderApt(root, route, { bldgOf, region, rent, aptData, trades, infoOf, specOf }) {
   const name = route.apt;
   const rows = trades.filter((t) => t.apt === name && !t.cancel);
   if (!rows.length) {
@@ -603,8 +604,10 @@ function renderApt(root, route, { region, rent, aptData, trades, infoOf, specOf 
     return;
   }
   const umd = rows[0].umd;
-  const info = infoOf ? infoOf(name, umd) : null;
+  const info0 = infoOf ? infoOf(name, umd) : null;
   const spec = specOf ? specOf(name, umd) : null;
+  // 기본정보에 세대수가 비어도 상세정보(spec)에 있으면 채운다.
+  const info = info0 ? { ...info0, units: info0.units ?? spec?.units ?? null } : null;
   const areas = [...new Set(rows.map((t) => Math.round(t.area)))].sort((a, b) => a - b);
   const p84 = rows.filter((t) => t.area >= 80 && t.area <= 95).map((t) => t.price);
   const last = rows[rows.length - 1];
@@ -614,6 +617,8 @@ function renderApt(root, route, { region, rent, aptData, trades, infoOf, specOf 
   const high = rows.reduce((a, b) => (b.price > a.price ? b : a), rows[0]);
   const navQuery = `${region.name} ${umd} ${info?.kapt || name}`.trim();
   const infoSec = aptInfoSection(spec, info, rows, { aptQuery: navQuery, lat: info?.lat || null, lon: info?.lon || null });
+  const bl = bldgOf ? bldgOf(name, umd) : null;
+  const bldgSec = bl ? `<p class="note" style="margin:10px 0 0">건축물대장 · ${[bl.far && `용적률 ${n(bl.far, 1)}%`, bl.bcr && `건폐율 ${n(bl.bcr, 1)}%`, bl.floor_up && `지상 ${bl.floor_up}층`, bl.floor_down && `지하 ${bl.floor_down}층`, bl.parking && `주차 ${n(bl.parking)}대`, bl.elevators && `승강기 ${n(bl.elevators)}대`].filter(Boolean).join(' · ')} <span class="dim">(국토교통부 건축HUB)</span></p>` : '';
   const no1 = infoSec ? '02' : '01';
 
   root.innerHTML = `
@@ -637,7 +642,7 @@ function renderApt(root, route, { region, rent, aptData, trades, infoOf, specOf 
       </div>
     </div>
   </section>
-  ${infoSec}
+  ${infoSec}${bldgSec}
   ${sec(no1, `${esc(name)} 시세변동`, `실거래 · ${dShort(rows[0].date)} – ${dShort(last.date)}`,
     `<div class="chips" id="band-chips">${BANDS.map(([k, l]) => `<button type="button" data-band="${k}" class="${k === bandDefault ? 'on' : ''}">${l}</button>`).join('')}</div>
      <div id="hood-chart"></div>

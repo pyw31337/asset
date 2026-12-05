@@ -117,6 +117,12 @@ jobs:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
         continue-on-error: true
         timeout-minutes: 15
+      - name: 즐겨찾기 단지 건축물대장 (건축HUB · config/watch_apts.json 단지만)
+        run: python3 scripts/realestate/collect_apt_bldg.py
+        env:
+          DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
+        continue-on-error: true
+        timeout-minutes: 5
       - name: 단지 좌표 (OpenStreetMap 단지 폴리곤 이름 · 같은 법정동 안에서만)
         run: python3 scripts/realestate/collect_apt_coords.py
         continue-on-error: true
