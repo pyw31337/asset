@@ -2,18 +2,44 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-04T17:50:14+00:00",
- "duration_s": 1376.8,
+ "observed_at": "2026-12-05T02:52:02+00:00",
+ "duration_s": 665.0,
  "key_present": true,
  "counts": {
   "calls": 700,
-  "ok": 700,
-  "failed": 0,
-  "rows": 132838,
+  "ok": 0,
+  "failed": 5,
+  "rows": 0,
   "skipped_existing": 1235,
   "regions_with_data": 220,
   "month_files": 2000,
   "complexes_ratio": 300
  },
- "errors": []
+ "errors": [
+  {
+   "code": "11680",
+   "ym": "202612",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "11650",
+   "ym": "202612",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "11710",
+   "ym": "202612",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "11740",
+   "ym": "202612",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "11170",
+   "ym": "202612",
+   "error": "요청 실패: <urlopen error timed out>"
+  }
+ ]
 }
