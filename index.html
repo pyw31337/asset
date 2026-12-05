@@ -24,6 +24,7 @@
           </label>
         </span>
         <span class="sep"></span><span class="temp" id="temp">시장온도 <b>—</b></span>
+        <span class="sep"></span><button class="curbtn" type="button" data-themebtn aria-label="다크 모드 전환" aria-pressed="false">다크</button>
         <span class="sep"></span><button class="curbtn" id="curbtn" type="button" aria-label="표시 통화 바꾸기"><b>원화</b><em>/</em><span>달러</span></button>
         <span class="sep"></span><button class="locbtn" id="locbtn" type="button" aria-haspopup="true">
           <svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
@@ -39,6 +40,7 @@
             <input type="search" placeholder="종목 · 단지 · 공시" aria-label="통합 검색" autocomplete="off" spellcheck="false" data-searchinput>
           </label>
         </span>
+        <button class="curbtn" type="button" data-themebtn aria-label="다크 모드 전환" aria-pressed="false">다크</button>
         <button class="curbtn" id="curbtn-m" type="button" aria-label="표시 통화 바꾸기"><b>원화</b></button>
         <button class="locbtn" id="locbtn-m" type="button" aria-haspopup="true">
           <svg class="ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
@@ -53,6 +55,7 @@
   </div>
 </header>
 
+<div id="alertbar" class="alertbar" role="status" hidden></div>
 <div id="latebar" class="latebar" role="status" hidden></div>
 <main id="app" class="wrap"><div class="loading">불러오는 중…</div></main>
 

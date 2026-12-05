@@ -1,6 +1,7 @@
 // 오늘 — 시장의 결론부터. 코스피 1년 위치·달러/원화 수익률·오늘의 시그널·자산 온도.
 import { snapshot, hist, fxSeries, returns, marketTemp, lastAt, shiftMonths, valueAt, insiders, disclosures, itemCur } from '../data.js';
 import { sec, posBar, srcLink, empty, logo, liveTag } from '../ui.js';
+import { isHolderReport } from '../calc.js';
 import { spark, assetTable } from '../lists.js';
 import { ic } from '../icons.js';
 import { chart } from '../chart.js';
@@ -47,9 +48,12 @@ export async function render(root) {
   const usdTxt = usdY1 === null || usdY1 === undefined ? '' : (usdY1 < 0 ? '원화 강세' : '원화 약세');
 
   // 1,000만원의 1년
+  const K_LIST = [['005930.KS', '삼성전자'], ['000660.KS', 'SK하이닉스'], ['SPY', 'S&P 500 (SPY)'], ['GOLD_KRW_DON', '금 1돈'], ['BTC-USD', '비트코인'], ['^KS11', '코스피']];
+  // 일봉은 한꺼번에 받는다(순서대로 기다리면 첫 화면이 느려진다)
+  const histMap = new Map(await Promise.all([...new Set([...K_LIST.map((x) => x[0]), ...KRW_TABLE.map((x) => x[0])])].map(async (sym) => [sym, await hist(sym).catch(() => null)])));
   const k1000 = [];
-  for (const [sym, name] of [['005930.KS', '삼성전자'], ['000660.KS', 'SK하이닉스'], ['SPY', 'S&P 500 (SPY)'], ['GOLD_KRW_DON', '금 1돈'], ['BTC-USD', '비트코인'], ['^KS11', '코스피']]) {
-    const h = await hist(sym);
+  for (const [sym, name] of K_LIST) {
+    const h = histMap.get(sym);
     if (!h) continue;
     const item = S.get(sym);
     const r = returns(h.rows, rows0(fx), 12, itemCur(item) === 'KRW');
@@ -61,7 +65,7 @@ export async function render(root) {
   // 달러 자산 — 원화 환산 수익률
   const krwRows = [];
   for (const [sym, name] of KRW_TABLE) {
-    const h = await hist(sym);
+    const h = histMap.get(sym);
     const item = S.get(sym);
     if (!h || !item) continue;
     const r = returns(h.rows, rows0(fx), 12, itemCur(item) === 'KRW');
@@ -75,7 +79,7 @@ export async function render(root) {
   if (gainers[gainers.length - 1]) signals.push(['하락', `${gainers[gainers.length - 1].name} ${pct(gainers[gainers.length - 1].chg1d)}`, `${MARKET_LABEL[gainers[gainers.length - 1].group] || ''} · 오늘 가장 많이 내렸습니다`, `#/s/${encodeURIComponent(gainers[gainers.length - 1].y)}`, gainers[gainers.length - 1].asof || lastD]);
   if (streak >= 2) signals.push(['추세', `${ks.name} ${streak}일 연속 ${ks.chg1d >= 0 ? '상승' : '하락'}`, `${n(ks.chg1w, 2)}% (1주) · 20일선 ${ks.dma20 === null ? '—' : pct(ks.dma20)}`, '#/s/^KS11', lastD]);
   if (ins) {
-    const recent = ins.insider.filter((t) => t.date >= shiftMonths(lastD, -1) && t.change > 0 && t.value_krw && (!t.major_holder || t.major_holder === '-'))
+    const recent = ins.insider.filter((t) => t.date >= shiftMonths(lastD, -1) && t.change > 0 && t.value_krw && !isHolderReport(t))
       .sort((a, b) => b.value_krw - a.value_krw)[0];
     if (recent) signals.push(['매수', `${recent.corp} · ${recent.reporter}`, `임원 매수 ${wonShort(recent.value_krw)} · 신고일 ${dDot(recent.date)} · DART`, recent.url, recent.date]);
   }
