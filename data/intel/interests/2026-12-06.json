@@ -1,0 +1,245 @@
+{
+ "schema": "lets_asset_interests_v1",
+ "date": "2026-12-06",
+ "generated_at": "2026-12-06T03:59:52+09:00",
+ "title": "조지 워싱턴 대학교 동문 2명의 상장주식 2.8조",
+ "kicker": "학연 · 자본",
+ "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>조지 워싱턴 대학교</b>이 있는 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>2.8조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다.",
+ "theme": {
+  "type": "school",
+  "type_label": "학연",
+  "key": "조지 워싱턴 대학교",
+  "label": "조지 워싱턴 대학교",
+  "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
+  "shared_corp": []
+ },
+ "stats": {
+  "people": 2,
+  "cap_krw": 2763336072500,
+  "flows": 2,
+  "dated_flows": 0,
+  "edges": 6,
+  "family_pairs": 4,
+  "corp_pairs": 0
+ },
+ "facts": [
+  {
+   "label": "관계로 묶인 사람",
+   "value": "2명"
+  },
+  {
+   "label": "신고된 상장주식",
+   "value": "2.8조"
+  },
+  {
+   "label": "가족 연결",
+   "value": "4쌍"
+  },
+  {
+   "label": "공동 지분",
+   "value": "—"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "h:조지 워싱턴 대학교",
+    "kind": "hub",
+    "type": "학연",
+    "name": "조지 워싱턴 대학교",
+    "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
+    "count": 2,
+    "total": 18
+   },
+   {
+    "id": "p:담철곤",
+    "kind": "person",
+    "name": "담철곤",
+    "role": "지분",
+    "desc": "South Korean businessperson",
+    "cap_krw": 404968837500,
+    "rank": 93,
+    "top_corp": "오리온홀딩스",
+    "pct": 29.92,
+    "photo": null,
+    "qid": "Q22973436",
+    "people": "https://pyw31337.github.io/people/?q=%EB%8B%B4%EC%B2%A0%EA%B3%A4",
+    "source": "https://www.wikidata.org/wiki/Q22973436",
+    "educations": [
+     "조지 워싱턴 대학교"
+    ],
+    "birth": [],
+    "family": {
+     "spouse": [
+      "이화경"
+     ]
+    }
+   },
+   {
+    "id": "p:정몽준",
+    "kind": "person",
+    "name": "정몽준",
+    "role": "지분",
+    "desc": "정치인 가문이며, 기업인",
+    "cap_krw": 2358367235000,
+    "rank": 13,
+    "top_corp": "HD현대",
+    "pct": 23.05,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Mong-joon_%283x4_cropped%29.jpg?width=320",
+    "qid": "Q490114",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EC%A4%80",
+    "source": "https://www.wikidata.org/wiki/Q490114",
+    "educations": [
+     "서울대학교",
+     "매사추세츠 공과대학교",
+     "MIT Sloan School of Management",
+     "존스 홉킨스 대학교"
+    ],
+    "birth": [
+     "부산광역시"
+    ],
+    "family": {
+     "father": [
+      "정주영"
+     ],
+     "mother": [
+      "변중석"
+     ],
+     "spouse": [
+      "김영명"
+     ]
+    }
+   },
+   {
+    "id": "c:이화경",
+    "kind": "context",
+    "name": "이화경",
+    "rel": "배우자",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:정주영",
+    "kind": "context",
+    "name": "정주영",
+    "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:변중석",
+    "kind": "context",
+    "name": "변중석",
+    "rel": "모",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:김영명",
+    "kind": "context",
+    "name": "김영명",
+    "rel": "배우자",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   }
+  ],
+  "edges": [
+   {
+    "a": "h:조지 워싱턴 대학교",
+    "b": "p:담철곤",
+    "type": "학연",
+    "label": "조지 워싱턴 대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:조지 워싱턴 대학교",
+    "b": "p:정몽준",
+    "type": "학연",
+    "label": "조지 워싱턴 대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:담철곤",
+    "b": "c:이화경",
+    "type": "가족",
+    "label": "배우자",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:정몽준",
+    "b": "c:정주영",
+    "type": "가족",
+    "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:정몽준",
+    "b": "c:변중석",
+    "type": "가족",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:정몽준",
+    "b": "c:김영명",
+    "type": "가족",
+    "label": "배우자",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "person": "정몽준",
+   "kind": "지분",
+   "corp": "HD현대",
+   "code": "267250",
+   "shares": 18211330,
+   "pct": 23.05,
+   "value_krw": 2358367235000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80",
+   "naver": "https://m.stock.naver.com/domestic/stock/267250"
+  },
+  {
+   "person": "담철곤",
+   "kind": "지분",
+   "corp": "오리온홀딩스",
+   "code": "001800",
+   "shares": 17998615,
+   "pct": 29.92,
+   "value_krw": 404968837500,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%98%A4%EB%A6%AC%EC%98%A8%ED%99%80%EB%94%A9%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/001800"
+  }
+ ],
+ "sources": [
+  {
+   "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
+   "url": "https://pyw31337.github.io/people/"
+  },
+  {
+   "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
+   "url": "https://dart.fss.or.kr"
+  }
+ ],
+ "caveats": [
+  "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
+  "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
+  "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
+  "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
+ ],
+ "inputs": {
+  "rich_people": 300,
+  "insider_rows": 576,
+  "major5_rows": 230,
+  "disclosures": 500
+ },
+ "theme_key": "school:조지 워싱턴 대학교",
+ "backfill": false
+}

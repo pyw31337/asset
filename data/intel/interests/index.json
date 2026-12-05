@@ -1,8 +1,18 @@
 {
- "updated_at": "2026-12-05T20:23:09+09:00",
- "count": 4,
+ "updated_at": "2026-12-06T03:59:52+09:00",
+ "count": 5,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
+  {
+   "date": "2026-12-06",
+   "title": "조지 워싱턴 대학교 동문 2명의 상장주식 2.8조",
+   "theme_type": "school",
+   "theme_label": "조지 워싱턴 대학교",
+   "theme_key": "school:조지 워싱턴 대학교",
+   "people": 2,
+   "cap_krw": 2763336072500,
+   "flows": 2
+  },
   {
    "date": "2026-12-05",
    "title": "이서현 · 이재용 · 홍라희 — 한 집안이 든 상장주식 40.6조",
