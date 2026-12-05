@@ -112,6 +112,14 @@ async function overview() {
 }
 
 // ---------- 화면: 단지 상세 ----------
+const FACT_LABEL = { units: '세대수', dongs: '동수', use_date: '사용승인', parking: '주차', parking_per_unit: '세대당 주차', far: '용적률', bcr: '건폐율', builder: '시공사', heat: '난방', fuel: '연료', floor_max: '최고층', floor_min: '최저층' };
+// 네이버 단지 사진·정보: 사진은 복사하지 않고 네이버 주소를 그대로 불러온다(비공개 열람 전용).
+function metaHtml(m) {
+  if (!m) return '<p class="muted small">단지 사진·정보는 다음 수집 때 함께 채워집니다.</p>';
+  const ph = (m.photos || []).map((u) => `<img src="${esc(u)}" alt="단지 사진" loading="lazy" referrerpolicy="no-referrer" style="height:120px;border-radius:8px;margin-right:6px">`).join('');
+  const f = Object.entries(m.facts || {}).filter(([k]) => FACT_LABEL[k]).map(([k, v]) => `<span><b>${esc(FACT_LABEL[k])}</b> ${esc(v)}</span>`).join(' · ');
+  return `${ph ? `<div style="overflow-x:auto;white-space:nowrap;margin:8px 0">${ph}</div>` : ''}${f ? `<p class="small">${f}</p>` : ''}<p class="muted small">ⓘ 사진·정보 출처: 네이버 부동산(비공개 열람용 · 사진은 복사하지 않고 원본 주소로 표시)</p>`;
+}
 async function detail(no, q) {
   const [o, S, L] = await Promise.all([api('/api/overview'), api('/api/series?complex=' + no), api('/api/listings?complex=' + no)]);
   const cx = o.complexes.find((c) => c.no === no);
@@ -138,7 +146,7 @@ async function detail(no, q) {
   const avgGap = sold.length ? sold.reduce((s, x) => s + x.gapPct, 0) / sold.length : null;
 
   const chips = (arr, key, cur, lab) => arr.map((v) => `<button class="chip${v === cur ? ' on' : ''}" data-k="${key}" data-v="${v}">${lab(v)}</button>`).join('');
-  main.innerHTML = `<p class="small"><a href="#/">← 단지 목록</a></p><h1>${esc(cx.name)}</h1><p class="muted small">${esc(cx.addr || '')} 기록 ${cx.first_day || ''} ~ ${cx.last_day || ''}</p>
+  main.innerHTML = `<p class="small"><a href="#/">← 단지 목록</a></p><h1>${esc(cx.name)}</h1><p class="muted small">${esc(cx.addr || '')} 기록 ${cx.first_day || ''} ~ ${cx.last_day || ''}</p>${metaHtml(L.meta)}
     <div class="chips">${chips(['A1', 'B1', 'B2'], 't', trade, (v) => TRADE[v])}</div>
     <div class="chips">${chips(areas, 'a', area, (v) => v + '㎡')}</div>
     <div class="kpis"><div class="kpi"><span class="muted small">최저 호가</span><b class="num">${eok(last?.min)}</b>${pctTxt(chg(first?.min, last?.min))}</div>

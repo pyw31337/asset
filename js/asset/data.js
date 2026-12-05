@@ -83,6 +83,7 @@ export function aptIndex() {
 export const reApt = (code) => optional(`data/realestate/apt/${code}.json`);
 export const reRecent = (code) => optional(`data/realestate/recent/${code}.json`);
 // 단지 기본정보 — K-apt 세대수·사용승인일·주소 + OpenStreetMap 좌표
+export const aptBldg = () => optional('data/realestate/apt_bldg.json');
 export const aptInfo = () => optional('data/realestate/apt_info.json');
 
 // ---------- 지도·보조지표·이미지 ----------

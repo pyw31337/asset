@@ -33,3 +33,14 @@ test('관심목록 단지 추출 · 모양 로그에 민감키 가림', () => {
   assert.deepEqual(extractComplexes(body).map((c) => c.no), ['12345', '777777']);
   assert.equal(shape({ userId: 'secret', n: 1 }).userId, '(생략)');
 });
+
+// ---- 단지 사진·정보 ----
+{
+  const { extractMeta, mergeMeta } = await import('../parse.js');
+  const m = extractMeta({ result: { complexDetail: { totalHouseholdNumber: 440, useApprovalDate: '20250808', photos: [{ imageUrl: 'https://landthumb-phinf.pstatic.net/a/b.jpg' }, { imageUrl: 'https://evil.example/x.jpg' }] } } });
+  assert.equal(m.facts.units, 440); assert.equal(m.facts.use_date, '20250808');
+  assert.deepEqual(m.photos, ['https://landthumb-phinf.pstatic.net/a/b.jpg']);
+  assert.equal(extractMeta({ a: 1 }), null);
+  assert.equal(mergeMeta(m, m).photos.length, 1);
+  console.log('OK meta');
+}

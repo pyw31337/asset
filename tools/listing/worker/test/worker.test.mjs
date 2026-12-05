@@ -150,3 +150,17 @@ test('동시에 같은 파일을 고치면 충돌을 감지해 다시 합친다'
   const { token } = await (await call(e, '/api/login', { method: 'POST', body: { password: 'pw-test' } })).json();
   assert.equal((await (await call(e, '/api/overview', { token })).json()).complexes.length, 3);
 });
+
+test('단지 사진·정보: 네이버 주소만 저장하고 열람에서 돌려준다', async () => {
+  const e = env();
+  const meta = { photos: ['https://landthumb-phinf.pstatic.net/a.jpg', 'https://evil.example/b.jpg', 'javascript:alert(1)'], facts: { units: 440, 'BAD KEY': 1, builder: '모아주택' } };
+  const r = await call(e, '/api/ingest', { method: 'POST', token: 'ing-token', body: { day: '2026-12-05', complexNo: '77', name: '메타', complete: true, covered: ['A1'], articles: [art('3001', 90000)], meta } });
+  assert.equal(r.status, 200);
+  const { token } = await (await call(e, '/api/login', { method: 'POST', body: { password: 'pw-test' } })).json();
+  const L = await (await call(e, '/api/listings?complex=77', { token })).json();
+  assert.deepEqual(L.meta.photos, ['https://landthumb-phinf.pstatic.net/a.jpg']);
+  assert.deepEqual(L.meta.facts, { units: 440, builder: '모아주택' });
+  // 메타 없는 다음 수집이 기존 사진·정보를 지우지 않는다
+  await call(e, '/api/ingest', { method: 'POST', token: 'ing-token', body: { day: '2026-12-06', complexNo: '77', name: '메타', complete: true, covered: ['A1'], articles: [art('3001', 91000)] } });
+  assert.equal((await (await call(e, '/api/listings?complex=77', { token })).json()).meta.facts.units, 440);
+});

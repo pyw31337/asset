@@ -69,6 +69,7 @@ const newComplex = (no) => ({ no, name: no, addr: null, molit_key: null, first_d
 function applyIngest(cx, c) {
   const { day } = c;
   cx.name = c.name; if (c.addr) cx.addr = c.addr;
+  if (c.meta) cx.meta = { photos: c.meta.photos.length ? c.meta.photos : cx.meta?.photos || [], facts: { ...(cx.meta?.facts || {}), ...c.meta.facts }, at: day };
   cx.first_day = !cx.first_day || day < cx.first_day ? day : cx.first_day;
   cx.last_day = !cx.last_day || day > cx.last_day ? day : cx.last_day;
   const seen = new Set();
@@ -170,7 +171,7 @@ async function listings(env, req, url) {
     history[l.no] = pts;
     return l;
   }).sort((a, b) => (a.status < b.status ? -1 : a.status > b.status ? 1 : (a.area || 0) - (b.area || 0) || (a.floor || 0) - (b.floor || 0)));
-  return json(env, req, { listings: out, history });
+  return json(env, req, { listings: out, history, meta: cx?.meta || null });
 }
 async function status(env, req) {
   const ix = (await getJ(env, 'index.json')).data || { crawl: [] };
