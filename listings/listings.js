@@ -1,5 +1,6 @@
 // 내 단지 호가 — 로그인(서버 검증) 후 비공개 서버의 호가 기록을 그래프로 본다. 실거래(공개 자료)와 같은 축에 잇는다.
 import { linkTrades, dupGroups, days } from './match.js';
+import { syncTargets } from '../js/asset/sync.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,7 +35,7 @@ async function gate(msg = '') {
     if ($('#api')) API = $('#api').value.trim();
     try {
       const j = await api('/api/login', { method: 'POST', body: JSON.stringify({ password: $('#pw').value }) });
-      TOKEN = j.token; localStorage.setItem('ls_token', TOKEN); localStorage.setItem('ls_api', API); boot();
+      TOKEN = j.token; localStorage.setItem('ls_token', TOKEN); localStorage.setItem('ls_api', API); syncTargets(); boot();
     } catch (err) { $('#e').textContent = err.status === 429 ? '시도가 너무 많습니다. 잠시 후 다시 해 주세요.' : err.status === 401 ? '비밀번호가 맞지 않습니다.' : '서버에 연결하지 못했습니다.'; }
   };
 }
@@ -95,7 +96,9 @@ async function overview() {
   $('#meta').textContent = o.last_crawl ? `마지막 수집 ${o.last_crawl} · 오늘 ${doneToday}/${o.complexes.length}단지` : '';
   const prev = new Map(o.week_ago.map((r) => [`${r.complex_no}|${r.trade}|${r.area_key}`, r]));
   const cnt = {}; for (const c of o.counts) (cnt[c.complex_no] ||= {})[c.status] = c.n;
-  if (!o.complexes.length) { main.innerHTML = '<h1>내 단지 호가</h1><div class="note">아직 수집된 단지가 없습니다. 아이맥 크롬 확장 프로그램이 처음 기록하면 여기에 나타납니다.</div>'; return; }
+  const waiting = (o.targets || []).filter((t) => !o.complexes.some((c) => c.molit_key === t.key));
+  const waitHtml = waiting.length ? `<h2>수집 대기 (${waiting.length})</h2><div class="grid">${waiting.map((t) => `<div class="card"><b>${esc(t.apt)}</b> <span class="muted small">${esc(t.region)} ${esc(t.umd)}</span><div class="muted small">${t.complex_no ? '네이버 단지 확인됨 · 다음 수집 때 기록' : '네이버 단지를 찾는 중'}</div></div>`).join('')}</div>` : '';
+  if (!o.complexes.length) { main.innerHTML = `<h1>내 단지 호가</h1><div class="note">${o.targets?.length ? '렛츠에셋에서 ★ 한 단지를 곧 기록합니다.' : '렛츠에셋 내 동네에서 아파트의 ★ 를 누르면 여기에 나타나고, 매일 자동으로 기록됩니다.'}</div>${waitHtml}`; return; }
   main.innerHTML = `<h1>내 단지 호가</h1><p class="muted small">관심단지 ${o.complexes.length}곳 · 매일 아침 기록 · 이 화면은 로그인한 사람만 봅니다</p><div class="grid">` + o.complexes.map((c) => {
     const rows = o.latest.filter((r) => r.complex_no === c.no && r.trade === 'A1').sort((a, b) => b.n - a.n).slice(0, 3);
     const lines = rows.map((r) => {
@@ -105,7 +108,7 @@ async function overview() {
     }).join('') || '<div class="muted small">매매 호가 기록 없음</div>';
     const k = cnt[c.no] || {};
     return `<a class="card" href="#/c/${c.no}"><div class="row"><b>${esc(c.name)}</b><span class="muted small">판매중 ${k.active || 0} · 사라짐 ${k.gone || 0}</span></div>${lines}</a>`;
-  }).join('') + '</div>';
+  }).join('') + '</div>' + waitHtml;
 }
 
 // ---------- 화면: 단지 상세 ----------
@@ -198,6 +201,6 @@ async function route() {
   try { m ? await detail(m[1], new URLSearchParams(qs || '')) : await overview(); window.scrollTo(0, 0); }
   catch (e) { if (TOKEN) main.innerHTML = `<div class="note">불러오지 못했습니다: ${esc(e.message)}</div>`; }
 }
-function boot() { TOKEN ? route() : gate(); }
+function boot() { if (TOKEN) syncTargets(); TOKEN ? route() : gate(); }
 window.addEventListener('hashchange', route);
 boot();

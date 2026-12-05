@@ -2,10 +2,10 @@
 // 이 컴퓨터(다운로드/lets_listings)와 비공개 서버에 저장한다. 차단(429/403)되면 그날은 멈춘다.
 import { kstDay, normalizeArticles, complexNoFromUrl, coveredFromUrl, extractComplexes, shape } from './parse.js';
 
-const DEFAULTS = {
-  enabled: true, ingestUrl: '', ingestToken: '', complexes: [],
-  urlTemplate: 'https://new.land.naver.com/complexes/{no}', favoritesUrl: '',
-  startHour: 8, discovery: true,
+const CFG = {
+  urlTemplate: 'https://new.land.naver.com/complexes/{no}',
+  searchTemplate: 'https://new.land.naver.com/search?sk={q}',
+  startHour: 8, discovery: true, enabled: true,
 };
 const MAX_RUNS_PER_DAY = 3;
 const COMPLEX_TIMEOUT_MS = 150000;
@@ -14,11 +14,31 @@ const NOARTICLE_MS = 45000;
 const sget = async (k) => (await chrome.storage.local.get(k))[k];
 const sset = (o) => chrome.storage.local.set(o);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const getCfg = async () => ({ ...DEFAULTS, ...(await sget('cfg') || {}) });
+// 서버 주소·수집 토큰은 설치 때 확장 폴더에 함께 놓은 config.local.json 에서 읽는다(직접 입력 없음).
+let _srv = null;
+async function server() {
+  if (_srv) return _srv;
+  try { const j = await (await fetch(chrome.runtime.getURL('config.local.json'))).json(); if (j.url && j.token) _srv = { url: j.url.replace(/\/+$/, ''), token: j.token }; } catch { /* 없음 */ }
+  return _srv;
+}
+async function srv(path, opt = {}) {
+  const c = await server();
+  if (!c) throw new Error('config.local.json 이 없습니다');
+  const r = await fetch(c.url + path, { ...opt, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + c.token } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+// 렛츠에셋에서 ★ 한 아파트 목록(서버가 보관). 네이버 단지 번호가 있는 것만 수집 대상.
+async function getTargets() {
+  try { const j = await srv('/api/targets'); await sset({ targets: j.items }); return j.items; }
+  catch { return (await sget('targets')) || []; }
+}
+const getCfg = async () => ({ ...CFG, complexes: ((await sget('targets')) || []).filter((t) => t.complex_no).map((t) => ({ no: t.complex_no, name: t.apt })) });
 const kstHour = () => +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', hour12: false }).format(new Date());
 
 let cur = null;        // 진행 중인 단지 수집 {tabId, no, arts, covered, gotList, resolve}
 let running = false;
+let lastDiag = 0;
 
 async function badge(text, color) {
   await chrome.action.setBadgeText({ text });
@@ -46,19 +66,13 @@ async function logDiscovery(url, status, body) {
   const keys = Object.keys(disc);
   if (keys.length > 150) delete disc[keys[0]];
   await sset({ disc });
+  if (Date.now() - lastDiag > 60000) { lastDiag = Date.now(); srv('/api/diag', { method: 'POST', body: JSON.stringify({ entries: Object.values(disc) }) }).catch(() => {}); }
 }
 
 // ---------- 저장 ----------
 async function upload(payload) {
-  const cfg = await getCfg();
-  if (!cfg.ingestUrl || !cfg.ingestToken) return { ok: false, why: '서버 주소·수집 토큰이 비었습니다' };
-  try {
-    const r = await fetch(cfg.ingestUrl.replace(/\/+$/, '') + '/api/ingest', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.ingestToken }, body: JSON.stringify(payload),
-    });
-    if (!r.ok) return { ok: false, why: 'HTTP ' + r.status };
-    return { ok: true };
-  } catch (e) { return { ok: false, why: String(e).slice(0, 80) }; }
+  try { await srv('/api/ingest', { method: 'POST', body: JSON.stringify(payload) }); return { ok: true }; }
+  catch (e) { return { ok: false, why: String(e.message || e).slice(0, 80) }; }
 }
 async function flushOutbox() {
   const box = (await sget('outbox')) || [];
@@ -77,15 +91,6 @@ async function writeArchive(day) {
 }
 
 // ---------- 수집 ----------
-async function mergeComplexes(found, auto = true) {
-  if (!found.length) return;
-  const cfg = await getCfg();
-  const have = new Map(cfg.complexes.map((c) => [c.no, c]));
-  let changed = false;
-  for (const c of found) if (!have.has(c.no)) { have.set(c.no, { ...c, auto }); changed = true; }
-  if (changed) await sset({ cfg: { ...cfg, complexes: [...have.values()] } });
-}
-
 function openAndWait(url, ms) {
   return new Promise((resolve) => {
     chrome.tabs.create({ url, active: false }, (tab) => {
@@ -109,6 +114,19 @@ async function crawlOne(c, cfg, day) {
   return { reason, payload };
 }
 
+const normName = (x) => String(x || '').replace(/\s|아파트|\(.*?\)/g, '').toLowerCase();
+async function resolveOne(t) {
+  cur = { resolve: true, found: [], urls: [], arts: new Map(), covered: new Set(), gotList: true, tabId: null };
+  const { c } = await openAndWait(CFG.searchTemplate.replace('{q}', encodeURIComponent(t.apt)), 22000);
+  const want = normName(t.apt);
+  const found = (c?.found || []).filter((f, i, a) => a.findIndex((g) => g.no === f.no) === i);
+  const score = (f) => (normName(f.name) === want ? 3 : normName(f.name).includes(want) || want.includes(normName(f.name)) ? 1 : 0);
+  const best = found.map((f) => ({ f, s: score(f) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s)[0];
+  let no = best?.f.no;
+  if (!no) for (const u of c?.urls || []) { const n = complexNoFromUrl(u); if (n) { no = n; break; } }
+  if (no) await srv('/api/targets/map', { method: 'POST', body: JSON.stringify({ key: t.key, complex_no: no }) }).catch(() => {});
+}
+
 async function runCrawl(manual = false) {
   if (running) return;
   running = true;
@@ -121,11 +139,12 @@ async function runCrawl(manual = false) {
     st.runs += 1; st.lastRunAt = Date.now(); st.status = 'running';
     await sset({ run: st }); await badge('…', '#1d4ed8');
 
-    if (cfg.favoritesUrl && st.favDay !== day) {
-      cur = { favorites: true, arts: new Map(), covered: new Set(), gotList: true };
-      await openAndWait(cfg.favoritesUrl, 25000);
-      st.favDay = day; await sset({ run: st });
+    const targets = await getTargets();
+    st.tried ||= {};
+    for (const t of targets.filter((x) => !x.complex_no && st.tried[x.key] !== day).slice(0, 8)) {
+      await resolveOne(t); st.tried[t.key] = day; await sset({ run: st }); await sleep(8000 + Math.random() * 8000);
     }
+    await getTargets();
     const list = (await getCfg()).complexes.filter((c) => !st.done[c.no]);
     for (let i = 0; i < list.length; i++) {
       const c = list[i];
@@ -160,14 +179,17 @@ async function runCrawl(manual = false) {
 async function tick() {
   if (running) return;
   const cfg = await getCfg();
-  if (!cfg.enabled || !cfg.complexes.length) return;
+  if (!cfg.enabled) return;
   await flushOutbox();
+  await getTargets();
   const day = kstDay();
   let st = (await sget('run')) || {};
   if (st.day !== day) st = { day, done: {}, runs: 0, errors: {} };
   if (st.blockedUntil && st.blockedUntil > Date.now()) return;
   if (kstHour() < cfg.startHour) return;
-  if (cfg.complexes.every((c) => st.done[c.no])) return;
+  const cfg2 = await getCfg();
+  const unresolved = ((await sget('targets')) || []).some((t) => !t.complex_no && (st.tried || {})[t.key] !== day);
+  if (cfg2.complexes.every((c) => st.done[c.no]) && !unresolved) return;
   if (st.runs >= MAX_RUNS_PER_DAY) { await badge('!', '#d97706'); return; }
   if (st.runs > 0 && Date.now() - (st.lastRunAt || 0) < 2 * 3600 * 1000) return;
   await runCrawl();
@@ -179,8 +201,8 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
     if (m.kind === 'page') {
       if (m.type === 'cap') {
         await logDiscovery(m.url, m.status, m.body);
-        if (/favorite|interest|bookmark|wish|like/i.test(m.url)) await mergeComplexes(extractComplexes(m.body));
-        if (cur && sender.tab?.id === cur.tabId && !cur.favorites) {
+        if (cur?.resolve && sender.tab?.id === cur.tabId) { cur.found.push(...extractComplexes(m.body)); cur.urls.push(m.page); }
+        else if (cur && sender.tab?.id === cur.tabId) {
           const list = normalizeArticles(m.body, cur.no);
           if (list.length || /articles|article\/list/.test(m.url)) {
             cur.gotList = true; clearTimeout(cur.watch);
@@ -193,6 +215,7 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
       }
       return reply({ ok: true });
     }
+    if (m.kind === 'refresh') { await getTargets(); return reply({ ok: true }); }
     if (m.kind === 'runNow') { runCrawl(true); return reply({ ok: true }); }
     if (m.kind === 'resetToday') { await sset({ run: { day: kstDay(), done: {}, runs: 0, errors: {} } }); return reply({ ok: true }); }
     if (m.kind === 'saveDiscovery') {
@@ -203,9 +226,9 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
       });
       return reply({ ok: true, n: Object.keys(disc).length });
     }
-    if (m.kind === 'testUpload') {
-      const r = await upload({ day: kstDay(), complexNo: '1', name: '연결 확인', complete: false, covered: [], articles: [] });
-      return reply(r);
+    if (m.kind === 'status') {
+      const t = (await sget('targets')) || []; const run = (await sget('run')) || {};
+      return reply({ ok: true, srv: !!(await server()), targets: t, run, outbox: ((await sget('outbox')) || []).length });
     }
     reply({ ok: false });
   })();

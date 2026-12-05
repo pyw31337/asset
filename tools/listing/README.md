@@ -14,11 +14,11 @@
 - `../../listings/` — 열람 화면. 호가 최저·중위 추이 + 실거래 점 + 매물별 추이 + 사라진 매물↔실거래 연결(추정).
 - `setup.sh` — 서버를 내 Cloudflare 계정에 한 번 만드는 스크립트.
 
-## 설치
-1. `bash tools/listing/setup.sh` — 서버 주소와 수집 토큰이 `~/.lets_listings_server`에 저장됩니다.
-2. 크롬 `chrome://extensions` → 개발자 모드 → "압축해제된 확장 프로그램 로드" → `tools/listing/extension`.
-3. 확장 옵션에 서버 주소·수집 토큰을 넣고, 네이버 부동산에 로그인한 채로 관심목록 화면을 한 번 엽니다(단지가 자동으로 채워집니다).
-4. 옵션의 "진단 로그 저장"으로 화면이 받는 응답 모양을 확인하고, 필요하면 `extension/parse.js` 를 맞춥니다.
+## 설치 (입력할 것 없음)
+1. `bash tools/listing/setup.sh` — 서버 생성. 서버 주소·수집 토큰이 `~/.lets_listings_server`에 저장됩니다.
+2. `bash tools/listing/install_extension.sh` — 확장 폴더에 설정 파일(`config.local.json`, 저장소에 올라가지 않음)을 만들어 줍니다.
+3. 크롬 `chrome://extensions` → 개발자 모드 → "압축해제된 확장 프로그램 로드" → `tools/listing/extension`.
+4. `/listings/` 에서 한 번 로그인합니다. 이후 렛츠에셋 내 동네에서 ★ 한 아파트가 자동으로 수집 대상이 됩니다.
 
 ## 개인정보·약관
 - 서버·토큰·비밀번호는 코드에 없습니다(`wrangler secret`). 이 저장소는 공개이므로 수집 결과를 커밋하지 마세요.

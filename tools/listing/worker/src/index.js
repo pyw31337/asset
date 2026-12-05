@@ -68,6 +68,8 @@ async function ingest(env, req) {
         floor=COALESCE(excluded.floor, listing.floor), dong=COALESCE(excluded.dong, listing.dong)`).bind(aj, no, day),
     env.DB.prepare(`INSERT OR REPLACE INTO obs(article_no,day,price,rent)
       SELECT json_extract(value,'$.no'), ?2, json_extract(value,'$.price'), json_extract(value,'$.rent') FROM json_each(?1)`).bind(aj, day),
+    env.DB.prepare(`UPDATE complex SET molit_key=(SELECT key FROM target WHERE complex_no=?1)
+      WHERE no=?1 AND EXISTS (SELECT 1 FROM target WHERE complex_no=?1)`).bind(no),
     env.DB.prepare('INSERT OR REPLACE INTO crawl_log(day,complex_no,n,complete,at,note) VALUES(?1,?2,?3,?4,?5,?6)')
       .bind(day, no, articles.length, c.complete ? 1 : 0, new Date().toISOString(), c.covered.join(',')),
   ];
@@ -87,6 +89,42 @@ async function ingest(env, req) {
   return json(env, req, { ok: true, n: articles.length });
 }
 
+// 렛츠에셋 ★ 목록을 통째로 맞춘다(없어진 것은 지우고, 이미 찾은 네이버 단지 번호는 유지)
+async function putTargets(env, req) {
+  let b; try { b = await req.json(); } catch { return json(env, req, { error: 'bad json' }, 400); }
+  const items = (Array.isArray(b.items) ? b.items : []).slice(0, 200).map((x) => ({
+    key: `${x.code}|${x.apt}|${x.umd || ''}`.slice(0, 120), code: String(x.code || '').slice(0, 10),
+    apt: String(x.apt || '').slice(0, 60), umd: String(x.umd || '').slice(0, 30), region: String(x.region || '').slice(0, 30),
+  })).filter((x) => /^\d{4,6}$/.test(x.code) && x.apt);
+  const j = JSON.stringify(items);
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM target WHERE key NOT IN (SELECT json_extract(value,\'$.key\') FROM json_each(?1))').bind(j),
+    env.DB.prepare(`INSERT INTO target(key,code,apt,umd,region,updated)
+      SELECT json_extract(value,'$.key'), json_extract(value,'$.code'), json_extract(value,'$.apt'), json_extract(value,'$.umd'), json_extract(value,'$.region'), ?2
+      FROM json_each(?1) WHERE true
+      ON CONFLICT(key) DO UPDATE SET region=excluded.region, updated=excluded.updated`).bind(j, new Date().toISOString()),
+  ]);
+  return json(env, req, { ok: true, n: items.length });
+}
+async function getTargets(env, req) {
+  const r = await env.DB.prepare('SELECT key,code,apt,umd,region,complex_no FROM target ORDER BY apt').all();
+  return json(env, req, { items: r.results });
+}
+async function mapTarget(env, req) {
+  let b; try { b = await req.json(); } catch { return json(env, req, { error: 'bad json' }, 400); }
+  if (!/^\d{3,12}$/.test(String(b.complex_no || ''))) return json(env, req, { error: 'bad complex_no' }, 400);
+  await env.DB.prepare('UPDATE target SET complex_no=?2 WHERE key=?1').bind(String(b.key || ''), String(b.complex_no)).run();
+  return json(env, req, { ok: true });
+}
+async function putDiag(env, req) {
+  let b; try { b = await req.json(); } catch { return json(env, req, { error: 'bad json' }, 400); }
+  const at = new Date().toISOString();
+  const st = (Array.isArray(b.entries) ? b.entries : []).slice(0, 150).map((e) => env.DB.prepare('INSERT OR REPLACE INTO diag(key,at,body) VALUES(?1,?2,?3)')
+    .bind(String(e.key || '').slice(0, 200), at, JSON.stringify(e).slice(0, 20000)));
+  if (st.length) await env.DB.batch(st);
+  return json(env, req, { ok: true, n: st.length });
+}
+
 async function overview(env, req) {
   const cx = await env.DB.prepare('SELECT no,name,addr,molit_key,first_day,last_day FROM complex ORDER BY name').all();
   const sum = await env.DB.prepare(`SELECT s.* FROM day_summary s JOIN (SELECT complex_no, MAX(day) d FROM day_summary GROUP BY complex_no) m
@@ -95,7 +133,8 @@ async function overview(env, req) {
     WHERE s.day = (SELECT MAX(day) FROM day_summary x WHERE x.complex_no=s.complex_no AND x.trade=s.trade AND x.area_key=s.area_key AND x.day <= date((SELECT MAX(day) FROM day_summary y WHERE y.complex_no=s.complex_no),'-7 day'))`).all();
   const counts = await env.DB.prepare(`SELECT complex_no, status, COUNT(*) n FROM listing GROUP BY complex_no, status`).all();
   const log = await env.DB.prepare('SELECT MAX(day) day FROM crawl_log').first();
-  return json(env, req, { complexes: cx.results, latest: sum.results, week_ago: prev.results, counts: counts.results, last_crawl: log?.day || null });
+  const tg = await env.DB.prepare('SELECT key,apt,umd,region,complex_no FROM target ORDER BY apt').all();
+  return json(env, req, { targets: tg.results, complexes: cx.results, latest: sum.results, week_ago: prev.results, counts: counts.results, last_crawl: log?.day || null });
 }
 
 async function series(env, req, url) {
@@ -135,7 +174,14 @@ export default {
       if (url.pathname === '/api/ingest' && req.method === 'POST') {
         return (await ingestOk(env, req)) ? await ingest(env, req) : json(env, req, { error: 'unauthorized' }, 401);
       }
+      if (url.pathname === '/api/targets' && req.method === 'GET' && (await ingestOk(env, req))) return await getTargets(env, req);
+      if ((url.pathname === '/api/targets/map' || url.pathname === '/api/diag') && req.method === 'POST') {
+        if (!(await ingestOk(env, req))) return json(env, req, { error: 'unauthorized' }, 401);
+        return url.pathname === '/api/diag' ? await putDiag(env, req) : await mapTarget(env, req);
+      }
       if (!(await viewerOk(env, req))) return json(env, req, { error: 'unauthorized' }, 401);
+      if (url.pathname === '/api/targets' && req.method === 'PUT') return await putTargets(env, req);
+      if (url.pathname === '/api/targets' && req.method === 'GET') return await getTargets(env, req);
       if (url.pathname === '/api/overview') return await overview(env, req);
       if (url.pathname === '/api/series') return await series(env, req, url);
       if (url.pathname === '/api/listings') return await listings(env, req, url);

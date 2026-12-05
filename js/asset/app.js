@@ -1,5 +1,6 @@
 // 앱 셸 — 라우팅, 관제 헤더(시장온도·통화·내 동네), 통합 검색, 별표(관심).
 import { snapshot, marketTemp, itemCur, imageIndex } from './data.js';
+import { syncTargets } from './sync.js';
 import { prefs, savePrefs, watch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt } from './store.js';
 import { setFx, cur as curState, n, dDot, esc, icon, pct } from './fmt.js';
 import { errBox, setImgIndex } from './ui.js';
@@ -265,6 +266,7 @@ document.getElementById('curbtn-m').addEventListener('click', toggleCur);
 document.getElementById('locbtn').addEventListener('click', (e) => locPanel(e.currentTarget));
 document.getElementById('locbtn-m').addEventListener('click', (e) => locPanel(e.currentTarget));
 window.addEventListener('hashchange', route);
+window.addEventListener('watch-change', syncTargets);
 mountHeaderSearch();
 header();
 route();

@@ -36,3 +36,12 @@ CREATE TABLE IF NOT EXISTS crawl_log (
   PRIMARY KEY (day, complex_no)
 );
 CREATE TABLE IF NOT EXISTS login_fail (ip TEXT PRIMARY KEY, n INTEGER NOT NULL, at INTEGER NOT NULL);
+
+-- 렛츠에셋에서 ★ 한 아파트(수집 대상). complex_no 는 네이버 단지 번호(확장이 찾아 채움)
+CREATE TABLE IF NOT EXISTS target (
+  key TEXT PRIMARY KEY,           -- '지역코드|단지명|법정동' (실거래 연결 키와 같음)
+  code TEXT, apt TEXT, umd TEXT, region TEXT,
+  complex_no TEXT, updated TEXT
+);
+-- 확장이 본 네이버 응답의 '모양'(값 아님) — 파서를 실제 응답에 맞추는 데 쓴다
+CREATE TABLE IF NOT EXISTS diag (key TEXT PRIMARY KEY, at TEXT, body TEXT);

@@ -119,3 +119,23 @@ test('잘못된 본문 거부 · 개요', async () => {
   assert.equal(O.latest[0].min, 50000);
   assert.equal(O.last_crawl, '2026-12-01');
 });
+
+test('즐겨찾기 동기화 → 확장이 목록을 받아 단지 번호를 채우면 실거래 키가 자동 연결', async () => {
+  const e = env();
+  const { token } = await (await call(e, '/api/login', { method: 'POST', body: { password: 'pw-test' } })).json();
+  const put = (items) => call(e, '/api/targets', { method: 'PUT', token, body: { items } });
+  assert.equal((await call(e, '/api/targets', { method: 'PUT', body: { items: [] } })).status, 401);
+  await put([{ code: '11530', apt: '천왕역모아엘가', umd: '오류동', region: '구로구' }, { code: '11530', apt: '다른단지', umd: '고척동', region: '구로구' }, { code: 'x', apt: '잘못' }]);
+  let T = await (await call(e, '/api/targets', { token: 'ing-token' })).json();
+  assert.equal(T.items.length, 2);
+  assert.equal((await call(e, '/api/targets/map', { method: 'POST', token: 'ing-token', body: { key: '11530|천왕역모아엘가|오류동', complex_no: '12345' } })).status, 200);
+  await put([{ code: '11530', apt: '천왕역모아엘가', umd: '오류동', region: '구로구' }]); // 하나 빼도 찾은 번호는 유지
+  T = await (await call(e, '/api/targets', { token })).json();
+  assert.deepEqual(T.items.map((x) => [x.apt, x.complex_no]), [['천왕역모아엘가', '12345']]);
+  await call(e, '/api/ingest', { method: 'POST', token: 'ing-token', body: { day: '2026-12-01', complexNo: '12345', name: '천왕', complete: true, covered: ['A1'], articles: [art('3001', 90000)] } });
+  const O = await (await call(e, '/api/overview', { token })).json();
+  assert.equal(O.complexes[0].molit_key, '11530|천왕역모아엘가|오류동');
+  assert.equal(O.targets.length, 1);
+  assert.equal((await call(e, '/api/diag', { method: 'POST', token: 'ing-token', body: { entries: [{ key: 'a/b', shape: {} }] } })).status, 200);
+  assert.equal((await call(e, '/api/diag', { method: 'POST', token, body: { entries: [] } })).status, 401);
+});
