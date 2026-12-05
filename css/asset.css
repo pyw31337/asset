@@ -1072,3 +1072,4 @@ table.tbl.assets tr.me td{background:#F4F4EE}
 html[data-theme="dark"]{filter:invert(1) hue-rotate(180deg);background:#fff}
 html[data-theme="dark"] img,html[data-theme="dark"] video,html[data-theme="dark"] .leaflet-tile-pane,html[data-theme="dark"] .lgimg img,html[data-theme="dark"] .at img{filter:invert(1) hue-rotate(180deg)}
 html[data-theme="dark"] .leaflet-container{background:#ddd}
+.linkbtn{font:inherit;font-size:13px;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:2px;cursor:pointer}

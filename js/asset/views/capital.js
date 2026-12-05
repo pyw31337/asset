@@ -1,6 +1,7 @@
 // 자본·공시 — DART 기록을 원문 링크와 함께. 판단하지 않고 누가 사고팔았는지만 적는다.
 import { disclosures, insiders, richList, lawyers, snapshot, interestsIndex, interestBrief, imageIndex } from '../data.js';
 import { sec, bar, srcLink, empty, tag, avatar, setImgIndex } from '../ui.js';
+import { splitInsiders } from '../calc.js';
 import { n, pct, pctS, wonShort, dDot, dd, esc, icon, big } from '../fmt.js';
 
 export async function render(root) {
@@ -15,15 +16,9 @@ export async function render(root) {
 
   const m5 = ins?.major_5pct || [];
   const it = ins?.insider || [];
-  // 임원 본인의 매매(시장 신호)와 10% 이상·사실상 지배주주의 보유 변동(블록딜·지분 이전·기업 행위 포함)을 나눈다
-  const isHolder = (t) => t.major_holder && t.major_holder !== '-';
-  const traded = it.filter((t) => t.value_krw);
-  const buys = traded.filter((t) => t.change > 0 && !isHolder(t));
-  const sells = traded.filter((t) => t.change < 0 && !isHolder(t));
-  const holderMoves = traded.filter(isHolder).sort((a, b) => Math.abs(b.value_krw) - Math.abs(a.value_krw));
-  const holderNet = holderMoves.reduce((a, b) => a + b.value_krw, 0);
-  const buySum = buys.reduce((a, b) => a + b.value_krw, 0);
-  const sellSum = Math.abs(sells.reduce((a, b) => a + b.value_krw, 0));
+  // 임원 본인의 매매(시장 신호)와 10% 이상·지배주주 보유 변동(블록딜·지분 이전·기업 행위 포함)을 나눈다
+  const { buys, sells, holders: holderMoves0, buySum, sellSum, holderNet } = splitInsiders(it);
+  const holderMoves = [...holderMoves0].sort((a, b) => Math.abs(b.value_krw) - Math.abs(a.value_krw));
   const net = buySum - sellSum;
   const newM5 = [...m5].sort((a, b) => (b.pct_change || 0) - (a.pct_change || 0));
   const topBuy = [...buys].sort((a, b) => b.value_krw - a.value_krw).slice(0, 7);

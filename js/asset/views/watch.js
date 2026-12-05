@@ -3,7 +3,7 @@ import { snapshot, universe, reSummary, rentSummary, reApt, median, uniBase, don
 import { sec, star, empty, logo, aptThumb } from '../ui.js';
 import { spark } from '../lists.js';
 import { n, pctS, eok, dDot, esc, money, big, icon } from '../fmt.js';
-import { watch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt } from '../store.js';
+import { watch, saveWatch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt } from '../store.js';
 import { itemCur } from '../data.js';
 
 export async function render(root) {
@@ -92,5 +92,27 @@ export async function render(root) {
     <a href="#/today" style="border-bottom:1px solid #C9C9C2">오늘</a>에서 종목을, <a href="#/hood" style="border-bottom:1px solid #C9C9C2">내 동네</a>에서 동네·단지를 골라 별표를 누르면 여기에 모입니다.</div></section>` : ''}
 
   ${rows.length > 1 ? `<p class="toollinks"><a href="compare.html?assets=${rows.slice(0, 6).map((r) => encodeURIComponent(r.k || r.y || '')).join(',')}&period=1y">관심 종목 비교 · 원화/달러 · CSV 내려받기 ${icon.arrow}</a></p>` : ''}
+  <p class="toollinks"><button type="button" id="w-export" class="linkbtn">관심 내보내기(JSON)</button> · <label class="linkbtn">관심 가져오기<input type="file" id="w-import" accept="application/json" hidden></label></p>
   <p class="note" style="padding:20px 0 30px">관심은 이 브라우저에만 저장됩니다(로그인 없음). 다른 기기와 공유되지 않습니다.</p>`;
+
+  // 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업·복원할 수 있게
+  root.querySelector('#w-export')?.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ v: 1, watch }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `lets-asset-watch-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  root.querySelector('#w-import')?.addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      const j = JSON.parse(await f.text());
+      const w = j.watch || j;
+      for (const k of ['symbols', 'hoods', 'apts']) if (Array.isArray(w[k])) { watch[k].length = 0; watch[k].push(...w[k]); }
+      saveWatch();
+      location.reload();
+    } catch { alert('관심 파일을 읽지 못했습니다. 내보내기로 받은 JSON인지 확인해 주세요.'); }
+  });
 }

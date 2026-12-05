@@ -1,6 +1,7 @@
 // 화면 조각 — 섹션 머리, 표, 막대, 별표 버튼, 로고·단지 썸네일.
 import { esc, pct, n, icon } from './fmt.js';
 import { monogram, bldg } from './icons.js';
+import { safeUrl } from './calc.js';
 
 let IMG = null;
 export function setImgIndex(idx) { IMG = idx; }
@@ -11,8 +12,7 @@ export function logo(sym, name, cls = '') {
   const f = IMG?.items?.[sym]?.f;
   const fallback = monogram(name);
   if (!f) return `<span class="lgimg ${cls}" data-ph="1">${fallback}</span>`;
-  return `<span class="lgimg ${cls}"><img src="${root}data/img/logo/${esc(f)}" alt="" width="20" height="20" loading="lazy"
-    onerror="this.parentNode.dataset.ph=1;this.remove()">${fallback}</span>`;
+  return `<span class="lgimg ${cls}"><img src="${root}data/img/logo/${esc(f)}" alt="" width="20" height="20" loading="lazy" data-lg>${fallback}</span>`;
 }
 
 // 단지 썸네일 — ① 좌표가 있으면 OSM 미니 지도 ② 자유 라이선스 사진 ③ 세대수·준공 스펙 도식 ④ 건물 도식
@@ -86,7 +86,7 @@ export function star(active, attrs, label = '관심') {
 export function th(rows) { return rows.map((r) => `<th class="${r.cls || ''}">${r.t}</th>`).join(''); }
 
 export function srcLink(url, label = '원문') {
-  return `<a class="src" href="${esc(url)}" target="_blank" rel="noopener">${label} ${icon.ext}</a>`;
+  return `<a class="src" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">${label} ${icon.ext}</a>`;
 }
 
 export function tag(t) { return `<span class="tag">${esc(t)}</span>`; }
@@ -150,3 +150,11 @@ export function listRow(dt, tt, vv, href) {
 }
 
 export { pct, n };
+
+// 로고 이미지 로딩 실패 → 모노그램으로 (인라인 핸들러 대신 캡처 리스너 — CSP를 걸어도 동작)
+if (typeof document !== 'undefined') {
+  document.addEventListener('error', (e) => {
+    const t = e.target;
+    if (t && t.tagName === 'IMG' && t.hasAttribute('data-lg')) { t.parentNode.dataset.ph = 1; t.remove(); }
+  }, true);
+}

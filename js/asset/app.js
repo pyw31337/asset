@@ -3,6 +3,7 @@ import { snapshot, marketTemp, itemCur, imageIndex } from './data.js';
 import { prefs, savePrefs, watch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt } from './store.js';
 import { setFx, cur as curState, n, dDot, esc, icon, pct } from './fmt.js';
 import { errBox, setImgIndex } from './ui.js';
+import { bigMovers } from './calc.js';
 import { mountHeaderSearch, renderSearch } from './views/search.js';
 import * as today from './views/today.js';
 import * as cross from './views/cross.js';
@@ -98,6 +99,9 @@ async function route() {
   if (my !== gen) return;
   animate(app);
   foldLong(app, r.name);
+  // 화면이 바뀌면 키보드·스크린리더 포커스를 본문 맨 앞으로
+  app.setAttribute('tabindex', '-1');
+  app.focus({ preventScroll: true });
   const titles = { today: '오늘', cross: '교차 환산', capital: '자본·공시', interests: '인물·관계', hood: '내 동네', record: '기록', watch: '내 관심', detail: '종목', search: '검색' };
   document.title = `렛츠에셋 — ${titles[r.name] || '오늘'}`;
 }
@@ -151,7 +155,7 @@ async function header() {
     document.getElementById('temp').innerHTML = txt;
     document.querySelectorAll('[data-temp]').forEach((el) => { el.innerHTML = txt; });
     // 관심 종목이 하루에 5% 이상 움직였으면 알린다(이 브라우저 안에서만 계산)
-    const moved = watch.symbols.map((w) => snap._idx.get(w.k) || snap._byCode.get(String(w.k).replace(/\.(KS|KQ)$/, ''))).filter((i) => i && Number.isFinite(i.chg1d) && Math.abs(i.chg1d) >= 5);
+    const moved = bigMovers(watch.symbols.map((w) => snap._idx.get(w.k) || snap._byCode.get(String(w.k).replace(/\.(KS|KQ)$/, ''))), 5);
     const ab = document.getElementById('alertbar');
     if (ab && moved.length) {
       ab.hidden = false;
