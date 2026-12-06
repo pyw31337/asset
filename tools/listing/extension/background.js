@@ -213,7 +213,9 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
   (async () => {
     if (m.kind === 'page') {
       if (m.type === 'cap') {
-        await logDiscovery(m.url, m.status, m.body);
+        // ⚠️ 진단 기록(await)보다 먼저 동기로 처리한다. 'done' 메시지가 바로 뒤따라 와서 cur 를 비우면
+        // 방금 받은 매물이 버려졌다(진단: reason=end, articles=0).
+        const logP = logDiscovery(m.url, m.status, m.body);
         if (cur?.resolve && sender.tab?.id === cur.tabId) { cur.found.push(...extractComplexes(m.body)); cur.urls.push(m.page); }
         else if (cur && sender.tab?.id === cur.tabId) {
           cur.meta = mergeMeta(cur.meta, extractMeta(m.body));
@@ -224,6 +226,7 @@ chrome.runtime.onMessage.addListener((m, sender, reply) => {
             for (const a of list) cur.arts.set(a.no, a);
           }
         }
+        await logP;
       } else if (m.type === 'done' && cur && sender.tab?.id === cur.tabId) {
         cur.finish(m.reason === 'end' || m.reason === 'maxpages' ? 'end' : m.reason);
       }
