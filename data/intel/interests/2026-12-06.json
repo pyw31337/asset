@@ -1,35 +1,35 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-06",
- "generated_at": "2026-12-06T11:41:32+09:00",
- "title": "이화여자대학교 동문 3명의 상장주식 1.4조",
+ "generated_at": "2026-12-06T12:44:45+09:00",
+ "title": "게이오기주쿠 대학 동문 2명의 상장주식 29.4조",
  "kicker": "학연 · 자본",
- "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>이화여자대학교</b>이 있는 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>1.4조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>1건</b>입니다.",
+ "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>게이오기주쿠 대학</b>이 있는 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>29.4조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>4건</b>입니다.",
  "theme": {
   "type": "school",
   "type_label": "학연",
-  "key": "이화여자대학교",
-  "label": "이화여자대학교",
+  "key": "게이오기주쿠 대학",
+  "label": "게이오기주쿠 대학",
   "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
   "shared_corp": []
  },
  "stats": {
-  "people": 3,
-  "cap_krw": 1370177103400,
-  "flows": 8,
-  "dated_flows": 1,
-  "edges": 7,
+  "people": 2,
+  "cap_krw": 29449227967175,
+  "flows": 10,
+  "dated_flows": 4,
+  "edges": 6,
   "family_pairs": 4,
   "corp_pairs": 0
  },
  "facts": [
   {
    "label": "관계로 묶인 사람",
-   "value": "3명"
+   "value": "2명"
   },
   {
    "label": "신고된 상장주식",
-   "value": "1.4조"
+   "value": "29.4조"
   },
   {
    "label": "가족 연결",
@@ -43,178 +43,158 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:이화여자대학교",
+    "id": "h:게이오기주쿠 대학",
     "kind": "hub",
     "type": "학연",
-    "name": "이화여자대학교",
+    "name": "게이오기주쿠 대학",
     "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
-    "count": 3,
-    "total": 533
+    "count": 2,
+    "total": 18
    },
    {
-    "id": "p:이화경",
+    "id": "p:이재용",
     "kind": "person",
-    "name": "이화경",
-    "role": "지분 · 5%",
-    "desc": "오리온그룹 주요 간부",
-    "cap_krw": 459928010700,
-    "rank": 81,
-    "top_corp": "오리온홀딩스",
-    "pct": 33.98,
-    "photo": null,
-    "qid": "Q116694689",
-    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%ED%99%94%EA%B2%BD",
-    "source": "https://www.wikidata.org/wiki/Q116694689",
-    "educations": [
-     "이화여자대학교"
-    ],
-    "birth": [],
-    "family": {
-     "father": [
-      "이양구"
-     ],
-     "spouse": [
-      "담철곤"
-     ]
-    }
-   },
-   {
-    "id": "p:정성이",
-    "kind": "person",
-    "name": "정성이",
-    "role": "지분",
-    "desc": "대한민국의 기업가",
-    "cap_krw": 125506151800,
-    "rank": 273,
-    "top_corp": "이노션",
-    "pct": 17.69,
-    "photo": null,
-    "qid": "Q130360428",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%84%B1%EC%9D%B4",
-    "source": "https://www.wikidata.org/wiki/Q130360428",
-    "educations": [
-     "이화여자대학교"
-    ],
-    "birth": [],
-    "family": {
-     "father": [
-      "정몽구"
-     ],
-     "spouse": [
-      "선두훈"
-     ]
-    }
-   },
-   {
-    "id": "p:정유경",
-    "kind": "person",
-    "name": "정유경",
-    "role": "지분",
+    "name": "이재용",
+    "role": "지분 · 임원",
     "desc": "대한민국의 기업인",
-    "cap_krw": 784742940900,
-    "rank": 47,
-    "top_corp": "신세계",
-    "pct": 29.77,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A0%95%EC%9C%A0%EA%B2%BD.png?width=320",
-    "qid": "Q21710482",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%9C%A0%EA%B2%BD",
-    "source": "https://www.wikidata.org/wiki/Q21710482",
+    "cap_krw": 26027862666400,
+    "rank": 1,
+    "top_corp": "삼성전자",
+    "pct": 1.67,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Jae-yong_in_2016.jpg?width=320",
+    "qid": "Q624109",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%9E%AC%EC%9A%A9",
+    "source": "https://www.wikidata.org/wiki/Q624109",
     "educations": [
-     "이화여자대학교"
+     "서울대학교",
+     "게이오기주쿠 대학",
+     "하버드 경영대학원",
+     "경복고등학교"
     ],
-    "birth": [],
+    "birth": [
+     "워싱턴 D.C.",
+     "서울특별시"
+    ],
     "family": {
      "father": [
-      "정재은"
+      "이건희"
      ],
      "mother": [
-      "이명희"
+      "홍라희"
+     ],
+     "spouse": [
+      "임세령"
      ]
     }
    },
    {
-    "id": "c:이양구",
+    "id": "p:조현준",
+    "kind": "person",
+    "name": "조현준",
+    "role": "지분 · 임원 · 5%",
+    "desc": "대한민국의 기업인, 효성그룹 사장",
+    "cap_krw": 3421365300775,
+    "rank": 9,
+    "top_corp": "효성중공업",
+    "pct": 10.0,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cho_Hyun-joon.jpg?width=320",
+    "qid": "Q18567368",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A1%B0%ED%98%84%EC%A4%80",
+    "source": "https://www.wikidata.org/wiki/Q18567368",
+    "educations": [
+     "예일 대학교",
+     "게이오기주쿠 대학"
+    ],
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {
+     "father": [
+      "조석래"
+     ],
+     "mother": [
+      "송광자"
+     ],
+     "spouse": [
+      "이미경"
+     ]
+    }
+   },
+   {
+    "id": "c:이건희",
     "kind": "context",
-    "name": "이양구",
+    "name": "이건희",
     "rel": "부",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:담철곤",
+    "id": "c:홍라희",
     "kind": "context",
-    "name": "담철곤",
+    "name": "홍라희",
+    "rel": "모",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:임세령",
+    "kind": "context",
+    "name": "임세령",
     "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:정몽구",
+    "id": "c:조석래",
     "kind": "context",
-    "name": "정몽구",
+    "name": "조석래",
     "rel": "부",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
-   },
-   {
-    "id": "c:선두훈",
-    "kind": "context",
-    "name": "선두훈",
-    "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:이화여자대학교",
-    "b": "p:이화경",
+    "a": "h:게이오기주쿠 대학",
+    "b": "p:이재용",
     "type": "학연",
-    "label": "이화여자대학교",
+    "label": "게이오기주쿠 대학",
     "evidence": "위키데이터 학력 기록에 이 학교가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:이화여자대학교",
-    "b": "p:정성이",
+    "a": "h:게이오기주쿠 대학",
+    "b": "p:조현준",
     "type": "학연",
-    "label": "이화여자대학교",
+    "label": "게이오기주쿠 대학",
     "evidence": "위키데이터 학력 기록에 이 학교가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:이화여자대학교",
-    "b": "p:정유경",
-    "type": "학연",
-    "label": "이화여자대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:이화경",
-    "b": "c:이양구",
+    "a": "p:이재용",
+    "b": "c:이건희",
     "type": "가족",
     "label": "부",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:이화경",
-    "b": "c:담철곤",
+    "a": "p:이재용",
+    "b": "c:홍라희",
+    "type": "가족",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이재용",
+    "b": "c:임세령",
     "type": "가족",
     "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:정성이",
-    "b": "c:정몽구",
+    "a": "p:조현준",
+    "b": "c:조석래",
     "type": "가족",
     "label": "부",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   },
-   {
-    "a": "p:정성이",
-    "b": "c:선두훈",
-    "type": "가족",
-    "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    }
@@ -222,109 +202,138 @@
  },
  "flows": [
   {
-   "person": "이화경",
+   "person": "이재용",
+   "kind": "임원·주요주주",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 11158000,
+   "pct": 1.75,
+   "pct_change": 0.17,
+   "value_krw": 2130062200000,
+   "date": "2026-11-13",
+   "basis": "회장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001527",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "조현준",
+   "kind": "임원·주요주주",
+   "corp": "효성중공업",
+   "code": "298040",
+   "shares": 1905,
+   "pct": 10.03,
+   "pct_change": 0.03,
+   "value_krw": 4223385000,
+   "date": "2026-10-26",
+   "basis": "사내이사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261026000231",
+   "naver": "https://m.stock.naver.com/domestic/stock/298040"
+  },
+  {
+   "person": "조현준",
+   "kind": "임원·주요주주",
+   "corp": "효성",
+   "code": "004800",
+   "shares": 736,
+   "pct": 41.52,
+   "pct_change": 0.01,
+   "value_krw": 104217600,
+   "date": "2026-11-05",
+   "basis": "대표이사 회장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000496",
+   "naver": "https://m.stock.naver.com/domestic/stock/004800"
+  },
+  {
+   "person": "조현준",
    "kind": "5% 대량보유",
-   "corp": "오리온홀딩스",
-   "code": "001800",
+   "corp": "효성",
+   "code": "004800",
    "shares": 0,
-   "pct": 66.54,
+   "pct": 57.23,
    "pct_change": 0.0,
    "value_krw": null,
-   "date": "2026-11-09",
-   "basis": "5% 대량보유 · 주요 계약내용 변경",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000279",
-   "naver": "https://m.stock.naver.com/domestic/stock/001800"
+   "date": "2026-11-05",
+   "basis": "5% 대량보유 · 주식 보유형태 및 주식 담보계약내용 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000484",
+   "naver": "https://m.stock.naver.com/domestic/stock/004800"
   },
   {
-   "person": "정유경",
+   "person": "이재용",
    "kind": "지분",
-   "corp": "신세계",
-   "code": "004170",
-   "shares": 2812039,
-   "pct": 29.77,
-   "value_krw": 719881984000,
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 97414196,
+   "pct": 1.67,
+   "value_krw": 18596370016400,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%8B%A0%EC%84%B8%EA%B3%84",
-   "naver": "https://m.stock.naver.com/domestic/stock/004170"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
   },
   {
-   "person": "이화경",
+   "person": "이재용",
    "kind": "지분",
-   "corp": "오리온홀딩스",
-   "code": "001800",
-   "shares": 20441121,
-   "pct": 33.98,
-   "value_krw": 459925222500,
+   "corp": "삼성생명",
+   "code": "032830",
+   "shares": 20879591,
+   "pct": 10.44,
+   "value_krw": 5679248752000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%98%A4%EB%A6%AC%EC%98%A8%ED%99%80%EB%94%A9%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/001800"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
+   "naver": "https://m.stock.naver.com/domestic/stock/032830"
   },
   {
-   "person": "정성이",
+   "person": "조현준",
    "kind": "지분",
-   "corp": "이노션",
-   "code": "214320",
-   "shares": 7078000,
-   "pct": 17.69,
-   "value_krw": 121316920000,
+   "corp": "효성중공업",
+   "code": "298040",
+   "shares": 932905,
+   "pct": 10.0,
+   "value_krw": 2068250385000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%9D%B4%EB%85%B8%EC%85%98",
-   "naver": "https://m.stock.naver.com/domestic/stock/214320"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%9A%A8%EC%84%B1%EC%A4%91%EA%B3%B5%EC%97%85",
+   "naver": "https://m.stock.naver.com/domestic/stock/298040"
   },
   {
-   "person": "정유경",
+   "person": "이재용",
    "kind": "지분",
-   "corp": "신세계인터내셔날",
-   "code": "031430",
-   "shares": 5404820,
-   "pct": 15.45,
-   "value_krw": 52696995000,
+   "corp": "삼성에스디에스",
+   "code": "018260",
+   "shares": 7118713,
+   "pct": 9.2,
+   "value_krw": 1704931763500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%8B%A0%EC%84%B8%EA%B3%84%EC%9D%B8%ED%84%B0%EB%82%B4%EC%85%94%EB%82%A0",
-   "naver": "https://m.stock.naver.com/domestic/stock/031430"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/018260"
   },
   {
-   "person": "정유경",
+   "person": "조현준",
    "kind": "지분",
-   "corp": "IPARK현대산업개발",
-   "code": "294870",
-   "shares": 312411,
-   "pct": 0.47,
-   "value_krw": 7591587300,
+   "corp": "효성",
+   "code": "004800",
+   "shares": 6949584,
+   "pct": 41.51,
+   "value_krw": 984061094400,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=IPARK%ED%98%84%EB%8C%80%EC%82%B0%EC%97%85%EA%B0%9C%EB%B0%9C",
-   "naver": "https://m.stock.naver.com/domestic/stock/294870"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%9A%A8%EC%84%B1",
+   "naver": "https://m.stock.naver.com/domestic/stock/004800"
   },
   {
-   "person": "정성이",
+   "person": "조현준",
    "kind": "지분",
-   "corp": "코렌텍",
-   "code": "104540",
-   "shares": 947790,
-   "pct": 7.07,
-   "value_krw": 4189231800,
+   "corp": "효성티앤씨",
+   "code": "298020",
+   "shares": 899090,
+   "pct": 20.78,
+   "value_krw": 242304755000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%BD%94%EB%A0%8C%ED%85%8D",
-   "naver": "https://m.stock.naver.com/domestic/stock/104540"
-  },
-  {
-   "person": "이화경",
-   "kind": "지분",
-   "corp": "쇼박스",
-   "code": "086980",
-   "shares": 1800,
-   "pct": 0.0,
-   "value_krw": 2788200,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%87%BC%EB%B0%95%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/086980"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%9A%A8%EC%84%B1%ED%8B%B0%EC%95%A4%EC%94%A8",
+   "naver": "https://m.stock.naver.com/domestic/stock/298020"
   }
  ],
  "sources": [
@@ -349,6 +358,6 @@
   "major5_rows": 230,
   "disclosures": 500
  },
- "theme_key": "school:이화여자대학교",
+ "theme_key": "school:게이오기주쿠 대학",
  "backfill": false
 }
