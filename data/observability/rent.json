@@ -2,8 +2,8 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-05T23:05:42+00:00",
- "duration_s": 839.2,
+ "observed_at": "2026-12-06T08:40:51+00:00",
+ "duration_s": 1610.6,
  "key_present": true,
  "counts": {
   "calls": 700,
