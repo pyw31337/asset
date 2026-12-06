@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T03:26:06+09:00",
+ "updated_at": "2026-12-06T11:07:36+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
   "ok": 90,
@@ -517,7 +517,7 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 6213,
+  "duplicate_rows": 6196,
   "over_5x_region_ppy": 8,
   "samples": [
    {

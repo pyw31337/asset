@@ -1,35 +1,35 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-06",
- "generated_at": "2026-12-06T03:59:52+09:00",
- "title": "조지 워싱턴 대학교 동문 2명의 상장주식 2.8조",
+ "generated_at": "2026-12-06T11:41:32+09:00",
+ "title": "이화여자대학교 동문 3명의 상장주식 1.4조",
  "kicker": "학연 · 자본",
- "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>조지 워싱턴 대학교</b>이 있는 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>2.8조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다.",
+ "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>이화여자대학교</b>이 있는 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>1.4조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>1건</b>입니다.",
  "theme": {
   "type": "school",
   "type_label": "학연",
-  "key": "조지 워싱턴 대학교",
-  "label": "조지 워싱턴 대학교",
+  "key": "이화여자대학교",
+  "label": "이화여자대학교",
   "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
   "shared_corp": []
  },
  "stats": {
-  "people": 2,
-  "cap_krw": 2763336072500,
-  "flows": 2,
-  "dated_flows": 0,
-  "edges": 6,
+  "people": 3,
+  "cap_krw": 1370177103400,
+  "flows": 8,
+  "dated_flows": 1,
+  "edges": 7,
   "family_pairs": 4,
   "corp_pairs": 0
  },
  "facts": [
   {
    "label": "관계로 묶인 사람",
-   "value": "2명"
+   "value": "3명"
   },
   {
    "label": "신고된 상장주식",
-   "value": "2.8조"
+   "value": "1.4조"
   },
   {
    "label": "가족 연결",
@@ -43,146 +43,176 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:조지 워싱턴 대학교",
+    "id": "h:이화여자대학교",
     "kind": "hub",
     "type": "학연",
-    "name": "조지 워싱턴 대학교",
+    "name": "이화여자대학교",
     "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
-    "count": 2,
-    "total": 18
+    "count": 3,
+    "total": 533
    },
    {
-    "id": "p:담철곤",
+    "id": "p:이화경",
     "kind": "person",
-    "name": "담철곤",
-    "role": "지분",
-    "desc": "South Korean businessperson",
-    "cap_krw": 404968837500,
-    "rank": 93,
+    "name": "이화경",
+    "role": "지분 · 5%",
+    "desc": "오리온그룹 주요 간부",
+    "cap_krw": 459928010700,
+    "rank": 81,
     "top_corp": "오리온홀딩스",
-    "pct": 29.92,
+    "pct": 33.98,
     "photo": null,
-    "qid": "Q22973436",
-    "people": "https://pyw31337.github.io/people/?q=%EB%8B%B4%EC%B2%A0%EA%B3%A4",
-    "source": "https://www.wikidata.org/wiki/Q22973436",
+    "qid": "Q116694689",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%ED%99%94%EA%B2%BD",
+    "source": "https://www.wikidata.org/wiki/Q116694689",
     "educations": [
-     "조지 워싱턴 대학교"
+     "이화여자대학교"
     ],
     "birth": [],
     "family": {
+     "father": [
+      "이양구"
+     ],
      "spouse": [
-      "이화경"
+      "담철곤"
      ]
     }
    },
    {
-    "id": "p:정몽준",
+    "id": "p:정성이",
     "kind": "person",
-    "name": "정몽준",
+    "name": "정성이",
     "role": "지분",
-    "desc": "정치인 가문이며, 기업인",
-    "cap_krw": 2358367235000,
-    "rank": 13,
-    "top_corp": "HD현대",
-    "pct": 23.05,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Mong-joon_%283x4_cropped%29.jpg?width=320",
-    "qid": "Q490114",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EC%A4%80",
-    "source": "https://www.wikidata.org/wiki/Q490114",
+    "desc": "대한민국의 기업가",
+    "cap_krw": 125506151800,
+    "rank": 273,
+    "top_corp": "이노션",
+    "pct": 17.69,
+    "photo": null,
+    "qid": "Q130360428",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%84%B1%EC%9D%B4",
+    "source": "https://www.wikidata.org/wiki/Q130360428",
     "educations": [
-     "서울대학교",
-     "매사추세츠 공과대학교",
-     "MIT Sloan School of Management",
-     "존스 홉킨스 대학교"
+     "이화여자대학교"
     ],
-    "birth": [
-     "부산광역시"
-    ],
+    "birth": [],
     "family": {
      "father": [
-      "정주영"
-     ],
-     "mother": [
-      "변중석"
+      "정몽구"
      ],
      "spouse": [
-      "김영명"
+      "선두훈"
      ]
     }
    },
    {
-    "id": "c:이화경",
-    "kind": "context",
-    "name": "이화경",
-    "rel": "배우자",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+    "id": "p:정유경",
+    "kind": "person",
+    "name": "정유경",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 784742940900,
+    "rank": 47,
+    "top_corp": "신세계",
+    "pct": 29.77,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A0%95%EC%9C%A0%EA%B2%BD.png?width=320",
+    "qid": "Q21710482",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%9C%A0%EA%B2%BD",
+    "source": "https://www.wikidata.org/wiki/Q21710482",
+    "educations": [
+     "이화여자대학교"
+    ],
+    "birth": [],
+    "family": {
+     "father": [
+      "정재은"
+     ],
+     "mother": [
+      "이명희"
+     ]
+    }
    },
    {
-    "id": "c:정주영",
+    "id": "c:이양구",
     "kind": "context",
-    "name": "정주영",
+    "name": "이양구",
     "rel": "부",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:변중석",
+    "id": "c:담철곤",
     "kind": "context",
-    "name": "변중석",
-    "rel": "모",
+    "name": "담철곤",
+    "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:김영명",
+    "id": "c:정몽구",
     "kind": "context",
-    "name": "김영명",
+    "name": "정몽구",
+    "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:선두훈",
+    "kind": "context",
+    "name": "선두훈",
     "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:조지 워싱턴 대학교",
-    "b": "p:담철곤",
+    "a": "h:이화여자대학교",
+    "b": "p:이화경",
     "type": "학연",
-    "label": "조지 워싱턴 대학교",
+    "label": "이화여자대학교",
     "evidence": "위키데이터 학력 기록에 이 학교가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:조지 워싱턴 대학교",
-    "b": "p:정몽준",
+    "a": "h:이화여자대학교",
+    "b": "p:정성이",
     "type": "학연",
-    "label": "조지 워싱턴 대학교",
+    "label": "이화여자대학교",
     "evidence": "위키데이터 학력 기록에 이 학교가 있다",
     "conf": "사실"
    },
    {
-    "a": "p:담철곤",
-    "b": "c:이화경",
-    "type": "가족",
-    "label": "배우자",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "a": "h:이화여자대학교",
+    "b": "p:정유경",
+    "type": "학연",
+    "label": "이화여자대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
     "conf": "사실"
    },
    {
-    "a": "p:정몽준",
-    "b": "c:정주영",
+    "a": "p:이화경",
+    "b": "c:이양구",
     "type": "가족",
     "label": "부",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:정몽준",
-    "b": "c:변중석",
+    "a": "p:이화경",
+    "b": "c:담철곤",
     "type": "가족",
-    "label": "모",
+    "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:정몽준",
-    "b": "c:김영명",
+    "a": "p:정성이",
+    "b": "c:정몽구",
+    "type": "가족",
+    "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:정성이",
+    "b": "c:선두훈",
     "type": "가족",
     "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
@@ -192,30 +222,109 @@
  },
  "flows": [
   {
-   "person": "정몽준",
-   "kind": "지분",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 18211330,
-   "pct": 23.05,
-   "value_krw": 2358367235000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
+   "person": "이화경",
+   "kind": "5% 대량보유",
+   "corp": "오리온홀딩스",
+   "code": "001800",
+   "shares": 0,
+   "pct": 66.54,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-11-09",
+   "basis": "5% 대량보유 · 주요 계약내용 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000279",
+   "naver": "https://m.stock.naver.com/domestic/stock/001800"
   },
   {
-   "person": "담철곤",
+   "person": "정유경",
+   "kind": "지분",
+   "corp": "신세계",
+   "code": "004170",
+   "shares": 2812039,
+   "pct": 29.77,
+   "value_krw": 719881984000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%8B%A0%EC%84%B8%EA%B3%84",
+   "naver": "https://m.stock.naver.com/domestic/stock/004170"
+  },
+  {
+   "person": "이화경",
    "kind": "지분",
    "corp": "오리온홀딩스",
    "code": "001800",
-   "shares": 17998615,
-   "pct": 29.92,
-   "value_krw": 404968837500,
+   "shares": 20441121,
+   "pct": 33.98,
+   "value_krw": 459925222500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
    "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%98%A4%EB%A6%AC%EC%98%A8%ED%99%80%EB%94%A9%EC%8A%A4",
    "naver": "https://m.stock.naver.com/domestic/stock/001800"
+  },
+  {
+   "person": "정성이",
+   "kind": "지분",
+   "corp": "이노션",
+   "code": "214320",
+   "shares": 7078000,
+   "pct": 17.69,
+   "value_krw": 121316920000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%9D%B4%EB%85%B8%EC%85%98",
+   "naver": "https://m.stock.naver.com/domestic/stock/214320"
+  },
+  {
+   "person": "정유경",
+   "kind": "지분",
+   "corp": "신세계인터내셔날",
+   "code": "031430",
+   "shares": 5404820,
+   "pct": 15.45,
+   "value_krw": 52696995000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%8B%A0%EC%84%B8%EA%B3%84%EC%9D%B8%ED%84%B0%EB%82%B4%EC%85%94%EB%82%A0",
+   "naver": "https://m.stock.naver.com/domestic/stock/031430"
+  },
+  {
+   "person": "정유경",
+   "kind": "지분",
+   "corp": "IPARK현대산업개발",
+   "code": "294870",
+   "shares": 312411,
+   "pct": 0.47,
+   "value_krw": 7591587300,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=IPARK%ED%98%84%EB%8C%80%EC%82%B0%EC%97%85%EA%B0%9C%EB%B0%9C",
+   "naver": "https://m.stock.naver.com/domestic/stock/294870"
+  },
+  {
+   "person": "정성이",
+   "kind": "지분",
+   "corp": "코렌텍",
+   "code": "104540",
+   "shares": 947790,
+   "pct": 7.07,
+   "value_krw": 4189231800,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%BD%94%EB%A0%8C%ED%85%8D",
+   "naver": "https://m.stock.naver.com/domestic/stock/104540"
+  },
+  {
+   "person": "이화경",
+   "kind": "지분",
+   "corp": "쇼박스",
+   "code": "086980",
+   "shares": 1800,
+   "pct": 0.0,
+   "value_krw": 2788200,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%87%BC%EB%B0%95%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/086980"
   }
  ],
  "sources": [
@@ -240,6 +349,6 @@
   "major5_rows": 230,
   "disclosures": 500
  },
- "theme_key": "school:조지 워싱턴 대학교",
+ "theme_key": "school:이화여자대학교",
  "backfill": false
 }

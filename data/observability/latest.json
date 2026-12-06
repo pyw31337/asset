@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "asset-20261205T190010Z",
-  "observed_at": "2026-12-05T19:00:10.715597+00:00",
+  "run_id": "asset-20261206T024149Z",
+  "observed_at": "2026-12-06T02:41:49.949326+00:00",
   "service_id": "asset",
   "source": "world_bank_open_data",
   "stages": {
@@ -29,7 +29,7 @@
     "increment": 0
   },
   "artifacts": {
-    "raw": "07097c10f0b24ff3f606812d3572124e6427b17ffbd1d762d0bc2e7e99de0961"
+    "raw": "56b28f20521ffc70acefdde4fd639f02419e5b30c547cf32cd4b375c1e576e9e"
   },
   "note": "World Bank Korea GDP series snapshot."
 }
