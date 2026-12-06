@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -34,10 +35,16 @@ def num(v):
 
 
 def fetch(key: str, bjd: str, bun: str, ji: str) -> list[dict]:
-    q = urllib.parse.urlencode({"serviceKey": key, "sigunguCd": bjd[:5], "bjdongCd": bjd[5:], "platGbCd": "0",
+    kp = key if "%" in key else urllib.parse.quote(key, safe="")  # 인코딩 키·디코딩 키 모두 받는다
+    q = urllib.parse.urlencode({"sigunguCd": bjd[:5], "bjdongCd": bjd[5:], "platGbCd": "0",
                                 "bun": bun.zfill(4), "ji": ji.zfill(4), "numOfRows": "100", "pageNo": "1", "_type": "json"})
+    q = f"serviceKey={kp}&{q}"
     with urllib.request.urlopen(urllib.request.Request(f"{API}?{q}", headers={"User-Agent": "letsasset/1.0"}), timeout=30) as r:
-        body = json.loads(r.read().decode())
+        raw = r.read().decode()
+    try:
+        body = json.loads(raw)
+    except ValueError:  # 오류 응답은 XML — 사유를 그대로 보여 준다
+        raise RuntimeError(re.sub(r"\s+", " ", raw)[:200])
     items = (((body.get("response") or {}).get("body") or {}).get("items") or {}).get("item") or []
     return items if isinstance(items, list) else [items]
 
@@ -71,8 +78,11 @@ def main() -> int:
             continue
         try:
             s = summarize(fetch(key, v["bjd"], m.group(1), m.group(2) or "0"))
-        except Exception as e:  # 활용신청 전·한도 초과 등 — 있는 값은 유지
-            print(f"건축물대장 {a['apt']}: {type(e).__name__}")
+        except urllib.error.HTTPError as e:  # 활용신청 전·키 불일치·한도 초과 — 있는 값은 유지
+            print(f"건축물대장 {a['apt']}: HTTP {e.code} {e.read().decode(errors='replace')[:160]!r}")
+            continue
+        except Exception as e:
+            print(f"건축물대장 {a['apt']}: {type(e).__name__} {str(e)[:160]}")
             continue
         if s:
             prev.setdefault("items", {})[k] = s
