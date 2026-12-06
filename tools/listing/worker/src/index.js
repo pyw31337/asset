@@ -69,7 +69,7 @@ const newComplex = (no) => ({ no, name: no, addr: null, molit_key: null, first_d
 function applyIngest(cx, c) {
   const { day } = c;
   cx.name = c.name; if (c.addr) cx.addr = c.addr;
-  if (c.meta) cx.meta = { photos: c.meta.photos.length ? c.meta.photos : cx.meta?.photos || [], facts: { ...(cx.meta?.facts || {}), ...c.meta.facts }, at: day };
+  if (c.meta) cx.meta = { photos: c.meta.photos.length ? c.meta.photos : cx.meta?.photos || [], plans: c.meta.plans.length ? c.meta.plans : cx.meta?.plans || [], facts: { ...(cx.meta?.facts || {}), ...c.meta.facts }, at: day };
   cx.first_day = !cx.first_day || day < cx.first_day ? day : cx.first_day;
   cx.last_day = !cx.last_day || day > cx.last_day ? day : cx.last_day;
   const seen = new Set();

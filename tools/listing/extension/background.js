@@ -153,6 +153,8 @@ async function runCrawl(manual = false) {
         st.status = 'blocked'; st.blockedUntil = Date.now() + 6 * 3600 * 1000; st.errors[c.no] = 'blocked';
         await sset({ run: st }); await badge('!', '#dc2626'); break;
       }
+      // 실행 결과를 서버 진단에 남긴다(왜 안 모였는지 원격으로 확인하기 위함 — 값이 아닌 상태만)
+      srv('/api/diag', { method: 'POST', body: JSON.stringify({ entries: [{ key: 'run:' + c.no, reason, complete: payload.complete, articles: payload.articles.length, covered: payload.covered, meta: !!payload.meta, day }] }) }).catch(() => {});
       if (payload.complete) {
         const up = await upload(payload);
         if (!up.ok) { const box = (await sget('outbox')) || []; box.push(payload); await sset({ outbox: box.slice(-200) }); }
