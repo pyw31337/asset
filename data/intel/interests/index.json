@@ -1,8 +1,18 @@
 {
- "updated_at": "2026-12-06T12:44:45+09:00",
- "count": 5,
+ "updated_at": "2026-12-07T00:24:22+09:00",
+ "count": 6,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
+  {
+   "date": "2026-12-07",
+   "title": "정몽구 · 정성이 — 한 집안이 든 상장주식 6.0조",
+   "theme_type": "family",
+   "theme_label": "정몽구 · 정성이",
+   "theme_key": "family:정몽구+정성이",
+   "people": 2,
+   "cap_krw": 5976516241400,
+   "flows": 5
+  },
   {
    "date": "2026-12-06",
    "title": "게이오기주쿠 대학 동문 2명의 상장주식 29.4조",

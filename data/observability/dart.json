@@ -2,8 +2,8 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "opendart",
- "observed_at": "2026-12-06T03:10:03+00:00",
- "duration_s": 15.8,
+ "observed_at": "2026-12-06T14:50:37+00:00",
+ "duration_s": 35.4,
  "counts": {
   "calls": 16,
   "ok": 14,
