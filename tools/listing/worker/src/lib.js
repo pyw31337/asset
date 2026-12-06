@@ -37,13 +37,13 @@ const isDay = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
 // 들어온 본문을 검증·정리한다. 이상하면 null.
 export function cleanMeta(m) {
   if (!m || typeof m !== 'object') return null;
-  const photos = (Array.isArray(m.photos) ? m.photos : []).map(String)
-    .filter((u) => /^https:\/\/[a-z0-9.-]*pstatic\.net\//i.test(u) && u.length <= 400).slice(0, 8);
+  const urls = (a) => (Array.isArray(a) ? a : []).map(String).filter((u) => /^https:\/\/[a-z0-9.-]*pstatic\.net\//i.test(u) && u.length <= 400).slice(0, 8);
+  const photos = urls(m.photos), plans = urls(m.plans);
   const facts = {};
   for (const [k, v] of Object.entries(m.facts && typeof m.facts === 'object' ? m.facts : {}).slice(0, 14)) {
     if (/^[a-z_]{2,20}$/.test(k) && (typeof v === 'number' || typeof v === 'string')) facts[k] = typeof v === 'string' ? v.slice(0, 60) : v;
   }
-  return photos.length || Object.keys(facts).length ? { photos, facts } : null;
+  return photos.length || plans.length || Object.keys(facts).length ? { photos, plans, facts } : null;
 }
 
 export function cleanIngest(b) {

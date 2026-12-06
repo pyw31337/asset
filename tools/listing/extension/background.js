@@ -103,13 +103,24 @@ function openAndWait(url, ms) {
 }
 
 async function crawlOne(c, cfg, day) {
-  cur = { no: c.no, arts: new Map(), covered: new Set(), gotList: false, tabId: null, name: c.name, meta: null };
-  const url = cfg.urlTemplate.replace('{no}', c.no) + '#lets-crawl';
-  const { reason, c: st } = await openAndWait(url, COMPLEX_TIMEOUT_MS);
+  // 진단으로 확인: '/complexes/번호' 만 열면 단지 화면이 매물 목록을 부르지 않는 경우가 있었다(이름 검색 화면은 불렀다).
+  // 지도 위치가 붙은 주소로 먼저 열고, 목록이 안 오면 이름 검색 화면으로 한 번 더 연다.
+  const urls = [
+    cfg.urlTemplate.replace('{no}', c.no) + '?ms=37.5,127.0,16&a=APT:ABYG:JGC&e=RETAIL#lets-crawl',
+    cfg.searchTemplate.replace('{q}', encodeURIComponent(c.name || c.no)) + '#lets-crawl',
+  ];
+  let reason = 'noarticles', st = null, tried = 0;
+  for (const url of urls) {
+    cur = { no: c.no, arts: new Map(), covered: new Set(), gotList: false, tabId: null, name: c.name, meta: st?.meta || null };
+    ({ reason, c: st } = await openAndWait(url, COMPLEX_TIMEOUT_MS)); tried += 1;
+    if (reason !== 'noarticles' && reason !== 'timeout') break;
+    if (st?.gotList) break;
+    await sleep(6000 + Math.random() * 6000);
+  }
   const articles = st ? [...st.arts.values()].map(({ complexNo, ...a }) => a) : [];
   const payload = {
     day, complexNo: c.no, name: c.name || c.no, complete: reason === 'end' && !!st?.gotList,
-    covered: st ? [...st.covered] : [], articles, meta: st?.meta || null,
+    covered: st ? [...st.covered] : [], articles, meta: st?.meta || null, tried,
   };
   return { reason, payload };
 }
@@ -153,6 +164,8 @@ async function runCrawl(manual = false) {
         st.status = 'blocked'; st.blockedUntil = Date.now() + 6 * 3600 * 1000; st.errors[c.no] = 'blocked';
         await sset({ run: st }); await badge('!', '#dc2626'); break;
       }
+      // 실행 결과를 서버 진단에 남긴다(왜 안 모였는지 원격으로 확인하기 위함 — 값이 아닌 상태만)
+      srv('/api/diag', { method: 'POST', body: JSON.stringify({ entries: [{ key: 'run:' + c.no, reason, tried: payload.tried, complete: payload.complete, articles: payload.articles.length, covered: payload.covered, meta: !!payload.meta, day }] }) }).catch(() => {});
       if (payload.complete) {
         const up = await upload(payload);
         if (!up.ok) { const box = (await sget('outbox')) || []; box.push(payload); await sset({ outbox: box.slice(-200) }); }

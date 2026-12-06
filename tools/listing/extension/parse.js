@@ -109,15 +109,17 @@ export function shape(body, depth = 0) {
 // 단지 사진·정보 추출 — 응답 어디에 있든 사진 주소(pstatic.net)와 알려진 항목명을 찾아 낸다.
 // 사진은 복사하지 않고 주소만 비공개 서버에 남긴다(열람 화면이 네이버 주소를 그대로 불러 보여 준다).
 const FACT_KEYS = {
-  totalHouseholdNumber: 'units', householdCount: 'units', totalDongCount: 'dongs', dongCount: 'dongs',
+  totalHouseHoldCount: 'units', totalHouseholdNumber: 'units', householdCount: 'units', totalDongCount: 'dongs', dongCount: 'dongs',
   useApprovalDate: 'use_date', useApproveYmd: 'use_date', parkingCountPerHousehold: 'parking_per_unit',
   parkingPossibleCount: 'parking', floorAreaRatio: 'far', buildingCoverageRatio: 'bcr', batlRatio: 'bcr',
   constructionCompany: 'builder', heatMethodTypeName: 'heat', heatFuelTypeName: 'fuel',
   highFloor: 'floor_max', lowFloor: 'floor_min', managementOfficeTelNo: null,
 };
 const IMG = /^https?:\/\/[^\s"']*pstatic\.net[^\s"']*$/i;
+const PHOTO_BASE = 'https://landthumb-phinf.pstatic.net';
+const REL = /^\/\d{8}_\d+\/\d+$/; // 진단으로 확인한 모양: "/20261119_176/1795091341"
 export function extractMeta(body) {
-  const photos = new Set(); const facts = {};
+  const photos = new Set(); const plans = new Set(); const facts = {};
   const walk = (x, depth = 0) => {
     if (x == null || depth > 7) return;
     if (typeof x === 'string') { if (IMG.test(x) && /(land|complex|thumb|photo|image)/i.test(x) && !/\.(svg|gif)(\?|$)/i.test(x)) photos.add(x); return; }
@@ -126,15 +128,19 @@ export function extractMeta(body) {
     for (const [k, v] of Object.entries(x)) {
       const f = FACT_KEYS[k];
       if (f && v != null && v !== '' && typeof v !== 'object' && facts[f] == null) facts[f] = v;
+      if (typeof v === 'string' && REL.test(v)) {
+        if (k === 'grandPlanUrl') plans.add(`${PHOTO_BASE}${v}?type=w640`);
+        else if (/^(representativeImgUrl|imageUrl|imgUrl|photoUrl)$/.test(k)) photos.add(`${PHOTO_BASE}${v}?type=m562_374`);
+      }
       walk(v, depth + 1);
     }
   };
   walk(body);
-  const ph = [...photos].slice(0, 8);
-  return ph.length || Object.keys(facts).length ? { photos: ph, facts } : null;
+  const ph = [...photos].slice(0, 8), pl = [...plans].slice(0, 8);
+  return ph.length || pl.length || Object.keys(facts).length ? { photos: ph, plans: pl, facts } : null;
 }
 export function mergeMeta(a, b) {
   if (!b) return a;
   if (!a) return b;
-  return { photos: [...new Set([...(a.photos || []), ...(b.photos || [])])].slice(0, 8), facts: { ...b.facts, ...a.facts } };
+  return { photos: [...new Set([...(a.photos || []), ...(b.photos || [])])].slice(0, 8), plans: [...new Set([...(a.plans || []), ...(b.plans || [])])].slice(0, 8), facts: { ...b.facts, ...a.facts } };
 }

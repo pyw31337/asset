@@ -44,3 +44,14 @@ test('관심목록 단지 추출 · 모양 로그에 민감키 가림', () => {
   assert.equal(mergeMeta(m, m).photos.length, 1);
   console.log('OK meta');
 }
+
+// ---- 실제 진단으로 확인한 모양 ----
+{
+  const { extractMeta } = await import('../parse.js');
+  const m = extractMeta({ totalHouseHoldCount: 440, totalDongCount: 4, useApproveYmd: '20250808',
+    pyeongs: [{ grandPlanUrl: '/20261015_183/1792047162' }], articleList: [{ representativeImgUrl: '/20261119_176/1795091341' }] });
+  assert.equal(m.facts.units, 440); assert.equal(m.facts.dongs, 4); assert.equal(m.facts.use_date, '20250808');
+  assert.equal(m.plans[0], 'https://landthumb-phinf.pstatic.net/20261015_183/1792047162?type=w640');
+  assert.equal(m.photos[0], 'https://landthumb-phinf.pstatic.net/20261119_176/1795091341?type=m562_374');
+  console.log('OK real-shape meta');
+}
