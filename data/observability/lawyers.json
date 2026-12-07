@@ -2,8 +2,8 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "kowiki_wikidata_lawyers",
- "observed_at": "2026-12-02T07:37:41+00:00",
- "duration_s": 89.3,
+ "observed_at": "2026-12-07T00:20:12+00:00",
+ "duration_s": 99.9,
  "counts": {
   "calls": 61,
   "ok": 61,
