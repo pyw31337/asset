@@ -1,22 +1,22 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-07",
- "generated_at": "2026-12-07T09:18:50+09:00",
- "title": "정기선 · 정몽준 — 한 집안이 든 상장주식 3.3조",
+ "generated_at": "2026-12-07T14:40:20+09:00",
+ "title": "정몽구 · 정성이 — 한 집안이 든 상장주식 6.0조",
  "kicker": "혈연 · 자본",
- "lede": "렛츠피플에 기록된 가족 관계(위키데이터 P22·P25·P26·P40)로 이어진 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>3.3조</b>입니다.",
+ "lede": "렛츠피플에 기록된 가족 관계(위키데이터 P22·P25·P26·P40)로 이어진 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>6.0조</b>입니다.",
  "theme": {
   "type": "family",
   "type_label": "혈연",
-  "key": "정기선+정몽준",
-  "label": "정기선 · 정몽준",
+  "key": "정몽구+정성이",
+  "label": "정몽구 · 정성이",
   "basis": "위키데이터 가족 기록(P22·P25·P26·P40) — 렛츠피플 프로필",
   "shared_corp": []
  },
  "stats": {
   "people": 2,
-  "cap_krw": 3347571780500,
-  "flows": 3,
+  "cap_krw": 5989090106500,
+  "flows": 5,
   "dated_flows": 0,
   "edges": 6,
   "family_pairs": 3,
@@ -29,7 +29,7 @@
   },
   {
    "label": "신고된 상장주식",
-   "value": "3.3조"
+   "value": "6.0조"
   },
   {
    "label": "가족 연결",
@@ -43,63 +43,34 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:정기선+정몽준",
+    "id": "h:정몽구+정성이",
     "kind": "hub",
     "type": "혈연",
-    "name": "정기선 · 정몽준",
+    "name": "정몽구 · 정성이",
     "desc": "위키데이터 가족 기록(P22·P25·P26·P40) — 렛츠피플 프로필",
     "count": 2,
     "total": null
    },
    {
-    "id": "p:정기선",
+    "id": "p:정몽구",
     "kind": "person",
-    "name": "정기선",
+    "name": "정몽구",
     "role": "지분",
-    "desc": "대한민국의 기업인",
-    "cap_krw": 989204545500,
-    "rank": 35,
-    "top_corp": "HD현대",
-    "pct": 9.67,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Kisun.jpg?width=320",
-    "qid": "Q55734052",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EA%B8%B0%EC%84%A0",
-    "source": "https://www.wikidata.org/wiki/Q55734052",
+    "desc": "대한민국의 기업인, 현대자동차그룹의 회장",
+    "cap_krw": 5862998758900,
+    "rank": 6,
+    "top_corp": "현대자동차",
+    "pct": 5.6,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Mong-Koo.jpg?width=320",
+    "qid": "Q488446",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EA%B5%AC",
+    "source": "https://www.wikidata.org/wiki/Q488446",
     "educations": [
-     "Stanford Graduate School of Business"
-    ],
-    "birth": [],
-    "family": {
-     "father": [
-      "정몽준"
-     ],
-     "mother": [
-      "김영명"
-     ]
-    }
-   },
-   {
-    "id": "p:정몽준",
-    "kind": "person",
-    "name": "정몽준",
-    "role": "지분",
-    "desc": "정치인 가문이며, 기업인",
-    "cap_krw": 2358367235000,
-    "rank": 13,
-    "top_corp": "HD현대",
-    "pct": 23.05,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Mong-joon_%283x4_cropped%29.jpg?width=320",
-    "qid": "Q490114",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EC%A4%80",
-    "source": "https://www.wikidata.org/wiki/Q490114",
-    "educations": [
-     "서울대학교",
-     "매사추세츠 공과대학교",
-     "MIT Sloan School of Management",
-     "존스 홉킨스 대학교"
+     "한양대학교",
+     "경복고등학교"
     ],
     "birth": [
-     "부산광역시"
+     "강원특별자치도"
     ],
     "family": {
      "father": [
@@ -107,18 +78,35 @@
      ],
      "mother": [
       "변중석"
-     ],
-     "spouse": [
-      "김영명"
      ]
     }
    },
    {
-    "id": "c:김영명",
-    "kind": "context",
-    "name": "김영명",
-    "rel": "모",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+    "id": "p:정성이",
+    "kind": "person",
+    "name": "정성이",
+    "role": "지분",
+    "desc": "대한민국의 기업가",
+    "cap_krw": 126091347600,
+    "rank": 274,
+    "top_corp": "이노션",
+    "pct": 17.69,
+    "photo": null,
+    "qid": "Q130360428",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%84%B1%EC%9D%B4",
+    "source": "https://www.wikidata.org/wiki/Q130360428",
+    "educations": [
+     "이화여자대학교"
+    ],
+    "birth": [],
+    "family": {
+     "father": [
+      "정몽구"
+     ],
+     "spouse": [
+      "선두훈"
+     ]
+    }
    },
    {
     "id": "c:정주영",
@@ -133,43 +121,42 @@
     "name": "변중석",
     "rel": "모",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:선두훈",
+    "kind": "context",
+    "name": "선두훈",
+    "rel": "배우자",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:정기선+정몽준",
-    "b": "p:정기선",
+    "a": "h:정몽구+정성이",
+    "b": "p:정몽구",
     "type": "혈연",
-    "label": "정기선 · 정몽준",
+    "label": "정몽구 · 정성이",
     "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
     "conf": "사실"
    },
    {
-    "a": "h:정기선+정몽준",
-    "b": "p:정몽준",
+    "a": "h:정몽구+정성이",
+    "b": "p:정성이",
     "type": "혈연",
-    "label": "정기선 · 정몽준",
+    "label": "정몽구 · 정성이",
     "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
     "conf": "사실"
    },
    {
-    "a": "p:정기선",
-    "b": "p:정몽준",
+    "a": "p:정성이",
+    "b": "p:정몽구",
     "type": "부",
     "label": "부",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:정기선",
-    "b": "c:김영명",
-    "type": "가족",
-    "label": "모",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   },
-   {
-    "a": "p:정몽준",
+    "a": "p:정몽구",
     "b": "c:정주영",
     "type": "가족",
     "label": "부",
@@ -177,10 +164,18 @@
     "conf": "사실"
    },
    {
-    "a": "p:정몽준",
+    "a": "p:정몽구",
     "b": "c:변중석",
     "type": "가족",
     "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:정성이",
+    "b": "c:선두훈",
+    "type": "가족",
+    "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    }
@@ -188,43 +183,69 @@
  },
  "flows": [
   {
-   "person": "정몽준",
+   "person": "정몽구",
    "kind": "지분",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 18211330,
-   "pct": 23.05,
-   "value_krw": 2358367235000,
+   "corp": "현대자동차",
+   "code": "005380",
+   "shares": 11395859,
+   "pct": 5.6,
+   "value_krw": 3071184000500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8",
+   "naver": "https://m.stock.naver.com/domestic/stock/005380"
   },
   {
-   "person": "정기선",
+   "person": "정몽구",
    "kind": "지분",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 7637985,
-   "pct": 9.67,
-   "value_krw": 989119057500,
+   "corp": "현대모비스",
+   "code": "012330",
+   "shares": 6778966,
+   "pct": 7.55,
+   "value_krw": 2348911719000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EB%AA%A8%EB%B9%84%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/012330"
   },
   {
-   "person": "정기선",
+   "person": "정몽구",
    "kind": "지분",
-   "corp": "HD현대일렉트릭",
-   "code": "267260",
-   "shares": 156,
-   "pct": 0.0,
-   "value_krw": 85488000,
+   "corp": "현대제철",
+   "code": "004020",
+   "shares": 15761674,
+   "pct": 11.81,
+   "value_krw": 442903039400,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD",
-   "naver": "https://m.stock.naver.com/domestic/stock/267260"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EC%A0%9C%EC%B2%A0",
+   "naver": "https://m.stock.naver.com/domestic/stock/004020"
+  },
+  {
+   "person": "정성이",
+   "kind": "지분",
+   "corp": "이노션",
+   "code": "214320",
+   "shares": 7078000,
+   "pct": 17.69,
+   "value_krw": 121883160000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%9D%B4%EB%85%B8%EC%85%98",
+   "naver": "https://m.stock.naver.com/domestic/stock/214320"
+  },
+  {
+   "person": "정성이",
+   "kind": "지분",
+   "corp": "코렌텍",
+   "code": "104540",
+   "shares": 947790,
+   "pct": 7.07,
+   "value_krw": 4208187600,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%BD%94%EB%A0%8C%ED%85%8D",
+   "naver": "https://m.stock.naver.com/domestic/stock/104540"
   }
  ],
  "sources": [
@@ -245,10 +266,10 @@
  ],
  "inputs": {
   "rich_people": 300,
-  "insider_rows": 563,
-  "major5_rows": 229,
+  "insider_rows": 569,
+  "major5_rows": 230,
   "disclosures": 500
  },
- "theme_key": "family:정기선+정몽준",
+ "theme_key": "family:정몽구+정성이",
  "backfill": false
 }

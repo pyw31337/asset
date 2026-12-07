@@ -1076,5 +1076,12 @@
   "photo": null,
   "desc": null,
   "match": null
+ },
+ "구동휘": {
+  "checked_at": "2026-12-07T14:06:46+09:00",
+  "qid": null,
+  "photo": null,
+  "desc": null,
+  "match": null
  }
 }
