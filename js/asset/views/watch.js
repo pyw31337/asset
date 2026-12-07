@@ -113,6 +113,6 @@ export async function render(root) {
       for (const k of ['symbols', 'hoods', 'apts']) if (Array.isArray(w[k])) { watch[k].length = 0; watch[k].push(...w[k]); }
       saveWatch();
       location.reload();
-    } catch { alert('관심 파일을 읽지 못했습니다. 내보내기로 받은 JSON인지 확인해 주세요.'); }
+    } catch { (window.LDS ? LDS.toast : alert)('관심 파일을 읽지 못했습니다. 내보내기로 받은 JSON인지 확인해 주세요.'); }
   });
 }

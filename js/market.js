@@ -1057,7 +1057,7 @@
     $$(`[data-star="${CSS.escape(sym)}"]`).forEach((b) => b.classList.toggle('on', st.watch.includes(sym)));
     if (st.view === 'mine') { renderWatch(); renderScreener(); }
   }
-  document.addEventListener('click', (e) => {
+  document.addEventListener('click', async (e) => {
     if (e.target.closest('a.nv, a.nvb')) return; // 네이버 바로가기는 새 탭으로
     if (!e.target.closest('#apt-sug, #apt-add')) $('#apt-sug')?.setAttribute('hidden', '');
     const t = e.target.closest('button, [data-sym], [data-uk], th[data-sort], th[data-usort], th[data-lsort], [data-lsel], .dim, a[data-view]');
@@ -1083,7 +1083,7 @@
     if (t.dataset.lmore !== undefined) { lst.more = (lst.more || 50) + 50; renderTrades(); return; }
     if (t.dataset.lsize) { lst.more = 50;  lst.size = t.dataset.lsize; $$('[data-lsize]').forEach((b) => b.classList.toggle('on', b === t)); renderTrades(); return; }
     if (t.dataset.lfav) { const f = t.dataset.lfav; lst.fav = lst.fav.includes(f) ? lst.fav.filter((x) => x !== f) : [...lst.fav, f]; store.set('land_fav', lst.fav); renderTrades(); renderFav(); return; }
-    if (t.dataset.resetmine !== undefined) { if (confirm('관심 목록과 저장한 검색을 비울까요?')) { st.watch = []; store.set('watch', []); store.set('screens', []); if (st.view === 'mine') { renderWatch(); renderScreener(); } } return; }
+    if (t.dataset.resetmine !== undefined) { if (await LDS.confirm('관심 목록과 저장한 검색을 비울까요?', { title: '내 화면 비우기', okText: '비우기', danger: true })) { st.watch = []; store.set('watch', []); store.set('screens', []); if (st.view === 'mine') { renderWatch(); renderScreener(); } } return; }
     if (t.dataset.indset !== undefined) { const el = $('#ind-panel'); el.hidden = !el.hidden; if (!el.hidden) renderIndPanel(el); return; }
     if (t.dataset.indtog) { const [k, i] = t.dataset.indtog.split(':'); IND[k][+i].on = !IND[k][+i].on; saveInd(); renderIndPanel($('#ind-panel')); drawSheet(); return; }
     if (t.dataset.inddel) { const [k, i] = t.dataset.inddel.split(':'); IND[k].splice(+i, 1); saveInd(); renderIndPanel($('#ind-panel')); drawSheet(); return; }
@@ -1094,7 +1094,7 @@
     if (t.id === 'scr-add') { scr.c.push(['chg1m', '>=', 0]); renderScreener(); return; }
     if (t.dataset.del) { scr.c.splice(+t.dataset.del, 1); renderScreener(); return; }
     if (t.dataset.preset) { const p = PRESETS[+t.dataset.preset]; scr = { g: p.g, c: p.c.map((x) => [...x]) }; renderScreener(); return; }
-    if (t.id === 'scr-save') { const name = prompt('저장할 이름을 입력해 주세요', ''); if (name) { const s = store.get('screens', []); s.push({ name, ...JSON.parse(JSON.stringify(scr)) }); store.set('screens', s); renderScreener(); } return; }
+    if (t.id === 'scr-save') { const name = await LDS.prompt('저장할 이름을 입력해 주세요', '', { title: '검색 저장' }); if (name) { const s = store.get('screens', []); s.push({ name, ...JSON.parse(JSON.stringify(scr)) }); store.set('screens', s); renderScreener(); } return; }
     if (t.dataset.load) { const p = store.get('screens', [])[+t.dataset.load]; scr = { g: p.g, c: p.c }; renderScreener(); return; }
     if (t.dataset.unsave) { const s = store.get('screens', []); s.splice(+t.dataset.unsave, 1); store.set('screens', s); renderScreener(); return; }
     if (t.id === 'cmp-share') { shareComparison(); return; }
