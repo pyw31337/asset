@@ -121,6 +121,7 @@ jobs:
       - name: 공개 파일 조립 및 검증
         run: |
           python3 scripts/package_site.py _site
+          python3 scripts/validate_data_quality.py --directory _site --report _site/data/observability/quality.json
           python3 scripts/check_site.py --directory _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
