@@ -3,7 +3,7 @@
    window.LDS.toast(msg) · LDS.confirm(msg,{...}) · LDS.prompt(msg,value,{...})
    ========================================================================== */
 (function () {
-  if (window.LDS && window.LDS.__v) return;
+  if (window.LDSC && window.LDSC.__v) return;
 
   var CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8.5 3.2 3.2L13 5"/></svg>';
   var CHEV = '<svg class="lds-select__chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7.5 5 5 5-5"/></svg>';
@@ -196,7 +196,7 @@
   }
 
   function enhanceSelect(s) {
-    if (!s || s.dataset.lds || s.closest('.lds-skip')) return;
+    if (!s || s.dataset.lds || s.dataset.ds || s.classList.contains('ds-native') || s.closest('.lds-skip')) return;
     s.dataset.lds = '1';
     var cs = window.getComputedStyle(s);
     var r = s.getBoundingClientRect();
@@ -218,14 +218,14 @@
     btn.appendChild(label);
     btn.appendChild(chev.firstChild);
 
+    var baseW = r.width > 12 ? Math.ceil(r.width) : 0;
     function fit() {
-      var b = s.getBoundingClientRect();
-      var natW = b.width > 12 ? Math.ceil(b.width) : 0;
       var maxw = window.getComputedStyle(s).maxWidth;
       if (maxw && maxw !== 'none') btn.style.maxWidth = maxw;
       btn.style.width = 'auto';
       var autoW = Math.ceil(btn.getBoundingClientRect().width);
-      btn.style.width = Math.max(natW, autoW) + 'px';
+      var w = Math.max(baseW, autoW);
+      if (w > 0) btn.style.width = 'min(' + w + 'px, 100%)';
     }
     function sync() {
       var o = s.options[s.selectedIndex];
@@ -419,14 +419,20 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  window.LDS = {
-    __v: '1.0',
+  var api = {
+    __v: '1.1',
     toast: toast,
     confirm: confirmDlg,
     prompt: promptDlg,
     enhance: enhanceAll,
     close: closePop
   };
+  window.LDSC = api;
+  // 다른 디자인시스템이 window.LDS를 쓰는 서비스에서는 덮어쓰지 않는다.
+  if (!window.LDS) window.LDS = api;
+  else if (typeof window.LDS === 'object') {
+    ['toast', 'confirm', 'prompt', 'enhance', 'close'].forEach(function (k) { if (typeof window.LDS[k] !== 'function') window.LDS[k] = api[k]; });
+  }
   // alert()는 토스트로 대체 (동기 반환값이 없어 안전)
   window.alert = function (msg) { toast(msg); };
 })();
