@@ -138,8 +138,9 @@ body {
   overflow-x: hidden;
 }
 
-/* All interactive elements share a visible keyboard/touch focus state. */
-:where(button, a, input, textarea, select, [role="button"], [tabindex]):focus-visible {
+/* Interactive elements keep a visible keyboard focus state. Programmatically focused
+   containers ([tabindex="-1"], e.g. a view root) are exempt: the ring would cover the page. */
+:where(button, a, input, textarea, select, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: 3px solid color-mix(in srgb, var(--lds-focus) 55%, transparent);
   outline-offset: 2px;
 }
