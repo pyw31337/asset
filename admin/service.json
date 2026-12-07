@@ -177,5 +177,28 @@
   "docs": "https://github.com/pyw31337/asset/blob/main/docs/DATA_CATALOG.md",
   "newsboard": "https://pyw31337.github.io/news/"
  },
- "feeds": []
+ "feeds": [],
+ "kpis": [
+  {
+   "key": "ledger_records",
+   "label": "원장 전체",
+   "from": "counts.records",
+   "unit": "건",
+   "note": "공시·상장사·지분·부호·실거래·단지·인물 원장을 실제로 열어 센 합계"
+  },
+  {
+   "key": "analyze_quality",
+   "label": "분석 품질 경고",
+   "from": "counts.quality_issues",
+   "unit": "건",
+   "note": "analyze 단계가 원장을 분석해 남긴 경고 수"
+  },
+  {
+   "key": "jeonse_over_100",
+   "label": "전세가율 100% 초과",
+   "from": "counts.jeonse_over_100",
+   "unit": "건",
+   "note": "깡통전세·입력 오류 위험 신호"
+  }
+ ]
 }

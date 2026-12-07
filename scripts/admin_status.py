@@ -225,6 +225,19 @@ def build(cfg: dict):
         age = age_hours((obs or {}).get("observed_at"))
         if age is not None and age > 36:
             add("medium", "obs-stale", "관측 원장이 36시간 넘게 갱신되지 않았어요", f"마지막 관측 {age:.0f}시간 전", None, actions, "실행 기록 보기")
+        analyze_stage = stages.get("analyze") or {}
+        if analyze_stage:
+            qn = analyze_stage.get("quality_issue_count")
+            checks.append({"id": "analyze-stage", "label": "분석 단계(analyze)",
+                           "ok": analyze_stage.get("status") in ("success", "observed"),
+                           "detail": f"상태 {analyze_stage.get('status')}" + (f" · 품질 경고 {qn}건" if isinstance(qn, int) else "")})
+            if isinstance(qn, int) and qn > 0:
+                add("low", "analyze-quality", "분석 단계가 품질 경고를 남겼어요",
+                    f"{qn}건 — 원장을 분석한 결과예요. 아래 ‘분석 품질 경고’ 카드에서 항목을 확인하세요.", qn)
+        elif obs is not None:
+            add("medium", "analyze-missing", "분석 단계가 연결되지 않았어요",
+                "analyze 상태가 비어 있으면 수집만 하고 데이터 품질이 좋아지는 구조가 아니에요. scripts/analyze_ledgers.py 연결이 필요해요.")
+            checks.append({"id": "analyze-stage", "label": "분석 단계(analyze)", "ok": False, "detail": "기록 없음"})
         checks.append({"id": "obs", "label": "관측 원장(허브가 읽는 파일) 형식", "ok": (obs or {}).get("schema") == "lets_observability_v1" and bool((obs or {}).get("run_id")),
                        "detail": f"schema={(obs or {}).get('schema')} · run_id={(obs or {}).get('run_id') or '없음'}"})
     else:
