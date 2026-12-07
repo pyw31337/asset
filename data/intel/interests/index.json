@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-07T14:40:20+09:00",
+ "updated_at": "2026-12-07T19:45:41+09:00",
  "count": 6,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
   {
    "date": "2026-12-07",
-   "title": "정몽구 · 정성이 — 한 집안이 든 상장주식 6.0조",
+   "title": "정기선 · 정몽준 — 한 집안이 든 상장주식 3.8조",
    "theme_type": "family",
-   "theme_label": "정몽구 · 정성이",
-   "theme_key": "family:정몽구+정성이",
+   "theme_label": "정기선 · 정몽준",
+   "theme_key": "family:정기선+정몽준",
    "people": 2,
-   "cap_krw": 5989090106500,
-   "flows": 5
+   "cap_krw": 3761162380500,
+   "flows": 3
   },
   {
    "date": "2026-12-06",
