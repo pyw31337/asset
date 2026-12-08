@@ -1083,5 +1083,12 @@
   "photo": null,
   "desc": null,
   "match": null
+ },
+ "정몽열": {
+  "checked_at": "2026-12-08T12:18:30+09:00",
+  "qid": "Q124961738",
+  "photo": null,
+  "desc": "대한민국의 기업인",
+  "match": "biz"
  }
 }

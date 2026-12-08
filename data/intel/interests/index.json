@@ -1,8 +1,18 @@
 {
- "updated_at": "2026-12-07T19:45:41+09:00",
- "count": 6,
+ "updated_at": "2026-12-08T12:51:23+09:00",
+ "count": 7,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
+  {
+   "date": "2026-12-08",
+   "title": "두산 — 지분이 겹치는 7명, 2.9조",
+   "theme_type": "corp",
+   "theme_label": "두산",
+   "theme_key": "corp:두산",
+   "people": 7,
+   "cap_krw": 2908512662820,
+   "flows": 21
+  },
   {
    "date": "2026-12-07",
    "title": "정기선 · 정몽준 — 한 집안이 든 상장주식 3.8조",
