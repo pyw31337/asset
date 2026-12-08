@@ -9,6 +9,15 @@ const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.
 
 const state = { pool: null, error: null, rendered: false };
 
+// 데일리 로테이션 — 한국 시간 날짜 시드. 같은 날은 같고, 자정이 지나면 새 추천 묶음.
+function dayKey() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+function hash32(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function dailyNoise(id) { return (hash32(dayKey() + '|asset|' + id) % 1000) / 1000; }
+
 function bandApt(v) {
   if (!v) return '가격 미상';
   if (v < 30000) return '평균 3억 미만';
@@ -138,7 +147,7 @@ function reasonsHTML(rs) {
 function symbolRows(pool, t, liked) {
   const scored = pool.symbols.filter((s) => !liked.has('s:' + s.k)).map((s) => {
     const r = score(facetsOfSymbol(s), t.wmap);
-    return { s, score: r.s, reasons: r.reasons };
+    return { s, score: r.s + dailyNoise(s.k) * 0.32, reasons: r.reasons };
   }).filter((x) => x.score > 0.08).sort((a, b) => b.score - a.score);
   return diversify(scored, (x) => x.s.g || '', 4, 12);
 }
@@ -147,16 +156,16 @@ function aptRows(pool, t, liked, regions) {
   const scored = pool.apts.filter((a) => !liked.has('a:' + a.c + ':' + a.a)).map((a) => {
     const r = score(facetsOfApt(a, regions), t.wmap);
     const active = a.n ? Math.min(0.12, Math.log10(a.n + 1) * 0.03) : 0;
-    return { a, score: r.s + active, reasons: r.reasons };
+    return { a, score: r.s + active + dailyNoise(a.c + ':' + a.a) * 0.3, reasons: r.reasons };
   }).filter((x) => x.score > 0.08).sort((a, b) => b.score - a.score);
   return diversify(scored, (x) => x.a.c, 2, 8);
 }
 
 function popularSymbols(pool) {
-  return pool.symbols.filter((s) => s.cap).slice().sort((a, b) => (b.cap || 0) - (a.cap || 0)).slice(0, 8);
+  return pool.symbols.filter((s) => s.cap).slice().sort((a, b) => (Math.log10((b.cap || 1) + 10) + dailyNoise(b.k) * 2) - (Math.log10((a.cap || 1) + 10) + dailyNoise(a.k) * 2)).slice(0, 8);
 }
 function activeApts(pool) {
-  return pool.apts.slice().sort((a, b) => (b.n || 0) - (a.n || 0)).slice(0, 8);
+  return pool.apts.slice().sort((a, b) => (Math.log10((b.n || 0) + 1) + dailyNoise(b.c + ':' + b.a) * 1.2) - (Math.log10((a.n || 0) + 1) + dailyNoise(a.c + ':' + a.a) * 1.2)).slice(0, 8);
 }
 
 function symbolCard(x, regions, compact) {
@@ -234,10 +243,10 @@ export async function render(root) {
   if (!apts.length) apts = activeApts(pool).map((a) => ({ a: a, fallback: true, reasons: [] }));
   root.innerHTML = head + `<div class="t-sum"><p>${esc(sp)}</p><span>${t.total}개 관심 · ${t.weights.length}개 취향 축</span></div>
     <section class="sec"><div class="sh"><h2>취향 요소</h2><span class="more">가중치 순</span></div>${barsHTML(t)}</section>
-    <section class="sec"><div class="sh"><h2>이런 종목은 어떠세요</h2><span class="more">자산군·규모·밸류를 겹쳐 골랐습니다</span></div>
+    <section class="sec"><div class="sh"><h2>오늘의 맞춤 종목</h2><span class="more">${dayKey().replace(/-/g, ".")} · 매일 0시 새로 골라집니다</span></div>
       ${syms.length ? `<div class="t-cards">${syms.map((x) => `<div class="t-cardwrap">${symbolCard(x, regions)}${heart('s:' + x.s.k, x.s.n + ' 좋아요', x.s.g, 'https://pyw31337.github.io/asset/#/s/' + encodeURIComponent(x.s.k))}</div>`).join('')}</div>` : '<p class="t-quiet">추천할 종목이 아직 없습니다. 관심 종목을 조금 더 담아 보세요.</p>'}
     </section>
-    <section class="sec"><div class="sh"><h2>이런 단지는 어떠세요</h2><span class="more">관심 지역·가격대 중심</span></div>
+    <section class="sec"><div class="sh"><h2>오늘의 맞춤 단지</h2><span class="more">관심 지역·가격대 · 매일 0시 갱신</span></div>
       ${apts.length ? `<div class="t-acards">${apts.map((x) => `<div class="t-cardwrap">${aptCard(x, pool)}${heart('a:' + x.a.c + ':' + x.a.a, x.a.a + ' 좋아요', '단지', 'https://pyw31337.github.io/asset/#/hood/a/' + x.a.c + '/' + encodeURIComponent(x.a.a))}</div>`).join('')}</div>` : '<p class="t-quiet">관심 단지·동네를 담으면 비슷한 단지를 골라 드립니다.</p>'}
     </section>
     <p class="t-fine">★(이 기기 관심)과 ♥(렛츠 계정 좋아요)는 함께 움직입니다. 시세·실거래는 수집 시점 기준이며 투자 권유가 아닙니다.</p>`;
