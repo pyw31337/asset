@@ -20,6 +20,7 @@ const money = (v) => {
   return n(Math.round(Number(v))) + '원';
 };
 const share = (v, total) => (total ? (v / total) * 100 : null);
+const amt = (v) => (v === null || v === undefined ? '—' : (Math.abs(Number(v)) >= 1e6 ? won(v) : n(Math.round(Number(v))) + '원'));
 
 /** 로그인 전 — 기능만 소개하고 개인 값은 한 글자도 그리지 않는다. */
 function gate(root, note) {
@@ -167,7 +168,7 @@ function allocSection(parts, s) {
          ${s.pension ? `<tr class="me-sub"><td><i class="me-dot k4"></i><span class="nm">퇴직연금</span></td><td class="n r">${won(s.pension)}</td><td class="dim r">별도</td></tr>` : ''}
          ${s.debt ? `<tr><td><i class="me-dot debt"></i><span class="nm">부채</span></td><td class="n r down">−${won(s.debt)}</td><td class="dim r">${n(share(s.debt, s.totalAssets), 1)}%</td></tr>` : ''}
        </tbody></table></div>
-     <p class="note">부동산은 <b>매입가(장부가)</b>, 주식·ETF는 <b>오늘 시세</b>로 평가했습니다. 퇴직연금은 순자산에서 빼고 따로 셉니다(2026-11-21 확정 기준).</p>`);
+     <p class="note">부동산은 <b>매입가(장부가)</b>, 주식·ETF는 <b>오늘 시세</b>로 평가했습니다. 퇴직연금은 퇴직할 때 받는 돈이라 순자산에서 빼고 따로 셉니다.</p>`);
 }
 
 /* ---------------------------------------------------------------- 03 주식·ETF */
@@ -228,7 +229,7 @@ function holdingsSection(rows, s, snap) {
   return sec('02', '내 주식 · ETF', `${rows.length}종${asofs ? ` · ${dDot(asofs)} 시세` : ''}`,
     `${S.mode ? formHtml() : '<div class="me-actions"><button type="button" class="me-bt" data-act="add">+ 종목 추가</button><span class="me-fhint">렛츠에셋 11,550종에서 골라 수량·평단가를 넣습니다.</span></div>'}
      <div class="tw"><table class="tbl me-tbl">
-       <thead><tr><th>종목</th><th class="r">수량</th><th class="r hide-s">평단</th><th class="r">현재</th><th class="r">평가금액</th><th class="r">평가손익</th><th class="r">수익률</th><th class="r hide-m">비중</th><th></th></tr></thead>
+       <thead><tr><th>종목</th><th class="r">수량</th><th class="r hide-s">평단(원)</th><th class="r">현재</th><th class="r">평가금액</th><th class="r">평가손익</th><th class="r">수익률</th><th class="r hide-m">비중</th><th></th></tr></thead>
        <tbody>${body}</tbody>
        ${rows.length ? `<tfoot><tr><td><b>합계</b></td><td></td><td class="hide-s"></td><td></td><td class="n r"><b>${won(s.stocks)}</b></td>
          <td class="n r"><span class="${(s.pnl || 0) > 0 ? 'up' : (s.pnl || 0) < 0 ? 'down' : 'flat'}">${s.pnl === null ? '—' : (s.pnl > 0 ? '+' : '') + money(s.pnl)}</span></td>
@@ -244,8 +245,8 @@ function homeSection(home, loan, trades, dev) {
   const meta = home.meta || {};
   const book = Number(home.manual_value_krw) || 0;
   const latest = trades.latest;
-  const diff = latest ? book - latest.price * 10000 : null;
-  const diffPct = latest && latest.price ? (book / (latest.price * 10000) - 1) * 100 : null;
+  const diff = latest ? latest.price * 10000 - book : null;
+  const diffPct = latest && book ? (diff / book) * 100 : null;
   const loanBal = loan ? Number(loan.manual_value_krw) || 0 : 0;
   const ltv = P.ltv(loanBal, book);
   const lm = (loan && loan.meta) || {};
@@ -253,6 +254,7 @@ function homeSection(home, loan, trades, dev) {
   const monthly = Number(lm.monthly_payment_krw) || null;
   const interest = Number(lm.monthly_interest_krw) || null;
   const principal = monthly !== null && interest !== null ? monthly - interest : null;
+  const principal0 = Number(lm.principal_krw) || null;
 
   const recent = trades.all.slice(0, 6);
   const rowsHtml = recent.map((t) => `<tr><td class="dim">${dDot(t.date)}</td><td class="dim r">${n(t.area, 2)}㎡</td>
@@ -272,7 +274,7 @@ function homeSection(home, loan, trades, dev) {
           <div><span>장부가(매입가)</span><b>${won(book)}</b></div>
           <div><span>같은 면적 최근 실거래</span><b>${latest ? eok(latest.price) : '—'}</b><small>${latest ? `${dDot(latest.date)} · ${n(latest.area, 2)}㎡ · ${latest.floor ? latest.floor + '층' : ''}` : '거래 없음'}</small></div>
           <div><span>같은 면적 중위</span><b>${trades.median ? eok(trades.median) : '—'}</b><small>${trades.count}건</small></div>
-          <div><span>장부가 − 최근 실거래</span><b class="${diff !== null && diff > 0 ? 'down' : 'up'}">${diff === null ? '—' : (diff > 0 ? '−' : '+') + won(Math.abs(diff))}</b><small>${diffPct === null ? '' : pct(diffPct, 1) + ' (장부가 기준)'}</small></div>
+          <div><span>최근 실거래 − 장부가</span><b class="${diff !== null && diff < 0 ? 'down' : 'up'}">${diff === null ? '—' : (diff < 0 ? '−' : '+') + money(Math.abs(diff))}</b><small>${diffPct === null ? '' : pct(diffPct, 1) + ' · 장부가 대비'}</small></div>
         </div>
         <div class="tw"><table class="tbl mini">
           <thead><tr><th>최근 실거래</th><th class="r">전용</th><th class="r">층</th><th class="r">거래가</th><th class="r hide-m">평당</th></tr></thead>
@@ -291,6 +293,11 @@ function homeSection(home, loan, trades, dev) {
           <div><span>월 원리금</span><b>${monthly === null ? '—' : money(monthly)}</b><small>${principal !== null ? `원금 ${n(principal)} + 이자 ${n(interest)}` : ''}</small></div>
           <div><span>LTV (장부가 대비)</span><b>${ltv === null ? '—' : n(ltv, 1) + '%'}</b><small>${ltv !== null && ltv <= 70 ? '규제 한도 70% 이내' : '한도 확인 필요'}</small></div>
         </div>
+        ${principal0 !== null && principal0 > 0 ? `<div class="me-prog">
+          <div class="me-prog-h"><span>원금 상환 진척</span><b>${n((1 - loanBal / principal0) * 100, 2)}%</b></div>
+          <div class="me-progbar"><i style="width:${Math.max((1 - loanBal / principal0) * 100, 0.6).toFixed(2)}%"></i></div>
+          <p class="note">${won(principal0)} 중 <b>${money(principal0 - loanBal)}</b> 상환${interest !== null && monthly ? ` · 월 원리금의 ${n((interest / monthly) * 100, 0)}%가 이자` : ''}.</p>
+        </div>` : ''}
         <p class="note">${esc(lm.basis || lm.note || '')}${monthly !== null ? ` · 연 원리금 <b>${won(monthly * 12)}</b>.` : ''}</p>
       </div>
     </div>`);
@@ -299,9 +306,9 @@ function homeSection(home, loan, trades, dev) {
 /* ---------------------------------------------------------------- 05 맞춤 재산관리 */
 function planSection(s, rows, pen, mix, trades, loan) {
   const cash = s.cash;
-  const out = Number(SCEN.monthly_out) || 5686396;
+  const out = Number(SCEN.monthly_out) || 0;
   const loanMonthly = loan && loan.meta ? Number(loan.meta.monthly_payment_krw) || 0 : 0;
-  const outNoLoan = Math.max(out - loanMonthly, 1);
+  const outNoLoan = out > 0 ? Math.max(out - loanMonthly, 0) : 0;
   const months = P.runway(cash, out);
   const monthsNoLoan = P.runway(cash, outNoLoan);
   const monthsPen = P.runway(cash + s.pension, out);
@@ -315,7 +322,7 @@ function planSection(s, rows, pen, mix, trades, loan) {
   const checks = [];
   if (pen.total && pen.riskShare > P.PENSION_RISK_LIMIT) checks.push({
     k: '퇴직연금 위험자산', v: `${n(pen.riskShare, 1)}%`, bad: true,
-    t: `DC·IRP 위험자산 투자한도는 70%입니다. 지금 ${won(pen.risk)}이 주식형·주식혼합형이라 한도를 넘습니다. 하나은행이 10% 초과 손실 안내(2026-10-23)를 보낸 이유이기도 합니다.`,
+    t: `DC·IRP 위험자산 투자한도는 70%입니다. 지금 ${won(pen.risk)}이 주식형·주식혼합형이라 한도를 넘습니다. 퇴직연금 앱에서 상품 구성을 확인해 보세요.`,
   });
   if (reShare !== null && reShare > 80) checks.push({
     k: '부동산 편중', v: `${n(reShare, 1)}%`, bad: true,
@@ -351,12 +358,12 @@ function planSection(s, rows, pen, mix, trades, loan) {
           <div class="chips" data-goal>${[3, 6, 12].map((m) => `<button type="button" data-goal-m="${m}" class="${m === goal ? 'on' : ''}">${m}개월</button>`).join('')}</div>
         </div>
         <div class="me-big"><b>${months === null ? '—' : n(months, 1)}</b><span>개월</span>
-          <small>현금 ${won(cash)} ÷ 월 지출 ${won(out)}</small></div>
+          <small>${out ? `현금 ${won(cash)} ÷ 월 지출 ${won(out)}` : '월 고정지출을 넣으면 버틸 수 있는 개월을 계산합니다'}</small></div>
         <ul class="me-rows">
           <li><span>대출 원리금을 빼면</span><b>${monthsNoLoan === null ? '—' : n(monthsNoLoan, 1)}개월</b></li>
           <li><span>퇴직연금까지 더하면</span><b>${monthsPen === null ? '—' : n(monthsPen, 1)}개월</b></li>
-          <li><span>${goal}개월 목표액</span><b>${won(out * goal)}</b></li>
-          <li><span>목표 대비</span><b class="${cash >= out * goal ? 'up' : 'down'}">${cash >= out * goal ? '충족' : won(out * goal - cash) + ' 부족'}</b></li>
+          <li><span>${goal}개월 목표액</span><b>${out ? won(out * goal) : '—'}</b></li>
+          <li><span>목표 대비</span><b class="${!out ? '' : cash >= out * goal ? 'up' : 'down'}">${!out ? '—' : cash >= out * goal ? '충족' : won(out * goal - cash) + ' 부족'}</b></li>
         </ul>
         <p class="note">퇴직 뒤에는 소득이 끊기므로 <b>현금성 자산</b>(예적금·입출금)만 셉니다. 주식·ETF는 팔아야 현금이 되니 넣지 않았습니다.</p>
       </div>
@@ -369,7 +376,7 @@ function planSection(s, rows, pen, mix, trades, loan) {
           <li><span>현금 비중</span><b>${cashShare === null ? '—' : n(cashShare, 1) + '%'}</b></li>
           <li><span>LTV</span><b>${ltv === null ? '—' : n(ltv, 1) + '%'}</b></li>
           <li><span>주식 안 달러 노출</span><b>${mix.total ? n(mix.usdShare, 1) + '%' : '—'}</b></li>
-          <li><span>연금 위험자산</span><b class="${pen.total && pen.riskShare > P.PENSION_RISK_LIMIT ? 'down' : ''}">${pen.total ? n(pen.riskShare, 1) + '%' : '—'}</b><small>한도 ${P.PENSION_RISK_LIMIT}%</small></li>
+          <li><span>연금 위험자산</span><b class="${pen.total && pen.riskShare > P.PENSION_RISK_LIMIT ? 'me-bad' : ''}">${pen.total ? n(pen.riskShare, 1) + '%' : '—'}</b><small>한도 ${P.PENSION_RISK_LIMIT}%</small></li>
         </ul>
         <div class="me-mini">
           <span class="me-mini-k">현금이 지금 사는 것</span>
@@ -399,7 +406,7 @@ function manageSection(assets, staleList) {
       <td><span class="nm">${esc(a.name)}</span>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}</td>
       <td class="n r">${editing
         ? `<input class="me-in sm" data-num="${a.id}" type="number" inputmode="numeric" min="0" step="1" value="${Number(a.manual_value_krw) || 0}">`
-        : won(a.manual_value_krw)}</td>
+        : amt(a.manual_value_krw)}</td>
       <td class="me-act">${editing
         ? `<button type="button" class="me-lk" data-act="num-ok" data-id="${a.id}">저장</button><button type="button" class="me-lk" data-act="num-cancel">취소</button>`
         : `<button type="button" class="me-lk" data-act="num" data-id="${a.id}">금액 고치기</button>`}</td>

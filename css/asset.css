@@ -1304,3 +1304,9 @@ html[data-theme="dark"] .leaflet-container{background:#ddd}
   .me-tbl td,.me-tbl th{padding-right:10px}
   .me-lk{margin-left:7px}
 }
+.me-prog{margin-top:18px;border-top:1px solid var(--hair);padding-top:14px}
+.me-prog-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:var(--sub)}
+.me-prog-h b{font-size:15px;font-weight:800;color:var(--ink)}
+.me-progbar{height:6px;background:var(--hair2);margin:8px 0 10px}
+.me-progbar i{display:block;height:100%;background:var(--ink);min-width:3px}
+.me-rows b.me-bad{color:var(--up-text)}
