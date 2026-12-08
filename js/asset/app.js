@@ -15,6 +15,7 @@ import * as interests from './views/interests.js';
 import * as watchView from './views/watch.js';
 import * as detail from './views/detail.js';
 import * as taste from './views/taste.js?v=20261210a';
+import * as me from './views/me.js';
 
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
 const NAV = [['cross', '환산'], ['capital', '공시'], ['interests', '인물'], ['record', '기록'], ['watch', '좋아요']];
@@ -111,7 +112,7 @@ function parseRoute() {
   }
   if (seg[0] === 'interests') return { name: 'interests', date: seg[1] || null };
   if (seg[0] === 'search') return { name: 'search', q };
-  const known = ['today', 'cross', 'capital', 'interests', 'record', 'watch', 'taste'];
+  const known = ['today', 'cross', 'capital', 'interests', 'record', 'watch', 'taste', 'me'];
   return { name: known.includes(seg[0]) ? seg[0] : 'today' };
 }
 
@@ -130,6 +131,7 @@ async function route() {
     else if (r.name === 'record') await record.render(app);
     else if (r.name === 'watch') await renderWatchTabs(app, r.tab);
     else if (r.name === 'taste') { location.replace('#/watch?tab=taste'); return; }
+    else if (r.name === 'me') await me.render(app);
     else if (r.name === 'detail') await detail.render(app, { symbol: r.symbol });
     else if (r.name === 'search') await renderSearch(app, { q: r.q });
   } catch (e) {
@@ -143,7 +145,7 @@ async function route() {
   // 화면이 바뀌면 키보드·스크린리더 포커스를 본문 맨 앞으로
   app.setAttribute('tabindex', '-1');
   app.focus({ preventScroll: true });
-  const titles = { today: '오늘', cross: '교차 환산', capital: '자본·공시', interests: '인물·관계', hood: '내 동네', record: '기록', watch: '좋아요·취향', taste: '좋아요·취향', detail: '종목', search: '검색' };
+  const titles = { today: '오늘', cross: '교차 환산', capital: '자본·공시', interests: '인물·관계', hood: '내 동네', record: '기록', watch: '좋아요·취향', taste: '좋아요·취향', me: '내 자산관리', detail: '종목', search: '검색' };
   document.title = `렛츠에셋 — ${titles[r.name] || '오늘'}`;
 }
 
