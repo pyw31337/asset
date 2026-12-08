@@ -45,3 +45,21 @@
 - 전체 목록과 가짜 자료 표시는 `docs/DATA_CATALOG.md`.
 - `scripts/intel/collect_dart.py`(OPENDART_API_KEY) → `data/dart/`(캐시), `scripts/intel/build_intel.py` → `data/intel/`(봇이 커밋).
 - `daily_ingest.yml`(고정값을 매일 커밋) 삭제. 옛 고정값 파일에는 `_notice`·`_genuine:false`.
+
+## 2026-12-08 — 내 자산관리 마이페이지(`#/me`) · 비공개 자산 원장
+
+> **공개 저장소에 개인 값 금지.** 이 화면은 `pyw31337/asset`(공개 GitHub Pages)에 있으므로 개인 보유 자산·주소·계좌 값을
+> 정적 JS/JSON/커밋에 절대 적지 않는다. 값은 통합 계정 D1(`user_assets`)에만 두고 `/me/assets`(Bearer 세션)로만 읽는다.
+
+- **백엔드**: `repos/lets/workers/lets-account` — D1 `user_assets`(`schema.sql` · `migrations/2026-12-08-v4-assets.sql`).
+  - `GET /me/assets` · `POST /me/assets` · `GET|PUT|PATCH|DELETE /me/assets/:id` (로그인 본인 `user_id` 스코프, 사용자당 200건, `meta_json` 8KB)
+  - `category`: `stock | etf | realestate | cash | debt | pension | other`
+  - 주식·ETF는 `quantity`·`avg_price`(원화 환산 평단)로 저장하고 평가금액은 **화면에서** `data/market` 시세로 계산한다(서버는 합산하지 않는다).
+  - 계정 삭제·`/me/export`에 자산이 함께 지워지고·내보내진다. 배포: `cp src/index.js pages/_worker.js && npx wrangler pages deploy pages --project-name lets-account --branch main`.
+- **프론트**: `js/asset/views/me.js`(화면) + `js/asset/portfolio.js`(계산, 순수 함수 — `tests/portfolio-test.mjs` 로 검증).
+  - 라우트 `#/me`. 로그인 전에는 기능 소개만(개인 값 0바이트). 로그인 후 `window.LetsAuth.api('/me/assets')` 로 읽는다.
+  - 섹션: ①자산 구성 ②내 주식·ETF(11,550종 검색으로 추가·수정·삭제) ③우리집·주담대(같은 면적 실거래·LTV·원금 진척·금리 ±0.5%p) ④맞춤 재산관리(비상자금 런웨이·집중도·연금 위험자산 70%·오늘의 신호) ⑤적어 둔 값(금액 고치기·기준일 경고).
+  - 퇴직연금은 순자산 주 수치에서 빼고 '퇴직연금 포함'으로 따로 표시한다(라임리와 같은 기준, 2026-11-21 확정).
+  - 맞춤 계산 입력(월 고정지출·목표 개월)은 `settings.data.asset_scenario`(비공개)에 저장한다 — **기본값을 코드에 넣지 않는다**.
+  - 입구: 머리말 계정 버튼 → 마이페이지 패널의 `내 자산관리(주식·ETF·우리집)`(`lets/sdk/lets-auth.js` SERVICE_LINKS), 푸터 `내 자산관리`, URL `#/me`.
+- **남은 것**: 보유 종목·단지의 목표가/공시/실거래 **푸시·메일 알림**은 서버 스케줄러가 없어 아직 없다(화면의 '오늘의 신호'는 조회 시점 계산). 붙이려면 `notifications`(lets-account)로 넣고 `notification_prefs`를 respect 할 것.
