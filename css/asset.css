@@ -1321,3 +1321,6 @@ html[data-theme="dark"] .leaflet-container{background:#ddd}
   .tbl.flow td.me-act{grid-column:1/-1;flex-direction:row;gap:14px;margin-top:2px}
   .tbl.flow td.me-act .me-lk{margin-left:0}
 }
+.me-rows-tight{margin-top:16px}
+.me-rows-tight li{padding:8px 0}
+.me-rows-tight b{font-size:13.5px}

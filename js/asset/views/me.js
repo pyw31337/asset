@@ -299,6 +299,11 @@ function homeSection(home, loan, trades, dev) {
           <div class="me-progbar"><i style="width:${Math.max((1 - loanBal / principal0) * 100, 0.6).toFixed(2)}%"></i></div>
           <p class="note">${won(principal0)} 중 <b>${won(principal0 - loanBal)}</b> 상환${interest !== null && monthly ? ` · 월 원리금의 ${n((interest / monthly) * 100, 0)}%가 이자` : ''}.</p>
         </div>` : ''}
+        ${loanBal && rate !== null ? `<ul class="me-rows me-rows-tight">
+          <li><span>잔액 기준 연 이자</span><b>${won(loanBal * rate / 100)}</b></li>
+          <li><span>금리 +0.5%p면 월 이자</span><b>+${money(loanBal * 0.005 / 12)}</b></li>
+          <li><span>금리 −0.5%p면 월 이자</span><b>−${money(loanBal * 0.005 / 12)}</b></li>
+        </ul>` : ''}
         <p class="note">${esc(lm.basis || lm.note || '')}${monthly !== null ? ` · 연 원리금 <b>${won(monthly * 12)}</b>.` : ''}</p>
       </div>
     </div>`);
