@@ -1141,3 +1141,9 @@ html[data-theme="dark"] .leaflet-container{background:#ddd}
 .meta-fold__body b{color:var(--ink2);font-weight:700}
 .meta-fold__body a{color:inherit;text-decoration:underline}
 .meta-fold__body .inotes{margin:6px 0 8px;padding-left:16px}
+
+/* 관심 + 취향 — 한 화면 두 탭 (중복 메뉴 제거, LDS v5) */
+.wxtabs{display:flex;gap:6px;margin:24px 0 18px;border-bottom:1px solid var(--hair);padding-bottom:0}
+.wxtab{position:relative;min-height:42px;padding:0 16px;font-size:13.5px;font-weight:600;color:var(--sub2);background:none;border:0;cursor:pointer}
+.wxtab.on{color:#fff;background:var(--ink);border-radius:8px 8px 0 0}
+.wxtab:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}

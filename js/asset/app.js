@@ -17,7 +17,7 @@ import * as detail from './views/detail.js';
 import * as taste from './views/taste.js?v=20261208e';
 
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
-const NAV = [['today', '오늘'], ['cross', '환산'], ['capital', '공시'], ['interests', '인물'], ['hood', '동네'], ['record', '기록'], ['taste', '취향']];
+const NAV = [['cross', '환산'], ['capital', '공시'], ['interests', '인물'], ['record', '기록'], ['watch', '관심']];
 const app = document.getElementById('app');
 let gen = 0;
 
@@ -66,11 +66,33 @@ function foldLong(root, name) {
 }
 
 function paintNav(active) {
-  const items = NAV.map(([k, label]) => `<a href="#/${k}" class="${active === k ? 'on' : ''}">${label}</a>`).join('');
   const wn = watch.symbols.length + watch.hoods.length + watch.apts.length;
-  const w = `<a href="#/watch" class="watch ${active === 'watch' ? 'on' : ''}"><span class="star">★</span><span class="wlabel">관심</span>${wn ? `<span class="wcount"> ${wn}</span>` : ''}</a>`;
-  document.getElementById('nav').innerHTML = items + w;
-  document.querySelectorAll('[data-nav]').forEach((el) => { el.innerHTML = items + w; });
+  const items = NAV.map(([k, label]) => {
+    const on = active === k || (k === 'watch' && active === 'taste');
+    const badge = k === 'watch' && wn ? `<span class="wcount">${wn}</span>` : '';
+    const star = k === 'watch' ? '<span class="star">★</span>' : '';
+    return `<a href="#/${k}" class="${on ? 'on' : ''}">${star}${label}${badge}</a>`;
+  }).join('');
+  document.getElementById('nav').innerHTML = items;
+  document.querySelectorAll('[data-nav]').forEach((el) => { el.innerHTML = items; });
+}
+
+/* 관심(별)과 취향 분석은 같은 데이터의 두 면이다 — 한 화면에서 탭으로 이어 본다. */
+async function renderWatchTabs(root, tab) {
+  const cur = tab === 'taste' ? 'taste' : 'watch';
+  root.innerHTML = `
+    <div class="wxtabs" role="tablist" aria-label="관심과 취향">
+      <button type="button" role="tab" class="wxtab ${cur === 'watch' ? 'on' : ''}" data-wxtab="watch" aria-selected="${cur === 'watch'}">관심 목록</button>
+      <button type="button" role="tab" class="wxtab ${cur === 'taste' ? 'on' : ''}" data-wxtab="taste" aria-selected="${cur === 'taste'}">취향 분석</button>
+    </div>
+    <div id="wxPane"></div>`;
+  const pane = root.querySelector('#wxPane');
+  root.querySelectorAll('[data-wxtab]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.wxtab === cur) return;
+    location.hash = b.dataset.wxtab === 'taste' ? '#/watch?tab=taste' : '#/watch';
+  }));
+  if (cur === 'taste') await taste.render(pane);
+  else await watchView.render(pane);
 }
 
 function parseRoute() {
@@ -78,7 +100,9 @@ function parseRoute() {
   const [path, query] = raw.split('?');
   const seg = path.split('/').filter(Boolean).map((s) => { try { return decodeURIComponent(s); } catch { return s; } });
   const q = new URLSearchParams(query || '').get('q') || '';
+  const tab = new URLSearchParams(query || '').get('tab') || '';
   if (seg[0] === 's' && seg[1]) return { name: 'detail', symbol: seg.slice(1).join('/') };
+  if (seg[0] === 'watch') return { name: 'watch', tab };
   if (seg[0] === 'hood') {
     if (seg[1] === 'r') return { name: 'hood', code: seg[2], umd: seg[3] ? seg.slice(3).join('/') : null };
     if (seg[1] === 'a') return { name: 'hood', code: seg[2], apt: seg.slice(3).join('/') || null };
@@ -103,8 +127,8 @@ async function route() {
     else if (r.name === 'hood') await hood.render(app, { code: r.code, umd: r.umd, apt: r.apt });
     else if (r.name === 'interests') await interests.render(app, { date: r.date });
     else if (r.name === 'record') await record.render(app);
-    else if (r.name === 'watch') await watchView.render(app);
-    else if (r.name === 'taste') await taste.render(app);
+    else if (r.name === 'watch') await renderWatchTabs(app, r.tab);
+    else if (r.name === 'taste') { location.replace('#/watch?tab=taste'); return; }
     else if (r.name === 'detail') await detail.render(app, { symbol: r.symbol });
     else if (r.name === 'search') await renderSearch(app, { q: r.q });
   } catch (e) {
@@ -118,7 +142,7 @@ async function route() {
   // 화면이 바뀌면 키보드·스크린리더 포커스를 본문 맨 앞으로
   app.setAttribute('tabindex', '-1');
   app.focus({ preventScroll: true });
-  const titles = { today: '오늘', cross: '교차 환산', capital: '자본·공시', interests: '인물·관계', hood: '내 동네', record: '기록', watch: '내 관심', taste: '내 취향', detail: '종목', search: '검색' };
+  const titles = { today: '오늘', cross: '교차 환산', capital: '자본·공시', interests: '인물·관계', hood: '내 동네', record: '기록', watch: '관심·취향', taste: '관심·취향', detail: '종목', search: '검색' };
   document.title = `렛츠에셋 — ${titles[r.name] || '오늘'}`;
 }
 
