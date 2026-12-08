@@ -166,7 +166,7 @@ function allocSection(parts, s) {
        <thead><tr><th>자산군</th><th class="r">금액</th><th class="r">비중</th></tr></thead>
        <tbody>${rowsHtml || '<tr><td colspan="3" class="dim">아직 적어 둔 자산이 없습니다.</td></tr>'}
          ${s.pension ? `<tr class="me-sub"><td><i class="me-dot k4"></i><span class="nm">퇴직연금</span></td><td class="n r">${won(s.pension)}</td><td class="dim r">별도</td></tr>` : ''}
-         ${s.debt ? `<tr><td><i class="me-dot debt"></i><span class="nm">부채</span></td><td class="n r down">−${won(s.debt)}</td><td class="dim r">${n(share(s.debt, s.totalAssets), 1)}%</td></tr>` : ''}
+         ${s.debt ? `<tr><td><i class="me-dot debt"></i><span class="nm">부채</span></td><td class="n r">−${won(s.debt)}</td><td class="dim r">${n(share(s.debt, s.totalAssets), 1)}%</td></tr>` : ''}
        </tbody></table></div>
      <p class="note">부동산은 <b>매입가(장부가)</b>, 주식·ETF는 <b>오늘 시세</b>로 평가했습니다. 퇴직연금은 퇴직할 때 받는 돈이라 순자산에서 빼고 따로 셉니다.</p>`);
 }
@@ -212,12 +212,12 @@ function holdingsSection(rows, s, snap) {
       <td><div class="cellico">${logo(r.symbol, r.name)}<div class="tx">
         <a href="#/s/${encodeURIComponent(r.symbol)}"><span class="nm">${esc(r.name)}</span></a>
         <div class="sub">${esc(r.symbol)} · ${esc(r.category === 'etf' ? 'ETF' : '주식')}</div></div></div></td>
-      <td class="n r">${r.qty === null ? '—' : n(r.qty)}</td>
-      <td class="n r hide-s">${r.avg === null ? '—' : n(Math.round(r.avg))}</td>
-      <td class="n r">${r.price === null ? '—' : (r.cur === 'USD' ? `$${n(r.price, 2)}` : n(r.price))}</td>
-      <td class="n r">${won(r.evalKrw)}</td>
-      <td class="n r">${r.pnl === null ? '—' : `<span class="${r.pnl > 0 ? 'up' : r.pnl < 0 ? 'down' : 'flat'}">${r.pnl > 0 ? '+' : ''}${money(r.pnl)}</span>`}</td>
-      <td class="n r">${r.pnlPct === null ? '—' : pctS(r.pnlPct)}</td>
+      <td class="n r" data-l="수량">${r.qty === null ? '—' : n(r.qty)}</td>
+      <td class="n r hide-s" data-l="평단(원)">${r.avg === null ? '—' : n(Math.round(r.avg))}</td>
+      <td class="n r" data-l="현재">${r.price === null ? '—' : (r.cur === 'USD' ? `$${n(r.price, 2)}` : n(r.price))}</td>
+      <td class="n r" data-l="평가금액">${won(r.evalKrw)}</td>
+      <td class="n r" data-l="평가손익">${r.pnl === null ? '—' : `<span class="${r.pnl > 0 ? 'up' : r.pnl < 0 ? 'down' : 'flat'}">${r.pnl > 0 ? '+' : ''}${money(r.pnl)}</span>`}</td>
+      <td class="n r" data-l="수익률">${r.pnlPct === null ? '—' : pctS(r.pnlPct)}</td>
       <td class="dim r hide-m">${n(share(r.evalKrw, totalEval), 1)}%</td>
       <td class="me-act">
         ${S.confirmId === r.id
@@ -228,10 +228,11 @@ function holdingsSection(rows, s, snap) {
 
   return sec('02', '내 주식 · ETF', `${rows.length}종${asofs ? ` · ${dDot(asofs)} 시세` : ''}`,
     `${S.mode ? formHtml() : '<div class="me-actions"><button type="button" class="me-bt" data-act="add">+ 종목 추가</button><span class="me-fhint">렛츠에셋 11,550종에서 골라 수량·평단가를 넣습니다.</span></div>'}
-     <div class="tw"><table class="tbl me-tbl">
+     <div class="me-total only-m"><span>평가금액 <b>${won(s.stocks)}</b></span><span>평가손익 <b class="${(s.pnl || 0) > 0 ? 'up' : (s.pnl || 0) < 0 ? 'down' : 'flat'}">${s.pnl === null ? '—' : (s.pnl > 0 ? '+' : '') + money(s.pnl)}</b> (${s.pnlPct === null ? '—' : pct(s.pnlPct, 2)})</span></div>
+     <div class="tw"><table class="tbl me-tbl flow">
        <thead><tr><th>종목</th><th class="r">수량</th><th class="r hide-s">평단(원)</th><th class="r">현재</th><th class="r">평가금액</th><th class="r">평가손익</th><th class="r">수익률</th><th class="r hide-m">비중</th><th></th></tr></thead>
        <tbody>${body}</tbody>
-       ${rows.length ? `<tfoot><tr><td><b>합계</b></td><td></td><td class="hide-s"></td><td></td><td class="n r"><b>${won(s.stocks)}</b></td>
+       ${rows.length ? `<tfoot class="me-foot"><tr><td><b>합계</b></td><td></td><td class="hide-s"></td><td></td><td class="n r"><b>${won(s.stocks)}</b></td>
          <td class="n r"><span class="${(s.pnl || 0) > 0 ? 'up' : (s.pnl || 0) < 0 ? 'down' : 'flat'}">${s.pnl === null ? '—' : (s.pnl > 0 ? '+' : '') + money(s.pnl)}</span></td>
          <td class="n r">${s.pnlPct === null ? '—' : pctS(s.pnlPct)}</td><td class="hide-m"></td><td></td></tr></tfoot>` : ''}
      </table></div>
@@ -296,7 +297,7 @@ function homeSection(home, loan, trades, dev) {
         ${principal0 !== null && principal0 > 0 ? `<div class="me-prog">
           <div class="me-prog-h"><span>원금 상환 진척</span><b>${n((1 - loanBal / principal0) * 100, 2)}%</b></div>
           <div class="me-progbar"><i style="width:${Math.max((1 - loanBal / principal0) * 100, 0.6).toFixed(2)}%"></i></div>
-          <p class="note">${won(principal0)} 중 <b>${money(principal0 - loanBal)}</b> 상환${interest !== null && monthly ? ` · 월 원리금의 ${n((interest / monthly) * 100, 0)}%가 이자` : ''}.</p>
+          <p class="note">${won(principal0)} 중 <b>${won(principal0 - loanBal)}</b> 상환${interest !== null && monthly ? ` · 월 원리금의 ${n((interest / monthly) * 100, 0)}%가 이자` : ''}.</p>
         </div>` : ''}
         <p class="note">${esc(lm.basis || lm.note || '')}${monthly !== null ? ` · 연 원리금 <b>${won(monthly * 12)}</b>.` : ''}</p>
       </div>
@@ -353,7 +354,7 @@ function planSection(s, rows, pen, mix, trades, loan) {
         <h3>현금흐름 · 비상자금</h3>
         <div class="me-inputs">
           <label class="me-lf">월 고정지출 <small>원</small>
-            <input class="me-in" data-sc="out" type="number" inputmode="numeric" min="0" step="10000" value="${out}">
+            <input class="me-in" data-sc="out" type="text" inputmode="numeric" autocomplete="off" value="${out ? n(out) : ''}" placeholder="예: 3,000,000">
           </label>
           <div class="chips" data-goal>${[3, 6, 12].map((m) => `<button type="button" data-goal-m="${m}" class="${m === goal ? 'on' : ''}">${m}개월</button>`).join('')}</div>
         </div>
@@ -468,7 +469,7 @@ function wire(root) {
     outIn.addEventListener('input', () => {
       clearTimeout(t2);
       t2 = setTimeout(async () => {
-        SCEN.monthly_out = Number(outIn.value) || 0;
+        SCEN.monthly_out = Number(String(outIn.value).replace(/[^\d]/g, '')) || 0;
         const A2 = auth();
         if (A2) A2.api('/me/settings', { method: 'PUT', body: { extra: { asset_scenario: SCEN } } }).catch(() => {});
         await refresh();
