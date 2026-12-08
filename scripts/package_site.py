@@ -27,7 +27,7 @@ def package(target: Path):
     for name in ("index.html", "history.html", "compare.html", "sw.js", "manifest.webmanifest",
                  "favicon.ico", "favicon.svg", "favicon-16.png", "favicon-32.png", "favicon-48.png",
                  "favicon-64.png", "apple-touch-icon-180.png", "icon-192.png", "icon-512.png",
-                 "maskable-512.png", "og-1200x630.png", "og-1200x630.jpg"):
+                 "maskable-512.png", "og-1200x630.png", "og-1200x630.jpg", "search-index.json"):
         copy2(ROOT / name, target / name)
     for name in ("css", "js", "config", "data", "docs", "admin", "listings"):
         copytree(
