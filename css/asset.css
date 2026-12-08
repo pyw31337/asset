@@ -1,6 +1,6 @@
 /* 렛츠에셋 v3 — 정제된 라이트 전용 디자인. 카드·그림자·라운드 없이 1px 선·여백·타이포로만 나눈다. */
 :root{
-  --bg:#FAFAF8; --paper:#FFFFFF; --ink:#0D0D0D; --ink2:#2B2B2B; --body:#2F2F2B; --sub:#4E4E48; --sub2:#5F5F58;
+  --bg:#FAFAF8; --paper:#FFFFFF; --rule:#0D0D0D; --ink:#0D0D0D; --ink2:#2B2B2B; --body:#2F2F2B; --sub:#4E4E48; --sub2:#5F5F58;
   --hair:#E4E4DF; --hair2:#EFEFEA; --up:#D92D20; --down:#1570EF; --up-text:#C22A1E; --down-text:#0F62D6;
   /* 파생 토큰 — 다크에서 값만 바뀐다(색 반전 필터를 쓰지 않는다) */
   --surface:#F4F4EF; --hover:#F2F2EC; --track:#EDEDE7; --on-ink:#FFFFFF;
@@ -52,7 +52,7 @@ ul{margin:0;padding:0;list-style:none}
 .tools{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--sub);white-space:nowrap}
 .tools .sep{width:1px;height:11px;background:#D8D8D1}
 .searchbox{position:relative}
-.search{display:flex;align-items:center;gap:6px;width:196px;padding:4px 0;border-bottom:1px solid var(--ink);color:var(--ink)}
+.search{display:flex;align-items:center;gap:6px;width:196px;padding:4px 0;border-bottom:1px solid var(--rule);color:var(--ink)}
 .search input{border:0;background:none;outline:none;font:inherit;font-size:13px;color:var(--ink);width:100%;min-width:0;padding:0}
 .search input::placeholder{color:var(--sub2)}
 .temp b{color:var(--ink);font-weight:800}
@@ -96,10 +96,10 @@ main{min-height:60vh}
   letter-spacing:.14em;font-weight:800;color:var(--sub);text-transform:uppercase}
 .kick .now{letter-spacing:0;font-weight:600;text-transform:none;color:var(--sub);font-size:12.5px;text-align:right}
 h1.big{font-size:clamp(32px,5.2vw,58px);line-height:1.12;letter-spacing:-0.055em;font-weight:800;margin-top:18px}
-h1.big em{font-style:normal;border-bottom:3px solid var(--ink);padding-bottom:2px}
+h1.big em{font-style:normal;border-bottom:3px solid var(--rule);padding-bottom:2px}
 .lede{margin-top:22px;font-size:16.5px;line-height:1.78;color:var(--body);max-width:66ch;word-break:keep-all}
 .lede b{color:var(--ink);font-weight:800}
-.sig{margin-top:38px;border-top:2px solid var(--ink);padding-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.sig{margin-top:38px;border-top:2px solid var(--rule);padding-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
 .sig.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .sig > div{display:flex;flex-direction:column;padding-right:24px;border-right:1px solid var(--hair);min-width:0}
 .sig > div + div{padding-left:24px}
@@ -111,10 +111,10 @@ h1.big em{font-style:normal;border-bottom:3px solid var(--ink);padding-bottom:2p
 .sig .d .ic{display:inline-block;vertical-align:-2px;margin-left:2px}
 
 /* ---------- 섹션 ---------- */
-.sec{padding:64px 0 68px;border-top:2px solid var(--ink)}
+.sec{padding:64px 0 68px;border-top:2px solid var(--rule)}
 .sh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 .sh .no{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:.05em;min-width:32px;padding-bottom:3px;
-  border-bottom:3px solid var(--ink);font-variant-numeric:tabular-nums}
+  border-bottom:3px solid var(--rule);font-variant-numeric:tabular-nums}
 .sh h2{font-size:clamp(24px,2.4vw,31px);font-weight:800;letter-spacing:-0.038em;line-height:1.16}
 .sh .meta{margin-left:auto;font-size:12.5px;color:var(--sub);text-align:right;line-height:1.5}
 .sh .meta b{color:var(--ink2);font-weight:700}
@@ -127,7 +127,7 @@ h1.big em{font-style:normal;border-bottom:3px solid var(--ink);padding-bottom:2p
 .grid2.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
 .grid2.even{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin-top:22px}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--rule);margin-top:22px}
 .quad > div{padding:20px 22px 20px 0;border-right:1px solid var(--hair)}
 .quad > div + div{padding-left:22px}
 .quad > div:last-child{border-right:0;padding-right:0}
@@ -141,7 +141,7 @@ h1.big em{font-style:normal;border-bottom:3px solid var(--ink);padding-bottom:2p
 .tw{overflow-x:auto;scrollbar-width:none}
 .tw::-webkit-scrollbar{display:none}
 table.tbl{width:100%;border-collapse:collapse;min-width:0}
-.tbl th{font-size:11.5px;font-weight:700;letter-spacing:.01em;color:var(--sub);text-align:left;padding:0 14px 10px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+.tbl th{font-size:11.5px;font-weight:700;letter-spacing:.01em;color:var(--sub);text-align:left;padding:0 14px 10px 0;border-bottom:1px solid var(--rule);white-space:nowrap}
 .tbl th:last-child,.tbl td:last-child{padding-right:0}
 .tbl th.r,.tbl td.r{text-align:right}
 .tbl td{padding:12px 14px 12px 0;border-bottom:1px solid var(--hair2);font-size:14px;font-weight:500;vertical-align:middle}
@@ -183,14 +183,14 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 .chart{margin-top:10px;position:relative}
 .chtop{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--sub)}
-.legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--ink);vertical-align:3px;margin-right:5px}
+.legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--rule);vertical-align:3px;margin-right:5px}
 .legend .lg{white-space:nowrap}
 .legend .lg b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;margin-left:3px}
 .chbtns{display:flex;gap:8px;align-items:center}
 .ranges{display:flex;gap:2px}
 .ranges button{font-size:12px;color:var(--sub);padding:3px 7px;border-bottom:1.5px solid transparent;white-space:nowrap}
 .ranges button:hover{color:var(--ink)}
-.ranges button.on{color:var(--ink);font-weight:800;border-bottom-color:var(--ink)}
+.ranges button.on{color:var(--ink);font-weight:800;border-bottom-color:var(--rule)}
 .cfgbtn{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink);border:1px solid var(--hair);padding:5px 10px;white-space:nowrap}
 .cfgbtn:hover{border-color:var(--ink)}
 .cfgbtn .ic{transition:transform .15s}
@@ -205,7 +205,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 .tg button.on{color:var(--on-ink);background:var(--ink);border-color:var(--ink);font-weight:700}
 .tg button:disabled{color:var(--sub2);border-color:var(--hair2);cursor:default}
 .cfgpop .tip{font-size:11px;color:var(--sub);margin-top:8px;line-height:1.6}
-.cplot{position:relative;border-bottom:1px solid var(--ink)}
+.cplot{position:relative;border-bottom:1px solid var(--rule)}
 .cplot .gl{position:absolute;left:0;right:0;border-top:1px solid var(--hair2);pointer-events:none}
 .cplot .gl span{position:absolute;left:0;top:-9px;background:var(--bg);padding-right:7px;font-size:10.5px;color:var(--sub);font-variant-numeric:tabular-nums}
 .cplot .gl:first-child span{top:1px}
@@ -238,7 +238,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 .cnote{margin-top:10px}
 
 /* ---------- 목록 ---------- */
-.list{border-top:1px solid var(--ink)}
+.list{border-top:1px solid var(--rule)}
 .list .row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--hair2);align-items:baseline}
 .list .row:last-child{border-bottom:1px solid var(--hair)}
 .list .dt{font-size:12px;font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1088,7 +1088,7 @@ table.tbl.assets tr.me td{background:var(--surface)}
    색 반전(invert)은 쓰지 않는다 — body 배경이 캔버스로 빠져 흰 바탕에 흰 글씨가 되던 원인이다. */
 html[data-theme="dark"]{
   --bg:#121212; --paper:#1C1C1E; --surface:#242426; --hover:#26262A; --track:#2A2A2E;
-  --ink:#F4F4F5; --ink2:#E4E4E7; --body:#D4D4D8; --sub:#A6A6AD; --sub2:#8E8E96;
+  --rule:#3A3A3F; --ink:#F4F4F5; --ink2:#E4E4E7; --body:#D4D4D8; --sub:#A6A6AD; --sub2:#8E8E96;
   --hair:#2E2E31; --hair2:#242428; --line:#3A3A3D; --line-2:#4A4A4F;
   --on-ink:#121212;
   --up:#FF5A4E; --down:#4DA3FF; --up-text:#FF7A6E; --down-text:#5EAFFF;
