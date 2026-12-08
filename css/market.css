@@ -17,7 +17,7 @@ input, select { font: inherit; color: inherit; }
 .icon { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 /* 머리말 */
-.top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .top-in { max-width: 1600px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 12px 24px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; white-space: nowrap; }
 .brand .bx { width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff; display: grid; place-items: center; }
@@ -84,11 +84,11 @@ main { max-width: 1600px; margin: 0 auto; padding: 20px 24px 64px; }
 .tbl-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow-x: auto; overflow-y: hidden; }
 table.mk { width: 100%; border-collapse: collapse; }
 table.mk th, table.mk td { padding: 11px 12px; text-align: right; white-space: nowrap; font-size: 14px; }
-table.mk th { font-size: 12.5px; font-weight: 700; color: var(--mute); background: #fafbfc; border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; }
+table.mk th { font-size: 12.5px; font-weight: 700; color: var(--mute); background: var(--subtle); border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; }
 table.mk th.sorted { color: var(--ink); }
 table.mk th:first-child, table.mk td:first-child, table.mk th:nth-child(2), table.mk td:nth-child(2) { text-align: left; }
 table.mk tbody tr { border-top: 1px solid var(--line); cursor: pointer; }
-table.mk tbody tr:hover { background: #fafbfc; }
+table.mk tbody tr:hover { background: var(--subtle); }
 table.mk td .nm { font-weight: 700; }
 table.mk td .sym { display: block; font-size: 11.5px; color: var(--mute); margin-top: 1px; }
 table.mk td.star { width: 34px; padding-right: 0; }
@@ -164,7 +164,7 @@ table.mk td.star { width: 34px; padding-right: 0; }
 .ind-row .chip button { display: inline-flex; align-items: center; }
 .ind-row .chip .icon { width: 13px; height: 13px; }
 .ind-add, .ind-num { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--sub); white-space: nowrap; }
-.ind-add input, .ind-num input { width: 64px; height: 30px; border: 1px solid var(--line2); border-radius: var(--r-sm); padding: 0 8px; background: #fff; }
+.ind-add input, .ind-num input { width: 64px; height: 30px; border: 1px solid var(--line2); border-radius: var(--r-sm); padding: 0 8px; background: var(--surface); }
 .pane { margin-top: 6px; }
 .pane-l { font-size: 12px; font-weight: 700; color: var(--mute); }
 .pane-box { position: relative; height: 110px; }
@@ -275,3 +275,18 @@ table.mk td.star { width: 34px; padding-right: 0; }
   table.results[data-labeled] td:first-child::before { content: none; }
   .result-scroll:has(table.results[data-labeled]) { overflow: visible; }
 }
+
+
+/* ---------- 다크 모드 (피클 앱 기준: 바탕 #121212 · 서피스 #1C1C1E · 본문 #F4F4F5) ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121212; --surface: #1C1C1E; --subtle: #242426; --hover: #2C2C2E;
+  --ink: #F4F4F5; --sub: #C4C4CA; --mute: #94949C;
+  --line: rgba(255,255,255,.10); --line2: #2E2E31;
+  --primary: #5B9BFF; --primary-wash: #16233A;
+  --up: #FF6B6B; --up-wash: #2C1615; --down: #5B9BFF; --down-wash: #16233A; --flat: #94949C;
+}
+html[data-theme="dark"], html[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] .tabs a.on { color: var(--bg); }
+html[data-theme="dark"] .brand .bx { color: #fff; }
+html[data-theme="dark"] .chip.on, html[data-theme="dark"] .chip[aria-pressed="true"] { color: var(--bg); }
