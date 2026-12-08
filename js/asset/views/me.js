@@ -275,7 +275,7 @@ function homeSection(home, loan, trades, dev) {
           <div><span>장부가(매입가)</span><b>${won(book)}</b></div>
           <div><span>같은 면적 최근 실거래</span><b>${latest ? eok(latest.price) : '—'}</b><small>${latest ? `${dDot(latest.date)} · ${n(latest.area, 2)}㎡ · ${latest.floor ? latest.floor + '층' : ''}` : '거래 없음'}</small></div>
           <div><span>같은 면적 중위</span><b>${trades.median ? eok(trades.median) : '—'}</b><small>${trades.count}건</small></div>
-          <div><span>최근 실거래 − 장부가</span><b class="${diff !== null && diff < 0 ? 'down' : 'up'}">${diff === null ? '—' : (diff < 0 ? '−' : '+') + money(Math.abs(diff))}</b><small>${diffPct === null ? '' : pct(diffPct, 1) + ' · 장부가 대비'}</small></div>
+          <div><span>최근 실거래 − 장부가</span><b class="${diff !== null && diff < 0 ? 'down' : 'up'}">${diff === null ? '—' : (diff < 0 ? '−' : '+') + won(Math.abs(diff))}</b><small>${diffPct === null ? '' : pct(diffPct, 1) + ' · 장부가 대비'}</small></div>
         </div>
         <div class="tw"><table class="tbl mini">
           <thead><tr><th>최근 실거래</th><th class="r">전용</th><th class="r">층</th><th class="r">거래가</th><th class="r hide-m">평당</th></tr></thead>
@@ -297,7 +297,7 @@ function homeSection(home, loan, trades, dev) {
         ${principal0 !== null && principal0 > 0 ? `<div class="me-prog">
           <div class="me-prog-h"><span>원금 상환 진척</span><b>${n((1 - loanBal / principal0) * 100, 2)}%</b></div>
           <div class="me-progbar"><i style="width:${Math.max((1 - loanBal / principal0) * 100, 0.6).toFixed(2)}%"></i></div>
-          <p class="note">${won(principal0)} 중 <b>${won(principal0 - loanBal)}</b> 상환${interest !== null && monthly ? ` · 월 원리금의 ${n((interest / monthly) * 100, 0)}%가 이자` : ''}.</p>
+          <p class="note">${won(principal0)} 중 <b>${amt(principal0 - loanBal)}</b> 상환${interest !== null && monthly ? ` · 월 원리금의 ${n((interest / monthly) * 100, 0)}%가 이자` : ''}.</p>
         </div>` : ''}
         ${loanBal && rate !== null ? `<ul class="me-rows me-rows-tight">
           <li><span>잔액 기준 연 이자</span><b>${won(loanBal * rate / 100)}</b></li>
