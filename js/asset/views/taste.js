@@ -171,7 +171,7 @@ function symbolCard(x, regions, compact) {
 }
 
 function aptCard(x, pool) {
-  const a = x.a || x;
+  const a = (x && x.a && typeof x.a === 'object') ? x.a : x;
   const r = (pool.regions || []).find((z) => z.code === a.c) || {};
   return `<a class="t-acard" href="#/hood/a/${a.c}/${encodeURIComponent(a.a)}">
     <div class="t-acard-top"><span class="nm">${esc(a.a)}</span><span class="code">${esc(a.u || r.name || '')}</span></div>
@@ -221,8 +221,8 @@ export async function render(root) {
     root.innerHTML = head + `<div class="t-empty"><h3>별을 누르면 취향이 시작됩니다</h3>
       <p>종목 상세·내 동네·단지 목록에서 <b>★</b>를 누르거나, 아래 인기 종목·거래 활발 단지의 ♥를 눌러 보세요. 좋아요가 쌓이면 자산군·규모·밸류에이션을 겹친 추천이 여기에 나옵니다.</p>
       ${window.LetsAuth && !signedIn ? '<button type="button" class="t-cta" data-lauth="login">로그인하고 이어서 보기</button>' : ''}</div>
-      <section class="sec"><div class="sh"><h2>지금 큰 종목</h2><span class="more">시총 순</span></div><div class="t-cards">${popularSymbols(pool).map((s) => symbolCard(s, regions)).join('')}</div></section>
-      <section class="sec"><div class="sh"><h2>거래가 많은 단지</h2><span class="more">최근 거래</span></div><div class="t-acards">${activeApts(pool).map((a) => aptCard(a, pool)).join('')}</div></section>`;
+      <section class="sec"><div class="sh"><h2>지금 큰 종목</h2><span class="more">시총 순</span></div><div class="t-cards">${popularSymbols(pool).map((s) => `<div class="t-cardwrap">${symbolCard(s, regions)}${heart('s:' + s.k, s.n + ' 좋아요', s.g, 'https://pyw31337.github.io/asset/#/s/' + encodeURIComponent(s.k))}</div>`).join('')}</div></section>
+      <section class="sec"><div class="sh"><h2>거래가 많은 단지</h2><span class="more">최근 거래</span></div><div class="t-acards">${activeApts(pool).map((a) => `<div class="t-cardwrap">${aptCard(a, pool)}${heart('a:' + a.c + ':' + a.a, a.a + ' 좋아요', '단지', 'https://pyw31337.github.io/asset/#/hood/a/' + a.c + '/' + encodeURIComponent(a.a))}</div>`).join('')}</div></section>`;
     bindHearts(root, pool);
     return;
   }
