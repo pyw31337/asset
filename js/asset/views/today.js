@@ -31,6 +31,22 @@ export async function render(root) {
   // 아직 열려 있는 시장(미국·유럽·원자재·환율·가상자산)은 수집 시점의 '장중' 값이다 — 종가처럼 보이지 않게 표시한다.
   const intradayN = snap.items.filter((i) => i.quote_status === 'intraday').length;
   const snapAt = `${dDot(snap.updated_at.slice(0, 10))} ${snap.updated_at.slice(11, 16)}`;
+  // 기준 시각은 한 곳(js/quote-state.js)에서 판단한다 — 수집 시각만 보면 장 마감 후에도 '장중'이 남는다
+  const Q = window.LetsQuote;
+  const hd = Q ? Q.headline(ks, snap) : { phase: ks.quote_status === 'intraday' ? 'open' : 'closed', at: snap.updated_at.slice(11, 16), stale: false };
+  const krWord = hd.phase === 'closed' ? '종가' : hd.phase === 'open' ? '장중' : hd.phase === 'stale' ? `장중 ${hd.at}` : '이전 거래일';
+  // 값 옆 상태 태그 — 장 마감 후에도 장중 값이면 '종가 전'으로 정확히 말한다
+  const quoteTag = (i) => {
+    if (Q && Q.phase(i, snap) === 'stale') {
+      return `<span class="tag live" title="장은 15:30에 마감했지만 마감 뒤 시세가 아직 수집되지 않았습니다. ${esc(snapAt)} 값이며 종가가 아닙니다">종가 전</span>`;
+    }
+    return liveTag(i.quote_status, snapAt);
+  };
+  const ledeHead = hd.phase === 'stale'
+    ? `<b>${n(ks.last, 2)}</b>입니다. 장은 15:30에 마감했지만 마감 뒤 시세가 아직 수집되지 않아 ${esc(hd.at)} 값이며 확정 종가가 아닙니다.`
+    : hd.phase === 'open'
+      ? `<b>${n(ks.last, 2)}</b>입니다. 장 마감(15:30) 전 값입니다.`
+      : `<b>${n(ks.last, 2)}</b>으로 마감했습니다.`;
   const liveBit = intradayN ? ` · 해외 ${intradayN}개 장중` : '';
 
   const year = rows.filter((r) => r.d >= shiftMonths(lastD, -12));
@@ -91,9 +107,9 @@ export async function render(root) {
 
   root.innerHTML = `
   <section class="hero">
-    <div class="kick"><span>오늘 · 시장</span><span class="now">시세 ${dDot(ks.asof)} ${ks.quote_status === 'intraday' ? '장중' : '종가'} · 공시 ${disc ? dDot(disc.updated_at.slice(0, 10)) : '—'}${liveBit}</span></div>
+    <div class="kick"><span>오늘 · 시장</span><span class="now">시세 ${dDot(ks.asof)} ${krWord} · 공시 ${disc ? dDot(disc.updated_at.slice(0, 10)) : '—'}${liveBit}</span></div>
     <h1 class="big">${esc(head1)} ${esc(head2)}</h1>
-    <p class="lede">${dKr(ks.asof)} ${esc(ks.name)}는 <b>${n(ks.last, 2)}</b>으로 마감했습니다.
+    <p class="lede">${dKr(ks.asof)} ${esc(ks.name)}는 ${ledeHead}
       ${streak >= 2 ? `${streak}거래일 연속 ${ks.chg1d >= 0 ? '상승' : '하락'}, ` : ''}오늘 ${snap.items.length}개 자산 가운데 ${upCount}개가 올랐습니다.
       다만 ${dKr(hi.d)} 고점 <b>${n(hi.v, 2)}</b>와 비교하면 아직 ${pct(offHi, 1)} 떨어진 자리입니다.</p>
     <div class="sig">
@@ -123,7 +139,7 @@ export async function render(root) {
           <tr><td>1년 최대 낙폭</td><td class="n r">${pct(ks.mdd1y)}</td><td class="dim r">고점→저점</td></tr>
           <tr><td>코스닥</td><td class="n r">${n(kq.last, 2)}</td><td class="dim r">${pctS(kq.chg1d)}</td></tr>
         </table></div>
-        <p class="note" style="margin-top:12px">시세 출처: 네이버 증권·야후 파이낸스 일봉. 기준 ${dDot(lastD)} 마감.</p>
+        <p class="note" style="margin-top:12px">시세 출처: 네이버 증권·야후 파이낸스 일봉. 기준 ${dDot(lastD)}${hd.phase === 'closed' || hd.phase === 'prev' ? ' 마감' : ' · 수집 ' + esc(snapAt)}.</p>
       </div>
     </div>`)}
 
@@ -176,7 +192,7 @@ export async function render(root) {
         return `<tr>
           <td class="rankcell">${logo(sym, label)}</td>
           <td><a href="#/s/${encodeURIComponent(sym)}"><span class="nm">${esc(label)}</span></a><div class="sub">${MARKET_LABEL[i.group] || ''}</div></td>
-          <td class="n r">${i.group === 'kr_index' || i.group === 'world_index' || i.group === 'us_index' || i.group === 'rate' ? n(i.last, 2) : money(i.last, itemCur(i))}${liveTag(i.quote_status, snapAt)}</td>
+          <td class="n r">${i.group === 'kr_index' || i.group === 'world_index' || i.group === 'us_index' || i.group === 'rate' ? n(i.last, 2) : money(i.last, itemCur(i))}${quoteTag(i)}</td>
           <td class="n r">${i.chg1d === 0 && i.group === 'rate' ? '<span class="dim" title="전일과 같은 값입니다. 갱신 대기일 수 있어 원문 확인이 필요합니다">변동 없음</span>' : pctS(i.chg1d)}</td><td class="n r hide-s">${pctS(i.chg1w)}</td><td class="n r">${pctS(i.chg1y, 1)}</td>
           <td class="hide-m posc"><div class="pos ${cls(i.chg1y)}" title="52주 위치 ${pos === null ? '—' : Math.round(pos) + '%'}"><b style="left:${pos === null ? 50 : pos}%"></b></div></td>
           <td class="spkcell">${spark(i.spark, { w: 92, h: 26 })}</td></tr>`;

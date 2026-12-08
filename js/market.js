@@ -19,7 +19,9 @@
       SILVER_KRW_DON: '은 1돈 (선물 기준 원화 환산)',
     })[it.y] || it.name;
   }
+  /* 기준 시각 판단은 js/quote-state.js 한 곳에서 — 수집 시각만 보면 15:30 이후에도 '장중'이 남는다 */
   function quoteLabel(it) {
+    if (window.LetsQuote) return window.LetsQuote.label(it, SNAP);
     const labels = { closed: '정규장 마감 후 일봉', previous: '이전 거래일 일봉', intraday: '장중 일봉',
       unconfirmed: '마감 미확인', cached: '이전 수집값', calculated: '계산값' };
     if (it.quote_status) return labels[it.quote_status] || labels.unconfirmed;
@@ -29,6 +31,10 @@
       return labels.intraday;
     }
     return it.asof < stamp.slice(0, 10) ? labels.previous : labels.unconfirmed;
+  }
+  function isIntradayQuote(it) {
+    if (window.LetsQuote) return ['open', 'stale'].includes(window.LetsQuote.phase(it, SNAP));
+    return ['장중 일봉', '마감 미확인'].includes(quoteLabel(it));
   }
   function quoteNotes(it) {
     const op = { mul: '×', div: '÷', sub: '−' };
@@ -566,7 +572,7 @@
     const rateByDay = new Map(rates.filter((r) => !['intraday', 'unconfirmed'].includes(r[4])));
     const values = history.filter((r) => {
       if (['intraday', 'unconfirmed'].includes(r[4])) return false;
-      return r.length > 4 || r[0] !== it.asof || !['장중 일봉', '마감 미확인'].includes(quoteLabel(it));
+      return r.length > 4 || r[0] !== it.asof || !isIntradayQuote(it);
     }).map((r) => {
       const value = r[returns === 'adjusted' ? 3 : 1];
       return [r[0], value == null ? null : value * (fx ? rateByDay.get(r[0]) : 1)];
