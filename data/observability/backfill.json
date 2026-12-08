@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T12:18:30+09:00",
+ "updated_at": "2026-12-09T01:58:27+09:00",
  "note": "4시간마다 하루 한도 안에서 이어 받는다 — 100%가 되면 이후로는 최근 자료만 갱신",
  "items": {
   "realestate_sale": {
@@ -16,7 +16,7 @@
   },
   "dart_holders": {
    "done": 4023,
-   "target": 2767,
+   "target": 2772,
    "unit": "상장사",
    "pct": 100
   },
@@ -27,13 +27,13 @@
    "pct": 100
   },
   "dart_insider": {
-   "done": 402,
+   "done": 405,
    "target": 400,
    "unit": "시총 상위 회사",
    "pct": 100
   },
   "dart_major_5pct": {
-   "done": 402,
+   "done": 405,
    "target": 400,
    "unit": "시총 상위 회사",
    "pct": 100

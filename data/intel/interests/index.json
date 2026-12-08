@@ -1,8 +1,18 @@
 {
- "updated_at": "2026-12-08T12:51:23+09:00",
- "count": 7,
+ "updated_at": "2026-12-09T02:31:35+09:00",
+ "count": 8,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
+  {
+   "date": "2026-12-09",
+   "title": "연세대학교 동문 8명의 상장주식 5.7조",
+   "theme_type": "school",
+   "theme_label": "연세대학교",
+   "theme_key": "school:연세대학교",
+   "people": 8,
+   "cap_krw": 5706070406150,
+   "flows": 14
+  },
   {
    "date": "2026-12-08",
    "title": "두산 — 지분이 겹치는 7명, 2.9조",

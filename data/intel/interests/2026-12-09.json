@@ -1,0 +1,535 @@
+{
+ "schema": "lets_asset_interests_v1",
+ "date": "2026-12-09",
+ "generated_at": "2026-12-09T02:31:35+09:00",
+ "title": "연세대학교 동문 8명의 상장주식 5.7조",
+ "kicker": "학연 · 자본",
+ "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>연세대학교</b>이 있는 사람 중 <b>8명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>5.7조</b>입니다. 이 가운데 <b>1쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
+ "theme": {
+  "type": "school",
+  "type_label": "학연",
+  "key": "연세대학교",
+  "label": "연세대학교",
+  "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
+  "shared_corp": []
+ },
+ "stats": {
+  "people": 8,
+  "cap_krw": 5706070406150,
+  "flows": 14,
+  "dated_flows": 2,
+  "edges": 9,
+  "family_pairs": 1,
+  "corp_pairs": 0
+ },
+ "facts": [
+  {
+   "label": "관계로 묶인 사람",
+   "value": "8명"
+  },
+  {
+   "label": "신고된 상장주식",
+   "value": "5.7조"
+  },
+  {
+   "label": "가족 연결",
+   "value": "1쌍"
+  },
+  {
+   "label": "공동 지분",
+   "value": "—"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "h:연세대학교",
+    "kind": "hub",
+    "type": "학연",
+    "name": "연세대학교",
+    "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
+    "count": 8,
+    "total": 879
+   },
+   {
+    "id": "p:김종희",
+    "kind": "person",
+    "name": "김종희",
+    "role": "지분",
+    "desc": "대한민국의 기업인, 한화그룹 창업주",
+    "cap_krw": 390750000000,
+    "rank": 102,
+    "top_corp": "동서",
+    "pct": 15.05,
+    "photo": null,
+    "qid": "Q6408475",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EC%A2%85%ED%9D%AC",
+    "source": "https://www.wikidata.org/wiki/Q6408475",
+    "educations": [
+     "경기상업고등학교",
+     "연세대학교"
+    ],
+    "birth": [
+     "일제강점기 충청남도 천안군 천안면 부대리"
+    ],
+    "family": {
+     "spouse": [
+      "강태영"
+     ]
+    }
+   },
+   {
+    "id": "p:김지현",
+    "kind": "person",
+    "name": "김지현",
+    "role": "임원",
+    "desc": "대한민국의 IT 전략가·작가, 미래전략랩 대표",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "카카오페이",
+    "pct": null,
+    "photo": null,
+    "qid": "Q142354565",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EC%A7%80%ED%98%84",
+    "source": "https://www.wikidata.org/wiki/Q142354565",
+    "educations": [
+     "연세대학교"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:박순재",
+    "kind": "person",
+    "name": "박순재",
+    "role": "지분",
+    "desc": "South Korean biochemist and businessman (born 1954)",
+    "cap_krw": 2424027060000,
+    "rank": 13,
+    "top_corp": "알테오젠",
+    "pct": 19.0,
+    "photo": null,
+    "qid": "Q131542748",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%EC%88%9C%EC%9E%AC",
+    "source": "https://www.wikidata.org/wiki/Q131542748",
+    "educations": [
+     "연세대학교",
+     "퍼듀 대학교"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:박지원",
+    "kind": "person",
+    "name": "박지원",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 614040821950,
+    "rank": 65,
+    "top_corp": "두산",
+    "pct": 5.67,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Ji-won_on_24_June_2022.jpg?width=320",
+    "qid": "Q16175987",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%EC%A7%80%EC%9B%90",
+    "source": "https://www.wikidata.org/wiki/Q16175987",
+    "educations": [
+     "연세대학교 정치외교학과 학사",
+     "2월 - 연세대학교 정치외교학과"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:서경배",
+    "kind": "person",
+    "name": "서경배",
+    "role": "지분",
+    "desc": "대한민국의 기업인 아모레퍼시픽 회장",
+    "cap_krw": 1307777858100,
+    "rank": 25,
+    "top_corp": "아모레퍼시픽홀딩스",
+    "pct": 57.12,
+    "photo": null,
+    "qid": "Q19663454",
+    "people": "https://pyw31337.github.io/people/?q=%EC%84%9C%EA%B2%BD%EB%B0%B0",
+    "source": "https://www.wikidata.org/wiki/Q19663454",
+    "educations": [
+     "경성고등학교",
+     "연세대학교 경영학과 학사",
+     "코넬 대학교 경영대학원 석사"
+    ],
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {
+     "spouse": [
+      "신윤경"
+     ]
+    }
+   },
+   {
+    "id": "p:오정환",
+    "kind": "person",
+    "name": "오정환",
+    "role": "임원",
+    "desc": "대한민국의 변호사, 법무법인 화온 대표변호사",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "삼성전자",
+    "pct": null,
+    "photo": null,
+    "qid": "Q141325073",
+    "people": "https://pyw31337.github.io/people/?q=%EC%98%A4%EC%A0%95%ED%99%98",
+    "source": "https://www.wikidata.org/wiki/Q141325073",
+    "educations": [
+     "연세대학교"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:정지선",
+    "kind": "person",
+    "name": "정지선",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 821123666100,
+    "rank": 49,
+    "top_corp": "현대지에프홀딩스",
+    "pct": 33.7,
+    "photo": null,
+    "qid": "Q12616026",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%A7%80%EC%84%A0",
+    "source": "https://www.wikidata.org/wiki/Q12616026",
+    "educations": [
+     "연세대학교"
+    ],
+    "birth": [],
+    "family": {
+     "father": [
+      "정도원"
+     ],
+     "spouse": [
+      "정의선"
+     ]
+    }
+   },
+   {
+    "id": "p:허동수",
+    "kind": "person",
+    "name": "허동수",
+    "role": "지분",
+    "desc": "대한민국의 기업인, GS칼텍스 회장",
+    "cap_krw": 148351000000,
+    "rank": 242,
+    "top_corp": "GS",
+    "pct": 1.63,
+    "photo": null,
+    "qid": "Q12624816",
+    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EB%8F%99%EC%88%98",
+    "source": "https://www.wikidata.org/wiki/Q12624816",
+    "educations": [
+     "연세대학교"
+    ],
+    "birth": [],
+    "family": {
+     "father": [
+      "허정구"
+     ]
+    }
+   },
+   {
+    "id": "c:강태영",
+    "kind": "context",
+    "name": "강태영",
+    "rel": "배우자",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   }
+  ],
+  "edges": [
+   {
+    "a": "h:연세대학교",
+    "b": "p:김종희",
+    "type": "학연",
+    "label": "연세대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:연세대학교",
+    "b": "p:김지현",
+    "type": "학연",
+    "label": "연세대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:연세대학교",
+    "b": "p:박순재",
+    "type": "학연",
+    "label": "연세대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:연세대학교",
+    "b": "p:박지원",
+    "type": "학연",
+    "label": "연세대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:연세대학교",
+    "b": "p:서경배",
+    "type": "학연",
+    "label": "연세대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:연세대학교",
+    "b": "p:오정환",
+    "type": "학연",
+    "label": "연세대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:연세대학교",
+    "b": "p:정지선",
+    "type": "학연",
+    "label": "연세대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:연세대학교",
+    "b": "p:허동수",
+    "type": "학연",
+    "label": "연세대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김종희",
+    "b": "c:강태영",
+    "type": "가족",
+    "label": "배우자",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "person": "김지현",
+   "kind": "임원·주요주주",
+   "corp": "카카오페이",
+   "code": "377300",
+   "shares": -4000,
+   "pct": 0.0,
+   "pct_change": -0.01,
+   "value_krw": -137600000,
+   "date": "2026-11-20",
+   "basis": "Payment Service Clan 클랜장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120000515",
+   "naver": "https://m.stock.naver.com/domestic/stock/377300"
+  },
+  {
+   "person": "오정환",
+   "kind": "임원·주요주주",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 249,
+   "pct": 0.0,
+   "pct_change": 0.0,
+   "value_krw": 46363800,
+   "date": "2026-11-03",
+   "basis": "상무",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103000167",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "박순재",
+   "kind": "지분",
+   "corp": "알테오젠",
+   "code": "196170",
+   "shares": 13267800,
+   "pct": 19.0,
+   "value_krw": 2424027060000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%95%8C%ED%85%8C%EC%98%A4%EC%A0%A0",
+   "naver": "https://m.stock.naver.com/domestic/stock/196170"
+  },
+  {
+   "person": "서경배",
+   "kind": "지분",
+   "corp": "아모레퍼시픽홀딩스",
+   "code": "002790",
+   "shares": 43674708,
+   "pct": 57.12,
+   "value_krw": 1262199061200,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%95%84%EB%AA%A8%EB%A0%88%ED%8D%BC%EC%8B%9C%ED%94%BD%ED%99%80%EB%94%A9%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/002790"
+  },
+  {
+   "person": "정지선",
+   "kind": "지분",
+   "corp": "현대지에프홀딩스",
+   "code": "005440",
+   "shares": 61847333,
+   "pct": 33.7,
+   "value_krw": 785461129100,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EC%A7%80%EC%97%90%ED%94%84%ED%99%80%EB%94%A9%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/005440"
+  },
+  {
+   "person": "박지원",
+   "kind": "지분",
+   "corp": "두산",
+   "code": "000150",
+   "shares": 917957,
+   "pct": 5.67,
+   "value_krw": 590246351000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "김종희",
+   "kind": "지분",
+   "corp": "동서",
+   "code": "026960",
+   "shares": 15000000,
+   "pct": 15.05,
+   "value_krw": 390750000000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%8F%99%EC%84%9C",
+   "naver": "https://m.stock.naver.com/domestic/stock/026960"
+  },
+  {
+   "person": "허동수",
+   "kind": "지분",
+   "corp": "GS",
+   "code": "078930",
+   "shares": 1510000,
+   "pct": 1.63,
+   "value_krw": 139675000000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+   "naver": "https://m.stock.naver.com/domestic/stock/078930"
+  },
+  {
+   "person": "서경배",
+   "kind": "지분",
+   "corp": "아모레퍼시픽홀딩스",
+   "code": "002790",
+   "shares": 1577121,
+   "pct": 11.65,
+   "value_krw": 45578796900,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%95%84%EB%AA%A8%EB%A0%88%ED%8D%BC%EC%8B%9C%ED%94%BD%ED%99%80%EB%94%A9%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/002790"
+  },
+  {
+   "person": "정지선",
+   "kind": "지분",
+   "corp": "현대백화점",
+   "code": "069960",
+   "shares": 413556,
+   "pct": 1.92,
+   "value_krw": 35565816000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EB%B0%B1%ED%99%94%EC%A0%90",
+   "naver": "https://m.stock.naver.com/domestic/stock/069960"
+  },
+  {
+   "person": "박지원",
+   "kind": "지분",
+   "corp": "두산에너빌리티",
+   "code": "034020",
+   "shares": 335935,
+   "pct": 0.05,
+   "value_krw": 16679172750,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/034020"
+  },
+  {
+   "person": "허동수",
+   "kind": "지분",
+   "corp": "SYTS",
+   "code": "002170",
+   "shares": 180000,
+   "pct": 6.0,
+   "value_krw": 8676000000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
+   "naver": "https://m.stock.naver.com/domestic/stock/002170"
+  },
+  {
+   "person": "박지원",
+   "kind": "지분",
+   "corp": "두산",
+   "code": "000150",
+   "shares": 10109,
+   "pct": 0.21,
+   "value_krw": 6500087000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "정지선",
+   "kind": "지분",
+   "corp": "카카오",
+   "code": "035720",
+   "shares": 3110,
+   "pct": 0.0,
+   "value_krw": 96721000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%B9%B4%EC%B9%B4%EC%98%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/035720"
+  }
+ ],
+ "sources": [
+  {
+   "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
+   "url": "https://pyw31337.github.io/people/"
+  },
+  {
+   "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
+   "url": "https://dart.fss.or.kr"
+  }
+ ],
+ "caveats": [
+  "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
+  "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
+  "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
+  "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
+ ],
+ "inputs": {
+  "rich_people": 300,
+  "insider_rows": 566,
+  "major5_rows": 226,
+  "disclosures": 500
+ },
+ "theme_key": "school:연세대학교",
+ "backfill": false
+}
