@@ -14,7 +14,7 @@ import * as record from './views/record.js';
 import * as interests from './views/interests.js';
 import * as watchView from './views/watch.js';
 import * as detail from './views/detail.js';
-import * as taste from './views/taste.js';
+import * as taste from './views/taste.js?v=20261208c';
 
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
 const NAV = [['today', '오늘'], ['cross', '환산'], ['capital', '공시'], ['interests', '인물'], ['hood', '동네'], ['record', '기록'], ['taste', '취향']];
