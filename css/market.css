@@ -288,5 +288,6 @@ html[data-theme="dark"] {
 }
 html[data-theme="dark"], html[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
 html[data-theme="dark"] .tabs a.on { color: var(--bg); }
+@media (max-width: 599px) { html[data-theme="dark"] .tabs a.on { color: var(--ink); background: none; } }
 html[data-theme="dark"] .brand .bx { color: #fff; }
 html[data-theme="dark"] .chip.on, html[data-theme="dark"] .chip[aria-pressed="true"] { color: var(--bg); }
