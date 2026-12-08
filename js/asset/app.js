@@ -295,6 +295,18 @@ document.addEventListener('click', (e) => {
   refreshNav();
 });
 
+// ---------- 표 행 클릭 ----------
+// 화면 안내("행을 누르면 …상세로")와 실제 동작을 맞춘다 — 이름 글자만 눌리는 좁은 링크 대신 행 전체가 열린다.
+document.addEventListener('click', (e) => {
+  if (e.target.closest('a,button,[data-star]')) return;
+  const tr = e.target.closest('tr.arow');
+  if (!tr) return;
+  const a = tr.querySelector('a[href^="#/s/"]');
+  if (!a) return;
+  if (String(window.getSelection ? window.getSelection() : '')) return;
+  location.hash = a.getAttribute('href');
+});
+
 // ---------- 부팅 ----------
 document.getElementById('curbtn').addEventListener('click', toggleCur);
 document.getElementById('curbtn-m').addEventListener('click', toggleCur);

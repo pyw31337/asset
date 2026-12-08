@@ -12,7 +12,7 @@ export function logo(sym, name, cls = '') {
   const f = IMG?.items?.[sym]?.f;
   const fallback = monogram(name);
   if (!f) return `<span class="lgimg ${cls}" data-ph="1">${fallback}</span>`;
-  return `<span class="lgimg ${cls}"><img src="${root}data/img/logo/${esc(f)}" alt="" width="20" height="20" loading="lazy" data-lg>${fallback}</span>`;
+  return `<span class="lgimg ${cls}"><img src="${root}data/img/logo/${esc(f)}" alt="${esc(name ? name + ' 로고' : '')}" width="20" height="20" loading="lazy" data-lg>${fallback}</span>`;
 }
 
 // 단지 썸네일 — ① 좌표가 있으면 OSM 미니 지도 ② 자유 라이선스 사진 ③ 세대수·준공 스펙 도식 ④ 건물 도식

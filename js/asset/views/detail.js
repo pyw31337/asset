@@ -9,6 +9,36 @@ import { watch, toggleSymbol, sameSymbol } from '../store.js';
 
 const PERIODS = [[1, '1개월'], [3, '3개월'], [6, '6개월'], [12, '1년'], [36, '3년']];
 
+/* 없는 종목 — 주소창에 남은 코드를 살리되, 무엇을 찾았는지·어디로 가면 되는지 한 화면에서 알려준다. */
+function notFound(root, raw, snap) {
+  const q = String(raw || '').trim();
+  const codeLike = /^\d{4,6}$/.test(q) || /^[A-Z]{1,5}$/i.test(q);
+  const near = (snap?.items || []).filter((i) => q && (String(i.name).includes(q) || String(i.y).toUpperCase().startsWith(q.toUpperCase()))).slice(0, 6);
+  const picks = (near.length ? near : (snap?.items || []).filter((i) => ['kr_index', 'kr_stock', 'kr_etf'].includes(i.group)).sort((a, b) => (b.cap || 0) - (a.cap || 0)).slice(0, 6));
+  root.innerHTML = `
+  <div class="crumb" style="margin-top:12px"><a href="#/today">오늘</a><span class="csep">›</span><span>${esc(q || '종목')}</span></div>
+  <section class="dhead nf">
+    <div class="kick"><span>찾지 못함</span><span class="now">${esc(q || '')}</span></div>
+    <h1 class="big" style="margin-top:14px">${esc(q || '이 종목')} 종목을 찾지 못했습니다.</h1>
+    <p class="lede">종목 코드나 이름을 다시 확인해 주세요. 국내 주식은 6자리 코드(예: <b>005930</b>), 해외 주식은 티커(예: <b>NVDA</b>)로 찾습니다.<br>
+      렛츠에셋이 수집하는 범위는 지수·ETF·주요 종목·부동산 단지·공시입니다.</p>
+    <p class="toollinks"><a href="#/today">오늘 시장으로 돌아가기 ${icon.arrow}</a> · <a href="#/search?q=${encodeURIComponent(q)}">‘${esc(q)}’ 검색하기 ${icon.arrow}</a></p>
+  </section>
+  <section class="sec">
+    <div class="sh"><span class="no">01</span><h2>이런 자산은 어떠신가요</h2><span class="meta">${near.length ? '이름이 비슷한 자산' : '규모가 큰 국내 자산'}</span></div>
+    ${picks.length ? `<div class="tw"><table class="tbl assets">
+      <thead><tr><th class="rankcell"></th><th>자산</th><th class="r">현재</th><th class="r">1일</th><th class="r hide-m">1년</th></tr></thead>
+      <tbody>${picks.map((i) => `<tr class="arow">
+        <td class="rankcell">${logo(i.y, i.name)}</td>
+        <td><a href="#/s/${encodeURIComponent(i.y)}"><span class="nm">${esc(i.name)}</span></a><div class="sub">${esc(MARKET_LABEL[i.group] || '')}</div></td>
+        <td class="n r">${i.last === null || i.last === undefined ? '—' : money(i.last, itemCur(i))}</td>
+        <td class="n r">${pctS(i.chg1d)}</td><td class="n r hide-m">${pctS(i.chg1y, 1)}</td></tr>`).join('')}</tbody></table></div>`
+      : '<p class="note">시세 자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>'}
+    ${codeLike && !near.length ? '<p class="note" style="margin-top:12px">입력한 코드가 상장 폐지·변경되었을 수 있습니다. 검색에서 회사 이름으로 찾아보세요.</p>' : ''}
+  </section>`;
+}
+
+
 function priceParts(v, native) {
   if (v === null || v === undefined || Number.isNaN(v)) return { num: '—', unit: '' };
   if (!native) return { num: n(v, 2), unit: '' };
@@ -24,6 +54,8 @@ export async function render(root, route) {
   const [snap, uni, fx] = await Promise.all([snapshot(), universe(), fxSeries()]);
   const found = findSymbol(snap, uni, route.symbol);
   const { item, key, uni: u } = found;
+  // 없는 종목 코드로 들어오면 빈 표 대신 안내와 대체 경로를 보여준다(차트 JSON 404도 부르지 않는다).
+  if (!item && !u) { notFound(root, route.symbol, snap); return; }
   const h = await hist(key);
   const name = item?.name || u?.n || route.symbol;
   const g = item?.group || '';

@@ -1392,3 +1392,36 @@ html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
 @media (max-width:1280px){ .search{width:150px} }
 @media (max-width:1120px){ .tools{gap:10px} .tools > .sep{display:none} .tools .temp{display:none} }
 @media (max-width:1024px){ .search{width:128px} }
+
+/* ---------- LDS v5.3 §18 — 터치 영역 ----------
+   2026-12-09 출시 점검: 손가락으로 누르는 머리말·필터·기간 버튼이 20~33px에 머물러
+   옆 버튼을 잘못 누르기 쉬웠다. 데스크톱은 32~36px, 손가락 화면(≤980px)은 40px로 올린다. */
+.menu a{height:32px}
+.curbtn,.locbtn{min-height:32px}
+.chips button{min-height:32px;padding:7px 11px}
+.ranges button{min-height:32px;padding:6px 8px}
+.lauth-btn{min-height:36px}
+/* 표의 이름 링크는 행 전체를 눌러도 열리게 하고(js/asset/app.js), 링크 자체도 최소 높이를 준다 */
+.tbl.assets tbody tr.arow{cursor:pointer}
+.tbl.assets tbody tr.arow:hover td{background:var(--hover)}
+@media (max-width:980px), (hover:none){
+  .menu a,.hm2 .menu a{height:40px}
+  .hm2{height:48px}
+  .curbtn,.locbtn{min-height:40px;padding:0 3px}
+  .lauth-btn{min-height:40px}
+  .chips button{min-height:40px;padding:9px 13px}
+  .ranges button{min-height:40px;padding:9px 10px}
+  .tbl td a[href]{display:inline-block;padding:10px 0}
+  .tbl tbody tr.arow{min-height:44px}
+}
+/* 없는 종목 안내 — 빈 표 대신 무엇이 없는지·어디로 가면 되는지 한 화면에 둔다 */
+.dhead.nf .lede{max-width:60ch}
+.dhead.nf h1.big{font-size:clamp(26px,3.6vw,40px)}
+/* 발자취·바닥글의 작은 글자 링크도 손가락으로 누를 수 있게 — 시각 크기는 그대로 두고 위아래 여백으로 높이를 준다 */
+@media (max-width:980px), (hover:none){
+  .crumb a,.foot a,.toollinks a,.dhead .lede a{display:inline-block;padding:10px 0}
+  .brand{min-height:40px}
+  .cfgbtn{min-height:40px}
+  .curbtn,.locbtn{min-width:40px;justify-content:center}
+  .ranges button{min-width:40px}
+}
