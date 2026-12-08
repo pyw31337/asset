@@ -123,7 +123,7 @@ function barsHTML(t) {
   const max = top.length ? top[0].w : 1;
   return `<div class="t-bars">${top.map((x, i) => {
     const l = labelOf(x.f);
-    return `<div class="t-bar"><span class="k" title="${esc(l.kind)}">${esc(l.label)}</span><span class="t"><i class="${i < 3 ? 'on' : ''}" style="width:${Math.max(7, Math.round(x.w / max * 100))}%"></i></span><span class="p">${Math.round(x.share * 100)}%</span></div>`;
+    return `<div class="t-bar"><span class="k" title="${esc(l.kind)}">${esc(l.kind)} · ${esc(l.label)}</span><span class="t"><i class="${i < 3 ? 'on' : ''}" style="width:${Math.max(7, Math.round(x.w / max * 100))}%"></i></span><span class="p">${Math.round(x.share * 100)}%</span></div>`;
   }).join('')}</div>`;
 }
 
@@ -175,8 +175,8 @@ function aptCard(x, pool) {
   const r = (pool.regions || []).find((z) => z.code === a.c) || {};
   return `<a class="t-acard" href="#/hood/a/${a.c}/${encodeURIComponent(a.a)}">
     <div class="t-acard-top"><span class="nm">${esc(a.a)}</span><span class="code">${esc(a.u || r.name || '')}</span></div>
-    <div class="t-acard-meta">${esc([r.groupLabel, r.name].filter(Boolean).join(' '))}${r.p59 ? ` · 59㎡ ${n(r.p59)}만원` : ''}</div>
-    ${x.reasons ? reasonsHTML(x.reasons) : ''}
+    <div class="t-acard-meta">${esc([r.groupLabel, r.name].filter(Boolean).join(' '))}${r.p59 ? ` · 지역 59㎡ 중위 ${n(r.p59)}만원` : ''}</div>
+    ${x.fallback ? '<div class="t-reasons"><span class="t-reason on">최근 거래 활발</span></div>' : (x.reasons ? reasonsHTML(x.reasons) : '')}
   </a>`;
 }
 
@@ -230,7 +230,8 @@ export async function render(root) {
   const t = compute(rows);
   const sp = sentence(t, rows);
   const syms = symbolRows(pool, t, liked);
-  const apts = aptRows(pool, t, liked, regions);
+  let apts = aptRows(pool, t, liked, regions);
+  if (!apts.length) apts = activeApts(pool).map((a) => ({ a: a, fallback: true, reasons: [] }));
   root.innerHTML = head + `<div class="t-sum"><p>${esc(sp)}</p><span>${t.total}개 관심 · ${t.weights.length}개 취향 축</span></div>
     <section class="sec"><div class="sh"><h2>취향 요소</h2><span class="more">가중치 순</span></div>${barsHTML(t)}</section>
     <section class="sec"><div class="sh"><h2>이런 종목은 어떠세요</h2><span class="more">자산군·규모·밸류를 겹쳐 골랐습니다</span></div>

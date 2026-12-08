@@ -1089,7 +1089,7 @@ html[data-theme="dark"] .leaflet-container{background:#ddd}
 .t-sum span{font-size:12px;font-weight:700;color:var(--sub2);white-space:nowrap}
 .t-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 @media(max-width:760px){.t-bars{grid-template-columns:minmax(0,1fr)}}
-.t-bar{display:grid;grid-template-columns:112px minmax(0,1fr) 40px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair2)}
+.t-bar{display:grid;grid-template-columns:148px minmax(0,1fr) 40px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair2)}
 .t-bar .k{font-size:12.5px;font-weight:700;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .t-bar .t{height:5px;background:#EDEDE7;overflow:hidden}
 .t-bar .t i{display:block;height:100%;background:#9A9A92}
