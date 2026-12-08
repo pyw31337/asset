@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="asset">
 <head>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=search2"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=like2"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
@@ -25,16 +25,16 @@
 <meta property="og:site_name" content="렛츠에셋">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="렛츠에셋 · 주식·부동산·공시 한 화면">
-<meta property="og:description" content="국내·미국 주식과 ETF, 아파트 실거래, 공시를 한 화면에서. 40일 이동평균선과 관심종목·단지.">
+<meta property="og:description" content="국내·미국 주식과 ETF, 아파트 실거래, 공시를 한 화면에서. 40일 이동평균선과 좋아요 종목·단지.">
 <meta property="og:url" content="https://pyw31337.github.io/asset/">
 <meta property="og:image" content="https://pyw31337.github.io/asset/og-1200x630.png?v=20261208">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="렛츠에셋 — 국내·미국 주식과 ETF, 아파트 실거래, 공시를 한 화면에서. 40일 이동평균선과 관심종목·단지.">
+<meta property="og:image:alt" content="렛츠에셋 — 국내·미국 주식과 ETF, 아파트 실거래, 공시를 한 화면에서. 40일 이동평균선과 좋아요 종목·단지.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="렛츠에셋 · 주식·부동산·공시 한 화면">
-<meta name="twitter:description" content="국내·미국 주식과 ETF, 아파트 실거래, 공시를 한 화면에서. 40일 이동평균선과 관심종목·단지.">
+<meta name="twitter:description" content="국내·미국 주식과 ETF, 아파트 실거래, 공시를 한 화면에서. 40일 이동평균선과 좋아요 종목·단지.">
 <meta name="twitter:image" content="https://pyw31337.github.io/asset/og-1200x630.png?v=20261208">
 <link rel="manifest" href="manifest.webmanifest?v=20261208">
 <!-- /brand:brand-2026-12-07 -->
@@ -81,7 +81,7 @@
 
     <!-- 내 화면 -->
     <section class="view" id="v-mine">
-      <h2 class="h2"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>관심 목록<span class="meta">시세 표에서 별을 누르면 여기에 모입니다</span></h2>
+      <h2 class="h2"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20.2s-7.4-4.6-9.2-9.1C1.2 7.6 3.4 4.6 6.6 4.6c2 0 3.6 1.1 4.4 2.7.8-1.6 2.4-2.7 4.4-2.7 3.2 0 5.4 3 4.8 6.5-1.8 4.5-9.2 9.1-9.2 9.1z"/></svg>좋아요 목록<span class="meta">시세 표에서 ♥를 누르면 여기에 모입니다</span></h2>
       <div class="tbl-wrap" id="watch"></div>
 
       <h2 class="h2"><svg class="icon" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>조건 검색<span class="meta">조건을 쌓아 내 방식대로 찾고 저장</span></h2>
@@ -113,10 +113,10 @@
       <h2 class="h2"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18M9 3v18"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>지역별 시세<span class="meta">최근 3개월 · 평당 = 전용 3.3㎡</span></h2>
       <div class="toolbar rp" id="rp-tbl"></div>
       <div class="tbl-wrap" id="land-tbl" style="margin-top:12px"></div>
-      <h2 class="h2"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>관심 단지<span class="meta">단지 이름으로 찾아 추가 · 최근 거래 목록의 별로도 추가</span></h2>
+      <h2 class="h2"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20.2s-7.4-4.6-9.2-9.1C1.2 7.6 3.4 4.6 6.6 4.6c2 0 3.6 1.1 4.4 2.7.8-1.6 2.4-2.7 4.4-2.7 3.2 0 5.4 3 4.8 6.5-1.8 4.5-9.2 9.1-9.2 9.1z"/></svg>좋아요 단지<span class="meta">단지 이름으로 찾아 추가 · 최근 거래 목록의 ♥로도 추가</span></h2>
       <div class="toolbar rp" style="margin-top:0">
         <span id="rp-apt" class="rp-sel"></span>
-        <div class="sug-wrap"><label class="search"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input id="apt-add" autocomplete="off" placeholder="단지 이름 (예: 나노시티역 롯데캐슬)" aria-label="관심 단지 추가"></label>
+        <div class="sug-wrap"><label class="search"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><input id="apt-add" autocomplete="off" placeholder="단지 이름 (예: 나노시티역 롯데캐슬)" aria-label="좋아요 단지 추가"></label>
           <div class="sug" id="apt-sug" hidden></div></div>
         <button class="btn pri" id="apt-add-btn">추가</button>
       </div>

@@ -1,4 +1,4 @@
-// 앱 셸 — 라우팅, 관제 헤더(시장온도·통화·내 동네), 통합 검색, 별표(관심).
+// 앱 셸 — 라우팅, 관제 헤더(시장온도·통화·내 동네), 통합 검색, 좋아요(♥).
 import { snapshot, marketTemp, itemCur, imageIndex } from './data.js';
 import { syncTargets } from './sync.js';
 import { prefs, savePrefs, watch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt, mergeAccountWatch } from './store.js';
@@ -14,10 +14,10 @@ import * as record from './views/record.js';
 import * as interests from './views/interests.js';
 import * as watchView from './views/watch.js';
 import * as detail from './views/detail.js';
-import * as taste from './views/taste.js?v=20261208e';
+import * as taste from './views/taste.js?v=20261210a';
 
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
-const NAV = [['cross', '환산'], ['capital', '공시'], ['interests', '인물'], ['record', '기록'], ['watch', '관심']];
+const NAV = [['cross', '환산'], ['capital', '공시'], ['interests', '인물'], ['record', '기록'], ['watch', '좋아요']];
 const app = document.getElementById('app');
 let gen = 0;
 
@@ -37,16 +37,16 @@ function toggleTheme() {
 }
 applyTheme(currentTheme());
 
-// ---------- 통합 계정 좋아요 ↔ 이 기기 관심(별)
-// 다른 기기·취향 화면에서 누른 ♥를 이 기기 관심 목록에 합친다.
+// ---------- 통합 계정 좋아요(♥) ↔ 이 기기 목록
+// 다른 기기·마이페이지에서 누른 ♥를 이 기기 좋아요 목록에 합친다.
 (function () {
   const A = window.LetsAuth;
   if (!A) return;
   const sync = () => { try { if (mergeAccountWatch()) refreshNav(); } catch (e) { /* 무시 */ } };
   A.on('ready', sync);
   A.on('auth', sync);
-  A.on('reactions', sync);
-  document.addEventListener('lets:reactions', sync);
+  A.on('likes', sync);
+  document.addEventListener('lets:likes', sync);
 })();
 
 // ---------- 모바일에서 긴 화면 접기 ----------
@@ -70,19 +70,20 @@ function paintNav(active) {
   const items = NAV.map(([k, label]) => {
     const on = active === k || (k === 'watch' && active === 'taste');
     const badge = k === 'watch' && wn ? `<span class="wcount">${wn}</span>` : '';
-    const star = k === 'watch' ? '<span class="star">★</span>' : '';
-    return `<a href="#/${k}" class="${on ? 'on' : ''}">${star}${label}${badge}</a>`;
+    const mark = k === 'watch' ? '<span class="star">♥</span>' : '';
+    return `<a href="#/${k}" class="${on ? 'on' : ''}">${mark}${label}${badge}</a>`;
   }).join('');
   document.getElementById('nav').innerHTML = items;
   document.querySelectorAll('[data-nav]').forEach((el) => { el.innerHTML = items; });
 }
 
-/* 관심(별)과 취향 분석은 같은 데이터의 두 면이다 — 한 화면에서 탭으로 이어 본다. */
+/* 좋아요(♥)와 취향 분석은 쓰임이 다르다 — 한 화면에서 탭으로 나란히 본다.
+   좋아요 = 모아 둔 목록, 취향 분석 = 👍/👎로 배운 추천. */
 async function renderWatchTabs(root, tab) {
   const cur = tab === 'taste' ? 'taste' : 'watch';
   root.innerHTML = `
-    <div class="wxtabs" role="tablist" aria-label="관심과 취향">
-      <button type="button" role="tab" class="wxtab ${cur === 'watch' ? 'on' : ''}" data-wxtab="watch" aria-selected="${cur === 'watch'}">관심 목록</button>
+    <div class="wxtabs" role="tablist" aria-label="좋아요와 취향">
+      <button type="button" role="tab" class="wxtab ${cur === 'watch' ? 'on' : ''}" data-wxtab="watch" aria-selected="${cur === 'watch'}">좋아요 목록</button>
       <button type="button" role="tab" class="wxtab ${cur === 'taste' ? 'on' : ''}" data-wxtab="taste" aria-selected="${cur === 'taste'}">취향 분석</button>
     </div>
     <div id="wxPane"></div>`;
@@ -142,7 +143,7 @@ async function route() {
   // 화면이 바뀌면 키보드·스크린리더 포커스를 본문 맨 앞으로
   app.setAttribute('tabindex', '-1');
   app.focus({ preventScroll: true });
-  const titles = { today: '오늘', cross: '교차 환산', capital: '자본·공시', interests: '인물·관계', hood: '내 동네', record: '기록', watch: '관심·취향', taste: '관심·취향', detail: '종목', search: '검색' };
+  const titles = { today: '오늘', cross: '교차 환산', capital: '자본·공시', interests: '인물·관계', hood: '내 동네', record: '기록', watch: '좋아요·취향', taste: '좋아요·취향', detail: '종목', search: '검색' };
   document.title = `렛츠에셋 — ${titles[r.name] || '오늘'}`;
 }
 
@@ -194,12 +195,12 @@ async function header() {
     const txt = `시장온도 <b>${t.temp ?? '—'}°</b>`;
     document.getElementById('temp').innerHTML = txt;
     document.querySelectorAll('[data-temp]').forEach((el) => { el.innerHTML = txt; });
-    // 관심 종목이 하루에 5% 이상 움직였으면 알린다(이 브라우저 안에서만 계산)
+    // 좋아요한 종목이 하루에 5% 이상 움직였으면 알린다(이 브라우저 안에서만 계산)
     const moved = bigMovers(watch.symbols.map((w) => snap._idx.get(w.k) || snap._byCode.get(String(w.k).replace(/\.(KS|KQ)$/, ''))), 5);
     const ab = document.getElementById('alertbar');
     if (ab && moved.length) {
       ab.hidden = false;
-      ab.innerHTML = `관심 종목 ${moved.length}개가 하루에 크게 움직였습니다 — ${moved.slice(0, 3).map((i) => `<b>${esc(i.name)} ${pct(i.chg1d)}</b>`).join(' · ')}${moved.length > 3 ? ' 외' : ''} <a href="#/watch">관심 보기</a>`;
+      ab.innerHTML = `좋아요 종목 ${moved.length}개가 하루에 크게 움직였습니다 — ${moved.slice(0, 3).map((i) => `<b>${esc(i.name)} ${pct(i.chg1d)}</b>`).join(' · ')}${moved.length > 3 ? ' 외' : ''} <a href="#/watch">좋아요 보기</a>`;
     }
     const ageH = (Date.now() - new Date(snap.updated_at).getTime()) / 36e5;
     // 시장 수집은 한 시간 간격으로 돈다 — 6시간이 넘게 묵었으면 수집이 멈춘 것이다.
@@ -248,7 +249,7 @@ function locPanel(anchor) {
       <span>${esc(h.umd || h.name)}</span><small>${esc(h.name)}</small></button>`).join('');
   el.innerHTML = `<div class="hd2">내 동네</div>
     <button class="opt on" type="button" data-set="current"><span>${esc(prefs.hood.umd || prefs.hood.name)}</span><small>${esc(prefs.hood.name)}</small></button>
-    ${w ? `<div class="hd2">관심 동네</div>${w}` : `<div class="empty">별표한 동네가 여기에 모입니다</div>`}
+    ${w ? `<div class="hd2">좋아요 동네</div>${w}` : `<div class="empty">좋아요한 동네가 여기에 모입니다</div>`}
     <div class="foot2"><a href="#/hood/r/${prefs.hood.code}${prefs.hood.umd ? '/' + encodeURIComponent(prefs.hood.umd) : ''}">내 동네 화면 열기 ${icon.arrow}</a></div>`;
   document.body.appendChild(el);
   const rect = anchor.getBoundingClientRect();
@@ -274,7 +275,7 @@ function locPanel(anchor) {
   }, 0);
 }
 
-// ---------- 별표 ----------
+// ---------- 좋아요(♥) ----------
 function refreshNav() { paintNav(parseRoute().name); }
 
 document.addEventListener('click', (e) => {
@@ -293,7 +294,7 @@ document.addEventListener('click', (e) => {
   }
   b.classList.toggle('on', added);
   b.setAttribute('aria-pressed', String(added));
-  b.innerHTML = added ? icon.starFill : icon.star;
+  b.innerHTML = added ? icon.heartFill : icon.heart;
   refreshNav();
 });
 

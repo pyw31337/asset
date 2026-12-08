@@ -15,7 +15,7 @@ export function splitInsiders(list) {
   return { buys, sells, holders, buySum, sellSum, net: buySum - sellSum, holderNet: sum(holders) };
 }
 
-// 관심 종목 중 하루 변동이 기준 이상인 것
+// 좋아요 종목 중 하루 변동이 기준 이상인 것
 export function bigMovers(items, limit = 5) {
   return (items || []).filter((i) => i && Number.isFinite(i.chg1d) && Math.abs(i.chg1d) >= limit);
 }

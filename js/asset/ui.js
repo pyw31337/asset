@@ -1,4 +1,4 @@
-// 화면 조각 — 섹션 머리, 표, 막대, 별표 버튼, 로고·단지 썸네일.
+// 화면 조각 — 섹션 머리, 표, 막대, 좋아요(♥) 버튼, 로고·단지 썸네일.
 import { esc, pct, n, icon } from './fmt.js';
 import { monogram, bldg } from './icons.js';
 import { safeUrl } from './calc.js';
@@ -78,9 +78,11 @@ export function bar(v, max, soft = false) {
   return `<div class="bar ${soft ? 'soft' : ''}"><i style="width:${w.toFixed(1)}%"></i></div>`;
 }
 
-export function star(active, attrs, label = '관심') {
-  return `<button class="star ${active ? 'on' : ''}" type="button" ${attrs} aria-pressed="${active}" aria-label="${esc(label)} ${active ? '해제' : '추가'}" title="${esc(label)} ${active ? '해제' : '추가'}">
-    ${active ? icon.starFill : icon.star}</button>`;
+/* 좋아요(♥) — 별(★) 대신 어디서나 같은 하트. 기본은 라인, 누르면 채운 하트.
+   누른 것은 이 기기 목록과 렛츠 계정 좋아요(/me/likes)에 함께 모인다. */
+export function star(active, attrs, label = '좋아요') {
+  return `<button class="star ${active ? 'on' : ''}" type="button" ${attrs} aria-pressed="${active}" aria-label="${esc(label)} ${active ? '해제' : '추가'}" title="${esc(label)} — 마이페이지에 모읍니다">
+    ${active ? icon.heartFill : icon.heart}</button>`;
 }
 
 export function th(rows) { return rows.map((r) => `<th class="${r.cls || ''}">${r.t}</th>`).join(''); }

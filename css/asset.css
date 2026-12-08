@@ -1147,3 +1147,23 @@ html[data-theme="dark"] .leaflet-container{background:#ddd}
 .wxtab{position:relative;min-height:42px;padding:0 16px;font-size:13.5px;font-weight:600;color:var(--sub2);background:none;border:0;cursor:pointer}
 .wxtab.on{color:#fff;background:var(--ink);border-radius:8px 8px 0 0}
 .wxtab:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+
+/* 좋아요(♥)와 취향 표시(👍/👎) — 카드 오른쪽 위에 나란히. 하트는 모으기, 따봉은 취향 학습 */
+.t-acts{position:absolute;top:12px;right:0;display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2}
+.t-acts .t-heart{position:static;top:auto;right:auto;width:26px;height:26px}
+.t-pref{display:inline-flex;align-items:center;gap:0}
+.t-pref-b{width:24px;height:24px;display:grid;place-items:center;border:0;background:transparent;color:#B7B7AE;cursor:pointer;border-radius:50%;transition:background .16s,color .16s}
+.t-pref-b svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.t-pref-b:hover{background:rgba(0,0,0,.05);color:var(--ink2,#3d3d38)}
+.t-pref-b.up.on{color:var(--ink,#1d1d1a)}
+.t-pref-b.up.on svg{fill:currentColor}
+.t-pref-b.down.on{color:#8a5a46}
+.t-pref-b.down.on svg{fill:currentColor}
+.t-neg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font-size:11.5px;color:#8a8a80}
+.t-neg .k{font-weight:700;margin-right:2px}
+.t-neg .chip{display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:99px;background:rgba(138,90,70,.1);color:#8a5a46;font-weight:600}
+.t-liked{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 24px}
+.t-lrow{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid var(--hair2,#e6e6e0);min-width:0}
+.t-lrow .k{font-size:10.5px;font-weight:700;color:#9a9a90;flex:none}
+.t-lrow b{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-lrow:hover b{text-decoration:underline;text-underline-offset:3px}

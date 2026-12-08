@@ -1,4 +1,4 @@
-// 내 관심 — 종목·ETF와 동네·단지를 한곳에. 브라우저(localStorage)에 저장됩니다.
+// 내 좋아요 — 종목·ETF와 동네·단지를 한곳에. 브라우저(localStorage)에 저장되고 로그인하면 계정에도 남습니다.
 import { snapshot, universe, reSummary, rentSummary, reApt, median, uniBase, dongStats } from '../data.js';
 import { sec, star, empty, logo, aptThumb } from '../ui.js';
 import { spark } from '../lists.js';
@@ -16,7 +16,7 @@ export async function render(root) {
     rows.push({ ...s, item, u, cur, name: item?.name || u?.n || s.n, market: item?.group === 'etf' || u?.t === 'etf' ? (cur === 'KRW' ? '국내 ETF' : 'ETF') : (u?.m || (item && item.group === 'kr_stock' ? 'KOSPI' : '')) });
   }
 
-  // 관심 단지 — 지역별로 한 번만 받는다
+  // 좋아요 단지 — 지역별로 한 번만 받는다
   const codes = [...new Set([...watch.apts.map((a) => a.code), ...watch.hoods.map((h) => h.code)])];
   const apts = {};
   await Promise.all(codes.map(async (c) => { apts[c] = await reApt(c).catch(() => null); }));
@@ -39,9 +39,9 @@ export async function render(root) {
 
   root.innerHTML = `
   <section class="hero">
-    <div class="kick"><span>내 관심</span><span class="now">이 브라우저에 저장</span></div>
+    <div class="kick"><span>♥ 내 좋아요</span><span class="now">이 브라우저에 저장 · 로그인하면 계정에도</span></div>
     <h1 class="big">${total ? `담아 둔 ${total}가지.` : '아직 담은 것이 없다.'}</h1>
-    <p class="lede">${total ? '종목·ETF·동네·단지를 한곳에 모았습니다. 별표를 다시 누르면 뺍니다.' : '아무 화면에서나 <b>별표</b>를 누르면 여기에 모입니다.'}</p>
+    <p class="lede">${total ? '종목·ETF·동네·단지를 한곳에 모았습니다. ♥를 다시 누르면 뺍니다.' : '아무 화면에서나 <b>♥</b>를 누르면 여기에 모입니다.'}</p>
     <div class="sig">
       <div><span class="k">종목·ETF</span><span class="v">${n(rows.length)}<small>개</small></span><span class="d">국내·미국·ETF</span></div>
       <div><span class="k">동네</span><span class="v">${n(hoodRows.length)}<small>곳</small></span><span class="d">구·동 단위</span></div>
@@ -89,11 +89,11 @@ export async function render(root) {
     ) : ''}
 
   ${total === 0 ? `<section class="sec"><div class="empty">아직 담은 것이 없습니다.<br>
-    <a href="#/today" style="border-bottom:1px solid #C9C9C2">오늘</a>에서 종목을, <a href="#/hood" style="border-bottom:1px solid #C9C9C2">내 동네</a>에서 동네·단지를 골라 별표를 누르면 여기에 모입니다.</div></section>` : ''}
+    <a href="#/today" style="border-bottom:1px solid #C9C9C2">오늘</a>에서 종목을, <a href="#/hood" style="border-bottom:1px solid #C9C9C2">내 동네</a>에서 동네·단지를 골라 ♥를 누르면 여기에 모입니다.</div></section>` : ''}
 
-  ${rows.length > 1 ? `<p class="toollinks"><a href="compare.html?assets=${rows.slice(0, 6).map((r) => encodeURIComponent(r.k || r.y || '')).join(',')}&period=1y">관심 종목 비교 · 원화/달러 · CSV 내려받기 ${icon.arrow}</a></p>` : ''}
-  <p class="toollinks"><button type="button" id="w-export" class="linkbtn">관심 내보내기(JSON)</button> · <label class="linkbtn">관심 가져오기<input type="file" id="w-import" accept="application/json" hidden></label></p>
-  <p class="note" style="padding:20px 0 30px">관심은 이 브라우저에만 저장됩니다(로그인 없음). 다른 기기와 공유되지 않습니다.</p>`;
+  ${rows.length > 1 ? `<p class="toollinks"><a href="compare.html?assets=${rows.slice(0, 6).map((r) => encodeURIComponent(r.k || r.y || '')).join(',')}&period=1y">좋아요 종목 비교 · 원화/달러 · CSV 내려받기 ${icon.arrow}</a></p>` : ''}
+  <p class="toollinks"><button type="button" id="w-export" class="linkbtn">좋아요 내보내기(JSON)</button> · <label class="linkbtn">좋아요 가져오기<input type="file" id="w-import" accept="application/json" hidden></label></p>
+  <p class="note" style="padding:20px 0 30px">♥ 좋아요는 이 브라우저에 저장되고, 로그인하면 렛츠 계정에도 남아 다른 기기와 이어집니다. 👍👎 취향 표시는 취향 분석에만 쓰입니다.</p>`;
 
   // 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업·복원할 수 있게
   root.querySelector('#w-export')?.addEventListener('click', () => {
@@ -113,6 +113,6 @@ export async function render(root) {
       for (const k of ['symbols', 'hoods', 'apts']) if (Array.isArray(w[k])) { watch[k].length = 0; watch[k].push(...w[k]); }
       saveWatch();
       location.reload();
-    } catch { (window.LDSC ? LDSC.toast : alert)('관심 파일을 읽지 못했습니다. 내보내기로 받은 JSON인지 확인해 주세요.'); }
+    } catch { (window.LDSC ? LDSC.toast : alert)('좋아요 파일을 읽지 못했습니다. 내보내기로 받은 JSON인지 확인해 주세요.'); }
   });
 }

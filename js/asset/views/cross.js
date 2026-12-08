@@ -68,7 +68,7 @@ export async function render(root) {
         </button>
         <div class="basis-pop" id="basis-pop" hidden></div>
       </div>
-      <span class="basis-note">기준을 동·단지·관심 종목까지 바꿀 수 있습니다</span>
+      <span class="basis-note">기준을 동·단지·좋아요 종목까지 바꿀 수 있습니다</span>
     </div>
     <h1 class="big">${esc(basisLabel)} 한 채로,<br>오늘 무엇을 살 수 있나.</h1>
     <p class="lede">${esc(basisLabel)} 매매가 <b>${eok(aptNow)}</b>. 같은 돈을 다른 자산으로 바꾸면 몇 개가 되는지,
@@ -222,10 +222,10 @@ function mountBasis(root, { regions, re, current }) {
       ${group('이 구의 동', dongs.slice(0, 8).map((d) => `<button class="opt ${current.type === 'dong' && current.umd === d.umd ? 'on' : ''}" type="button"
         data-type="dong" data-code="${curCode}" data-umd="${esc(d.umd)}" data-region="${esc(curRegion?.name || '')}">
         <span>${esc(d.umd)} 84㎡</span><small>${eok(d.med)}</small></button>`))}
-      ${group('관심 단지', watchApts.slice(0, 8).map((a) => `<button class="opt ${current.type === 'apt' && current.apt === a.apt ? 'on' : ''}" type="button"
+      ${group('좋아요 단지', watchApts.slice(0, 8).map((a) => `<button class="opt ${current.type === 'apt' && current.apt === a.apt ? 'on' : ''}" type="button"
         data-type="apt" data-code="${a.code}" data-apt="${esc(a.apt)}" data-umd="${esc(a.umd || '')}" data-region="${esc(a.region || '')}">
         <span>${esc(a.apt)} 84㎡</span><small>${esc(a.umd || '')}</small></button>`))}
-      ${group('관심 동네', watchHoods.slice(0, 6).map((h) => `<button class="opt ${current.type === 'gu' && current.code === h.code ? 'on' : ''}" type="button"
+      ${group('좋아요 동네', watchHoods.slice(0, 6).map((h) => `<button class="opt ${current.type === 'gu' && current.code === h.code ? 'on' : ''}" type="button"
         data-type="gu" data-code="${h.code}"><span>${esc(h.name)}</span><small>구 중위</small></button>`))}
       ${group('구', regionsHit.map((r) => `<button class="opt ${current.type === 'gu' && current.code === r.code ? 'on' : ''}" type="button"
         data-type="gu" data-code="${r.code}"><span>${esc(r.name)}</span><small>${eok(r.p84_3)}</small></button>`))}

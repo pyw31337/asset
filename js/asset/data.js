@@ -242,7 +242,7 @@ export function dongStats(aptData, umd) {
   return { med84: prices.length >= 5 ? Math.round(median(prices)) : null, last, n };
 }
 
-// 관심 지역·단지의 최신 실거래 요약 (관심 화면에서 소량 사용)
+// 좋아요 지역·단지의 최신 실거래 요약 (좋아요 화면에서 소량 사용)
 export async function regionBrief(code) {
   const [sum, rent] = await Promise.all([reSummary(), rentSummary()]);
   const r = sum.regions.find((x) => x.code === code) || null;

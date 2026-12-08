@@ -109,13 +109,13 @@ function regionBody(region, rentR, trades, dongs, ctx) {
       인구는 행정동 기준(행안부 주민등록)으로, 실거래의 법정동과 이름이 다를 수 있습니다.</p>`
       : empty('이 지역의 동별 실거래가 아직 없습니다.'))}
 
-  ${sec('03', '단지로 보기', '별표로 관심 단지에 담습니다',
+  ${sec('03', '단지로 보기', '♥로 좋아요 단지에 담습니다',
     `<div class="toolbar" style="margin-bottom:12px">
       <label class="search" style="width:240px"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       <input id="apt-q" type="search" placeholder="단지 이름 찾기" aria-label="단지 찾기"></label></div>
     <div id="apt-list"></div>`)}
 
-  ${sec('04', '내 관심', '동네와 단지',
+  ${sec('04', '♥ 내 좋아요', '동네와 단지',
     watchSummary(region))}`;
 }
 
@@ -447,7 +447,7 @@ async function renderScope(root, { region, rent, trades, scope, ctx, infoOf }) {
         <td class="dim r">${n(t.area, 1)}㎡</td><td class="dim r">${t.floor || '—'}</td>
         <td class="n r">${eok(t.price)}</td></tr>`).join('')}</tbody></table></div>`
       : empty('이 동의 실거래가 아직 없습니다.'))}
-  ${sec('03', '이 동의 단지', '별표로 관심에 담기', aptListFor(rows, region, scope.umd, infoOf))}`;
+  ${sec('03', '이 동의 단지', '♥로 좋아요에 담기', aptListFor(rows, region, scope.umd, infoOf))}`;
 
   mountScope(root, trades, scope, region);
 }
@@ -736,6 +736,6 @@ function dShort(d) { return d ? d.slice(2).replace(/-/g, '.') : '—'; }
 
 function watchSummary(region) {
   const h = watch.hoods.length, a = watch.apts.length, s = watch.symbols.length;
-  return `<p class="lead">${h || a || s ? `관심에 동네·단지 <b>${h + a}곳</b>, 종목 <b>${s}개</b>가 담겨 있습니다.` : '아직 담은 것이 없습니다. 표의 별표를 누르면 이 브라우저에 저장됩니다.'}
-    <br><a href="#/watch" style="border-bottom:1px solid #C9C9C2">내 관심 전체 보기 ${icon.arrow}</a></p>`;
+  return `<p class="lead">${h || a || s ? `좋아요에 동네·단지 <b>${h + a}곳</b>, 종목 <b>${s}개</b>가 담겨 있습니다.` : '아직 담은 것이 없습니다. 표의 ♥를 누르면 이 브라우저에 저장됩니다.'}
+    <br><a href="#/watch" style="border-bottom:1px solid #C9C9C2">좋아요 전체 보기 ${icon.arrow}</a></p>`;
 }
