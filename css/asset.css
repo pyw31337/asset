@@ -1128,3 +1128,16 @@ html[data-theme="dark"] .leaflet-container{background:#ddd}
 .t-cta{display:inline-flex;align-items:center;height:42px;padding:0 18px;margin-top:18px;background:var(--ink);color:#fff;font-size:13px;font-weight:800}
 .t-quiet{padding:6px 0 10px;font-size:13.5px;color:var(--sub)}
 .t-fine{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);font-size:11.5px;color:var(--sub2)}
+
+/* 근거·출처·한계 — 본문에서 빼고 페이지 최하단 접힘으로 (LDS v5 §8.2) */
+.meta-fold{margin:44px 0 28px;border-top:1px solid var(--hair)}
+.meta-fold>summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:10px 0;cursor:pointer;list-style:none;
+  font-size:11.5px;font-weight:600;color:var(--sub2)}
+.meta-fold>summary::-webkit-details-marker{display:none}
+.meta-fold>summary::after{content:"▾";margin-left:auto;font-size:10px;transition:transform .15s}
+.meta-fold[open]>summary::after{transform:rotate(180deg)}
+.meta-fold__body{padding:0 0 18px;max-width:72ch;font-size:11.5px;line-height:1.75;color:var(--sub2)}
+.meta-fold__body p{margin:0 0 6px}
+.meta-fold__body b{color:var(--ink2);font-weight:700}
+.meta-fold__body a{color:inherit;text-decoration:underline}
+.meta-fold__body .inotes{margin:6px 0 8px;padding-left:16px}

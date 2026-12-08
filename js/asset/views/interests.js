@@ -64,16 +64,7 @@ export async function render(root, route = {}) {
       <p class="note" style="margin-top:14px">지분은 정기보고서(최대주주·특수관계인)의 보유 주식 수 × 종가, 임원 매매는 증감 주식 수 × 전일 종가로 계산한 <b>추정 평가액</b>입니다. 5% 대량보유는 신고된 지분율을 그대로 적었습니다.</p>`
       : empty('이 편의 인물에게서 확인된 지분·매매 기록이 없습니다.') )}
 
-  ${sec('03', '근거와 한계', '사실과 추정을 나눠 적습니다',
-    `<div class="cols3">
-      <div><h3 class="h3">① 관계의 출처</h3><p class="note">${esc(brief.theme.basis)}. 렛츠피플이 공개한 인물 기록을 그대로 썼습니다.</p></div>
-      <div><h3 class="h3">② 동명이인</h3><p class="note">${esc(matchNote(brief))}</p></div>
-      <div><h3 class="h3">③ 읽는 법</h3><p class="note">관계가 곧 공동 행동은 아닙니다. 누가 무엇을 들고 언제 신고했는지만 적고, 좋고 나쁨은 판단하지 않습니다.</p></div>
-    </div>
-    <ul class="inotes">${(brief.caveats || []).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
-    <p class="note" style="margin-top:16px">출처: ${(brief.sources || []).map((s) => `<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ${icon.ext}</a>`).join(' · ')}</p>`)}
-
-  ${sec('04', '지난 편', `${idx.count}편 누적 · 매일 1편 자동`,
+  ${sec('03', '지난 편', `${idx.count}편 누적 · 매일 1편 자동`,
     `<div class="itolist">${days.map((d) => `<a class="itol${d.date === brief.date ? ' on' : ''}" href="#/interests/${d.date}">
       <span class="dt">${dDot(d.date)}</span>
       <span class="tt">${esc(d.title)}</span>
@@ -81,7 +72,17 @@ export async function render(root, route = {}) {
       <span class="vv">${n(d.people)}명 · ${wonShort(d.cap_krw)}</span></a>`).join('')}</div>
     <p class="note" style="margin-top:12px">매일 04:17·08:17 등 수집 주기마다 렛츠피플 관계 기록과 DART 지분·공시를 다시 맞춰 새 편을 만듭니다. 지난 편은 그날 만든 그대로 남습니다.</p>`)}
 
-  <p class="note" style="padding:20px 0 30px">관계는 렛츠피플, 자본은 DART. 렛츠에셋은 둘을 겹쳐 보여주기만 하고 판단하지 않습니다.</p>`;
+  <details class="meta-fold">
+    <summary>근거와 한계 · 출처 보기</summary>
+    <div class="meta-fold__body">
+      <p><b>관계의 출처</b> — ${esc(brief.theme.basis)}. 렛츠피플이 공개한 인물 기록을 그대로 썼습니다.</p>
+      <p><b>동명이인</b> — ${esc(matchNote(brief))}</p>
+      <p><b>읽는 법</b> — 관계가 곧 공동 행동은 아닙니다. 누가 무엇을 들고 언제 신고했는지만 적고, 좋고 나쁨은 판단하지 않습니다.</p>
+      ${(brief.caveats || []).length ? `<ul class="inotes">${(brief.caveats || []).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+      <p>출처: ${(brief.sources || []).map((s) => `<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ${icon.ext}</a>`).join(' · ')}</p>
+      <p>관계는 렛츠피플, 자본은 DART. 렛츠에셋은 둘을 겹쳐 보여주기만 하고 판단하지 않습니다.</p>
+    </div>
+  </details>`;
 
   mountGraph(root.querySelector('#igraph'), root.querySelector('#iside'), brief);
 }
