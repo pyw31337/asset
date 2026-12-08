@@ -69,9 +69,9 @@ main { max-width: 1600px; margin: 0 auto; padding: 20px 24px 64px; }
 
 /* 묶음 칩 */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 13px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line2); font-size: 13.5px; font-weight: 700; color: var(--sub); white-space: nowrap; }
+.chip { justify-content:center; line-height:1; display: inline-flex; align-items: center; gap: 5px; min-height:34px; padding: 0 13px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line2); font-size: 13.5px; font-weight: 700; color: var(--sub); white-space: nowrap; }
 .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-.chip.sm { height: 28px; padding: 0 10px; font-size: 12.5px; }
+.chip.sm { display:inline-flex; align-items:center; justify-content:center; line-height:1; min-height:28px; padding: 0 10px; font-size: 12.5px; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
 .toolbar .sp { flex: 1; }
 .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--r-sm); border: 1px solid var(--line2); background: var(--surface); font-size: 13.5px; font-weight: 700; white-space: nowrap; }
@@ -96,7 +96,7 @@ table.mk td.star { width: 34px; padding-right: 0; }
 .starb .icon { width: 17px; height: 17px; }
 .starb.on .icon { fill: currentColor; }
 .spark-td canvas { width: 96px; height: 28px; display: block; margin-left: auto; }
-.pill { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
+.pill { align-items:center; justify-content:center; line-height:1; display: inline-flex; padding: 2px 7px; border-radius: 6px; font-size: 12.5px; font-weight: 700; }
 .pill.up { background: var(--up-wash); } .pill.down { background: var(--down-wash); }
 
 /* 좁은 화면: 표 대신 줄을 세로로 쌓는 카드 목록 (가로 칸을 줄이고 세로로 — 줄바꿈 금지)
