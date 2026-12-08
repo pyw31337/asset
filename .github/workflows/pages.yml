@@ -118,6 +118,9 @@ jobs:
       - name: 관리 화면(/admin) 상태 계산 — 캐시로 복원한 시세·실거래까지 실제로 열어 센다
         continue-on-error: true
         run: python3 scripts/admin_status.py
+      - name: 취향 후보 색인(내 취향 화면용 — 시세·재무·실거래를 한 파일로)
+        continue-on-error: true
+        run: python3 scripts/taste/build_pool.py
       - name: 공개 파일 조립 및 검증
         run: |
           python3 scripts/package_site.py _site

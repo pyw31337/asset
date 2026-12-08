@@ -35,19 +35,76 @@ export function toggleSymbol(s) {
   const i = watch.symbols.findIndex((x) => sameSymbol(x, s));
   if (i >= 0) watch.symbols.splice(i, 1); else watch.symbols.unshift(s);
   saveWatch();
+  syncAccountLike('symbol', s, i < 0);
   return i < 0;
 }
 export function toggleHood(h) {
   const i = watch.hoods.findIndex((x) => sameHood(x, h));
   if (i >= 0) watch.hoods.splice(i, 1); else watch.hoods.unshift(h);
   saveWatch();
+  syncAccountLike('hood', h, i < 0);
   return i < 0;
 }
 export function toggleApt(a) {
   const i = watch.apts.findIndex((x) => sameApt(x, a));
   if (i >= 0) watch.apts.splice(i, 1); else watch.apts.unshift(a);
   saveWatch();
+  syncAccountLike('apt', a, i < 0);
   return i < 0;
+}
+
+/* ------------------------------------------------------------------ 통합 계정
+   별(관심)은 이 기기에 그대로 저장하고, 로그인 상태면 lets-account 좋아요(app:asset)에도 남겨
+   취향 화면과 다른 기기가 이어받는다. id: s:<키> · h:<지역코드>:<동> · a:<지역코드>:<단지> */
+function syncAccountLike(kind, obj, on) {
+  const A = window.LetsAuth;
+  if (!A || !A.token) return;
+  let id = ''; let meta = null;
+  if (kind === 'symbol') {
+    id = 's:' + obj.k;
+    meta = { title: obj.n || obj.k, subtitle: '종목 · ' + (obj.m || ''), target_url: 'https://pyw31337.github.io/asset/#/s/' + encodeURIComponent(obj.k || '') };
+  } else if (kind === 'hood') {
+    id = 'h:' + obj.code + ':' + (obj.umd || '');
+    meta = { title: [obj.name, obj.umd].filter(Boolean).join(' '), subtitle: '동네 · ' + (obj.group || ''), target_url: 'https://pyw31337.github.io/asset/#/hood/r/' + obj.code + (obj.umd ? '/' + encodeURIComponent(obj.umd) : '') };
+  } else if (kind === 'apt') {
+    id = 'a:' + obj.code + ':' + obj.apt;
+    meta = { title: obj.apt, subtitle: '단지 · ' + (obj.region || ''), target_url: 'https://pyw31337.github.io/asset/#/hood/a/' + obj.code + '/' + encodeURIComponent(obj.apt) };
+  }
+  if (!id) return;
+  try { A.setReaction(id, on ? 1 : 0, meta); } catch { /* 오프라인 */ }
+}
+
+// 다른 기기·취향 화면에서 누른 좋아요를 이 기기 관심 목록에 합침(사용자가 누를 때만 위로 보낸다)
+export function mergeAccountWatch() {
+  const A = window.LetsAuth;
+  if (!A || !A.token || !A.reactions) return false;
+  let changed = false;
+  const rows = Object.keys(A.reactions).filter((k) => k.indexOf('asset:') === 0 && A.reactions[k].value === 1).slice(0, 300);
+  for (const k of rows) {
+    const id = k.slice(6);
+    const meta = A.reactions[k].meta || {};
+    if (id.indexOf('s:') === 0) {
+      const key = id.slice(2);
+      if (!watch.symbols.some((x) => x.k === key)) {
+        watch.symbols.push({ k: key, n: meta.title || key, m: String(meta.subtitle || '').replace(/^종목 · /, '') });
+        changed = true;
+      }
+    } else if (id.indexOf('h:') === 0) {
+      const [code, umd] = id.slice(2).split(':');
+      if (code && !watch.hoods.some((x) => x.code === code && (x.umd || '') === (umd || ''))) {
+        watch.hoods.push({ code, name: meta.title || umd || code, group: String(meta.subtitle || '').replace(/^동네 · /, ''), umd: umd || null });
+        changed = true;
+      }
+    } else if (id.indexOf('a:') === 0) {
+      const [code, apt] = id.slice(2).split(':');
+      if (code && apt && !watch.apts.some((x) => x.code === code && x.apt === apt)) {
+        watch.apts.push({ code, region: String(meta.subtitle || '').replace(/^단지 · /, ''), apt, umd: '' });
+        changed = true;
+      }
+    }
+  }
+  if (changed) saveWatch();
+  return changed;
 }
 
 export const prefs = (() => {
