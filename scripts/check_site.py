@@ -67,9 +67,15 @@ def check(directory):
             *(name for name in OPTIONAL_DATA if (directory / name).exists())]
 
 
-def check_live(url, directory, paths):
+def check_live(url, directory, paths, attempts=18, interval=10):
+    """배포 뒤 공개 응답이 이번 배포본과 같아질 때까지 기다린다.
+
+    data/admin/status.json 은 배포할 때마다 아로새기는 generated_at·build.id 가 달라서,
+    엣지가 아직 앞 배포본을 주면 이 파일만 어긋난다(2026-12-09 07:07 실패: 36초 기다리고 포기).
+    GitHub Pages 전환이 1분 넘게 걸리는 때가 있어 3분까지 다시 본다.
+    """
     pending = set(paths)
-    for attempt in range(6):
+    for attempt in range(attempts):
         for name in sorted(pending):
             route = "" if name == "index.html" else name
             try:
@@ -81,8 +87,8 @@ def check_live(url, directory, paths):
                 continue
         if not pending:
             return
-        if attempt < 5:
-            time.sleep(5)
+        if attempt < attempts - 1:
+            time.sleep(interval)
     raise SystemExit("Live responses differ from the deployed files: " + ", ".join(sorted(pending)))
 
 
