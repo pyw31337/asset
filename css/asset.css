@@ -1324,3 +1324,8 @@ html[data-theme="dark"] .leaflet-container{background:#ddd}
 .me-rows-tight{margin-top:16px}
 .me-rows-tight li{padding:8px 0}
 .me-rows-tight b{font-size:13.5px}
+
+/* 공통 머리말 우측 끝 [검색][알림][로그인/마이페이지]가 모든 폭에서 보이도록 */
+@media (max-width:1280px){ .search{width:150px} }
+@media (max-width:1120px){ .tools{gap:10px} .tools > .sep{display:none} .tools .temp{display:none} }
+@media (max-width:1024px){ .search{width:128px} }
