@@ -125,3 +125,12 @@ export const MARKET_LABEL = {
   kr_stock: '국내 종목', us_stock: '미국 종목', commodity: '원자재', crypto: '가상자산',
   fx: '환율', rate: '금리', ratio: '비율', etf: 'ETF',
 };
+
+/* CSS 토큰 값을 실제 색 문자열로 읽는다 — 캔버스·SVG 속성은 var() 를 못 쓰기 때문.
+   다크 모드에서 선·면 색이 배경에 묻히지 않도록 그리는 시점에 읽는다. */
+export function cssv(name, fb) {
+  try {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    return v || fb;
+  } catch (e) { return fb; }
+}

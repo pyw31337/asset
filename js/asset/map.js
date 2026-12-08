@@ -4,7 +4,7 @@
 //  · 기본 타일: OpenStreetMap 표준(한국어 지명·역명·건물 구획) — CSS 로 채도를 낮춰 라이트 파스텔톤
 //  · 차분한 타일: CARTO Positron(모노톤)
 //  · 배지: 네이버 부동산식 알약(동 이름 + 84㎡ 중위가). 줌·겹침에 따라 라벨만 접는다.
-import { esc, n, pct, eok } from './fmt.js';
+import { esc, n, pct, eok, cssv } from './fmt.js';
 
 const CDN = {
   css: 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css',
@@ -140,8 +140,8 @@ async function mountTiled(L, box, ctx) {
     const dp = dongPop[name];
     const r = layers.pop ? rate(dp?.pop) : null;
     return {
-      color: on ? '#111' : '#55554F', weight: on ? 1.6 : 1, opacity: on ? 0.7 : 0.28,
-      fill: true, fillColor: r === null || r === undefined ? '#111' : (r >= 0 ? '#D92D20' : '#1570EF'),
+      color: on ? cssv('--ink','#111') : cssv('--sub','#55554F'), weight: on ? 1.6 : 1, opacity: on ? 0.7 : 0.28,
+      fill: true, fillColor: r === null || r === undefined ? cssv('--ink','#111') : (r >= 0 ? cssv('--up','#D92D20') : cssv('--down','#1570EF')),
       fillOpacity: layers.pop ? (r === null ? 0 : 0.14 + Math.min(0.22, Math.abs(r) / 12)) : (on ? 0.05 : 0),
       dashArray: on ? null : '3 4',
     };
@@ -156,13 +156,13 @@ async function mountTiled(L, box, ctx) {
   // 우리 구 경계 — 동 경계보다 진하게 한 겹
   if (region) {
     L.polygon(region.rings.map((ring) => ring.map(([lon, lat]) => [lat, lon])), {
-      color: '#111', weight: 2, opacity: 0.6, fill: false, interactive: false,
+      color: cssv('--ink','#111'), weight: 2, opacity: 0.6, fill: false, interactive: false,
     }).addTo(map);
   }
   // 이웃 구 — 같은 톤의 옅은 선만
   (sgg.filter((s) => s.legal !== regionCode)).forEach((s) => {
     L.polygon(s.rings.map((ring) => ring.map(([lon, lat]) => [lat, lon])), {
-      color: '#55554F', weight: 0.7, opacity: 0.10, fill: false, interactive: false, dashArray: '2 5',
+      color: cssv('--sub','#55554F'), weight: 0.7, opacity: 0.10, fill: false, interactive: false, dashArray: '2 5',
     }).addTo(map);
   });
 
@@ -254,8 +254,8 @@ async function mountTiled(L, box, ctx) {
     });
     rail.forEach((r) => {
       L.circle([r.lat, r.lon], {
-        radius: r.radius_m || 800, color: '#111', weight: 1, opacity: 0.35, dashArray: '3 4',
-        fillColor: '#111', fillOpacity: 0.03, interactive: false,
+        radius: r.radius_m || 800, color: cssv('--ink','#111'), weight: 1, opacity: 0.35, dashArray: '3 4',
+        fillColor: cssv('--ink','#111'), fillOpacity: 0.03, interactive: false,
       }).addTo(devLayer);
     });
     devLayer.addTo(map);
@@ -480,15 +480,15 @@ function mountFallback(box, ctx) {
     const parts = [];
     for (const s of sgg) {
       if (s.legal === regionCode) continue;
-      parts.push(`<path d="${pathOf(s.rings, fx, fy)}" fill="#F4F4EF" stroke="#DEDED7" stroke-width="0.8"/>`);
+      parts.push(`<path d="${pathOf(s.rings, fx, fy)}" style="fill:var(--surface);stroke:var(--hatch,var(--line-2))" stroke-width="0.8"/>`);
     }
     if (region) {
-      parts.push(`<path d="${pathOf(region.rings, fx, fy)}" fill="#FFFFFF" stroke="#111" stroke-width="1.2"/>`);
+      parts.push(`<path d="${pathOf(region.rings, fx, fy)}" style="fill:var(--paper);stroke:var(--ink)" stroke-width="1.2"/>`);
       for (const d of dongs) {
         const on = selected === d.name;
         const r = layers.pop ? rate(dongPop[d.name]?.pop) : null;
         parts.push(`<path class="dpoly${on ? ' on' : ''}" data-umd="${esc(d.name)}" d="${pathOf(d.rings, fx, fy)}"
-          fill="${r === null || r === undefined ? 'transparent' : tint(r, 3)}" stroke="${on ? '#111' : '#CFCFC7'}" stroke-width="${on ? 1.4 : 0.8}"/>`);
+          fill="${r === null || r === undefined ? 'transparent' : tint(r, 3)}" style="stroke:${on ? 'var(--ink)' : 'var(--line-2)'}" stroke-width="${on ? 1.4 : 0.8}"/>`);
       }
     }
     canvas.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(regionLabel || '서울')} 지도">${parts.join('')}</svg>`;
@@ -545,7 +545,7 @@ export function flowBars(months, pop, { height = 54, label = true } = {}) {
     const h = 6 + ((v - lo) / span) * (H - 12);
     const up = i > 0 ? v >= vals[i - 1] : true;
     return `<rect x="${(i * (bw + gap)).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}"
-      fill="${up ? '#D92D20' : '#1570EF'}" fill-opacity="${i === vals.length - 1 ? 0.9 : 0.28}" class="flowbar" style="--i:${i}"></rect>`;
+      style="fill:${up ? 'var(--up)' : 'var(--down)'}" fill-opacity="${i === vals.length - 1 ? 0.9 : 0.28}" class="flowbar" style="--i:${i}"></rect>`;
   }).join('');
   return `<div class="flow"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" width="100%" height="${H}" aria-hidden="true">${bars}</svg>
     ${label ? `<div class="flowx"><span>${esc(months[0])}</span><span>${esc(months[months.length - 1])}</span></div>` : ''}</div>`;

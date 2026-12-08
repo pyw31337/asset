@@ -2,7 +2,7 @@
 import { snapshot, universe, reSummary, rentSummary, reApt, median, uniBase, dongStats } from '../data.js';
 import { sec, star, empty, logo, aptThumb } from '../ui.js';
 import { spark } from '../lists.js';
-import { n, pctS, eok, dDot, esc, money, big, icon } from '../fmt.js';
+import { n, pctS, eok, dDot, esc, money, big, icon, cssv } from '../fmt.js';
 import { watch, saveWatch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt } from '../store.js';
 import { itemCur } from '../data.js';
 
@@ -89,7 +89,7 @@ export async function render(root) {
     ) : ''}
 
   ${total === 0 ? `<section class="sec"><div class="empty">아직 담은 것이 없습니다.<br>
-    <a href="#/today" style="border-bottom:1px solid #C9C9C2">오늘</a>에서 종목을, <a href="#/hood" style="border-bottom:1px solid #C9C9C2">내 동네</a>에서 동네·단지를 골라 ♥를 누르면 여기에 모입니다.</div></section>` : ''}
+    <a href="#/today" style="border-bottom:1px solid var(--line-2)">오늘</a>에서 종목을, <a href="#/hood" style="border-bottom:1px solid var(--line-2)">내 동네</a>에서 동네·단지를 골라 ♥를 누르면 여기에 모입니다.</div></section>` : ''}
 
   ${rows.length > 1 ? `<p class="toollinks"><a href="compare.html?assets=${rows.slice(0, 6).map((r) => encodeURIComponent(r.k || r.y || '')).join(',')}&period=1y">좋아요 종목 비교 · 원화/달러 · CSV 내려받기 ${icon.arrow}</a></p>` : ''}
   <p class="toollinks"><button type="button" id="w-export" class="linkbtn">좋아요 내보내기(JSON)</button> · <label class="linkbtn">좋아요 가져오기<input type="file" id="w-import" accept="application/json" hidden></label></p>

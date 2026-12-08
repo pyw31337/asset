@@ -25,19 +25,13 @@ let gen = 0;
 
 curState.mode = prefs.mode;
 
-// ---------- 다크 모드 (밝은 화면을 반전하고 사진·지도는 되돌린다) ----------
-const THEME_KEY = 'ls_theme';
-function applyTheme(t) {
-  document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
-  document.querySelectorAll('[data-themebtn]').forEach((b) => { b.textContent = t === 'dark' ? '라이트' : '다크'; b.setAttribute('aria-pressed', String(t === 'dark')); });
-}
-function currentTheme() { try { return localStorage.getItem(THEME_KEY) || 'light'; } catch { return 'light'; } }
-function toggleTheme() {
-  const next = currentTheme() === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem(THEME_KEY, next); } catch { /* 저장 불가 환경 */ }
-  applyTheme(next);
-}
-applyTheme(currentTheme());
+// ---------- 다크 모드 ----------
+// 화면 설정(테마·글자 크기)은 통합 계정 SDK의 '마이페이지 → 설정' 하나로 모은다.
+// 여기서는 그 설정이 바뀌면 차트처럼 색을 계산해 그린 화면을 다시 그리기만 한다.
+(function () {
+  const A = window.LetsAuth;
+  if (A && typeof A.on === 'function') A.on('settings', () => { try { route(); } catch (e) { /* 첫 부팅 전 */ } });
+})();
 
 // ---------- 통합 계정 좋아요(♥) ↔ 이 기기 목록
 // 다른 기기·마이페이지에서 누른 ♥를 이 기기 좋아요 목록에 합친다.
@@ -302,8 +296,6 @@ document.addEventListener('click', (e) => {
 });
 
 // ---------- 부팅 ----------
-document.querySelectorAll('[data-themebtn]').forEach((b) => b.addEventListener('click', toggleTheme));
-applyTheme(currentTheme());
 document.getElementById('curbtn').addEventListener('click', toggleCur);
 document.getElementById('curbtn-m').addEventListener('click', toggleCur);
 document.getElementById('locbtn').addEventListener('click', (e) => locPanel(e.currentTarget));

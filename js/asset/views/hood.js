@@ -9,7 +9,7 @@ import { chart } from '../chart.js';
 import { mountMap, flowBars } from '../map.js';
 import { ic } from '../icons.js';
 import { spark } from '../lists.js';
-import { n, pct, pctS, eok, dDot, esc, icon } from '../fmt.js';
+import { n, pct, pctS, eok, dDot, esc, icon, cssv } from '../fmt.js';
 import { prefs, savePrefs, watch, toggleHood, toggleApt, sameHood, sameApt } from '../store.js';
 
 const BANDS = [['84', '84㎡', 80, 95], ['59', '59㎡', 55, 65], ['all', '전체', 0, 999]];
@@ -737,5 +737,5 @@ function dShort(d) { return d ? d.slice(2).replace(/-/g, '.') : '—'; }
 function watchSummary(region) {
   const h = watch.hoods.length, a = watch.apts.length, s = watch.symbols.length;
   return `<p class="lead">${h || a || s ? `좋아요에 동네·단지 <b>${h + a}곳</b>, 종목 <b>${s}개</b>가 담겨 있습니다.` : '아직 담은 것이 없습니다. 표의 ♥를 누르면 이 브라우저에 저장됩니다.'}
-    <br><a href="#/watch" style="border-bottom:1px solid #C9C9C2">좋아요 전체 보기 ${icon.arrow}</a></p>`;
+    <br><a href="#/watch" style="border-bottom:1px solid var(--line-2)">좋아요 전체 보기 ${icon.arrow}</a></p>`;
 }

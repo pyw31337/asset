@@ -3,7 +3,11 @@
 import { chartSaved, chartStore } from './store.js';
 import { dShort, n } from './fmt.js';
 
-const MA_COLORS = { 20: '#B9B9B2', 40: '#55554E', 60: '#8E8E86', 120: '#A9A9A0', 200: '#C9C9C2' };
+// 색은 CSS 토큰에서 읽는다 — 다크 모드에서 선·축·글자가 배경에 묻히지 않게.
+function cssv(name, fb) {
+  try { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return v || fb; } catch (e) { return fb; }
+}
+const MA_COLORS = { 20: 'var(--bar-3)', 40: 'var(--bar-2)', 60: 'var(--bar-3)', 120: 'var(--bar-2)', 200: 'var(--bar-4)' };
 const MA_DASH = { 20: '', 40: '', 60: '5 3', 120: '3 3', 200: '2 3' };
 const MA_W = { 20: 1, 40: 1.7, 60: 1, 120: 1, 200: 1 };
 
@@ -194,7 +198,7 @@ export function chart(host, spec) {
       for (let i = a; i <= b; i += step) if (ind.mas[p][i] !== null) pts.push({ i, y: ind.mas[p][i] });
       if (ind.mas[p][b] !== null && pts[pts.length - 1]?.i !== b) pts.push({ i: b, y: ind.mas[p][b] });
       if (pts.length < 2) continue;
-      lines += `<path d="${path(pts, X, Y)}" fill="none" stroke="${MA_COLORS[p]}" stroke-width="${MA_W[p]}"
+      lines += `<path d="${path(pts, X, Y)}" style="fill:none;stroke:${MA_COLORS[p]}" stroke-width="${MA_W[p]}"
         ${MA_DASH[p] ? `stroke-dasharray="${MA_DASH[p]}"` : ''} vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
     }
     let band = '';
@@ -206,9 +210,9 @@ export function chart(host, spec) {
       if (upPts.length > 1) {
         const up = upPts.map((p) => `${X(p.i).toFixed(1)},${Y(p.y).toFixed(1)}`);
         const lo = loPts.map((p) => `${X(p.i).toFixed(1)},${Y(p.y).toFixed(1)}`).reverse();
-        band = `<polygon points="${up.concat(lo).join(' ')}" fill="#111111" fill-opacity=".05" stroke="none"/>
-          <path d="M${up.join('L')}" fill="none" stroke="#B9B9B2" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
-          <path d="M${loPts.map((p) => `${X(p.i).toFixed(1)},${Y(p.y).toFixed(1)}`).join('L')}" fill="none" stroke="#B9B9B2" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`;
+        band = `<polygon points="${up.concat(lo).join(' ')}" style="fill:var(--ink);fill-opacity:.05" stroke="none"/>
+          <path d="M${up.join('L')}" style="fill:none;stroke:var(--line-2)" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+          <path d="M${loPts.map((p) => `${X(p.i).toFixed(1)},${Y(p.y).toFixed(1)}`).join('L')}" style="fill:none;stroke:var(--line-2)" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`;
       }
     }
 
@@ -227,9 +231,9 @@ export function chart(host, spec) {
 
     plot.innerHTML = `${grid}
       <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
-        <path d="${areaPts}" fill="#111111" fill-opacity=".035" stroke="none"/>
+        <path d="${areaPts}" style="fill:var(--ink);fill-opacity:.035" stroke="none"/>
         ${band}
-        <path class="pdraw" pathLength="1" d="${pricePts}" fill="none" stroke="#111111" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+        <path class="pdraw" pathLength="1" d="${pricePts}" style="fill:none;stroke:var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
         ${lines}
       </svg>${mk}
       <div class="cxr" data-cxr></div><div class="cxline" data-cross hidden></div>
@@ -274,7 +278,7 @@ export function chart(host, spec) {
         const w = Math.max(0.6, (per / nPts) * 1000 * 0.72);
         const h = (bar.total / vmax) * 92;
         const x = X(bar.i) - w / 2;
-        return `<rect x="${x.toFixed(1)}" y="${(100 - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${bar.up ? '#D92D20' : '#1570EF'}" fill-opacity=".28"/>`;
+        return `<rect x="${x.toFixed(1)}" y="${(100 - h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" style="fill:${bar.up ? 'var(--up)' : 'var(--down)'}" fill-opacity=".28"/>`;
       }).join('')}</svg>`;
     } else { vol.hidden = true; vol.innerHTML = ''; }
 
@@ -289,20 +293,20 @@ export function chart(host, spec) {
           <div class="gl" style="top:30%"><span>70</span></div>
           <div class="gl" style="top:70%"><span>30</span></div>
           <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d="${pts.map((p) => `${X(p.i).toFixed(1)},${(100 - p.y).toFixed(1)}`).join('L')}" fill="none" stroke="#666666" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <path d="${pts.map((p) => `${X(p.i).toFixed(1)},${(100 - p.y).toFixed(1)}`).join('L')}" style="fill:none;stroke:var(--sub)" stroke-width="1" vector-effect="non-scaling-stroke"/>
           </svg>`;
       } else { rsiEl.innerHTML = '<span class="sl">RSI 14</span><span class="note" style="position:absolute;left:0;top:20px">자료가 짧아 표시할 수 없습니다</span>'; }
     } else { rsiEl.hidden = true; rsiEl.innerHTML = ''; }
 
     // 범례 (마지막 값 기준)
     const last = series[b];
-    const items = [`<span class="lg"><i style="border-color:#111"></i>가격<b>${fmtV(last.v)}${unit}</b></span>`];
+    const items = [`<span class="lg"><i style="border-color:var(--ink)"></i>가격<b>${fmtV(last.v)}${unit}</b></span>`];
     for (const p of [20, 40, 60, 120, 200]) {
       if (!state.ma[p]) continue;
       const v = ind.mas[p]?.[b];
       items.push(`<span class="lg"><i style="border-color:${MA_COLORS[p]}"></i>${p}일선<b>${v === null || v === undefined ? '—' : fmtV(v) + unit}</b></span>`);
     }
-    if (state.boll) items.push(`<span class="lg"><i style="border-color:#B9B9B2;border-top-style:dashed"></i>볼린저 20,2</span>`);
+    if (state.boll) items.push(`<span class="lg"><i style="border-color:var(--line-2);border-top-style:dashed"></i>볼린저 20,2</span>`);
     if (state.rsi) items.push(`<span class="lg">RSI<b>${ind.rsi[b] === null ? '—' : ind.rsi[b].toFixed(1)}</b></span>`);
     $('[data-legend]').innerHTML = items.join('');
 
@@ -371,7 +375,7 @@ export function chart(host, spec) {
     // 점 표시
     hoverDots.forEach((d) => d.remove());
     hoverDots = [];
-    const dots = [[s.v, '#111']];
+    const dots = [[s.v, 'var(--ink)']];
     for (const p of [20, 40, 60, 120, 200]) {
       if (state.ma[p] && ind.mas[p]?.[idx] !== null && ind.mas[p]?.[idx] !== undefined) dots.push([ind.mas[p][idx], MA_COLORS[p]]);
     }
