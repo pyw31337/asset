@@ -18,7 +18,7 @@ import * as taste from './views/taste.js?v=20261210a';
 import * as me from './views/me.js';
 
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
-const NAV = [['cross', '환산'], ['capital', '공시'], ['interests', '인물'], ['record', '기록'], ['watch', '좋아요'], ['me', '내 자산']];
+const NAV = [['cross', '환산'], ['hood', '부동산'], ['capital', '공시'], ['interests', '인물'], ['record', '기록'], ['watch', '좋아요'], ['me', '내 자산']];
 const app = document.getElementById('app');
 let gen = 0;
 

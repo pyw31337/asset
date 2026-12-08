@@ -92,7 +92,7 @@ export async function render(root) {
   root.innerHTML = `
   <section class="hero">
     <div class="kick"><span>오늘 · 시장</span><span class="now">시세 ${dDot(ks.asof)} ${ks.quote_status === 'intraday' ? '장중' : '종가'} · 공시 ${disc ? dDot(disc.updated_at.slice(0, 10)) : '—'}${liveBit}</span></div>
-    <h1 class="big">${esc(head1)}<br>${esc(head2)}</h1>
+    <h1 class="big">${esc(head1)} ${esc(head2)}</h1>
     <p class="lede">${dKr(ks.asof)} ${esc(ks.name)}는 <b>${n(ks.last, 2)}</b>으로 마감했습니다.
       ${streak >= 2 ? `${streak}거래일 연속 ${ks.chg1d >= 0 ? '상승' : '하락'}, ` : ''}오늘 ${snap.items.length}개 자산 가운데 ${upCount}개가 올랐습니다.
       다만 ${dKr(hi.d)} 고점 <b>${n(hi.v, 2)}</b>와 비교하면 아직 ${pct(offHi, 1)} 떨어진 자리입니다.</p>

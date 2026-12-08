@@ -70,7 +70,7 @@ export async function render(root) {
       </div>
       <span class="basis-note">기준을 동·단지·좋아요 종목까지 바꿀 수 있습니다</span>
     </div>
-    <h1 class="big">${esc(basisLabel)} 한 채로,<br>오늘 무엇을 살 수 있나.</h1>
+    <h1 class="big">${esc(basisLabel)} 한 채로, 오늘 무엇을 살 수 있나.</h1>
     <p class="lede">${esc(basisLabel)} 매매가 <b>${eok(aptNow)}</b>. 같은 돈을 다른 자산으로 바꾸면 몇 개가 되는지,
       1년 전과 비교하면 얼마나 달라졌는지 셉니다. 집값이 오른 게 아니라 <b>다른 자산이 더 크게 움직인 해</b>인지가 이 화면의 질문입니다.</p>
     <div class="quad">

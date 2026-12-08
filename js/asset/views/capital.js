@@ -35,7 +35,7 @@ export async function render(root) {
   root.innerHTML = `
   <section class="hero">
     <div class="kick"><span>자본 · 공시</span><span class="now">공시 ${dDot(disc.updated_at.slice(0, 10))} ${disc.updated_at.slice(11, 16)} · DART</span></div>
-    <h1 class="big">누가 사고,<br>누가 팔았나.</h1>
+    <h1 class="big">누가 사고, 누가 팔았나.</h1>
     <p class="lede">금융감독원 DART에 올라온 <b>${disc.items.length}건</b>의 공시, 최근 45일 <b>${it.length}건</b>의 임원·주요주주 매매,
       5% 대량보유 <b>${m5.length}건</b>을 원문 링크와 함께 모았습니다. 누가 옳았는지는 판단하지 않습니다.</p>
     <div class="sig q4">

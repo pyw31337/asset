@@ -31,13 +31,15 @@ ul{margin:0;padding:0;list-style:none}
 .hd{display:flex;align-items:stretch;gap:22px;height:66px}
 .brand{display:flex;align-items:center;font-size:17px;font-weight:800;letter-spacing:-0.055em;white-space:nowrap}
 .brand i{display:block;width:7px;height:7px;background:var(--ink);margin-right:8px;transform:translateY(-1px)}
-.menu{display:flex;align-items:stretch}
-.menu a{display:flex;align-items:center;flex:0 0 auto;padding:0 12px;font-size:14.5px;font-weight:600;color:var(--sub);
-  border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .15s}
-.menu a:hover{color:var(--ink)}
-.menu a.on{color:var(--ink);font-weight:800;border-bottom-color:var(--ink)}
-.menu a.watch{color:var(--sub)}
+/* 메뉴 막대 — 낱개 글자가 아니라 '메뉴'로 읽히게 회색 트랙 + 흰 알약(활성)으로 만든다 */
+.menu{display:flex;align-items:center;gap:2px;padding:3px;border-radius:10px;background:#F2F2EC}
+.menu a{display:flex;align-items:center;flex:0 0 auto;height:28px;padding:0 12px;border-radius:7px;
+  font-size:14px;font-weight:600;color:#5F5F58;white-space:nowrap;transition:color .15s,background .15s,box-shadow .15s}
+.menu a:hover{color:var(--ink);background:#E7E7DF}
+/* 선택된 메뉴는 배경으로 보여준다(LDS §5) — 테두리만 진하면 스크롤 중에 안 보인다 */
+.menu a.on{color:var(--ink);background:#fff;font-weight:800;box-shadow:0 1px 2px rgba(20,20,15,.10)}
 .menu a.watch .star{font-size:13px;margin-right:3px}
+.hd > .menu{margin-left:2px}
 .tools{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--sub);white-space:nowrap}
 .tools .sep{width:1px;height:11px;background:#D8D8D1}
 .searchbox{position:relative}
@@ -86,7 +88,7 @@ main{min-height:60vh}
 .kick .now{letter-spacing:0;font-weight:600;text-transform:none;color:var(--sub);font-size:12.5px;text-align:right}
 h1.big{font-size:clamp(32px,5.2vw,58px);line-height:1.12;letter-spacing:-0.055em;font-weight:800;margin-top:18px}
 h1.big em{font-style:normal;border-bottom:3px solid var(--ink);padding-bottom:2px}
-.lede{margin-top:22px;font-size:16.5px;line-height:1.78;color:var(--body);max-width:720px}
+.lede{margin-top:22px;font-size:16.5px;line-height:1.78;color:var(--body);max-width:66ch;word-break:keep-all}
 .lede b{color:var(--ink);font-weight:800}
 .sig{margin-top:38px;border-top:2px solid var(--ink);padding-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
 .sig.q4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -311,15 +313,16 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
   .hm{display:block}
   .hm1{display:flex;align-items:center;gap:10px;height:50px}
   .hm1 .brand{font-size:16px}
-  .hm1 .searchbox{flex:1 1 auto;min-width:0}
+  .hm1 .searchbox{flex:0 1 220px;min-width:0}
+  .hm1 .search{width:auto;max-width:220px}
   .hm1 .search{width:auto;min-width:0}
   .hm1 .curbtn{font-size:11.5px;flex:0 0 auto}
   .hm1 .locbtn{font-size:12px;flex:0 0 auto}
-  .hm2{display:flex;align-items:center;gap:10px;border-top:1px solid var(--hair);height:38px}
-  .hm2 .menu{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .hm2{display:flex;align-items:center;gap:10px;border-top:1px solid var(--hair);height:42px}
+  .hm2 .menu{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;background:#F2F2EC}
   .hm2 .menu::-webkit-scrollbar{display:none}
-  .hm2 .menu a{padding:0 8px;font-size:13px;height:37px;margin-bottom:0}
-  .hm2 .menu a:first-child{padding-left:0}
+  .hm2 .menu a{padding:0 10px;font-size:12.5px;height:28px;margin:0;border-radius:7px}
+  .hm2 .menu a:first-child{padding-left:10px}
   .hm2 .temp{font-size:11.5px;color:var(--sub);flex:0 0 auto}
   .hm2 .temp b{color:var(--ink);font-weight:800}
   .hm2 .menu a.watch .wlabel{display:none}
@@ -397,7 +400,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
   .hm1 .curbtn{display:inline-flex;font-size:10.5px}
   .hm1 .brand{font-size:15px}
   .hm2 .temp{display:none}
-  .hm2 .menu a{padding:0 5px;font-size:11px}
+  .hm2 .menu a{padding:0 7px;font-size:11px;height:26px}
   .ranges button{padding:3px 5px;font-size:11.5px}
   .cfgbtn{padding:3px 7px}
   h1.big{font-size:28px}
