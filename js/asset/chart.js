@@ -112,7 +112,7 @@ export function chart(host, spec) {
         <div class="ctip" data-tip hidden></div>
       </div>
       <div class="csub" data-vol hidden style="height:62px"><span class="sl">거래량</span></div>
-      <div class="csub" data-rsi hidden style="height:82px"><span class="sl">RSI 14</span></div>
+      <div class="csub" data-rsi hidden style="height:82px"><span class="sl">RSI(14일)</span></div>
       <div class="cx" data-xaxis></div>
     </div>
     <div class="cfoot"><span data-asof></span><span data-src></span></div>
@@ -289,13 +289,13 @@ export function chart(host, spec) {
       const pts = [];
       for (let i = a; i <= b; i += step) if (ind.rsi[i] !== null) pts.push({ i, y: ind.rsi[i] });
       if (pts.length > 1) {
-        rsiEl.innerHTML = `<span class="sl">RSI 14</span>
+        rsiEl.innerHTML = `<span class="sl">RSI(14일)</span>
           <div class="gl" style="top:30%"><span>70</span></div>
           <div class="gl" style="top:70%"><span>30</span></div>
           <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
             <path d="${pts.map((p) => `${X(p.i).toFixed(1)},${(100 - p.y).toFixed(1)}`).join('L')}" style="fill:none;stroke:var(--sub)" stroke-width="1" vector-effect="non-scaling-stroke"/>
           </svg>`;
-      } else { rsiEl.innerHTML = '<span class="sl">RSI 14</span><span class="note" style="position:absolute;left:0;top:20px">자료가 짧아 표시할 수 없습니다</span>'; }
+      } else { rsiEl.innerHTML = '<span class="sl">RSI(14일)</span><span class="note" style="position:absolute;left:0;top:20px">자료가 짧아 표시할 수 없습니다</span>'; }
     } else { rsiEl.hidden = true; rsiEl.innerHTML = ''; }
 
     // 범례 (마지막 값 기준)

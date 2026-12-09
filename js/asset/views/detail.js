@@ -117,13 +117,13 @@ export async function render(root, route) {
       <div><span class="k">52주 최고</span><div class="v">${item?.hi52 ? (cur ? money(item.hi52, cur) : n(item.hi52, 2)) : '—'}</div><div class="d">${item?.offhi52 === null || item?.offhi52 === undefined ? '' : pct(item.offhi52)}</div></div>
       <div><span class="k">52주 최저</span><div class="v">${item?.lo52 ? (cur ? money(item.lo52, cur) : n(item.lo52, 2)) : '—'}</div><div class="d">${item?.offlo52 === null || item?.offlo52 === undefined ? '' : pct(item.offlo52)}</div></div>
       <div><span class="k">시가총액</span><div class="v">${capTxt}</div><div class="d">${u ? (u.m === 'KOSPI' || u.m === 'KOSDAQ' ? '억원 기준' : '백만 달러 기준') : '—'}</div></div>
-      <div><span class="k">RSI 14</span><div class="v">${rsi === null || rsi === undefined ? '—' : n(rsi, 1)}</div><div class="d">${rsi >= 70 ? '과열' : rsi <= 30 ? '침체' : '중립'} · 20일선 ${pct(item?.dma20)}</div></div>
+      <div><span class="k"><abbr title="RSI(상대강도지수)는 최근 14거래일의 상승폭과 하락폭을 비교한 0~100 지표입니다. 70 이상은 과열, 30 이하는 침체로 봅니다.">RSI(14일)</abbr></span><div class="v">${rsi === null || rsi === undefined ? '—' : n(rsi, 1)}</div><div class="d">${rsi >= 70 ? '과열' : rsi <= 30 ? '침체' : '중립'} · 20일선 ${pct(item?.dma20)}</div></div>
     </div>
   </section>
 
   ${sec('01', '시세 차트', h ? `일봉 ${h.rows.length}개 · ${dDot(h.rows[0].d)} – ${dDot(h.rows[h.rows.length - 1].d)}` : '일봉 자료 없음',
     h ? `<div id="detail-chart"></div>
-      <p class="note cnote">기본 40일 이동평균선. <b>지표 · 기간</b>에서 20·60·120·200일선, 볼린저밴드, RSI, 거래량을 켜고 기간을 바꿉니다.
+      <p class="note cnote">기본 40일 이동평균선. <b>지표 · 기간</b>에서 20·60·120·200일선, 볼린저밴드, RSI, 거래량을 켜고 기간을 바꿉니다. RSI(상대강도지수)는 최근 14거래일의 상승폭과 하락폭을 비교한 0~100 지표입니다. 70 이상은 과열, 30 이하는 침체로 봅니다.
         ${cur === 'USD' ? '달러 자산이라 차트는 달러 기준입니다. 원화 환산 수익률은 아래 표에 있습니다.' : ''}</p>`
       : `<div class="empty"><b>${esc(name)}</b>의 일봉이 아직 수집되지 않았습니다. 검색·시세는 되지만 차트는 일봉 수집 대상 종목만 그립니다.
          <br>시세·차트는 네이버 증권에서도 볼 수 있습니다. ${srcLink(u ? `https://m.stock.naver.com/domestic/stock/${u.k}` : 'https://finance.naver.com', '네이버 증권')}</div>`)}

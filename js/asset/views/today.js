@@ -135,10 +135,11 @@ export async function render(root) {
           <tr><td>20일선</td><td class="n r">${n(ks.ma20, 2)}</td><td class="dim r">${pct(ks.dma20)}</td></tr>
           <tr><td>60일선</td><td class="n r">${n(ks.ma60, 2)}</td><td class="dim r">${pct(ks.dma60)}</td></tr>
           <tr><td>200일선</td><td class="n r">${n(ks.ma200, 2)}</td><td class="dim r">${pct(ks.dma200)}</td></tr>
-          <tr><td>RSI 14</td><td class="n r">${n(ks.rsi14, 1)}</td><td class="dim r">${ks.rsi14 >= 70 ? '과열' : ks.rsi14 <= 30 ? '침체' : '중립'}</td></tr>
+          <tr><td><abbr title="RSI(상대강도지수)는 최근 14거래일의 상승폭과 하락폭을 비교한 0~100 지표입니다. 70 이상은 과열, 30 이하는 침체로 봅니다.">RSI(14일)</abbr></td><td class="n r">${n(ks.rsi14, 1)}</td><td class="dim r">${ks.rsi14 >= 70 ? '과열' : ks.rsi14 <= 30 ? '침체' : '중립'}</td></tr>
           <tr><td>1년 최대 낙폭</td><td class="n r">${pct(ks.mdd1y)}</td><td class="dim r">고점→저점</td></tr>
           <tr><td>코스닥</td><td class="n r">${n(kq.last, 2)}</td><td class="dim r">${pctS(kq.chg1d)}</td></tr>
         </table></div>
+        <p class="note" style="margin-top:10px">RSI(상대강도지수)는 최근 14거래일의 상승폭과 하락폭을 비교한 0~100 지표입니다. 70 이상은 과열, 30 이하는 침체로 봅니다.</p>
         <p class="note" style="margin-top:12px">시세 출처: 네이버 증권·야후 파이낸스 일봉. 기준 ${dDot(lastD)}${hd.phase === 'closed' || hd.phase === 'prev' ? ' 마감' : ' · 수집 ' + esc(snapAt)}.</p>
       </div>
     </div>`)}
