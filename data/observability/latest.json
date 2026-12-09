@@ -1,22 +1,22 @@
 {
  "schema": "lets_observability_v1",
- "run_id": "asset-20261209T032353Z",
- "observed_at": "2026-12-09T03:23:53.194083+00:00",
+ "run_id": "asset-20261209T103243Z",
+ "observed_at": "2026-12-09T10:32:43.739670+00:00",
  "service_id": "asset",
  "source": "ledgers+analysis",
  "stages": {
   "collect": {
    "status": "success",
-   "ok": 12475,
+   "ok": 42552,
    "datasets": 11,
    "empty": [],
    "unreadable": [],
-   "detail": "원장 11개 · 12,475건 (캐시로 복원한 시세·실거래는 건수 미측정)",
+   "detail": "원장 11개 · 42,552건 (캐시로 복원한 시세·실거래는 건수 미측정)",
    "seconds": 0.5
   },
   "analyze": {
    "status": "success",
-   "ok": 12475,
+   "ok": 42552,
    "sections": 8,
    "quality_issue_count": 2,
    "detail": "disclosures:ok · fundamentals:ok · insider:ok · rich:ok · prime_land:ok · rent:ok · apt_info:ok · people_ledgers:ok",
@@ -36,18 +36,18 @@
    "status": "success",
    "ok": 66,
    "detail": "World Bank 한국 GDP",
-   "seconds": 0.2
+   "seconds": 0.0
   }
  },
  "counts": {
-  "records": 12475,
-  "increment": 0,
+  "records": 42552,
+  "increment": 30077,
   "datasets": 11,
   "disclosures": 500,
   "listed_companies": 2597,
-  "insider_reports": 792,
+  "insider_reports": 955,
   "rich_people": 300,
-  "apartment_complexes": 1527,
+  "apartment_complexes": 31441,
   "apartment_coords": 358,
   "rent_regions": 221,
   "jeonse_over_100": 57,
@@ -55,17 +55,17 @@
   "ethics_review": 5135,
   "stories": 78,
   "market_cap_krw": 4594934400000000,
-  "insider_net_krw": 5318335574595,
+  "insider_net_krw": 8319775074245,
   "world_bank_rows": 66,
   "quality_issues": 2,
   "by_dataset": {
    "disclosures": 500,
    "fundamentals": 2597,
-   "insider": 792,
+   "insider": 955,
    "rich": 300,
    "prime-land": 300,
    "rent": 221,
-   "apt-info": 1527,
+   "apt-info": 31441,
    "market": null,
    "trades": null,
    "lawyers": 1004,
@@ -80,8 +80,8 @@
    "label": "DART 공시",
    "records": 500,
    "files": 1,
-   "bytes": 186973,
-   "last_at": "2026-12-09T11:50:30+09:00",
+   "bytes": 186705,
+   "last_at": "2026-12-09T18:58:54+09:00",
    "age_hours": 0.6,
    "stale": null,
    "error": null
@@ -92,7 +92,7 @@
    "records": 2597,
    "files": 1,
    "bytes": 1083973,
-   "last_at": "2026-12-09T11:50:30+09:00",
+   "last_at": "2026-12-09T18:58:54+09:00",
    "age_hours": 0.6,
    "stale": null,
    "error": null
@@ -100,10 +100,10 @@
   {
    "id": "insider",
    "label": "임원·5% 대량보유 보고",
-   "records": 792,
+   "records": 955,
    "files": 1,
-   "bytes": 294662,
-   "last_at": "2026-12-09T11:50:30+09:00",
+   "bytes": 355341,
+   "last_at": "2026-12-09T18:58:54+09:00",
    "age_hours": 0.6,
    "stale": null,
    "error": null
@@ -114,7 +114,7 @@
    "records": 300,
    "files": 1,
    "bytes": 330569,
-   "last_at": "2026-12-09T11:50:30+09:00",
+   "last_at": "2026-12-09T18:58:54+09:00",
    "age_hours": 0.6,
    "stale": null,
    "error": null
@@ -125,7 +125,7 @@
    "records": 300,
    "files": 1,
    "bytes": 134283,
-   "last_at": "2026-12-09T11:50:30+09:00",
+   "last_at": "2026-12-09T18:58:54+09:00",
    "age_hours": 0.6,
    "stale": null,
    "error": null
@@ -137,18 +137,18 @@
    "files": 1,
    "bytes": 113972,
    "last_at": "2026-12-09T06:04:39+09:00",
-   "age_hours": 6.3,
+   "age_hours": 13.5,
    "stale": null,
    "error": null
   },
   {
    "id": "apt-info",
    "label": "아파트 단지 정보",
-   "records": 1527,
+   "records": 31441,
    "files": 1,
-   "bytes": 1002909,
-   "last_at": "2026-12-04T00:00:00+09:00",
-   "age_hours": 132.4,
+   "bytes": 5312685,
+   "last_at": "2026-12-09T00:00:00+09:00",
+   "age_hours": 19.5,
    "stale": null,
    "error": null
   },
@@ -159,7 +159,7 @@
    "files": 171,
    "bytes": 22651685,
    "last_at": "2026-12-09T10:54:24+09:00",
-   "age_hours": 1.5,
+   "age_hours": 8.6,
    "stale": null,
    "error": null
   },
@@ -181,7 +181,7 @@
    "files": 1,
    "bytes": 792869,
    "last_at": "2026-12-07T09:20:12+09:00",
-   "age_hours": 51.1,
+   "age_hours": 58.2,
    "stale": null,
    "error": null
   },
@@ -191,9 +191,9 @@
    "records": 5135,
    "files": 1,
    "bytes": 3026127,
-   "last_at": "2026-12-04T14:08:23+09:00",
-   "age_hours": 118.3,
-   "stale": "medium",
+   "last_at": "2026-12-09T12:55:58+09:00",
+   "age_hours": 6.6,
+   "stale": null,
    "error": null
   },
   {
@@ -201,8 +201,8 @@
    "label": "공개 기록(스토리)",
    "records": 78,
    "files": 1,
-   "bytes": 14450,
-   "last_at": "2026-12-09T11:50:30+09:00",
+   "bytes": 14505,
+   "last_at": "2026-12-09T18:58:54+09:00",
    "age_hours": 0.6,
    "stale": null,
    "error": null
@@ -214,13 +214,13 @@
    "files": 1,
    "bytes": 49152,
    "last_at": "2026-11-27T08:57:38+09:00",
-   "age_hours": 291.4,
+   "age_hours": 298.6,
    "stale": null,
    "error": null
   }
  ],
  "analysis": {
-  "generated_at": "2026-12-09T03:23:53.628120+00:00",
+  "generated_at": "2026-12-09T10:32:44.095337+00:00",
   "quality": {
    "issue_count": 2,
    "issues": [
@@ -234,59 +234,59 @@
      "level": "low",
      "key": "apt-coords",
      "title": "단지 좌표 보유율이 절반 미만",
-     "detail": "358/1527곳 — 지도 레이어 정확도에 영향을 줘요."
+     "detail": "358/31441곳 — 지도 레이어 정확도에 영향을 줘요."
     }
    ]
   },
   "sections": {
    "disclosures": {
     "source": "금융감독원 전자공시 DART",
-    "updated_at": "2026-12-09T11:50:30+09:00",
+    "updated_at": "2026-12-09T18:58:54+09:00",
     "records": 500,
-    "today": 42,
-    "unique_corps": 317,
+    "today": 171,
+    "unique_corps": 334,
     "by_tag": [
      {
       "key": "임원·주요주주 소유 변동",
-      "count": 184
+      "count": 162
      },
      {
       "key": "5% 대량보유",
-      "count": 131
+      "count": 125
      },
      {
       "key": "대규모 공급계약",
-      "count": 70
+      "count": 73
      },
      {
       "key": "유상증자",
-      "count": 30
+      "count": 32
      },
      {
       "key": "배당",
-      "count": 19
+      "count": 31
      },
      {
-      "key": "합병",
-      "count": 17
+      "key": "자사주 취득",
+      "count": 19
      }
     ],
     "by_market": [
      {
       "key": "KOSDAQ",
-      "count": 293
+      "count": 322
      },
      {
       "key": "KOSPI",
-      "count": 207
+      "count": 178
      }
     ],
     "with_source_url_ratio": 1.0,
-    "cap_coverage_ratio": 0.988
+    "cap_coverage_ratio": 0.992
    },
    "fundamentals": {
     "source": "금융감독원 DART 다중회사 주요계정 + 네이버 증권 시가총액",
-    "updated_at": "2026-12-09T11:50:30+09:00",
+    "updated_at": "2026-12-09T18:58:54+09:00",
     "annual": "2025_11011",
     "quarter": "2026_11014",
     "records": 2597,
@@ -341,16 +341,16 @@
    },
    "insider": {
     "source": "금융감독원 DART 임원·주요주주 특정증권 소유 보고 · 주식 등의 대량보유 상황 보고",
-    "updated_at": "2026-12-09T11:50:30+09:00",
-    "records": 792,
-    "insider": 566,
-    "major_5pct": 226,
-    "buy_count": 460,
-    "sell_count": 106,
-    "buy_value_krw": 11106201699550,
-    "sell_value_krw": -5787866124955,
-    "net_value_krw": 5318335574595,
-    "unique_corps": 222,
+    "updated_at": "2026-12-09T18:58:54+09:00",
+    "records": 955,
+    "insider": 675,
+    "major_5pct": 280,
+    "buy_count": 551,
+    "sell_count": 124,
+    "buy_value_krw": 14225203140810,
+    "sell_value_krw": -5905428066565,
+    "net_value_krw": 8319775074245,
+    "unique_corps": 244,
     "top_by_value": [
      {
       "corp": "LG에너지솔루션",
@@ -385,9 +385,9 @@
     ]
    },
    "rich": {
-    "updated_at": "2026-12-09T11:50:30+09:00",
+    "updated_at": "2026-12-09T18:58:54+09:00",
     "records": 300,
-    "companies_covered": 4023,
+    "companies_covered": 4024,
     "homonym_risk": 7,
     "with_photo": 16,
     "with_wikidata": 41,
@@ -396,7 +396,7 @@
    },
    "prime_land": {
     "source": "국토교통부 아파트 매매 실거래가 (공공데이터포털)",
-    "updated_at": "2026-12-09T11:50:30+09:00",
+    "updated_at": "2026-12-09T18:58:54+09:00",
     "top_trades_90d": 100,
     "record_highs_30d": 200,
     "regions_with_data": 255,
@@ -444,19 +444,19 @@
    },
    "apt_info": {
     "source": "국토교통부 K-apt 단지목록·기본정보·상세정보 (공공데이터포털)",
-    "updated_at": "2026-12-04",
-    "records": 1527,
+    "updated_at": "2026-12-09",
+    "records": 31441,
     "with_coords": 358,
-    "with_build_year": 1129,
-    "regions": 5
+    "with_build_year": 25128,
+    "regions": 224
    },
    "people_ledgers": {
     "ethics_review": 5135,
-    "ethics_updated_at": "2026-12-04T14:08:23+09:00",
+    "ethics_updated_at": "2026-12-09T12:55:58+09:00",
     "lawyers": 1004,
     "lawyers_updated_at": "2026-12-07T09:20:12+09:00",
     "stories": 78,
-    "stories_updated_at": "2026-12-09T11:50:30+09:00"
+    "stories_updated_at": "2026-12-09T18:58:54+09:00"
    }
   }
  },
