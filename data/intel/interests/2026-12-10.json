@@ -1,0 +1,289 @@
+{
+ "schema": "lets_asset_interests_v1",
+ "date": "2026-12-10",
+ "generated_at": "2026-12-10T04:58:46+09:00",
+ "title": "경기고등학교 동문 3명의 상장주식 2.6조",
+ "kicker": "학연 · 자본",
+ "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>경기고등학교</b>이 있는 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>2.6조</b>입니다. 이 가운데 <b>2쌍</b>은 가족 기록으로도 이어져 있습니다.",
+ "theme": {
+  "type": "school",
+  "type_label": "학연",
+  "key": "경기고등학교",
+  "label": "경기고등학교",
+  "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
+  "shared_corp": []
+ },
+ "stats": {
+  "people": 3,
+  "cap_krw": 2590254270100,
+  "flows": 6,
+  "dated_flows": 0,
+  "edges": 5,
+  "family_pairs": 2,
+  "corp_pairs": 0
+ },
+ "facts": [
+  {
+   "label": "관계로 묶인 사람",
+   "value": "3명"
+  },
+  {
+   "label": "신고된 상장주식",
+   "value": "2.6조"
+  },
+  {
+   "label": "가족 연결",
+   "value": "2쌍"
+  },
+  {
+   "label": "공동 지분",
+   "value": "—"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "h:경기고등학교",
+    "kind": "hub",
+    "type": "학연",
+    "name": "경기고등학교",
+    "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
+    "count": 3,
+    "total": 250
+   },
+   {
+    "id": "p:방시혁",
+    "kind": "person",
+    "name": "방시혁",
+    "role": "지분",
+    "desc": "대한민국의 작곡가 및 음악 프로듀서, 하이브의 설립자",
+    "cap_krw": 2116408435200,
+    "rank": 15,
+    "top_corp": "하이브",
+    "pct": 28.41,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Bang_Si-hyuk_on_24_June_2022.jpg?width=320",
+    "qid": "Q16082706",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%A9%EC%8B%9C%ED%98%81",
+    "source": "https://www.wikidata.org/wiki/Q16082706",
+    "educations": [
+     "경기고등학교",
+     "서울대학교 미학 학사"
+    ],
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {}
+   },
+   {
+    "id": "p:이순형",
+    "kind": "person",
+    "name": "이순형",
+    "role": "지분",
+    "desc": "대한민국의 기업가, 세아그룹 회장",
+    "cap_krw": 168469477100,
+    "rank": 219,
+    "top_corp": "세아제강지주",
+    "pct": 12.56,
+    "photo": null,
+    "qid": "Q27953207",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%88%9C%ED%98%95",
+    "source": "https://www.wikidata.org/wiki/Q27953207",
+    "educations": [
+     "한양대학교",
+     "경기고등학교"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:홍석조",
+    "kind": "person",
+    "name": "홍석조",
+    "role": "지분",
+    "desc": "대한민국의 기업인, BGF리테일 회장",
+    "cap_krw": 305376357800,
+    "rank": 127,
+    "top_corp": "BGF리테일",
+    "pct": 7.36,
+    "photo": null,
+    "qid": "Q16179644",
+    "people": "https://pyw31337.github.io/people/?q=%ED%99%8D%EC%84%9D%EC%A1%B0",
+    "source": "https://www.wikidata.org/wiki/Q16179644",
+    "educations": [
+     "경기고등학교"
+    ],
+    "birth": [
+     "부산광역시"
+    ],
+    "family": {
+     "father": [
+      "홍진기"
+     ],
+     "mother": [
+      "김윤남"
+     ]
+    }
+   },
+   {
+    "id": "c:홍진기",
+    "kind": "context",
+    "name": "홍진기",
+    "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:김윤남",
+    "kind": "context",
+    "name": "김윤남",
+    "rel": "모",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   }
+  ],
+  "edges": [
+   {
+    "a": "h:경기고등학교",
+    "b": "p:방시혁",
+    "type": "학연",
+    "label": "경기고등학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:경기고등학교",
+    "b": "p:이순형",
+    "type": "학연",
+    "label": "경기고등학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:경기고등학교",
+    "b": "p:홍석조",
+    "type": "학연",
+    "label": "경기고등학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:홍석조",
+    "b": "c:홍진기",
+    "type": "가족",
+    "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:홍석조",
+    "b": "c:김윤남",
+    "type": "가족",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "person": "방시혁",
+   "kind": "지분",
+   "corp": "하이브",
+   "code": "352820",
+   "shares": 12247734,
+   "pct": 28.41,
+   "value_krw": 2116408435200,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%95%98%EC%9D%B4%EB%B8%8C",
+   "naver": "https://m.stock.naver.com/domestic/stock/352820"
+  },
+  {
+   "person": "홍석조",
+   "kind": "지분",
+   "corp": "BGF리테일",
+   "code": "282330",
+   "shares": 1271876,
+   "pct": 7.36,
+   "value_krw": 170177008800,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=BGF%EB%A6%AC%ED%85%8C%EC%9D%BC",
+   "naver": "https://m.stock.naver.com/domestic/stock/282330"
+  },
+  {
+   "person": "홍석조",
+   "kind": "지분",
+   "corp": "BGF",
+   "code": "027410",
+   "shares": 31009025,
+   "pct": 32.4,
+   "value_krw": 135199349000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=BGF",
+   "naver": "https://m.stock.naver.com/domestic/stock/027410"
+  },
+  {
+   "person": "이순형",
+   "kind": "지분",
+   "corp": "세아제강지주",
+   "code": "003030",
+   "shares": 520256,
+   "pct": 12.56,
+   "value_krw": 67373152000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%84%B8%EC%95%84%EC%A0%9C%EA%B0%95%EC%A7%80%EC%A3%BC",
+   "naver": "https://m.stock.naver.com/domestic/stock/003030"
+  },
+  {
+   "person": "이순형",
+   "kind": "지분",
+   "corp": "라온시큐어",
+   "code": "042510",
+   "shares": 2000000,
+   "pct": 18.01,
+   "value_krw": 49900000000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%9D%BC%EC%98%A8%EC%8B%9C%ED%81%90%EC%96%B4",
+   "naver": "https://m.stock.naver.com/domestic/stock/042510"
+  },
+  {
+   "person": "이순형",
+   "kind": "지분",
+   "corp": "세아제강",
+   "code": "306200",
+   "shares": 221710,
+   "pct": 7.82,
+   "value_krw": 25718360000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%84%B8%EC%95%84%EC%A0%9C%EA%B0%95",
+   "naver": "https://m.stock.naver.com/domestic/stock/306200"
+  }
+ ],
+ "sources": [
+  {
+   "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
+   "url": "https://pyw31337.github.io/people/"
+  },
+  {
+   "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
+   "url": "https://dart.fss.or.kr"
+  }
+ ],
+ "caveats": [
+  "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
+  "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
+  "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
+  "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
+ ],
+ "inputs": {
+  "rich_people": 300,
+  "insider_rows": 675,
+  "major5_rows": 280,
+  "disclosures": 500
+ },
+ "theme_key": "school:경기고등학교",
+ "backfill": false
+}

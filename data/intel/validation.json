@@ -1,87 +1,24 @@
 {
- "updated_at": "2026-12-09T18:58:54+09:00",
+ "updated_at": "2026-12-10T04:18:16+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 109,
+  "ok": 116,
   "mismatch": [
-   {
-    "symbol": "034730.KS",
-    "name": "SK",
-    "yahoo": 583000.0,
-    "yahoo_date": "2026-12-09",
-    "naver": 590500.0,
-    "diff_pct": -1.27,
-    "ok": false
-   },
-   {
-    "symbol": "066570.KS",
-    "name": "LG전자",
-    "yahoo": 149750.0,
-    "yahoo_date": "2026-12-09",
-    "naver": 151900.0,
-    "diff_pct": -1.42,
-    "ok": false
-   },
-   {
-    "symbol": "010120.KS",
-    "name": "LS ELECTRIC",
-    "yahoo": 151100.0,
-    "yahoo_date": "2026-12-09",
-    "naver": 153400.0,
-    "diff_pct": -1.5,
-    "ok": false
-   },
-   {
-    "symbol": "010130.KS",
-    "name": "고려아연",
-    "yahoo": 971000.0,
-    "yahoo_date": "2026-12-09",
-    "naver": 985000.0,
-    "diff_pct": -1.42,
-    "ok": false
-   },
-   {
-    "symbol": "042700.KS",
-    "name": "한미반도체",
-    "yahoo": 174700.0,
-    "yahoo_date": "2026-12-09",
-    "naver": 177500.0,
-    "diff_pct": -1.58,
-    "ok": false
-   },
-   {
-    "symbol": "042660.KS",
-    "name": "한화오션",
-    "yahoo": 50900.0,
-    "yahoo_date": "2026-12-09",
-    "naver": 51500.0,
-    "diff_pct": -1.17,
-    "ok": false
-   },
-   {
-    "symbol": "247540.KQ",
-    "name": "에코프로비엠",
-    "yahoo": 101400.0,
-    "yahoo_date": "2026-12-09",
-    "naver": 100300.0,
-    "diff_pct": 1.1,
-    "ok": false
-   },
    {
     "symbol": "226950.KQ",
     "name": "올릭스",
-    "yahoo": 111200.0,
+    "yahoo": 109500.0,
     "yahoo_date": "2026-12-09",
-    "naver": 110000.0,
-    "diff_pct": 1.09,
+    "naver": 108200.0,
+    "diff_pct": 1.2,
     "ok": false
    }
   ],
   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"
  },
  "holdings_report_vs_insider": {
-  "checked": 135,
-  "same": 98,
+  "checked": 134,
+  "same": 96,
   "changed": [
    {
     "name": "이재용",
@@ -161,13 +98,6 @@
     "insider_date": "2026-03-05"
    },
    {
-    "name": "조원태",
-    "corp": "한진칼",
-    "report_shares": 3866745,
-    "insider_shares": 3869612,
-    "insider_date": "2026-08-11"
-   },
-   {
     "name": "김승연",
     "corp": "한화",
     "report_shares": 6420667,
@@ -189,18 +119,11 @@
     "insider_date": "2026-11-09"
    },
    {
-    "name": "박지원",
-    "corp": "두산",
-    "report_shares": 917957,
-    "insider_shares": 928066,
-    "insider_date": "2026-03-05"
-   },
-   {
-    "name": "박지원",
-    "corp": "두산",
-    "report_shares": 10109,
-    "insider_shares": 928066,
-    "insider_date": "2026-03-05"
+    "name": "조원태",
+    "corp": "한진칼",
+    "report_shares": 3866745,
+    "insider_shares": 3869612,
+    "insider_date": "2026-08-11"
    },
    {
     "name": "김동관",
@@ -215,6 +138,20 @@
     "report_shares": 8919932,
     "insider_shares": 3206409,
     "insider_date": "2026-11-05"
+   },
+   {
+    "name": "박지원",
+    "corp": "두산",
+    "report_shares": 917957,
+    "insider_shares": 928066,
+    "insider_date": "2026-03-05"
+   },
+   {
+    "name": "박지원",
+    "corp": "두산",
+    "report_shares": 10109,
+    "insider_shares": 928066,
+    "insider_date": "2026-03-05"
    },
    {
     "name": "김동선",
@@ -280,18 +217,18 @@
     "insider_date": "2026-03-09"
    },
    {
-    "name": "박성식",
-    "corp": "제주반도체",
-    "report_shares": 3566420,
-    "insider_shares": 3849456,
-    "insider_date": "2026-05-22"
-   },
-   {
     "name": "원종석",
     "corp": "신영증권",
     "report_shares": 1375623,
     "insider_shares": 1384453,
     "insider_date": "2026-10-16"
+   },
+   {
+    "name": "박성식",
+    "corp": "제주반도체",
+    "report_shares": 3566420,
+    "insider_shares": 3849456,
+    "insider_date": "2026-05-22"
    },
    {
     "name": "한상열",
@@ -341,12 +278,19 @@
     "report_shares": 1854723,
     "insider_shares": 1860263,
     "insider_date": "2026-10-29"
+   },
+   {
+    "name": "이환철",
+    "corp": "엘앤씨바이오",
+    "report_shares": 5499114,
+    "insider_shares": 11856044,
+    "insider_date": "2026-10-30"
    }
   ],
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 6294,
+  "duplicate_rows": 6327,
   "over_5x_region_ppy": 8,
   "samples": [
    {
@@ -428,7 +372,7 @@
   "firm_confirmed": 1
  },
  "fundamentals_sanity": {
-  "companies": 2597,
+  "companies": 2600,
   "per_over_1000": 18,
   "pbr_over_50": 18,
   "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"
