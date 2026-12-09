@@ -31,6 +31,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: 엑셀 읽기 도구 (정비사업 현황 파일용 openpyxl)
+        run: python3 -m pip install -q openpyxl
+        continue-on-error: true
       # 캐시 version 은 path 목록의 해시다 — 목록을 바꾸면 예전 캐시는 읽히지 않는다.
       # 2026-12-03 이전 형식(아래 네 줄)도 먼저 읽어 두고, 이 작업이 끝날 때 새 형식으로 다시 저장한다.
       - name: 예전 형식 캐시 복구 (경로 목록이 달라 못 읽는 지난 캐시)
@@ -95,7 +98,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
       - name: 주민등록 인구·세대 (행안부 · 구/동 월별)
-        run: python3 scripts/realestate/collect_population.py --months 12
+        run: python3 scripts/realestate/collect_population.py --months 12 --workers 4   # 최신 달이 이미 있으면 바로 끝남
         continue-on-error: true
         timeout-minutes: 15
       - name: 서울시 정비사업 추진현황 (열린데이터광장 OA-22856) + 철도 링크 확인
@@ -112,7 +115,7 @@ jobs:
         timeout-minutes: 10
       # ---- 단지 기본정보·좌표·지도 썸네일, 인물 썸네일 (2026-12-04 보강) ----
       - name: 단지 기본정보 (K-apt 세대수·사용승인일·주소 — 실거래 단지명과 매칭)
-        run: python3 scripts/realestate/collect_apt_info.py
+        run: python3 scripts/realestate/collect_apt_info.py --workers 4 --budget-min 12   # 12분이 지나면 받은 만큼 저장하고 다음 실행에서 이어 받음
         env:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
         continue-on-error: true

@@ -9,14 +9,21 @@
 - 순이동(전입−전출): 행안부 '지역별 인구이동 현황'은 공공데이터포털 오픈API 키(별도 등록)가
   필요해 받지 않는다. 화면에는 `인구 증감`으로 표기하고 `status`에 미수집 사유를 남긴다.
 
-사용: python3 scripts/realestate/collect_population.py [--months 12] [--dry]
+사용: python3 scripts/realestate/collect_population.py [--months 12] [--dry] [--workers 4] [--force]
+
+- 월별 통계라 이미 받은 최신 달이 같으면(그리고 대상 구가 모두 들어 있으면) 네트워크를 쓰지 않고 끝낸다(--force 로 무시).
+- 시도·구 조회는 서로 독립이라 --workers 개를 동시에 보낸다(기본 4 — 행안부 서버에 무리가 없는 수준).
+  예전에는 120여 개 구를 한 줄로 조회하다 Actions 단계 제한(15분)에 걸려 매번 결과를 쓰지 못하고 끝났다.
 """
 
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import re
+import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.parse
 import urllib.request
 from datetime import date
@@ -115,9 +122,25 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--months", type=int, default=12)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
+    global print
+    print = functools.partial(print, flush=True)  # Actions 로그에 진행 상황이 바로 보이게
+    t_start = time.time()
     back = max(2, min(24, args.months))
     months = month_list(back)
+    path = ROOT / "data/geo/population.json"
+    if not args.force and not args.dry and path.exists():
+        try:
+            old = json.loads(path.read_text())
+            have_apt0 = {f.stem for f in (ROOT / "data/realestate/apt").glob("*.json")} if (ROOT / "data/realestate/apt").exists() else set()
+            missing = [c for c in have_apt0 if c not in old.get("dongs", {})]
+            if old.get("months", [])[-1:] == months[-1:] and old.get("regions") and len(missing) <= len(old.get("status", {}).get("dong_missing", [])):
+                print(f"population: 최신 달({months[-1]}) 자료가 이미 있어 건너뜀 · 시군구 {len(old['regions'])} · 구 {len(old.get('dongs', {}))}")
+                return 0
+        except (ValueError, KeyError, IndexError):
+            pass
     y0, m0 = map(int, months[0].split("-"))
     y1, m1 = map(int, months[-1].split("-"))
 
@@ -137,11 +160,18 @@ def main() -> int:
         return 1
 
     regions: dict[str, dict] = {}
-    for name, code in sido.items():
+    pool = ThreadPoolExecutor(max_workers=max(1, args.workers))
+
+    def sido_rows(item):
+        name, code = item
         try:
-            rows = parse(query("2", code, "A", y0, m0, y1, m1), back)
-        except Exception as e:
-            status["sido_fail"].append(f"{name}: {e}")
+            return name, parse(query("2", code, "A", y0, m0, y1, m1), back), None
+        except Exception as e:  # noqa: BLE001
+            return name, None, e
+
+    for name, rows, err in pool.map(sido_rows, sido.items()):
+        if err is not None:
+            status["sido_fail"].append(f"{name}: {err}")
             continue
         status["sido_ok"] += 1
         for r in rows:
@@ -167,6 +197,7 @@ def main() -> int:
     have_apt = {f.stem for f in (ROOT / "data/realestate/apt").glob("*.json")} if (ROOT / "data/realestate/apt").exists() else set()
     targets = ["11530"] + sorted(c for c in have_apt if c != "11530")
     out_dongs = {}
+    jobs = []
     for code in targets:
         m = next((r for r in meta if r["code"] == code), None)
         if not m:
@@ -177,10 +208,19 @@ def main() -> int:
             status.setdefault("dong_missing", []).append(gname)
             continue
         hk = gu.get((sido_name, next(g for (s, g) in gu if norm(g) == norm(gname))))
+        jobs.append((code, gname, sido[sido_name], hk))
+
+    def dong_rows(job):
+        code, gname, lvl1, hk = job
         try:
-            rows = parse(query("2", sido[sido_name], hk, y0, m0, y1, m1), back)
-        except Exception as e:
-            status.setdefault("dong_fail", []).append(f"{gname}: {e}")
+            return code, gname, parse(query("2", lvl1, hk, y0, m0, y1, m1), back), None
+        except Exception as e:  # noqa: BLE001
+            return code, gname, None, e
+
+    print(f"population: 시도 {status['sido_ok']}곳 완료 · 구 {len(jobs)}곳 조회 시작 (동시 {args.workers}) · {time.time() - t_start:.0f}초")
+    for code, gname, rows, err in pool.map(dong_rows, jobs):
+        if err is not None:
+            status.setdefault("dong_fail", []).append(f"{gname}: {err}")
             continue
         dongs, gu_row = {}, None
         for r in rows:
@@ -213,11 +253,11 @@ def main() -> int:
                           "dongs": {k: len(v["dongs"]) for k, v in out_dongs.items()},
                           "status": status}, ensure_ascii=False))
         return 0
-    path = ROOT / "data/geo/population.json"
+    pool.shutdown()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print(f"population: {len(out_regions)} 시군구 · {sum(len(v['dongs']) for v in out_dongs.values())} 동 · "
-          f"{len(months)}개월 ({months[0]}~{months[-1]}) → {path.stat().st_size / 1024:.0f}KB")
+          f"{len(months)}개월 ({months[0]}~{months[-1]}) → {path.stat().st_size / 1024:.0f}KB · {time.time() - t_start:.0f}초")
     return 0
 
 

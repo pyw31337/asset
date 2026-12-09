@@ -18,16 +18,21 @@
              park_per_unit, elev_cnt, mgr_company, structure, subway_station, education, ...} } }
 
 - 기본정보·상세정보 호출 수를 줄이려고 `data/raw/apt_basis.json` 에 kaptCode 별 응답을 캐시한다(기본 30일).
+- 기본·상세 조회는 시군구마다 먼저 모아 --workers 개씩 동시에 보낸다(기본 4). --budget-min(기본 12분)이 지나면
+  새 조회를 멈추고 그때까지 받은 것을 저장한다. 예전에는 한 줄로 조회하다 Actions 단계 제한(15분)에 걸려
+  캐시·결과를 한 번도 저장하지 못하고 같은 조회를 매번 처음부터 반복했다(12-04 이후 갱신 없음).
 - K-apt 는 가입 단지만 담는다. 실거래에는 있으나 K-apt 에 없는 단지는 이름만 남기고 값은 비운다(추정으로 채우지 않는다).
 """
 
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -266,7 +271,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--regions", default="")
     ap.add_argument("--refresh-days", type=int, default=30)
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--budget-min", type=float, default=12.0)
     ar = ap.parse_args()
+    global print
+    print = functools.partial(print, flush=True)
+    t_start = time.time()
+    over = lambda: (time.time() - t_start) / 60 > ar.budget_min  # noqa: E731
+    pool = ThreadPoolExecutor(max_workers=max(1, ar.workers))
+    stopped = False
 
     key = os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip()
     if not key and Path("/workspace/.data_go_kr_key").exists():
@@ -316,11 +329,44 @@ def main() -> int:
             if len(r) >= 7 and r[1] and r[6]:
                 builds[(r[1], r[2])] = int(r[6])
 
+        if over():
+            stopped = True
+            print(f"apt_info: 시간 예산 {ar.budget_min:.0f}분 도달 — {code} 부터는 다음 실행에서 이어 받음")
+            break
         complex_rows = list_complexes(key, code)
         calls += 1
         matched = 0
+        matches = {k: best_match(k[0], k[1], complex_rows) for k in trades}
+
+        # 이번 시군구에서 새로 받아야 할 단지를 모아 동시에 조회한다(캐시만 갱신, 화면용 값은 아래에서 만든다)
+        def stale(at):
+            return not at or (today - date.fromisoformat(at[:10])).days >= ar.refresh_days
+        kapts = sorted({c.get("kaptCode") for c in matches.values() if c and c.get("kaptCode")})
+        need_b = [k for k in kapts if stale((cache.get(k) or {}).get("_at")) or not (cache.get(k) or {}).get("spec")]
+        if need_b and not over():
+            for kapt, b in zip(need_b, pool.map(lambda k: basis(key, k), need_b)):
+                calls += 1
+                if b:
+                    entry = cache.get(kapt) or {}
+                    entry.update({
+                        "_at": datetime.now(KST).isoformat(timespec="seconds"),
+                        "units": b.get("kaptdaCnt"), "use_date": ymd(b.get("kaptUsedate")), "addr": b.get("kaptAddr"),
+                        "road": b.get("doroJuso"), "dongs": b.get("kaptDongCnt"), "name": b.get("kaptName"), "bjd": b.get("bjdCode"),
+                        "spec": {**entry.get("spec", {}), **spec_fields(b, None)},
+                    })
+                    cache[kapt] = entry
+        need_d = [k for k in kapts if (cache.get(k) or {}).get("units") and stale((cache.get(k) or {}).get("_detail_at"))]
+        if need_d and not over():
+            for kapt, d in zip(need_d, pool.map(lambda k: detail(key, k), need_d)):
+                calls += 1
+                if d:
+                    entry = cache[kapt]
+                    entry["spec"] = {**entry.get("spec", {}), **spec_fields(None, d)}
+                    entry["_detail_at"] = datetime.now(KST).isoformat(timespec="seconds")
+        save(CACHE, cache)  # 시군구마다 저장 — 시간 제한에 걸려도 받은 만큼은 남는다
+        print(f"apt_info: {code} 단지 {len(trades)} · 기본 {len(need_b)} · 상세 {len(need_d)} 조회 · 누적 {calls}회 · {time.time() - t_start:.0f}초")
         for (name, umd), t in trades.items():
-            c = best_match(name, umd, complex_rows)
+            c = matches[(name, umd)]
             old = prev_items.get(f"{code}|{name}|{umd}") or {}
             base = {"name": name, "umd": umd, "trades": t["n"], "last": t["last"],
                     "build": builds.get((name, umd)) or t.get("build")}
@@ -333,38 +379,9 @@ def main() -> int:
                 continue
             kapt = c.get("kaptCode")
             entry = cache.get(kapt) or {}
-            fetched = entry.get("_at")
-            fresh = fetched and (today - date.fromisoformat(fetched[:10])).days < ar.refresh_days
             # 예전 캐시(원본 응답 보관) → 정규화 spec 으로 한 번만 바꿔 둔다(재호출 없이)
             if not entry.get("spec") and (entry.get("_basis") or entry.get("_detail")):
                 entry["spec"] = {**spec_fields(entry.get("_basis"), None), **spec_fields(None, entry.get("_detail"))}
-            if not fresh or not entry.get("spec"):
-                b = basis(key, kapt)
-                calls += 1
-                if b:
-                    entry.update({
-                        "_at": datetime.now(KST).isoformat(timespec="seconds"),
-                        "units": b.get("kaptdaCnt"),
-                        "use_date": ymd(b.get("kaptUsedate")),
-                        "addr": b.get("kaptAddr"),
-                        "road": b.get("doroJuso"),
-                        "dongs": b.get("kaptDongCnt"),
-                        "name": b.get("kaptName"),
-                        "bjd": b.get("bjdCode"),
-                        "spec": {**entry.get("spec", {}), **spec_fields(b, None)},
-                    })
-                    cache[kapt] = entry
-                time.sleep(0.05)
-            # 상세정보는 아직 캐시에 없거나 오래됐을 때만 부른다(같은 30일 규칙)
-            detail_old = entry.get("_detail_at") and (today - date.fromisoformat(entry["_detail_at"][:10])).days >= ar.refresh_days
-            if entry.get("units") and (not entry.get("_detail_at") or detail_old):
-                d = detail(key, kapt)
-                calls += 1
-                if d:
-                    entry["spec"] = {**entry.get("spec", {}), **spec_fields(None, d)}
-                    entry["_detail_at"] = datetime.now(KST).isoformat(timespec="seconds")
-                    cache[kapt] = entry
-                time.sleep(0.05)
             # 원본 응답은 캐시에 두지 않는다(저장소 크기) — 정규화한 spec 만 남긴다.
             entry.pop("_basis", None)
             entry.pop("_detail", None)
@@ -391,6 +408,7 @@ def main() -> int:
         out["regions"][code] = {"name": region_names.get(code, code), "kapt_count": len(complex_rows),
                                 "matched": matched, "trades_complexes": len(trades)}
 
+    pool.shutdown()
     save(CACHE, cache)
     # 이전 항목·지역·스펙 중 이번에 다루지 않은 것은 유지
     prev_spec = (prev.get("spec") or {}).get("items") or {}
@@ -405,7 +423,8 @@ def main() -> int:
     out["spec"]["updated_at"] = today.isoformat()
     save(OUT, out)
     print(f"apt_info: {len(codes)}개 시군구 · 단지 {out['count']}곳 · 스펙 {len(spec_out)}곳 · K-apt 호출 {calls}회 · "
-          f"세대수/사용승인일 확보 {sum(1 for v in out['items'].values() if v.get('units'))}곳")
+          f"세대수/사용승인일 확보 {sum(1 for v in out['items'].values() if v.get('units'))}곳 · {time.time() - t_start:.0f}초"
+          + (" · 시간 예산으로 일부 다음 실행에 이어 받음" if stopped else ""))
     return 0
 
 
