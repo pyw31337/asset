@@ -1425,3 +1425,8 @@ html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
   .curbtn,.locbtn{min-width:40px;justify-content:center}
   .ranges button{min-width:40px}
 }
+
+/* 1단계 오류 화면 — 다시 시도 (2026-12-09) */
+.err{word-break:keep-all}
+.err-acts{margin-top:14px}
+.err-retry{min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--bg,#fff);font:inherit;font-weight:700;cursor:pointer}

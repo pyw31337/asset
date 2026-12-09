@@ -211,6 +211,8 @@ async function header() {
     }
   } catch {
     document.getElementById('temp').innerHTML = '시장온도 <b>—</b>';
+    const foot = document.getElementById('footasof');
+    if (foot) foot.textContent = '시세 자료를 불러오지 못했습니다';
   }
   paintLoc();
   paintCur();

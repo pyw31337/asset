@@ -137,9 +137,17 @@ export function naverRow({ query, lat = null, lon = null, small = false }) {
 
 export function empty(body) { return `<div class="empty">${body}</div>`; }
 
+/* 오류 화면(1단계 공통 패턴): 원시 오류문(예: Failed to fetch) 대신 이유·다시 시도·마지막 자료 시각 */
 export function errBox(e) {
-  return `<div class="err"><b>자료를 불러오지 못했습니다.</b><br>${esc(e?.message || e)}<br>
-    <span class="note">잠시 뒤 다시 열거나, 자료 수집이 끝난 뒤 새로고침해 주세요.</span></div>`;
+  const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+  const why = offline ? '인터넷 연결이 끊겨 있습니다. 연결을 확인한 뒤 다시 시도해 주세요.'
+    : e?.timeout ? '응답이 너무 늦어 불러오기를 멈췄습니다. 잠시 후 다시 시도해 주세요.'
+    : e?.status === 404 ? '이 자료는 아직 수집되지 않았습니다. 자료 수집이 끝난 뒤 다시 열어 주세요.'
+    : '일시적인 네트워크 문제일 수 있습니다. 잠시 후 다시 시도해 주세요.';
+  let last = '';
+  try { const v = localStorage.getItem('asset.lastData'); const d = v ? new Date(v) : null; if (d && !isNaN(d)) last = `마지막으로 확인된 시세 자료: ${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; } catch (_) { /* ignore */ }
+  return `<div class="err" role="alert"><b>자료를 불러오지 못했습니다.</b><br>${why}${last ? `<br><span class="note">${last}</span>` : ''}
+    <div class="err-acts"><button type="button" class="err-retry" onclick="location.reload()">다시 시도</button></div></div>`;
 }
 
 export function kv(items) {

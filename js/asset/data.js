@@ -5,10 +5,15 @@ const cache = new Map();
 
 export function json(path) {
   if (cache.has(path)) return cache.get(path);
-  const p = fetch(ROOT + path, { cache: 'no-cache' }).then(async (r) => {
+  // 12초 안에 응답이 없으면 끊는다 — 끝나지 않는 '불러오는 중…' 대신 오류 화면(다시 시도)으로 넘어간다.
+  const ac = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = ac ? setTimeout(() => ac.abort(), 12000) : 0;
+  const p = fetch(ROOT + path, { cache: 'no-cache', signal: ac ? ac.signal : undefined }).then(async (r) => {
     if (!r.ok) throw Object.assign(new Error(`${path} ${r.status}`), { status: r.status });
-    return r.json();
-  }).catch((e) => { cache.delete(path); throw e; });
+    const j = await r.json();
+    if (path === 'data/market/snapshot.json' && j && j.updated_at) { try { localStorage.setItem('asset.lastData', j.updated_at); } catch (_) { /* ignore */ } }
+    return j;
+  }).catch((e) => { cache.delete(path); if (e && e.name === 'AbortError') e.timeout = true; throw e; }).finally(() => clearTimeout(timer));
   cache.set(path, p);
   return p;
 }
