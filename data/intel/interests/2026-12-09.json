@@ -1,172 +1,91 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-09",
- "generated_at": "2026-12-09T02:31:35+09:00",
- "title": "연세대학교 동문 8명의 상장주식 5.7조",
- "kicker": "학연 · 자본",
- "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>연세대학교</b>이 있는 사람 중 <b>8명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>5.7조</b>입니다. 이 가운데 <b>1쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
+ "generated_at": "2026-12-09T12:23:45+09:00",
+ "title": "삼성전자 — 지분이 겹치는 7명, 39.1조",
+ "kicker": "한 회사 · 자본",
+ "lede": "렛츠에셋 DART 자료에 <b>삼성전자</b> 지분·매매가 함께 나오는 사람 중 <b>7명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>39.1조</b>입니다. 이 가운데 <b>3쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>6건</b>입니다.",
  "theme": {
-  "type": "school",
-  "type_label": "학연",
-  "key": "연세대학교",
-  "label": "연세대학교",
-  "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
+  "type": "corp",
+  "type_label": "한 회사",
+  "key": "삼성전자",
+  "label": "삼성전자",
+  "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
   "shared_corp": []
  },
  "stats": {
-  "people": 8,
-  "cap_krw": 5706070406150,
-  "flows": 14,
-  "dated_flows": 2,
-  "edges": 9,
-  "family_pairs": 1,
-  "corp_pairs": 0
+  "people": 7,
+  "cap_krw": 39058796622200,
+  "flows": 11,
+  "dated_flows": 6,
+  "edges": 31,
+  "family_pairs": 3,
+  "corp_pairs": 21
  },
  "facts": [
   {
    "label": "관계로 묶인 사람",
-   "value": "8명"
+   "value": "7명"
   },
   {
    "label": "신고된 상장주식",
-   "value": "5.7조"
+   "value": "39.1조"
   },
   {
    "label": "가족 연결",
-   "value": "1쌍"
+   "value": "3쌍"
   },
   {
    "label": "공동 지분",
-   "value": "—"
+   "value": "21쌍"
   }
  ],
  "graph": {
   "nodes": [
    {
-    "id": "h:연세대학교",
+    "id": "h:삼성전자",
     "kind": "hub",
-    "type": "학연",
-    "name": "연세대학교",
-    "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
-    "count": 8,
-    "total": 879
+    "type": "한 회사",
+    "name": "삼성전자",
+    "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
+    "count": 7,
+    "total": null
    },
    {
-    "id": "p:김종희",
+    "id": "p:김준성",
     "kind": "person",
-    "name": "김종희",
-    "role": "지분",
-    "desc": "대한민국의 기업인, 한화그룹 창업주",
-    "cap_krw": 390750000000,
-    "rank": 102,
-    "top_corp": "동서",
-    "pct": 15.05,
-    "photo": null,
-    "qid": "Q6408475",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EC%A2%85%ED%9D%AC",
-    "source": "https://www.wikidata.org/wiki/Q6408475",
-    "educations": [
-     "경기상업고등학교",
-     "연세대학교"
-    ],
-    "birth": [
-     "일제강점기 충청남도 천안군 천안면 부대리"
-    ],
-    "family": {
-     "spouse": [
-      "강태영"
-     ]
-    }
-   },
-   {
-    "id": "p:김지현",
-    "kind": "person",
-    "name": "김지현",
+    "name": "김준성",
     "role": "임원",
-    "desc": "대한민국의 IT 전략가·작가, 미래전략랩 대표",
+    "desc": "삼성전자 공개 임원 공시",
     "cap_krw": 0,
     "rank": null,
-    "top_corp": "카카오페이",
+    "top_corp": "삼성전자",
     "pct": null,
     "photo": null,
-    "qid": "Q142354565",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EC%A7%80%ED%98%84",
-    "source": "https://www.wikidata.org/wiki/Q142354565",
-    "educations": [
-     "연세대학교"
-    ],
+    "qid": "exec-00126380-junsung-kim",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EC%A4%80%EC%84%B1",
+    "source": "https://www.wikidata.org/wiki/exec-00126380-junsung-kim",
+    "educations": [],
     "birth": [],
     "family": {}
    },
    {
-    "id": "p:박순재",
+    "id": "p:노태문",
     "kind": "person",
-    "name": "박순재",
-    "role": "지분",
-    "desc": "South Korean biochemist and businessman (born 1954)",
-    "cap_krw": 2424027060000,
-    "rank": 13,
-    "top_corp": "알테오젠",
-    "pct": 19.0,
+    "name": "노태문",
+    "role": "임원",
+    "desc": "삼성전자 공개 임원 공시",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "삼성전자",
+    "pct": null,
     "photo": null,
-    "qid": "Q131542748",
-    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%EC%88%9C%EC%9E%AC",
-    "source": "https://www.wikidata.org/wiki/Q131542748",
-    "educations": [
-     "연세대학교",
-     "퍼듀 대학교"
-    ],
+    "qid": "Q101771477",
+    "people": "https://pyw31337.github.io/people/?q=%EB%85%B8%ED%83%9C%EB%AC%B8",
+    "source": "금융감독원 전자공시",
+    "educations": [],
     "birth": [],
     "family": {}
-   },
-   {
-    "id": "p:박지원",
-    "kind": "person",
-    "name": "박지원",
-    "role": "지분",
-    "desc": "대한민국의 기업인",
-    "cap_krw": 614040821950,
-    "rank": 65,
-    "top_corp": "두산",
-    "pct": 5.67,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Ji-won_on_24_June_2022.jpg?width=320",
-    "qid": "Q16175987",
-    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%EC%A7%80%EC%9B%90",
-    "source": "https://www.wikidata.org/wiki/Q16175987",
-    "educations": [
-     "연세대학교 정치외교학과 학사",
-     "2월 - 연세대학교 정치외교학과"
-    ],
-    "birth": [],
-    "family": {}
-   },
-   {
-    "id": "p:서경배",
-    "kind": "person",
-    "name": "서경배",
-    "role": "지분",
-    "desc": "대한민국의 기업인 아모레퍼시픽 회장",
-    "cap_krw": 1307777858100,
-    "rank": 25,
-    "top_corp": "아모레퍼시픽홀딩스",
-    "pct": 57.12,
-    "photo": null,
-    "qid": "Q19663454",
-    "people": "https://pyw31337.github.io/people/?q=%EC%84%9C%EA%B2%BD%EB%B0%B0",
-    "source": "https://www.wikidata.org/wiki/Q19663454",
-    "educations": [
-     "경성고등학교",
-     "연세대학교 경영학과 학사",
-     "코넬 대학교 경영대학원 석사"
-    ],
-    "birth": [
-     "서울특별시"
-    ],
-    "family": {
-     "spouse": [
-      "신윤경"
-     ]
-    }
    },
    {
     "id": "p:오정환",
@@ -189,132 +108,375 @@
     "family": {}
    },
    {
-    "id": "p:정지선",
+    "id": "p:이재용",
     "kind": "person",
-    "name": "정지선",
-    "role": "지분",
+    "name": "이재용",
+    "role": "지분 · 임원",
     "desc": "대한민국의 기업인",
-    "cap_krw": 821123666100,
-    "rank": 49,
-    "top_corp": "현대지에프홀딩스",
-    "pct": 33.7,
-    "photo": null,
-    "qid": "Q12616026",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%A7%80%EC%84%A0",
-    "source": "https://www.wikidata.org/wiki/Q12616026",
+    "cap_krw": 25702789282200,
+    "rank": 1,
+    "top_corp": "삼성전자",
+    "pct": 1.67,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Jae-yong_in_2016.jpg?width=320",
+    "qid": "Q624109",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%9E%AC%EC%9A%A9",
+    "source": "https://www.wikidata.org/wiki/Q624109",
     "educations": [
-     "연세대학교"
+     "경기초등학교",
+     "청운중학교",
+     "경복고등학교",
+     "서울대학교 동양사학 학사"
     ],
-    "birth": [],
+    "birth": [
+     "워싱턴 D.C.",
+     "서울특별시"
+    ],
     "family": {
      "father": [
-      "정도원"
+      "이건희"
+     ],
+     "mother": [
+      "홍라희"
      ],
      "spouse": [
-      "정의선"
+      "임세령"
      ]
     }
    },
    {
-    "id": "p:허동수",
+    "id": "p:최명환",
     "kind": "person",
-    "name": "허동수",
-    "role": "지분",
-    "desc": "대한민국의 기업인, GS칼텍스 회장",
-    "cap_krw": 148351000000,
-    "rank": 242,
-    "top_corp": "GS",
-    "pct": 1.63,
+    "name": "최명환",
+    "role": "임원",
+    "desc": "대한민국의 기업가, 삼환기업 공동창업자",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "삼성전자",
+    "pct": null,
     "photo": null,
-    "qid": "Q12624816",
-    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EB%8F%99%EC%88%98",
-    "source": "https://www.wikidata.org/wiki/Q12624816",
-    "educations": [
-     "연세대학교"
-    ],
+    "qid": "Q56885904",
+    "people": "https://pyw31337.github.io/people/?q=%EC%B5%9C%EB%AA%85%ED%99%98",
+    "source": "https://www.wikidata.org/wiki/Q56885904",
+    "educations": [],
     "birth": [],
     "family": {
      "father": [
-      "허정구"
+      "최상림"
      ]
     }
    },
    {
-    "id": "c:강태영",
+    "id": "p:한상욱",
+    "kind": "person",
+    "name": "한상욱",
+    "role": "임원",
+    "desc": "현대공업 현대공업 부사장",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "삼성전자",
+    "pct": null,
+    "photo": null,
+    "qid": "elite-48c131cdff48",
+    "people": "https://pyw31337.github.io/people/?q=%ED%95%9C%EC%83%81%EC%9A%B1",
+    "source": "https://www.wikidata.org/wiki/elite-48c131cdff48",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:홍라희",
+    "kind": "person",
+    "name": "홍라희",
+    "role": "지분",
+    "desc": "기업인, 전 삼성미술관 리움 관장",
+    "cap_krw": 13356007340000,
+    "rank": 2,
+    "top_corp": "삼성전자",
+    "pct": 1.25,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hong_Ra-hee%2C_Edaily_TV%2C_2021-09-27.png?width=320",
+    "qid": "Q12625359",
+    "people": "https://pyw31337.github.io/people/?q=%ED%99%8D%EB%9D%BC%ED%9D%AC",
+    "source": "https://www.wikidata.org/wiki/Q12625359",
+    "educations": [
+     "서울덕수초등학교",
+     "덕수초등학교",
+     "경기여자중학교",
+     "경기여자고등학교"
+    ],
+    "birth": [
+     "전북특별자치도"
+    ],
+    "family": {
+     "father": [
+      "홍진기"
+     ],
+     "mother": [
+      "김윤남"
+     ],
+     "spouse": [
+      "이건희"
+     ]
+    }
+   },
+   {
+    "id": "c:이건희",
     "kind": "context",
-    "name": "강태영",
+    "name": "이건희",
+    "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:임세령",
+    "kind": "context",
+    "name": "임세령",
     "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:연세대학교",
-    "b": "p:김종희",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:삼성전자",
+    "b": "p:김준성",
+    "type": "한 회사",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:연세대학교",
-    "b": "p:김지현",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:삼성전자",
+    "b": "p:노태문",
+    "type": "한 회사",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:연세대학교",
-    "b": "p:박순재",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "h:연세대학교",
-    "b": "p:박지원",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "h:연세대학교",
-    "b": "p:서경배",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "h:연세대학교",
+    "a": "h:삼성전자",
     "b": "p:오정환",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "type": "한 회사",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:연세대학교",
-    "b": "p:정지선",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:삼성전자",
+    "b": "p:이재용",
+    "type": "한 회사",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:연세대학교",
-    "b": "p:허동수",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:삼성전자",
+    "b": "p:최명환",
+    "type": "한 회사",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "p:김종희",
-    "b": "c:강태영",
+    "a": "h:삼성전자",
+    "b": "p:한상욱",
+    "type": "한 회사",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:삼성전자",
+    "b": "p:홍라희",
+    "type": "한 회사",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이재용",
+    "b": "p:홍라희",
+    "type": "가족",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김준성",
+    "b": "p:노태문",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김준성",
+    "b": "p:오정환",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김준성",
+    "b": "p:이재용",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김준성",
+    "b": "p:최명환",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김준성",
+    "b": "p:한상욱",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김준성",
+    "b": "p:홍라희",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:노태문",
+    "b": "p:오정환",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:노태문",
+    "b": "p:이재용",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:노태문",
+    "b": "p:최명환",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:노태문",
+    "b": "p:한상욱",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:노태문",
+    "b": "p:홍라희",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:오정환",
+    "b": "p:이재용",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:오정환",
+    "b": "p:최명환",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:오정환",
+    "b": "p:한상욱",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:오정환",
+    "b": "p:홍라희",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이재용",
+    "b": "p:최명환",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이재용",
+    "b": "p:한상욱",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이재용",
+    "b": "p:홍라희",
+    "type": "공동 지분",
+    "label": "삼성에스디에스",
+    "evidence": "DART 공시에 두 사람의 삼성에스디에스 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:최명환",
+    "b": "p:한상욱",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:최명환",
+    "b": "p:홍라희",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:한상욱",
+    "b": "p:홍라희",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이재용",
+    "b": "c:이건희",
+    "type": "가족",
+    "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이재용",
+    "b": "c:임세령",
     "type": "가족",
     "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
@@ -324,18 +486,60 @@
  },
  "flows": [
   {
-   "person": "김지현",
+   "person": "이재용",
    "kind": "임원·주요주주",
-   "corp": "카카오페이",
-   "code": "377300",
-   "shares": -4000,
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 11158000,
+   "pct": 1.75,
+   "pct_change": 0.17,
+   "value_krw": 2041914000000,
+   "date": "2026-11-13",
+   "basis": "회장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001527",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "노태문",
+   "kind": "임원·주요주주",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 3000,
    "pct": 0.0,
-   "pct_change": -0.01,
-   "value_krw": -137600000,
-   "date": "2026-11-20",
-   "basis": "Payment Service Clan 클랜장",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120000515",
-   "naver": "https://m.stock.naver.com/domestic/stock/377300"
+   "pct_change": 0.0,
+   "value_krw": 549000000,
+   "date": "2026-11-06",
+   "basis": "대표사장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000410",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "한상욱",
+   "kind": "임원·주요주주",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 538,
+   "pct": 0.0,
+   "pct_change": 0.0,
+   "value_krw": 98454000,
+   "date": "2026-12-01",
+   "basis": "상무",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000046",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "김준성",
+   "kind": "임원·주요주주",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 506,
+   "pct": 0.0,
+   "pct_change": 0.0,
+   "value_krw": 92598000,
+   "date": "2026-11-06",
+   "basis": "독립이사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000440",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
   },
   {
    "person": "오정환",
@@ -345,167 +549,90 @@
    "shares": 249,
    "pct": 0.0,
    "pct_change": 0.0,
-   "value_krw": 46363800,
+   "value_krw": 45567000,
    "date": "2026-11-03",
    "basis": "상무",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103000167",
    "naver": "https://m.stock.naver.com/domestic/stock/005930"
   },
   {
-   "person": "박순재",
-   "kind": "지분",
-   "corp": "알테오젠",
-   "code": "196170",
-   "shares": 13267800,
-   "pct": 19.0,
-   "value_krw": 2424027060000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%95%8C%ED%85%8C%EC%98%A4%EC%A0%A0",
-   "naver": "https://m.stock.naver.com/domestic/stock/196170"
-  },
-  {
-   "person": "서경배",
-   "kind": "지분",
-   "corp": "아모레퍼시픽홀딩스",
-   "code": "002790",
-   "shares": 43674708,
-   "pct": 57.12,
-   "value_krw": 1262199061200,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%95%84%EB%AA%A8%EB%A0%88%ED%8D%BC%EC%8B%9C%ED%94%BD%ED%99%80%EB%94%A9%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/002790"
-  },
-  {
-   "person": "정지선",
-   "kind": "지분",
-   "corp": "현대지에프홀딩스",
-   "code": "005440",
-   "shares": 61847333,
-   "pct": 33.7,
-   "value_krw": 785461129100,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EC%A7%80%EC%97%90%ED%94%84%ED%99%80%EB%94%A9%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/005440"
-  },
-  {
-   "person": "박지원",
-   "kind": "지분",
-   "corp": "두산",
-   "code": "000150",
-   "shares": 917957,
-   "pct": 5.67,
-   "value_krw": 590246351000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
-   "naver": "https://m.stock.naver.com/domestic/stock/000150"
-  },
-  {
-   "person": "김종희",
-   "kind": "지분",
-   "corp": "동서",
-   "code": "026960",
-   "shares": 15000000,
-   "pct": 15.05,
-   "value_krw": 390750000000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%8F%99%EC%84%9C",
-   "naver": "https://m.stock.naver.com/domestic/stock/026960"
-  },
-  {
-   "person": "허동수",
-   "kind": "지분",
-   "corp": "GS",
-   "code": "078930",
-   "shares": 1510000,
-   "pct": 1.63,
-   "value_krw": 139675000000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
-   "naver": "https://m.stock.naver.com/domestic/stock/078930"
-  },
-  {
-   "person": "서경배",
-   "kind": "지분",
-   "corp": "아모레퍼시픽홀딩스",
-   "code": "002790",
-   "shares": 1577121,
-   "pct": 11.65,
-   "value_krw": 45578796900,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%95%84%EB%AA%A8%EB%A0%88%ED%8D%BC%EC%8B%9C%ED%94%BD%ED%99%80%EB%94%A9%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/002790"
-  },
-  {
-   "person": "정지선",
-   "kind": "지분",
-   "corp": "현대백화점",
-   "code": "069960",
-   "shares": 413556,
-   "pct": 1.92,
-   "value_krw": 35565816000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EB%B0%B1%ED%99%94%EC%A0%90",
-   "naver": "https://m.stock.naver.com/domestic/stock/069960"
-  },
-  {
-   "person": "박지원",
-   "kind": "지분",
-   "corp": "두산에너빌리티",
-   "code": "034020",
-   "shares": 335935,
-   "pct": 0.05,
-   "value_krw": 16679172750,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0",
-   "naver": "https://m.stock.naver.com/domestic/stock/034020"
-  },
-  {
-   "person": "허동수",
-   "kind": "지분",
-   "corp": "SYTS",
-   "code": "002170",
-   "shares": 180000,
-   "pct": 6.0,
-   "value_krw": 8676000000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
-   "naver": "https://m.stock.naver.com/domestic/stock/002170"
-  },
-  {
-   "person": "박지원",
-   "kind": "지분",
-   "corp": "두산",
-   "code": "000150",
-   "shares": 10109,
-   "pct": 0.21,
-   "value_krw": 6500087000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
-   "naver": "https://m.stock.naver.com/domestic/stock/000150"
-  },
-  {
-   "person": "정지선",
-   "kind": "지분",
-   "corp": "카카오",
-   "code": "035720",
-   "shares": 3110,
+   "person": "최명환",
+   "kind": "임원·주요주주",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 147,
    "pct": 0.0,
-   "value_krw": 96721000,
+   "pct_change": 0.0,
+   "value_krw": 26901000,
+   "date": "2026-11-30",
+   "basis": "상무",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000500",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "이재용",
+   "kind": "지분",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 97414196,
+   "pct": 1.67,
+   "value_krw": 17826797868000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%B9%B4%EC%B9%B4%EC%98%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/035720"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "홍라희",
+   "kind": "지분",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 72978700,
+   "pct": 1.25,
+   "value_krw": 13355102100000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "이재용",
+   "kind": "지분",
+   "corp": "삼성생명",
+   "code": "032830",
+   "shares": 20879591,
+   "pct": 10.44,
+   "value_krw": 5835845684500,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
+   "naver": "https://m.stock.naver.com/domestic/stock/032830"
+  },
+  {
+   "person": "이재용",
+   "kind": "지분",
+   "corp": "삼성에스디에스",
+   "code": "018260",
+   "shares": 7118713,
+   "pct": 9.2,
+   "value_krw": 1993239640000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/018260"
+  },
+  {
+   "person": "홍라희",
+   "kind": "지분",
+   "corp": "삼성에스디에스",
+   "code": "018260",
+   "shares": 3233,
+   "pct": 0.0,
+   "value_krw": 905240000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/018260"
   }
  ],
  "sources": [
@@ -530,6 +657,6 @@
   "major5_rows": 226,
   "disclosures": 500
  },
- "theme_key": "school:연세대학교",
+ "theme_key": "corp:삼성전자",
  "backfill": false
 }
