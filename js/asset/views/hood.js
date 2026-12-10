@@ -11,7 +11,7 @@ import { ic } from '../icons.js';
 import { spark } from '../lists.js';
 import { n, pct, pctS, eok, dDot, esc, icon, cssv, tip } from '../fmt.js';
 import { prefs, savePrefs, watch, toggleHood, toggleApt, sameHood, sameApt } from '../store.js';
-import * as RT from '../realty.js?v=20261211d';
+import * as RT from '../realty.js?v=20261211g';
 
 const BANDS = [['84', '84㎡', 80, 95], ['59', '59㎡', 55, 65], ['all', '전체', 0, 999]];
 const PRICE = [['all', '가격 전체'], ['low', '3억 이하'], ['mid', '3~6억'], ['hi', '6~9억'], ['top', '9억 이상']];
