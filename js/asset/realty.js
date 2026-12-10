@@ -78,7 +78,9 @@ export function priceChart({ days = [], trade = 'A1', band = '84', trades = [], 
     if (!st) continue;
     pts.push({ d: row.d, min: st.min, med: st.med, max: st.max, k: st.n });
   }
-  const dots = trades.filter((x) => !x.cancel && x.price);
+  // 실거래 점도 같은 면적대만 — 68㎡ 거래를 84㎡ 호가와 겹쳐 놓으면 값이 틀린 그림이 된다.
+  const inBand = (a) => (band === '84' ? a >= 80 && a <= 95 : band === '59' ? a >= 55 && a <= 65 : band === '74' ? a > 65 && a <= 80 : band === '100' ? a > 95 && a <= 115 : band === 'big' ? a > 115 : true);
+  const dots = trades.filter((x) => !x.cancel && x.price && (!x.area || inBand(x.area)));
   if (!pts.length && !dots.length) return '';
   const P = { l: 54, r: 12, t: 12, b: 24 };
   const xs = [...pts.map((p) => p.d), ...dots.map((x) => x.date)].map(t);

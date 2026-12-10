@@ -828,7 +828,7 @@ function trackSection({ detail, rows, name, code, umd, z, reg, p84, no = '01' })
       <div><span class="k">전세 호가</span><span class="v">${j ? eok(j.med) : '—'}</span><span class="d">${j && a ? `전세가율 ${n(j.med / a.med * 100, 0)}%` : (j ? j.n + '건' : '기록 없음')}</span></div>
     </div>
     <div class="rt-chbox">${RT.priceChart({ days: detail.days, trade: 'A1', band, trades: rows, height: 250 })}</div>
-    <h3 class="rt-h3">매물 <span>${act.length}건</span><i>사라짐 ${gone.length}건</i></h3>
+    <h3 class="rt-h3">매물 <span>${act.length}건</span><i>· 사라짐 ${gone.length}건</i></h3>
     ${RT.listingsTable(detail, { trade: 'A1', band: '84', trades: rows })}
     ${ev.length ? `<h3 class="rt-h3">최근 변동</h3><ul class="rt-ev">${ev.map((e) => `<li class="${e.kind}"><span>${dDot(e.d)}</span><b>${esc(e.text)}</b></li>`).join('')}</ul>` : ''}
     <div class="rt-fine">${tip('호가는 직방 공개 매물 값입니다. 중개가 끝나거나 값을 바꿔 다시 올리면 앞 매물이 사라지고 새 매물로 잡힙니다. 실거래는 국토부 신고분이라 30일쯤 늦게 들어옵니다.', 'tip-d', '호가 기록 기준')}</div>`);
