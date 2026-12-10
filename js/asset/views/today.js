@@ -111,7 +111,7 @@ export async function render(root) {
     <h1 class="big">${esc(head1)} ${esc(head2)}</h1>
     <p class="lede">${dKr(ks.asof)} ${esc(ks.name)}는 ${ledeHead}
       ${streak >= 2 ? `${streak}거래일 연속 ${ks.chg1d >= 0 ? '상승' : '하락'}, ` : ''}오늘 ${snap.items.length}개 자산 가운데 ${upCount}개가 올랐습니다.
-      다만 ${dKr(hi.d)} 고점 <b>${n(hi.v, 2)}</b>와 비교하면 아직 ${pct(offHi, 1)} 떨어진 자리입니다.</p>
+      다만 ${dKr(hi.d)} 고점 <b>${n(hi.v, 2)}</b>와 비교하면 아직 ${pct(offHi, 1)} 떨어진 자리입니다. 관심 종목은 검색해서 ♥를 눌러 좋아요에 담으면, 비교와 공시까지 이어서 볼 수 있어요.</p>
     <div class="sig">
       <div><span class="k">${esc(ks.name)}</span><span class="v">${n(ks.last, 2)}</span>
         <span class="d">${pctS(ks.chg1d)} · ${streak >= 2 ? `${streak}거래일 연속 · ` : ''}20일선 ${pct(ks.dma20)}</span></div>
