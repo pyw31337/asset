@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-10T04:58:46+09:00",
+ "updated_at": "2026-12-10T19:36:57+09:00",
  "count": 9,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
   {
    "date": "2026-12-10",
-   "title": "경기고등학교 동문 3명의 상장주식 2.6조",
+   "title": "이화여자대학교 동문 3명의 상장주식 1.5조",
    "theme_type": "school",
-   "theme_label": "경기고등학교",
-   "theme_key": "school:경기고등학교",
+   "theme_label": "이화여자대학교",
+   "theme_key": "school:이화여자대학교",
    "people": 3,
-   "cap_krw": 2590254270100,
-   "flows": 6
+   "cap_krw": 1468218549200,
+   "flows": 8
   },
   {
    "date": "2026-12-09",

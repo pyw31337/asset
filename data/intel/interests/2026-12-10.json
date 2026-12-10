@@ -1,25 +1,25 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-10",
- "generated_at": "2026-12-10T04:58:46+09:00",
- "title": "경기고등학교 동문 3명의 상장주식 2.6조",
+ "generated_at": "2026-12-10T19:36:57+09:00",
+ "title": "이화여자대학교 동문 3명의 상장주식 1.5조",
  "kicker": "학연 · 자본",
- "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>경기고등학교</b>이 있는 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>2.6조</b>입니다. 이 가운데 <b>2쌍</b>은 가족 기록으로도 이어져 있습니다.",
+ "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>이화여자대학교</b>이 있는 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>1.5조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>1건</b>입니다.",
  "theme": {
   "type": "school",
   "type_label": "학연",
-  "key": "경기고등학교",
-  "label": "경기고등학교",
+  "key": "이화여자대학교",
+  "label": "이화여자대학교",
   "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
   "shared_corp": []
  },
  "stats": {
   "people": 3,
-  "cap_krw": 2590254270100,
-  "flows": 6,
-  "dated_flows": 0,
-  "edges": 5,
-  "family_pairs": 2,
+  "cap_krw": 1468218549200,
+  "flows": 8,
+  "dated_flows": 1,
+  "edges": 7,
+  "family_pairs": 4,
   "corp_pairs": 0
  },
  "facts": [
@@ -29,11 +29,11 @@
   },
   {
    "label": "신고된 상장주식",
-   "value": "2.6조"
+   "value": "1.5조"
   },
   {
    "label": "가족 연결",
-   "value": "2쌍"
+   "value": "4쌍"
   },
   {
    "label": "공동 지분",
@@ -43,140 +43,178 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:경기고등학교",
+    "id": "h:이화여자대학교",
     "kind": "hub",
     "type": "학연",
-    "name": "경기고등학교",
+    "name": "이화여자대학교",
     "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
     "count": 3,
-    "total": 250
+    "total": 533
    },
    {
-    "id": "p:방시혁",
+    "id": "p:이화경",
     "kind": "person",
-    "name": "방시혁",
-    "role": "지분",
-    "desc": "대한민국의 작곡가 및 음악 프로듀서, 하이브의 설립자",
-    "cap_krw": 2116408435200,
-    "rank": 15,
-    "top_corp": "하이브",
-    "pct": 28.41,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Bang_Si-hyuk_on_24_June_2022.jpg?width=320",
-    "qid": "Q16082706",
-    "people": "https://pyw31337.github.io/people/?q=%EB%B0%A9%EC%8B%9C%ED%98%81",
-    "source": "https://www.wikidata.org/wiki/Q16082706",
-    "educations": [
-     "경기고등학교",
-     "서울대학교 미학 학사"
-    ],
-    "birth": [
-     "서울특별시"
-    ],
-    "family": {}
-   },
-   {
-    "id": "p:이순형",
-    "kind": "person",
-    "name": "이순형",
-    "role": "지분",
-    "desc": "대한민국의 기업가, 세아그룹 회장",
-    "cap_krw": 168469477100,
-    "rank": 219,
-    "top_corp": "세아제강지주",
-    "pct": 12.56,
+    "name": "이화경",
+    "role": "지분 · 5%",
+    "desc": "오리온그룹 주요 간부",
+    "cap_krw": 540670487250,
+    "rank": 74,
+    "top_corp": "오리온홀딩스",
+    "pct": 33.98,
     "photo": null,
-    "qid": "Q27953207",
-    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%88%9C%ED%98%95",
-    "source": "https://www.wikidata.org/wiki/Q27953207",
+    "qid": "Q116694689",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%ED%99%94%EA%B2%BD",
+    "source": "https://www.wikidata.org/wiki/Q116694689",
     "educations": [
-     "한양대학교",
-     "경기고등학교"
+     "이화여자대학교"
     ],
     "birth": [],
-    "family": {}
-   },
-   {
-    "id": "p:홍석조",
-    "kind": "person",
-    "name": "홍석조",
-    "role": "지분",
-    "desc": "대한민국의 기업인, BGF리테일 회장",
-    "cap_krw": 305376357800,
-    "rank": 127,
-    "top_corp": "BGF리테일",
-    "pct": 7.36,
-    "photo": null,
-    "qid": "Q16179644",
-    "people": "https://pyw31337.github.io/people/?q=%ED%99%8D%EC%84%9D%EC%A1%B0",
-    "source": "https://www.wikidata.org/wiki/Q16179644",
-    "educations": [
-     "경기고등학교"
-    ],
-    "birth": [
-     "부산광역시"
-    ],
     "family": {
      "father": [
-      "홍진기"
+      "이양구"
      ],
-     "mother": [
-      "김윤남"
+     "spouse": [
+      "담철곤"
      ]
     }
    },
    {
-    "id": "c:홍진기",
+    "id": "p:정성이",
+    "kind": "person",
+    "name": "정성이",
+    "role": "지분",
+    "desc": "대한민국의 기업가",
+    "cap_krw": 128469738150,
+    "rank": 274,
+    "top_corp": "이노션",
+    "pct": 17.69,
+    "photo": null,
+    "qid": "Q130360428",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%84%B1%EC%9D%B4",
+    "source": "https://www.wikidata.org/wiki/Q130360428",
+    "educations": [
+     "이화여자대학교"
+    ],
+    "birth": [],
+    "family": {
+     "father": [
+      "정몽구"
+     ],
+     "spouse": [
+      "선두훈"
+     ]
+    }
+   },
+   {
+    "id": "p:정유경",
+    "kind": "person",
+    "name": "정유경",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 799078323800,
+    "rank": 50,
+    "top_corp": "신세계",
+    "pct": 29.77,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A0%95%EC%9C%A0%EA%B2%BD.png?width=320",
+    "qid": "Q21710482",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%9C%A0%EA%B2%BD",
+    "source": "https://www.wikidata.org/wiki/Q21710482",
+    "educations": [
+     "이화여자대학교"
+    ],
+    "birth": [],
+    "family": {
+     "father": [
+      "정재은"
+     ],
+     "mother": [
+      "이명희"
+     ]
+    }
+   },
+   {
+    "id": "c:이양구",
     "kind": "context",
-    "name": "홍진기",
+    "name": "이양구",
     "rel": "부",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:김윤남",
+    "id": "c:담철곤",
     "kind": "context",
-    "name": "김윤남",
-    "rel": "모",
+    "name": "담철곤",
+    "rel": "배우자",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:정몽구",
+    "kind": "context",
+    "name": "정몽구",
+    "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:선두훈",
+    "kind": "context",
+    "name": "선두훈",
+    "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:경기고등학교",
-    "b": "p:방시혁",
+    "a": "h:이화여자대학교",
+    "b": "p:이화경",
     "type": "학연",
-    "label": "경기고등학교",
+    "label": "이화여자대학교",
     "evidence": "위키데이터 학력 기록에 이 학교가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:경기고등학교",
-    "b": "p:이순형",
+    "a": "h:이화여자대학교",
+    "b": "p:정성이",
     "type": "학연",
-    "label": "경기고등학교",
+    "label": "이화여자대학교",
     "evidence": "위키데이터 학력 기록에 이 학교가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:경기고등학교",
-    "b": "p:홍석조",
+    "a": "h:이화여자대학교",
+    "b": "p:정유경",
     "type": "학연",
-    "label": "경기고등학교",
+    "label": "이화여자대학교",
     "evidence": "위키데이터 학력 기록에 이 학교가 있다",
     "conf": "사실"
    },
    {
-    "a": "p:홍석조",
-    "b": "c:홍진기",
+    "a": "p:이화경",
+    "b": "c:이양구",
     "type": "가족",
     "label": "부",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:홍석조",
-    "b": "c:김윤남",
+    "a": "p:이화경",
+    "b": "c:담철곤",
     "type": "가족",
-    "label": "모",
+    "label": "배우자",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:정성이",
+    "b": "c:정몽구",
+    "type": "가족",
+    "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:정성이",
+    "b": "c:선두훈",
+    "type": "가족",
+    "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    }
@@ -184,82 +222,109 @@
  },
  "flows": [
   {
-   "person": "방시혁",
-   "kind": "지분",
-   "corp": "하이브",
-   "code": "352820",
-   "shares": 12247734,
-   "pct": 28.41,
-   "value_krw": 2116408435200,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%95%98%EC%9D%B4%EB%B8%8C",
-   "naver": "https://m.stock.naver.com/domestic/stock/352820"
+   "person": "이화경",
+   "kind": "5% 대량보유",
+   "corp": "오리온홀딩스",
+   "code": "001800",
+   "shares": 0,
+   "pct": 66.54,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-11-09",
+   "basis": "5% 대량보유 · 주요 계약내용 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000279",
+   "naver": "https://m.stock.naver.com/domestic/stock/001800"
   },
   {
-   "person": "홍석조",
+   "person": "정유경",
    "kind": "지분",
-   "corp": "BGF리테일",
-   "code": "282330",
-   "shares": 1271876,
-   "pct": 7.36,
-   "value_krw": 170177008800,
+   "corp": "신세계",
+   "code": "004170",
+   "shares": 2812039,
+   "pct": 29.77,
+   "value_krw": 732536159500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=BGF%EB%A6%AC%ED%85%8C%EC%9D%BC",
-   "naver": "https://m.stock.naver.com/domestic/stock/282330"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%8B%A0%EC%84%B8%EA%B3%84",
+   "naver": "https://m.stock.naver.com/domestic/stock/004170"
   },
   {
-   "person": "홍석조",
+   "person": "이화경",
    "kind": "지분",
-   "corp": "BGF",
-   "code": "027410",
-   "shares": 31009025,
-   "pct": 32.4,
-   "value_krw": 135199349000,
+   "corp": "오리온홀딩스",
+   "code": "001800",
+   "shares": 20441121,
+   "pct": 33.98,
+   "value_krw": 540667650450,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=BGF",
-   "naver": "https://m.stock.naver.com/domestic/stock/027410"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%98%A4%EB%A6%AC%EC%98%A8%ED%99%80%EB%94%A9%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/001800"
   },
   {
-   "person": "이순형",
+   "person": "정성이",
    "kind": "지분",
-   "corp": "세아제강지주",
-   "code": "003030",
-   "shares": 520256,
-   "pct": 12.56,
-   "value_krw": 67373152000,
+   "corp": "이노션",
+   "code": "214320",
+   "shares": 7078000,
+   "pct": 17.69,
+   "value_krw": 124218900000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%84%B8%EC%95%84%EC%A0%9C%EA%B0%95%EC%A7%80%EC%A3%BC",
-   "naver": "https://m.stock.naver.com/domestic/stock/003030"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%9D%B4%EB%85%B8%EC%85%98",
+   "naver": "https://m.stock.naver.com/domestic/stock/214320"
   },
   {
-   "person": "이순형",
+   "person": "정유경",
    "kind": "지분",
-   "corp": "라온시큐어",
-   "code": "042510",
-   "shares": 2000000,
-   "pct": 18.01,
-   "value_krw": 49900000000,
+   "corp": "신세계인터내셔날",
+   "code": "031430",
+   "shares": 5404820,
+   "pct": 15.45,
+   "value_krw": 53399621600,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%9D%BC%EC%98%A8%EC%8B%9C%ED%81%90%EC%96%B4",
-   "naver": "https://m.stock.naver.com/domestic/stock/042510"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%8B%A0%EC%84%B8%EA%B3%84%EC%9D%B8%ED%84%B0%EB%82%B4%EC%85%94%EB%82%A0",
+   "naver": "https://m.stock.naver.com/domestic/stock/031430"
   },
   {
-   "person": "이순형",
+   "person": "정유경",
    "kind": "지분",
-   "corp": "세아제강",
-   "code": "306200",
-   "shares": 221710,
-   "pct": 7.82,
-   "value_krw": 25718360000,
+   "corp": "IPARK현대산업개발",
+   "code": "294870",
+   "shares": 312411,
+   "pct": 0.47,
+   "value_krw": 7966480500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%84%B8%EC%95%84%EC%A0%9C%EA%B0%95",
-   "naver": "https://m.stock.naver.com/domestic/stock/306200"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=IPARK%ED%98%84%EB%8C%80%EC%82%B0%EC%97%85%EA%B0%9C%EB%B0%9C",
+   "naver": "https://m.stock.naver.com/domestic/stock/294870"
+  },
+  {
+   "person": "정성이",
+   "kind": "지분",
+   "corp": "코렌텍",
+   "code": "104540",
+   "shares": 947790,
+   "pct": 7.07,
+   "value_krw": 4250838150,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%BD%94%EB%A0%8C%ED%85%8D",
+   "naver": "https://m.stock.naver.com/domestic/stock/104540"
+  },
+  {
+   "person": "이화경",
+   "kind": "지분",
+   "corp": "쇼박스",
+   "code": "086980",
+   "shares": 1800,
+   "pct": 0.0,
+   "value_krw": 2836800,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%87%BC%EB%B0%95%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/086980"
   }
  ],
  "sources": [
@@ -284,6 +349,6 @@
   "major5_rows": 280,
   "disclosures": 500
  },
- "theme_key": "school:경기고등학교",
+ "theme_key": "school:이화여자대학교",
  "backfill": false
 }

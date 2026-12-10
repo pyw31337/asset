@@ -1,24 +1,24 @@
 {
- "updated_at": "2026-12-10T04:18:16+09:00",
+ "updated_at": "2026-12-10T18:57:58+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
   "ok": 116,
   "mismatch": [
    {
-    "symbol": "226950.KQ",
-    "name": "올릭스",
-    "yahoo": 109500.0,
-    "yahoo_date": "2026-12-09",
-    "naver": 108200.0,
-    "diff_pct": 1.2,
+    "symbol": "006400.KS",
+    "name": "삼성SDI",
+    "yahoo": 472000.0,
+    "yahoo_date": "2026-12-10",
+    "naver": 467000.0,
+    "diff_pct": 1.07,
     "ok": false
    }
   ],
   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"
  },
  "holdings_report_vs_insider": {
-  "checked": 134,
-  "same": 96,
+  "checked": 135,
+  "same": 97,
   "changed": [
    {
     "name": "이재용",
@@ -98,6 +98,20 @@
     "insider_date": "2026-03-05"
    },
    {
+    "name": "조원태",
+    "corp": "한진칼",
+    "report_shares": 3866745,
+    "insider_shares": 3869612,
+    "insider_date": "2026-08-11"
+   },
+   {
+    "name": "정몽윤",
+    "corp": "현대해상",
+    "report_shares": 19672910,
+    "insider_shares": 14558015,
+    "insider_date": "2026-11-09"
+   },
+   {
     "name": "김승연",
     "corp": "한화",
     "report_shares": 6420667,
@@ -110,34 +124,6 @@
     "report_shares": 10341558,
     "insider_shares": 12132361,
     "insider_date": "2026-08-28"
-   },
-   {
-    "name": "정몽윤",
-    "corp": "현대해상",
-    "report_shares": 19672910,
-    "insider_shares": 14558015,
-    "insider_date": "2026-11-09"
-   },
-   {
-    "name": "조원태",
-    "corp": "한진칼",
-    "report_shares": 3866745,
-    "insider_shares": 3869612,
-    "insider_date": "2026-08-11"
-   },
-   {
-    "name": "김동관",
-    "corp": "한화",
-    "report_shares": 5538035,
-    "insider_shares": 6188993,
-    "insider_date": "2026-08-03"
-   },
-   {
-    "name": "김동관",
-    "corp": "한화머시너리앤서비스홀딩스",
-    "report_shares": 8919932,
-    "insider_shares": 3206409,
-    "insider_date": "2026-11-05"
    },
    {
     "name": "박지원",
@@ -154,18 +140,25 @@
     "insider_date": "2026-03-05"
    },
    {
+    "name": "김동관",
+    "corp": "한화",
+    "report_shares": 5538035,
+    "insider_shares": 6188993,
+    "insider_date": "2026-08-03"
+   },
+   {
+    "name": "김동관",
+    "corp": "한화머시너리앤서비스홀딩스",
+    "report_shares": 8919932,
+    "insider_shares": 3206409,
+    "insider_date": "2026-11-05"
+   },
+   {
     "name": "김동선",
     "corp": "한화머시너리앤서비스홀딩스",
     "report_shares": 4908642,
     "insider_shares": 29935147,
     "insider_date": "2026-12-02"
-   },
-   {
-    "name": "김동원",
-    "corp": "한화머시너리앤서비스홀딩스",
-    "report_shares": 4908642,
-    "insider_shares": 1527642,
-    "insider_date": "2026-11-05"
    },
    {
     "name": "최광수",
@@ -187,6 +180,13 @@
     "report_shares": 5433,
     "insider_shares": 500102,
     "insider_date": "2026-03-05"
+   },
+   {
+    "name": "김동원",
+    "corp": "한화머시너리앤서비스홀딩스",
+    "report_shares": 4908642,
+    "insider_shares": 1527642,
+    "insider_date": "2026-11-05"
    },
    {
     "name": "진양곤",
@@ -252,13 +252,6 @@
     "insider_date": "2026-10-30"
    },
    {
-    "name": "김남용",
-    "corp": "큐리옥스바이오시스템즈",
-    "report_shares": 2810368,
-    "insider_shares": 2240368,
-    "insider_date": "2026-10-30"
-   },
-   {
     "name": "양홍석",
     "corp": "대신증권",
     "report_shares": 5547326,
@@ -271,6 +264,13 @@
     "report_shares": 130,
     "insider_shares": 5574253,
     "insider_date": "2026-11-30"
+   },
+   {
+    "name": "김남용",
+    "corp": "큐리옥스바이오시스템즈",
+    "report_shares": 2810368,
+    "insider_shares": 2240368,
+    "insider_date": "2026-10-30"
    },
    {
     "name": "박동현",
@@ -290,7 +290,7 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 6327,
+  "duplicate_rows": 6345,
   "over_5x_region_ppy": 8,
   "samples": [
    {
@@ -299,7 +299,7 @@
     "date": "2026-05-01",
     "area": 18.8,
     "price_man": 16976,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -307,7 +307,7 @@
     "date": "2026-05-01",
     "area": 18.95,
     "price_man": 16976,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -315,7 +315,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -323,7 +323,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -331,7 +331,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -339,7 +339,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -347,7 +347,7 @@
     "date": "2026-05-01",
     "area": 22.02,
     "price_man": 18207,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -355,7 +355,7 @@
     "date": "2026-05-01",
     "area": 22.25,
     "price_man": 18207,
-    "region_ppy3": 512
+    "region_ppy3": 511
    }
   ],
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."
