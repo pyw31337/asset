@@ -222,7 +222,9 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 .cxline{position:absolute;top:0;bottom:0;width:1px;background:#9A9A92;pointer-events:none;z-index:3}
 .cdot{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--bg);transform:translate(-50%,-50%);pointer-events:none;z-index:4}
 .ctip{position:absolute;z-index:8;background:var(--paper);border:1px solid #C9C9C2;padding:8px 10px;font-size:11.5px;line-height:1.65;
-  min-width:136px;pointer-events:none;color:var(--sub)}
+  min-width:136px;pointer-events:none;color:var(--sub);opacity:0;transform:translateY(3px);
+  transition:opacity .16s ease,transform .16s ease}
+.ctip.on{opacity:1;transform:none}
 .ctip b{display:block;font-size:11.5px;color:var(--sub);font-weight:800;letter-spacing:.02em;margin-bottom:3px}
 .ctip .tr{display:flex;justify-content:space-between;gap:14px}
 .ctip .tr span:last-child{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
@@ -637,6 +639,9 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 /* ---------- 차트 그리기 트랜지션 ---------- */
 .cplot svg path.pdraw{stroke-dasharray:1;stroke-dashoffset:1;animation:pdraw 680ms cubic-bezier(.25,.8,.35,1) forwards}
 @keyframes pdraw{to{stroke-dashoffset:0}}
+/* 점선 보조지표(60/120/200일선·볼린저)와 밴드·거래량은 대시 패턴을 유지해야 해서
+   그리기 대신 같은 680ms 페이드인으로 등장한다 */
+.cplot svg path.pfade,.cplot svg polygon.pfade,.csub svg.pfade{animation:fadeIn 680ms ease both}
 
 /* ---------- 교차 환산 기준 선택 ---------- */
 .basis{position:relative;display:inline-block}
