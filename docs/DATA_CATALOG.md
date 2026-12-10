@@ -21,6 +21,9 @@
 | `data/realestate/recent/<시군구>.json` | 최근 6개월 거래 `[일, 단지, 법정동, 전용, 층, 거래가(만원), 건축, 해제, 동, 직거래]` | 〃 | 〃 | X |
 | `data/realestate/apt/<시군구>.json` | 단지별 전체 기간 거래 `{단지:[[일, 전용, 층, 거래가, 해제, 동, 법정동]…]}` | 〃 | 〃 | X |
 | `data/realestate/apt_index.json` | 단지 찾기 색인 `[[시군구, 단지, 법정동, 거래 수, 마지막 거래일]]` | 〃 | 〃 | X |
+| `data/realestate/ls/index.json` | **매물 호가 색인**: 직방 단지별 매매·전세 호가 요약 `items{"시군구\|단지\|법정동": {z(직방 단지), n, umd, lat, lon, hh(세대수), bd(준공), dn(동수), img, t{면적대: {n,min,med,max}}, j{…}}}` — 부동산 탐색 카드·지도 배지의 호가 | `scripts/realestate/collect_apt_listings.py discover/scan/enrich` | 직방 공개 매물(apis.zigbang.com) | O |
+| `data/realestate/ls/<단지>.json` | **매물별 호가 원장**(관심 단지·우리집): `info`(세대수·준공·난방·용적률·규제지역), `days[{d, A1/B1/B2{면적대: {n,min,med,max}}}]`, `ls[{i(매물번호), t, a(전용), s(공급), dg(동), fl, p(호가), fd(첫 기록), ld(마지막), st(active/gone), ob[[날짜,값]…]}]` | `collect_apt_listings.py track` (매일 05:20 · `🏠-렛츠에셋-관심단지-호가-수집`) | 〃 | O |
+| `data/realestate/ls/danjis.json` | 직방 단지 찾기 결과(구·동 → 단지 번호·좌표) — 수집 대상 목록 | `collect_apt_listings.py discover` | 〃 | O |
 | `data/dart/holders/<종목코드>.json` | 회사별 최대주주·특수관계인 보유 주식 `rows[[이름, 관계, 주식 종류, 주식 수, 지분율]]` | `scripts/intel/collect_dart.py` | 금융감독원 OpenDART | X (캐시) |
 | `data/dart/disclosures/<YYYYMMDD>.json` | 그날 전체 공시 목록 | 〃 | 〃 | X |
 | `data/intel/rich_list.json` | **상장주식 부자 순위 300명**: 평가액 = DART 보유 주식 × 전일 종가, 하루 변동, 연간 배당 추정, 보유 회사별 내역(최근 임원 소유 보고와 교차 확인 `check_insider`), 사진·위키데이터·렛츠피플 링크, `verified` | `scripts/intel/build_intel.py` | DART + 네이버 증권 + 위키데이터 | O |
@@ -43,6 +46,7 @@
 
 참고:
 - 단지 세대수·사용승인일은 K-apt 가입 단지만 있다. 단지명이 실거래 이름과 달라(예: '개봉한마을' ↔ '한마을') 자동 매칭이 안 되면 값을 비우며, 추정으로 채우지 않는다.
+- 매물 호가는 **값만** 남긴다(사진·매물 설명문은 복제하지 않고, 화면에서는 직방 주소로 그대로 불러온다). 요청 간격 1.8초·하루 1회·403/429면 그날 중단.
 - 단지 사진은 위키미디어 공용(자유 라이선스)과 OSM 위치 미니 지도만 저장한다. 네이버 부동산·호갱노노 등의 사진·평면도·실거주 후기는 저작권이 있어 복제·재호스팅하지 않고, 화면의 **네이버 연계 버튼**(지도·거리뷰·부동산)으로 원문을 연다.
 - 바로가기 주소 규칙: 국내 종목 `https://m.stock.naver.com/domestic/stock/<6자리>`, 미국 `…/worldstock/stock/<reutersCode>`, 아파트 검색 `https://map.naver.com/p/search/<구 동 단지명>` · 위치 `https://map.naver.com/p?lat=&lng=&zoom=18` · 매물 `https://fin.land.naver.com/map?center=<경도62진수>-<위도62진수>&zoom=16&q=<단지명>`, 공시 `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=<접수번호>`.
 - 부자 순위는 **상장주식 평가액만**(비상장·부동산·현금 제외)이며 같은 이름은 한 사람으로 합칩니다(`homonym_risk`).
