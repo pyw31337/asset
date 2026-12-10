@@ -213,6 +213,9 @@ async function header() {
     document.getElementById('temp').innerHTML = '시장온도 <b>—</b>';
     const foot = document.getElementById('footasof');
     if (foot) foot.textContent = '시세 자료를 불러오지 못했습니다';
+    // 시세 로딩 실패는 푸터만으로는 눈에 띄지 않아 상단 배너로도 알린다.
+    const bar = document.getElementById('latebar');
+    if (bar) { bar.hidden = false; bar.textContent = '시세 자료를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.'; }
   }
   paintLoc();
   paintCur();
@@ -248,7 +251,7 @@ function locPanel(anchor) {
       <span>${esc(h.umd || h.name)}</span><small>${esc(h.name)}</small></button>`).join('');
   el.innerHTML = `<div class="hd2">내 동네</div>
     <button class="opt on" type="button" data-set="current"><span>${esc(prefs.hood.umd || prefs.hood.name)}</span><small>${esc(prefs.hood.name)}</small></button>
-    ${w ? `<div class="hd2">좋아요 동네</div>${w}` : `<div class="empty">좋아요한 동네가 여기에 모입니다</div>`}
+    ${w ? `<div class="hd2">좋아요 동네</div>${w}` : `<div class="empty">아직 좋아요한 동네가 없습니다. 내 동네 화면에서 동네를 골라 ♥를 눌러 좋아요에 모입니다.</div>`}
     <div class="foot2"><a href="#/hood/r/${prefs.hood.code}${prefs.hood.umd ? '/' + encodeURIComponent(prefs.hood.umd) : ''}">내 동네 화면 열기 ${icon.arrow}</a></div>`;
   document.body.appendChild(el);
   const rect = anchor.getBoundingClientRect();
