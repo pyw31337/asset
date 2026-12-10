@@ -1489,6 +1489,7 @@ html[data-theme="dark"], html[data-lets-theme="dark"] body{background:var(--bg);
 .rt-card:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .rt-thumb{width:104px;height:80px;overflow:hidden;background:var(--surface);display:block;position:relative}
 .rt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.rt-thumb .rt-zimg{position:absolute;inset:0}   /* 직방 사진 — 막히면 아래 지도 썸네일이 그대로 보인다 */
 .rt-thumb .at{position:absolute;inset:0;width:100%;height:100%}
 .rt-info{min-width:0}
 .rt-t{display:flex;align-items:baseline;gap:7px;min-width:0}

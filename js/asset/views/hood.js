@@ -11,7 +11,7 @@ import { ic } from '../icons.js';
 import { spark } from '../lists.js';
 import { n, pct, pctS, eok, dDot, esc, icon, cssv, tip } from '../fmt.js';
 import { prefs, savePrefs, watch, toggleHood, toggleApt, sameHood, sameApt } from '../store.js';
-import * as RT from '../realty.js?v=20261211g';
+import * as RT from '../realty.js?v=20261211h';
 
 const BANDS = [['84', '84㎡', 80, 95], ['59', '59㎡', 55, 65], ['all', '전체', 0, 999]];
 const PRICE = [['all', '가격 전체'], ['low', '3억 이하'], ['mid', '3~6억'], ['hi', '6~9억'], ['top', '9억 이상']];
@@ -298,9 +298,8 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
     const starred = watch.apts.some((x) => sameApt(x, { code: r.code, apt: r.apt, umd: r.umd }));
     const href = `#/hood/a/${r.code}/${encodeURIComponent(r.apt)}?u=${encodeURIComponent(r.umd || '')}${r.z ? '&z=' + r.z : ''}`;
     const facts = [r.year ? `${r.year}년` : '', r.units ? `${n(r.units)}세대` : '', r.dongs ? `${r.dongs}동` : ''].filter(Boolean).join(' · ');
-    const img = r.img
-      ? `<img src="${esc(r.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
-      : aptThumb(r.code, r.apt, 'rt-ph', ctx.info?.items?.[`${r.code}|${r.apt}|${r.umd}`] || null);
+    const thumb = aptThumb(r.code, r.apt, 'rt-ph', ctx.info?.items?.[`${r.code}|${r.apt}|${r.umd}`] || null);
+    const img = `${thumb}${r.img ? `<img class="rt-zimg" src="${esc(r.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}`;
     return `<div class="rt-card" data-href="${esc(href)}" role="link" tabindex="0">
       <div class="rt-thumb">${img}</div>
       <div class="rt-info">
@@ -748,7 +747,7 @@ async function renderApt(root, route, { bldgOf, region, rent, aptData, trades, i
   <section class="hero rt-apthero" style="padding-top:22px">
     <div class="kick"><span>내 동네 · 단지</span>${tip(`실거래 ${last ? dDot(last.date) : '없음'} · 호가 ${detail ? dDot(detail.updated) : '없음'} · 직방`, 'tip-r', '자료 기준일')}</div>
     <div class="apthero">
-      ${detail?.info?.img ? `<div class="rt-leadimg"><img src="${esc(detail.info.img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>` : aptThumb(region.code, name, 'lead', info)}
+      ${aptThumb(region.code, name, 'lead', info)}
       <div>
         <div class="dtitle" style="margin-top:0"><h1>${esc(name)}</h1>
           ${star(watched, `data-star="apt" data-code="${region.code}" data-region="${esc(region.name)}" data-apt="${esc(name)}" data-umd="${esc(umd)}"`, '이 단지')}

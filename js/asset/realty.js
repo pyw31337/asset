@@ -96,7 +96,7 @@ export function priceChart({ days = [], trade = 'A1', band = '84', trades = [], 
   for (let i = 0; i <= 4; i++) {
     const v = y0 + ((y1 - y0) * i) / 4;
     g += `<line x1="${P.l}" x2="${width - P.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" class="rt-gl"/>`
-      + `<text x="${P.l - 7}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end" class="rt-gt">${esc(won(Math.round(v / 100) * 100))}</text>`;
+      + `<text x="${P.l - 8}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end" class="rt-gt">${esc(eok(Math.round(v / 100) * 100, true))}</text>`;
   }
   for (let i = 0; i <= 3; i++) {
     const d = new Date(x0 + ((x1 - x0) * i) / 3).toISOString().slice(0, 10);

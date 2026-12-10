@@ -4,7 +4,7 @@ import { snapshot, universe, reApt, disclosures, recordEvents, devProjects } fro
 import { sec, errBox, logo } from '../ui.js';
 import { n, eok, pctS, esc, dDot, pct, tip } from '../fmt.js';
 import * as P from '../portfolio.js';
-import * as RT from '../realty.js?v=20261211g';
+import * as RT from '../realty.js?v=20261211h';
 import { watch } from '../store.js';
 
 const auth = () => window.LetsAuth;
