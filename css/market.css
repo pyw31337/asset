@@ -243,7 +243,9 @@ table.mk td.star { width: 34px; padding-right: 0; }
 .history-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 14px; align-items: start; }
 .history-results > .btn { justify-self: start; }
 .history-basis { color: var(--sub); font-size: 12px; margin-bottom: 5px; }
-.history-card h2 { margin-bottom: 8px; font-size: 18px; line-height: 1.4; }
+.history-card h2 { margin-bottom: 8px; font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; }
+/* 그리드 자식이 내용 크기 밑으로 줄지 못해 390px에서 페이지가 가로로 밀리던 문제 */
+.history-results > *, .history-card { min-width: 0; }
 .history-card p, .history-card blockquote { line-height: 1.55; }
 .history-card blockquote { border-left: 2px solid var(--line2); padding-left: 10px; margin-top: 10px; color: var(--sub); }
 .history-facts { margin-top: 10px; font-size: 14px; }
