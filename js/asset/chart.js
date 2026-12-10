@@ -198,7 +198,10 @@ export function chart(host, spec) {
       for (let i = a; i <= b; i += step) if (ind.mas[p][i] !== null) pts.push({ i, y: ind.mas[p][i] });
       if (ind.mas[p][b] !== null && pts[pts.length - 1]?.i !== b) pts.push({ i: b, y: ind.mas[p][b] });
       if (pts.length < 2) continue;
-      lines += `<path d="${path(pts, X, Y)}" style="fill:none;stroke:${MA_COLORS[p]}" stroke-width="${MA_W[p]}"
+      // 실선(20/40일)은 가격선과 같은 그리기 애니메이션(.pdraw),
+      // 점선(60/120/200일)은 대시 패턴을 유지해야 해서 같은 길이의 페이드인(.pfade).
+      const solid = !MA_DASH[p];
+      lines += `<path ${solid ? 'class="pdraw" pathLength="1"' : 'class="pfade"'} d="${path(pts, X, Y)}" style="fill:none;stroke:${MA_COLORS[p]}" stroke-width="${MA_W[p]}"
         ${MA_DASH[p] ? `stroke-dasharray="${MA_DASH[p]}"` : ''} vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
     }
     let band = '';
@@ -210,9 +213,9 @@ export function chart(host, spec) {
       if (upPts.length > 1) {
         const up = upPts.map((p) => `${X(p.i).toFixed(1)},${Y(p.y).toFixed(1)}`);
         const lo = loPts.map((p) => `${X(p.i).toFixed(1)},${Y(p.y).toFixed(1)}`).reverse();
-        band = `<polygon points="${up.concat(lo).join(' ')}" style="fill:var(--ink);fill-opacity:.05" stroke="none"/>
-          <path d="M${up.join('L')}" style="fill:none;stroke:var(--line-2)" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
-          <path d="M${loPts.map((p) => `${X(p.i).toFixed(1)},${Y(p.y).toFixed(1)}`).join('L')}" style="fill:none;stroke:var(--line-2)" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`;
+        band = `<polygon class="pfade" points="${up.concat(lo).join(' ')}" style="fill:var(--ink);fill-opacity:.05" stroke="none"/>
+          <path class="pfade" d="M${up.join('L')}" style="fill:none;stroke:var(--line-2)" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>
+          <path class="pfade" d="M${loPts.map((p) => `${X(p.i).toFixed(1)},${Y(p.y).toFixed(1)}`).join('L')}" style="fill:none;stroke:var(--line-2)" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`;
       }
     }
 
@@ -273,7 +276,7 @@ export function chart(host, spec) {
         bars.push({ i, total, up: lastV >= firstV });
       }
       const vmax = Math.max(...bars.map((x) => x.total), 1);
-      vol.innerHTML = `<span class="sl">거래량</span><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      vol.innerHTML = `<span class="sl">거래량</span><svg class="pfade" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
         ${bars.map((bar) => {
         const w = Math.max(0.6, (per / nPts) * 1000 * 0.72);
         const h = (bar.total / vmax) * 92;
@@ -293,7 +296,7 @@ export function chart(host, spec) {
           <div class="gl" style="top:30%"><span>70</span></div>
           <div class="gl" style="top:70%"><span>30</span></div>
           <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d="${pts.map((p) => `${X(p.i).toFixed(1)},${(100 - p.y).toFixed(1)}`).join('L')}" style="fill:none;stroke:var(--sub)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <path class="pdraw" pathLength="1" d="${pts.map((p) => `${X(p.i).toFixed(1)},${(100 - p.y).toFixed(1)}`).join('L')}" style="fill:none;stroke:var(--sub)" stroke-width="1" vector-effect="non-scaling-stroke"/>
           </svg>`;
       } else { rsiEl.innerHTML = '<span class="sl">RSI(14일)</span><span class="note" style="position:absolute;left:0;top:20px">자료가 짧아 표시할 수 없습니다</span>'; }
     } else { rsiEl.hidden = true; rsiEl.innerHTML = ''; }
@@ -346,12 +349,16 @@ export function chart(host, spec) {
     cxr.addEventListener('pointermove', move);
     cxr.addEventListener('pointerdown', move);
     cxr.addEventListener('pointerleave', () => {
-      cross.hidden = true; tip.hidden = true;
+      cross.hidden = true;
+      tip.classList.remove('on');
+      clearTimeout(tipHideT);
+      tipHideT = setTimeout(() => { tip.hidden = true; }, 180);
       if (hoverDots) hoverDots.forEach((d) => d.remove());
     });
   }
 
   let hoverDots = [];
+  let tipHideT = 0; // 툴팁 페이드아웃이 끝난 뒤 hidden 처리
   function showAt(idx, px, rect) {
     if (!hoverState) return;
     const { a, b, ind, X, Y, nPts, cross, tip } = hoverState;
@@ -391,11 +398,13 @@ export function chart(host, spec) {
 
     tip.innerHTML = `<b>${s.d.replace(/-/g, '.')}${idx === series.length - 1 ? ' · 최근' : ''}</b>` +
       rows.map(([k, v]) => `<div class="tr"><span>${k}</span><span>${v}</span></div>`).join('');
+    clearTimeout(tipHideT);
     tip.hidden = false;
     const tw = tip.offsetWidth || 150;
     const left = xPct / 100 * rect.width;
     tip.style.left = Math.min(Math.max(4, left + 14), rect.width - tw - 4) + 'px';
     tip.style.top = '8px';
+    tip.classList.add('on'); // offsetWidth를 읽은 뒤라 전이가 적용된다
   }
 
   // ---------- 설정 패널 ----------
