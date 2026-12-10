@@ -4,6 +4,8 @@ import { snapshot, universe, reApt, disclosures, recordEvents, devProjects } fro
 import { sec, errBox, logo } from '../ui.js';
 import { n, eok, pctS, esc, dDot, pct, tip } from '../fmt.js';
 import * as P from '../portfolio.js';
+import * as RT from '../realty.js';
+import { watch } from '../store.js';
 
 const auth = () => window.LetsAuth;
 // 화면 상태(입력 중인 폼·추천) — 다시 그려도 유지한다. 개인 값은 여기 오래 두지 않는다.
@@ -123,11 +125,17 @@ export async function render(root) {
 
   CTX = { A, assets, rows, s, snap, pen, mix, loan, home, homeValue, loanBal, trades, discl, events, dev, staleList };
 
+  // 관심 아파트(내 집 + ♥)의 매물 호가 — 직방 원장과 실거래를 붙여서 본다.
+  let tracks = [];
+  try { tracks = await loadTracks(home); } catch (e) { tracks = []; }
+  CTX.tracks = tracks;
+
   root.innerHTML = `
   ${heroSection(s, loanBal, homeValue, assets)}
   ${allocSection(parts, s)}
   ${holdingsSection(rows, s, snap)}
   ${homeSection(home, loan, trades, dev)}
+  ${trackSection(tracks)}
   ${planSection(s, rows, pen, mix, trades, loan)}
   ${manageSection(assets, staleList)}
   ${activitySection(act)}
@@ -247,7 +255,59 @@ function holdingsSection(rows, s, snap) {
      <div style="margin-top:8px">${tip(`현재가는 렛츠에셋 시세(기준일 표시)이고, 달러 종목은 원/달러 ${snap && snap._idx ? n((snap._idx.get('KRW=X') || {}).last || 0, 1) : '—'}원으로 환산했습니다. 평가손익은 증권사 화면의 매입원금을 기준으로 하며, 평단가만 넣었을 때는 수량×평단으로 계산합니다.`, 'tip-d', '평가 기준')}</div>`);
 }
 
-/* ---------------------------------------------------------------- 04 우리집·대출 */
+/* ---------------------------------------------------------------- 04 관심 아파트 · 매물 호가 */
+const med = (a) => { const v = [...a].sort((x, y) => x - y); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null; };
+const date10 = (s) => (String(s).length === 8 ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}` : String(s));
+
+/** 추적 대상 — 내 집(자산 원장) + ♥ 단지. 같은 단지는 한 번만. */
+async function loadTracks(home) {
+  const meta = (home && home.meta) || {};
+  const out = [];
+  const seen = new Set();
+  const push = (t) => {
+    const k = `${t.code}|${t.apt}`;
+    if (!t.apt || seen.has(k)) return;
+    seen.add(k); out.push(t);
+  };
+  if (meta.apt_name) push({ code: meta.apt_code || '11530', apt: meta.apt_name, umd: meta.umd || '', book: Number(home.manual_value_krw) || 0, home: true });
+  for (const w of watch.apts) push({ code: w.code, apt: w.apt, umd: w.umd || '', book: 0, home: false });
+  if (!out.length) return [];
+  const codes = [...new Set(out.map((t) => t.code))];
+  const cache = {};
+  for (const c of codes) cache[c] = await reApt(c).catch(() => null);
+  const res = [];
+  for (const t of out) {
+    const raw = (cache[t.code] && cache[t.code][t.apt]) || [];
+    const all = raw.filter((r) => !Number(r[4]) && Number(r[3])).map((r) => ({ date: date10(r[0]), area: +r[1], floor: +r[2] || null, price: +r[3] }));
+    const p84 = all.filter((x) => x.area >= 80 && x.area <= 95).map((x) => x.price);
+    const trades = { median: p84.length >= 2 ? Math.round(med(p84)) : (p84.length === 1 ? p84[0] : null), count: p84.length, latest: all.length ? all[all.length - 1] : null };
+    const ask = await RT.askOf(t).catch(() => null);
+    const detail = ask ? await RT.listingDetail(ask.z).catch(() => null) : null;
+    res.push({ ...t, trades, ask, detail });
+  }
+  return res;
+}
+
+function trackSection(tracks) {
+  if (!tracks.length) return '';
+  const withRec = tracks.filter((t) => t.detail);
+  const events = [];
+  for (const t of withRec) {
+    for (const e of RT.changes(t.detail, 3)) events.push({ ...e, apt: t.apt });
+  }
+  events.sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
+  const lastDay = withRec.map((t) => t.detail.updated).sort().pop();
+  return sec('04', '관심 아파트 · 매물 호가', `${tracks.length}곳 · ${lastDay ? dDot(lastDay) + ' 기록' : '기록 준비'}`,
+    `<div class="rt-tracks">${tracks.map((t) => RT.trackCard({
+      code: t.code, apt: t.apt, umd: t.umd, z: t.ask && t.ask.z, book: t.book,
+      trades: t.trades, detail: t.detail,
+    })).join('')}</div>
+    ${!withRec.length ? `<div class="rt-cta" style="margin-top:16px"><b>아직 호가 기록이 없습니다.</b><p>내일 아침 첫 수집이 끝나면 이 자리에 단지별 매물 호가와 변동이 쌓입니다. 관심 단지는 <a href="#/hood" style="border-bottom:1px solid var(--line-2)">부동산 화면</a>에서 ♥를 눌러 담습니다.</p></div>` : ''}
+    ${events.length ? `<h3 class="rt-h3">최근 매물 변동</h3><ul class="rt-ev">${events.slice(0, 8).map((e) => `<li class="${e.kind}"><span>${dDot(e.d)}</span><b>${esc(e.apt)} · ${esc(e.text)}</b></li>`).join('')}</ul>` : ''}
+    <div class="rt-fine">${tip('내 집은 자산 원장의 주소(단지·동·호)로, 관심 단지는 ♥로 찾습니다. 실거래는 국토교통부, 호가는 직방에서 매일 한 번 모으며 사진·설명은 복제하지 않습니다.', 'tip-d', '추적 기준')}</div>`);
+}
+
+/* ---------------------------------------------------------------- 05 우리집·대출 */
 function homeSection(home, loan, trades, dev) {
   if (!home) return '';
   const meta = home.meta || {};
@@ -360,7 +420,7 @@ function planSection(s, rows, pen, mix, trades, loan) {
   if (chg.length) signals.push(`오늘 <b>${chg.map((r) => esc(r.name)).join(', ')}</b>이(가) 3% 넘게 움직였습니다.`);
   if (trades.latest) signals.push(`우리집 같은 면적 마지막 실거래 <b>${dDot(trades.latest.date)}</b> · ${eok(trades.latest.price)}.`);
 
-  return sec('04', '맞춤 재산관리', '퇴직(2026-12) 준비 · 리스크 진단',
+  return sec('05', '맞춤 재산관리', '퇴직(2026-12) 준비 · 리스크 진단',
     `<div class="me-plan">
       <div class="me-panel">
         <h3>현금흐름 · 비상자금</h3>
@@ -426,7 +486,7 @@ function activitySection(act) {
     ...views.map((x) => itemRow(x, '최근 본')),
     ...memos.map(memoRow),
   ].join('');
-  return sec('06', '내 활동', '에셋만',
+  return sec('07', '내 활동', '에셋만',
     `<div class="tw"><table class="tbl me-tbl">
       <thead><tr><th>종류</th><th>내용</th><th></th></tr></thead>
       <tbody>${rows || '<tr><td colspan="3" class="dim">아직 렛츠에셋에서 좋아요·최근 본·메모가 없습니다.</td></tr>'}</tbody></table></div>
@@ -457,7 +517,7 @@ function manageSection(assets, staleList) {
   const staleHtml = staleList.length
     ? `<p class="me-note">기준일이 <b>20일</b> 넘은 값: ${staleList.map((x) => `${esc(x.name)}(${x.days}일)`).join(' · ')} — 통장·대출 앱에서 확인해 고쳐 주세요.</p>`
     : '';
-  return sec('05', '적어 둔 값', `${manual.length}건`,
+  return sec('06', '적어 둔 값', `${manual.length}건`,
     `<div class="tw"><table class="tbl me-tbl">
       <thead><tr><th>종류</th><th>이름</th><th class="r">금액</th><th></th></tr></thead>
       <tbody>${rowsHtml || '<tr><td colspan="4" class="dim">없습니다.</td></tr>'}</tbody></table></div>

@@ -3,7 +3,8 @@ data/observability/market.json
 data/observability/universe.json
 __pycache__/
 *.pyc
-data/realestate/
+data/realestate/*
+!data/realestate/ls/
 data/observability/realestate.json
 data/dart/
 .DS_Store
