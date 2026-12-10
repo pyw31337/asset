@@ -281,7 +281,7 @@ function mountMapSection(body, region, trades, ctx) {
         ${rp?.pop?.length ? `<div class="ms-flow">${flowBars(p.months, rp.pop)}<span class="ms-cap">구 인구 12개월 · ${r12 === null ? '—' : pct(r12, 1)}</span></div>` : ''}
         <div class="ms-dev"><div class="ms-k">정비사업 <span>${devs.length}</span></div>
           ${devs.slice(0, 5).map((x) => `<div class="row"><b>${esc(x.name)}</b><span>${esc(x.stage)}</span></div>`).join('') || '<p class="note">자료 없음</p>'}</div>
-
+`;
     }
   };
 
