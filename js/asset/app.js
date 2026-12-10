@@ -9,7 +9,7 @@ import { mountHeaderSearch, renderSearch } from './views/search.js';
 import * as today from './views/today.js';
 import * as cross from './views/cross.js';
 import * as capital from './views/capital.js';
-import * as hood from './views/hood.js?v=20261211d';
+import * as hood from './views/hood.js?v=20261211e';
 import * as record from './views/record.js';
 import * as interests from './views/interests.js';
 import * as watchView from './views/watch.js';

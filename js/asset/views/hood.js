@@ -165,7 +165,7 @@ function complexRows(region, trades, lsIdx, infoOf, specOf) {
   for (const [k, m] of map) {
     const info = infoOf ? infoOf(m.apt, m.umd) : null;
     const spec = specOf ? specOf(m.apt, m.umd) : null;
-    const ask = findAsk(lsIdx, region.code, m.apt, m.umd);
+    const ask = findAsk(lsIdx, region.code, m.apt, m.umd, info?.lat, info?.lon);
     const valid = m.rows.filter((t) => !t.cancel);
     const l6 = valid.filter((t) => t.date >= cut6);
     const bands = {};
@@ -197,10 +197,34 @@ function complexRows(region, trades, lsIdx, infoOf, specOf) {
   return out;
 }
 
-function findAsk(lsIdx, code, apt, umd) {
+const normName = (s) => String(s || '').replace(/아파트|\s|[()[\]·.,-]/g, '').toLowerCase();
+const kmDist = (a, b, c, d) => {
+  const p = Math.PI / 180;
+  const x = Math.sin(((c - a) * p) / 2) ** 2 + Math.cos(a * p) * Math.cos(c * p) * Math.sin(((d - b) * p) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+};
+
+/** 실거래 단지명으로 호가 단지를 찾는다.
+ *  국토부 이름은 '현대'·'대우'처럼 짧고, 직방은 '고척대우'·'현대1단지'처럼 길다.
+ *  이름이 서로를 포함하고 250m 안에 **한 곳만** 있으면 그 단지로 본다 — 둘 이상이면 붙이지 않는다(잘못 붙이면 값이 틀린다). */
+function findAsk(lsIdx, code, apt, umd, lat, lon) {
   if (!lsIdx) return null;
-  const norm = (s) => String(s || '').replace(/아파트|\s|[()[\]·.,-]/g, '').toLowerCase();
-  return lsIdx.byKey.get(`${code}|${apt}|${umd}`) || lsIdx.byName.get(`${code}|${norm(apt)}|${umd}`) || null;
+  const n = normName(apt);
+  const exact = lsIdx.byKey.get(`${code}|${apt}|${umd}`) || lsIdx.byName.get(`${code}|${n}|${umd}`);
+  if (exact) return exact;
+  if (!lat || !lon) return null;
+  let hit = null;
+  for (const [k, v] of lsIdx.byKey) {
+    const [c, a, u] = k.split('|');
+    if (c !== String(code) || (umd && u !== umd)) continue;
+    const an = normName(a);
+    if (!an || !(an.includes(n) || n.includes(an))) continue;
+    if (!v.lat || !v.lon) continue;
+    if (kmDist(lat, lon, v.lat, v.lon) > 0.25) continue;
+    if (hit) return null;      // 둘 이상 — 어느 쪽인지 확정할 수 없다
+    hit = v;
+  }
+  return hit;
 }
 
 // ---------- 탐색 동작 ----------
