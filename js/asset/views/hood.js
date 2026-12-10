@@ -59,10 +59,12 @@ export async function render(root, route) {
   if (route.umd) return renderScope(root, { region, rent: rentR, trades, scope: { type: 'dong', umd: route.umd }, regions, aptData, ctx, infoOf });
 
   const rows = complexRows(region, trades, lsIdx, infoOf, specOf);
+  // 동 탭은 실거래와 호가 양쪽에 나오는 동을 모두 담는다(신축만 있는 동도 빠지지 않게).
+  const dongsAll = [...new Set([...dongs, ...rows.map((r) => r.umd).filter(Boolean)])].sort();
   root.innerHTML = regionShell(region, rentR, regions, trades, rows);
   const body = root.querySelector('#hood-body');
-  body.innerHTML = explorerBody(region, rows, dongs, trades);
-  mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf });
+  body.innerHTML = explorerBody(region, rows, dongsAll, trades);
+  mountExplorer(body, { region, rows, dongs: dongsAll, trades, ctx, regions, infoOf });
 }
 
 // ---------- 지역 화면 ----------
@@ -658,12 +660,12 @@ function facilityRows(info) {
   return rows.length ? `<div class="afac">${rows.map(([k, v]) => `<div class="r"><span class="k">${k}</span><span>${esc(v)}</span></div>`).join('')}</div>` : '';
 }
 
-function aptInfoSection(spec, info, rows, { aptQuery, lat, lon }) {
+function aptInfoSection(spec, info, rows, { aptQuery, lat, lon }, no = '01') {
   if (!spec) return '';
   const body = `${specGrid(spec)}${sizeBlock(spec, rows)}${facilityRows(spec)}
     <div style="margin-top:12px">${tip(`출처: 국토교통부 K-apt 공동주택 기본·상세 정보${spec.code ? ` (${spec.code})` : ''}. K-apt에 값이 없는 항목은 비워 두고 추정하지 않습니다. 사진·평면도·실거주 후기는 저작권이 있어 복제하지 않고 네이버 부동산에서 원문으로 엽니다.`, 'tip-d', '단지 정보 출처')}</div>
     <p class="nvone"><a href="${esc(naverLandUrl(aptQuery, lat, lon))}" target="_blank" rel="noopener">네이버 부동산에서 사진·평면도·실주거 후기 보기 ${icon.ext}</a></p>`;
-  return sec('01', '단지 정보', `${n(info?.units || spec.units || 0)}세대${info?.dongs ? ` · ${n(info.dongs)}개 동` : ''} · K-apt`, body);
+  return sec(no, '단지 정보', `${n(info?.units || spec.units || 0)}세대${info?.dongs ? ` · ${n(info.dongs)}개 동` : ''} · K-apt`, body);
 }
 
 // ---------- 단지 화면 ----------
@@ -697,10 +699,12 @@ async function renderApt(root, route, { bldgOf, region, rent, aptData, trades, i
   const recent = [...rows].reverse().slice(0, 8);
   const high = rows.length ? rows.reduce((a, b) => (b.price > a.price ? b : a), rows[0]) : null;
   const navQuery = `${region.name} ${umd} ${info?.kapt || name}`.trim();
-  const infoSec = aptInfoSection(spec, info, rows, { aptQuery: navQuery, lat: info?.lat || zinfo?.lat || null, lon: info?.lon || zinfo?.lon || null });
+  const hasTrack = !!detail;
+  const noInfo = hasTrack ? '02' : '01';
+  const infoSec = aptInfoSection(spec, info, rows, { aptQuery: navQuery, lat: info?.lat || zinfo?.lat || null, lon: info?.lon || zinfo?.lon || null }, noInfo);
   const bl = bldgOf ? bldgOf(name, umd) : null;
   const bldgSec = bl ? `<p class="note" style="margin:10px 0 0">건축물대장 · ${[bl.far && `용적률 ${n(bl.far, 1)}%`, bl.bcr && `건폐율 ${n(bl.bcr, 1)}%`, bl.floor_up && `지상 ${bl.floor_up}층`, bl.floor_down && `지하 ${bl.floor_down}층`, bl.parking && `주차 ${n(bl.parking)}대`, bl.elevators && `승기 ${n(bl.elevators)}대`].filter(Boolean).join(' · ')} <span class="dim">(국토교통부 건축HUB)</span></p>` : '';
-  const tsec = trackSection({ detail, rows, name, code: region.code, umd, z: ask?.z, reg: zinfo?.reg, p84: p84.length >= 2 ? Math.round(median(p84)) : null });
+  const tsec = trackSection({ detail, rows, name, code: region.code, umd, z: ask?.z, reg: zinfo?.reg, p84: p84.length >= 2 ? Math.round(median(p84)) : null, no: '01' });
 
   root.innerHTML = `
   <div class="crumb" style="margin-top:12px"><a href="#/hood">${esc(region.group_label)} ${esc(region.name)}</a><span class="csep">›</span>${umd ? `<a href="#/hood/r/${region.code}/${encodeURIComponent(umd)}">${esc(umd)}</a><span class="csep">›</span>` : ''}<span>${esc(name)}</span></div>
@@ -723,17 +727,17 @@ async function renderApt(root, route, { bldgOf, region, rent, aptData, trades, i
   </section>
   ${tsec}
   ${infoSec}${bldgSec}
-  ${rows.length ? sec(infoSec ? '03' : '02', `${esc(name)} 시세변동`, `실거래 · ${dShort(rows[0].date)} – ${dShort(last.date)}`,
+  ${rows.length ? sec(infoSec ? '03' : hasTrack ? '02' : '01', `${esc(name)} 시세변동`, `실거래 · ${dShort(rows[0].date)} – ${dShort(last.date)}`,
     `<div class="chips" id="band-chips">${BANDS.map(([k, l]) => `<button type="button" data-band="${k}" class="${k === bandDefault ? 'on' : ''}">${l}</button>`).join('')}</div>
      <div id="hood-chart"></div>
      <div class="rt-fine" style="margin-top:10px">${tip('같은 단지·같은 면적대의 실거래만 씁니다. 거래가 드물어 최근 45일 거래의 중위가를 이어 그리고, 40일 이동평균선이 기본입니다. 지표 · 기간에서 보조지표를 켜고 기간을 바꿀 수 있습니다.', 'tip-d', '차트 읽는 법')}</div>`) : ''}
-  ${rows.length ? sec(infoSec ? '04' : '03', '최근 거래', `${recent.length}건`,
+  ${rows.length ? sec(infoSec ? '04' : hasTrack ? '03' : '02', '최근 거래', `${recent.length}건`,
     `<div class="tw"><table class="tbl">
       <thead><tr><th>날짜</th><th class="r">전용</th><th class="r">층</th><th class="r">거래가</th><th class="r hide-m">평당</th></tr></thead>
       <tbody>${recent.map((t) => `<tr><td class="dim">${dDot(t.date)}</td><td class="dim r">${n(t.area, 1)}㎡</td>
         <td class="dim r">${t.floor || '—'}</td><td class="n r">${eok(t.price)}</td>
         <td class="dim r hide-m">${n(Math.round(t.price / (t.area / 3.305785)))}만</td></tr>`).join('')}</tbody></table></div>`) : ''}
-  ${umd ? sec(infoSec ? '05' : '04', '같은 동의 다른 단지', esc(umd), aptListFor(trades.filter((t) => t.umd === umd && !t.cancel), region, umd, infoOf)) : ''}`;
+  ${umd ? sec(infoSec ? '05' : hasTrack ? '04' : '03', '같은 동의 다른 단지', esc(umd), aptListFor(trades.filter((t) => t.umd === umd && !t.cancel), region, umd, infoOf)) : ''}`;
 
   RT.wireListings(root, detail || { ls: [] });
   wireTrack(root, detail);
@@ -758,9 +762,9 @@ async function renderApt(root, route, { bldgOf, region, rent, aptData, trades, i
 }
 
 /** 호가·매물 추적 섹션 — 실거래와 같은 축에 호가를 놓고, 매물 한 건 한 건의 값을 펼친다. */
-function trackSection({ detail, rows, name, code, umd, z, reg, p84 }) {
+function trackSection({ detail, rows, name, code, umd, z, reg, p84, no = '01' }) {
   if (!detail) {
-    return sec('01', '호가·매물 추적', '아직 기록 없음',
+    return sec(no, '호가·매물 추적', '아직 기록 없음',
       `<div class="rt-cta">
         <b>${esc(name)}의 매물 호가를 매일 기록할 수 있습니다.</b>
         <p>♥를 누르면 이 단지가 <b>마이페이지 → 관심 아파트</b>에 들어가고, 그날부터 매물 한 건 한 건의 호가가 쌓입니다.</p>
@@ -779,7 +783,7 @@ function trackSection({ detail, rows, name, code, umd, z, reg, p84 }) {
     return f && a && f.med ? (a.med / f.med - 1) * 100 : null;
   })() : null;
   const ev = RT.changes(detail, 6);
-  return sec('01', '호가·매물 추적', `${a ? `매물 ${act.length}건 · ${dDot(detail.updated)}` : dDot(detail.updated)}`,
+  return sec(no, '호가·매물 추적', `${a ? `매물 ${act.length}건 · ${dDot(detail.updated)}` : dDot(detail.updated)}`,
     `<div class="rt-sig rt-sig4">
       <div><span class="k">최저 호가</span><span class="v">${a ? eok(a.min) : '—'}</span><span class="d">${a ? a.n + '건 중' : ''}</span></div>
       <div><span class="k">중위 호가</span><span class="v">${a ? eok(a.med) : '—'}</span><span class="d">${chg == null ? '기록 시작' : `<span class="${chg > 0 ? 'up' : chg < 0 ? 'down' : ''}">${pct(chg, 1)}</span> · 첫 기록 대비`}</span></div>
