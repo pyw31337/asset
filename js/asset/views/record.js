@@ -66,7 +66,7 @@ export async function render(root) {
 
   root.innerHTML = `
   <section class="hero">
-    <div class="kick"><span>기록 · 블랙박스</span><span class="now">${dDot(from)} – ${dDot(lastD)} · DART·국토부·시세</span></div>
+    <div class="kick"><span>기록 · 블랙박스</span>${tip(`${dDot(from)} – ${dDot(lastD)} · DART·국토부·시세`, 'tip-r', '자료 기준일')}</div>
     <h1 class="big">가격은 사건을 기억한다.</h1>
     <p class="lede">같은 1년 위에 코스피 종가와 <b>공시·실거래</b>를 겹쳤습니다. ${dDot(hi.d)} 고점 ${n(hi.v, 2)}에서 ${dDot(lo.d)} 저점 ${n(lo.v, 2)}까지
       ${pct((lo.v / hi.v - 1) * 100)}. 그 사이 5% 대량보유 ${ins ? ins.major_5pct.length : '—'}건, 임원·주주 매매 ${ins ? ins.insider.length : '—'}건이 기록됐습니다.

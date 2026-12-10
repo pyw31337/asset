@@ -173,7 +173,7 @@ export async function render(root) {
         <span class="vv">${icon.chev}</span></a>`;
     }).join('')}</div>`)}
 
-  ${sec('04', 'ETF와 종목', '국내 ETF · 미국 ETF · 국내 주식 · 미국 주식 — 누르면 상세로',
+  ${sec('04', 'ETF와 종목', '국내 ETF · 미국 ETF · 국내 주식 · 미국 주식',
     `<div class="chips" id="asset-tabs" role="tablist">
       ${[['kr_etf', '국내 ETF'], ['etf', '미국 ETF'], ['kr_stock', '국내 주식'], ['us_stock', '미국 주식']]
         .map(([k, l], i) => `<button type="button" role="tab" data-tab="${k}" class="${i === 0 ? 'on' : ''}">${l}<span class="count">${snap.items.filter((x) => x.group === k).length}</span></button>`).join('')}
@@ -242,7 +242,7 @@ function mountAssetBoard(root, snap) {
     const up = list.filter((i) => i.chg1d > 0).length;
     board.innerHTML = `<div class="boardhead">
         <span>${list.length}개</span><span>오늘 상승 <b>${up}</b> · 하락 <b>${list.length - up}</b></span>
-        <span class="dim">행을 누르면 40일선 차트·상세로</span></div>
+        </div>
       ${assetTable(list)}`;
   };
   // 처음에는 국내 ETF가 비어 있으면 미국 ETF를 보여준다

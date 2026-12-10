@@ -2,7 +2,7 @@
 import { snapshot, universe, reSummary, rentSummary, reApt, median, uniBase, dongStats } from '../data.js';
 import { sec, star, empty, logo, aptThumb } from '../ui.js';
 import { spark } from '../lists.js';
-import { n, pctS, eok, dDot, esc, money, big, icon, cssv } from '../fmt.js';
+import { n, pctS, eok, dDot, esc, money, big, icon, cssv, tip } from '../fmt.js';
 import { watch, saveWatch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt } from '../store.js';
 import { itemCur } from '../data.js';
 
@@ -39,9 +39,9 @@ export async function render(root) {
 
   root.innerHTML = `
   <section class="hero">
-    <div class="kick"><span>♥ 내 좋아요</span><span class="now">이 브라우저에 저장 · 로그인하면 계정에도</span></div>
+    <div class="kick"><span>♥ 내 좋아요</span>${tip('이 브라우저에 저장됩니다. 로그인하면 계정에도 함께 저장됩니다.', 'tip-r', '저장 위치')}</div>
     <h1 class="big">${total ? `담아 둔 ${total}가지.` : '아직 담은 것이 없다.'}</h1>
-    <p class="lede">${total ? '종목·ETF·동네·단지를 한곳에 모았습니다. ♥를 다시 누르면 뺍니다.' : '아무 화면에서나 <b>♥</b>를 누르면 여기에 모입니다.'}</p>
+    <p class="lede">${total ? '종목·ETF·동네·단지를 한곳에 모았습니다.' : '아직 담은 것이 없습니다.'}</p>
     <div class="sig">
       <div><span class="k">종목·ETF</span><span class="v">${n(rows.length)}<small>개</small></span><span class="d">국내·미국·ETF</span></div>
       <div><span class="k">동네</span><span class="v">${n(hoodRows.length)}<small>곳</small></span><span class="d">구·동 단위</span></div>

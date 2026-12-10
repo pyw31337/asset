@@ -1093,7 +1093,7 @@ table.tbl.assets tr.me td{background:var(--surface)}
 /* ---------- 다크 모드 ----------
    피클 앱 다크 화면 기준: 바탕 #121212 · 서피스 #1C1C1E · 서피스2 #242426 · 본문 #F4F4F5.
    색 반전(invert)은 쓰지 않는다 — body 배경이 캔버스로 빠져 흰 바탕에 흰 글씨가 되던 원인이다. */
-html[data-theme="dark"]{
+html[data-theme="dark"], html[data-lets-theme="dark"]{
   --bg:#121212; --paper:#1C1C1E; --surface:#242426; --hover:#26262A; --track:#2A2A2E;
   --rule:#3A3A3F; --ink:#F4F4F5; --ink2:#E4E4E7; --body:#D4D4D8; --sub:#A6A6AD; --sub2:#8E8E96;
   --hair:#2E2E31; --hair2:#242428; --line:#3A3A3D; --line-2:#4A4A4F;
@@ -1107,43 +1107,43 @@ html[data-theme="dark"]{
   --live-bg:#2A2214; --live-ink:#E6B45C; --live-line:#4A3B12;
   color-scheme:dark;
 }
-html[data-theme="dark"] .hdr{background:rgba(var(--bg-rgb),.94)}
-html[data-theme="dark"] .menu{background:none}
-html[data-theme="dark"] .menu a:hover{background:none}
-html[data-theme="dark"] .menu a.on{background:none;box-shadow:none}
-html[data-theme="dark"] .tools .sep{background:var(--line)}
-html[data-theme="dark"] ::selection{background:var(--ink);color:var(--on-ink)}
-html[data-theme="dark"] .sres .opt:hover,html[data-theme="dark"] .sres .opt.sel,
-html[data-theme="dark"] .pop .opt:hover,html[data-theme="dark"] .pop .opt.sel,
-html[data-theme="dark"] .basis-pop button.opt:hover,html[data-theme="dark"] .me-sug button:hover{background:var(--hover)}
-html[data-theme="dark"] .alertbar{background:var(--info-bg);color:var(--info-ink);border-bottom-color:var(--info-line)}
-html[data-theme="dark"] .latebar{background:var(--warn-bg);color:var(--warn-ink);border-bottom-color:var(--warn-line)}
-html[data-theme="dark"] .foot .late{color:var(--warn-strong)}
-html[data-theme="dark"] .tag.live{color:var(--live-ink);border-color:var(--live-line);background:var(--live-bg)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .hdr{background:rgba(var(--bg-rgb),.94)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .menu{background:none}
+html[data-theme="dark"], html[data-lets-theme="dark"] .menu a:hover{background:none}
+html[data-theme="dark"], html[data-lets-theme="dark"] .menu a.on{background:none;box-shadow:none}
+html[data-theme="dark"], html[data-lets-theme="dark"] .tools .sep{background:var(--line)}
+html[data-theme="dark"], html[data-lets-theme="dark"] ::selection{background:var(--ink);color:var(--on-ink)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .sres .opt:hover,html[data-theme="dark"], html[data-lets-theme="dark"] .sres .opt.sel,
+html[data-theme="dark"], html[data-lets-theme="dark"] .pop .opt:hover,html[data-theme="dark"], html[data-lets-theme="dark"] .pop .opt.sel,
+html[data-theme="dark"], html[data-lets-theme="dark"] .basis-pop button.opt:hover,html[data-theme="dark"], html[data-lets-theme="dark"] .me-sug button:hover{background:var(--hover)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .alertbar{background:var(--info-bg);color:var(--info-ink);border-bottom-color:var(--info-line)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .latebar{background:var(--warn-bg);color:var(--warn-ink);border-bottom-color:var(--warn-line)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .foot .late{color:var(--warn-strong)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .tag.live{color:var(--live-ink);border-color:var(--live-line);background:var(--live-bg)}
 /* 지도 — 타일은 어둡게 뒤집고, 위에 얹는 배지·핀은 토큰을 따른다 */
-html[data-theme="dark"] .tilemap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.86) contrast(.92) saturate(.7)}
-html[data-theme="dark"] .leaflet-container{background:var(--surface)}
-html[data-theme="dark"] .leaflet-control-attribution{background:rgba(var(--bg-rgb),.86)!important;color:var(--sub)}
-html[data-theme="dark"] .leaflet-control-scale-line{color:var(--sub);border-color:var(--line-2);background:rgba(var(--bg-rgb),.7)}
-html[data-theme="dark"] .leaflet-popup-content-wrapper,html[data-theme="dark"] .leaflet-popup-tip{background:var(--paper);color:var(--ink);border-color:var(--line)}
-html[data-theme="dark"] .mapwrap{background:var(--surface)}
-html[data-theme="dark"] .mpin .dot,html[data-theme="dark"] .dvin,html[data-theme="dark"] .amark i,
-html[data-theme="dark"] .devmark i,html[data-theme="dark"] .mapcanvas .dev-pin{background:var(--ink);fill:var(--ink)}
-html[data-theme="dark"] .mpin .lb,html[data-theme="dark"] .gpin{color:var(--ink)}
-html[data-theme="dark"] .mpin.on .lb{background:var(--ink);color:var(--on-ink)}
-html[data-theme="dark"] .mpin.on .dot{box-shadow:0 0 0 3px rgba(var(--ink-rgb),.18)}
-html[data-theme="dark"] .mpin .dot{box-shadow:0 0 0 2.5px rgba(var(--bg-rgb),.95)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .tilemap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.86) contrast(.92) saturate(.7)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-container{background:var(--surface)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-control-attribution{background:rgba(var(--bg-rgb),.86)!important;color:var(--sub)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-control-scale-line{color:var(--sub);border-color:var(--line-2);background:rgba(var(--bg-rgb),.7)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-popup-content-wrapper,html[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-popup-tip{background:var(--paper);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .mapwrap{background:var(--surface)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .mpin .dot,html[data-theme="dark"], html[data-lets-theme="dark"] .dvin,html[data-theme="dark"], html[data-lets-theme="dark"] .amark i,
+html[data-theme="dark"], html[data-lets-theme="dark"] .devmark i,html[data-theme="dark"], html[data-lets-theme="dark"] .mapcanvas .dev-pin{background:var(--ink);fill:var(--ink)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .mpin .lb,html[data-theme="dark"], html[data-lets-theme="dark"] .gpin{color:var(--ink)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .mpin.on .lb{background:var(--ink);color:var(--on-ink)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .mpin.on .dot{box-shadow:0 0 0 3px rgba(var(--ink-rgb),.18)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .mpin .dot{box-shadow:0 0 0 2.5px rgba(var(--bg-rgb),.95)}
 /* 라이트 틴트 배경(파랑·노랑 계열)은 다크 대응색으로 */
-html[data-theme="dark"] .lgimg,html[data-theme="dark"] .at,html[data-theme="dark"] .at.spec,html[data-theme="dark"] .pav{background:var(--surface);border-color:var(--hair)}
-html[data-theme="dark"] .lgimg img{background:var(--paper)}
-html[data-theme="dark"] .igraph{background:radial-gradient(circle at 50% 45%,rgba(var(--ink-rgb),.03),transparent 62%),repeating-linear-gradient(0deg,transparent 0 39px,rgba(var(--ink-rgb),.05) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(var(--ink-rgb),.05) 39px 40px),var(--paper)}
-html[data-theme="dark"] .igraph .dot,html[data-theme="dark"] .igraph .cnode .dot{fill:var(--paper)}
-html[data-theme="dark"] .igraph .hnode .dot,html[data-theme="dark"] .igraph .sel .dot{fill:var(--ink)}
-html[data-theme="dark"] .igraph .lb{fill:var(--ink)}
-html[data-theme="dark"] .igraph .sb,html[data-theme="dark"] .igraph .cnode .lb{fill:var(--sub)}
-html[data-theme="dark"] .base{background:var(--paper)}
-html[data-theme="dark"] .mapleg .sw.base{background:var(--paper)}
-html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .lgimg,html[data-theme="dark"], html[data-lets-theme="dark"] .at,html[data-theme="dark"], html[data-lets-theme="dark"] .at.spec,html[data-theme="dark"], html[data-lets-theme="dark"] .pav{background:var(--surface);border-color:var(--hair)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .lgimg img{background:var(--paper)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .igraph{background:radial-gradient(circle at 50% 45%,rgba(var(--ink-rgb),.03),transparent 62%),repeating-linear-gradient(0deg,transparent 0 39px,rgba(var(--ink-rgb),.05) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(var(--ink-rgb),.05) 39px 40px),var(--paper)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .igraph .dot,html[data-theme="dark"], html[data-lets-theme="dark"] .igraph .cnode .dot{fill:var(--paper)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .igraph .hnode .dot,html[data-theme="dark"], html[data-lets-theme="dark"] .igraph .sel .dot{fill:var(--ink)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .igraph .lb{fill:var(--ink)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .igraph .sb,html[data-theme="dark"], html[data-lets-theme="dark"] .igraph .cnode .lb{fill:var(--sub)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .base{background:var(--paper)}
+html[data-theme="dark"], html[data-lets-theme="dark"] .mapleg .sw.base{background:var(--paper)}
+html[data-theme="dark"], html[data-lets-theme="dark"] body{background:var(--bg);color:var(--ink)}
 .linkbtn{font:inherit;font-size:13px;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:2px;cursor:pointer}
 
 /* ---------- 내 취향 (#/taste) ---------- */

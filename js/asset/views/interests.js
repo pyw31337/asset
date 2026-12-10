@@ -26,7 +26,7 @@ export async function render(root, route = {}) {
 
   root.innerHTML = `
   <section class="hero">
-    <div class="kick"><span>인물 · 관계 — 이해관계 × 경제 흐름</span><span class="now">${dDot(brief.date)} 편 · 렛츠피플 × DART</span></div>
+    <div class="kick"><span>인물 · 관계 — 이해관계 × 경제 흐름</span>${tip(`${dDot(brief.date)} 편 · 렛츠피플 × DART`, 'tip-r', '자료 기준일')}</div>
     <h1 class="big">${esc(brief.title)}</h1>
     <p class="lede">${brief.lede}</p>
     <div class="sig q4">
@@ -38,7 +38,7 @@ export async function render(root, route = {}) {
     ${brief.backfill ? `<p class="note" style="margin-top:14px">첫 공개를 위해 ${dDot(brief.generated_at.slice(0, 10))} 자료로 채운 편입니다.</p>` : ''}
   </section>
 
-  ${sec('01', '관계망', `${brief.graph.nodes.filter((x) => x.kind === 'person').length}명 · 연결선 ${brief.graph.edges.length}개 · 노드를 누르면 근거`,
+  ${sec('01', '관계망', `${brief.graph.nodes.filter((x) => x.kind === 'person').length}명 · 연결선 ${brief.graph.edges.length}개`,
     `<div class="igrid">
       <div class="igraph" id="igraph"></div>
       <aside class="iside" id="iside"></aside>
@@ -207,7 +207,7 @@ function detail(p, brief, overview = false) {
     return `<div class="is-h"><span class="k">${esc(p.type)}</span><b>${esc(p.name)}</b>
         <p class="note">${esc(p.desc)}${p.total ? ` · 렛츠피플 집계 <b>${n(p.total)}명</b>` : ''}</p></div>
       <div class="is-rel">${brief.graph.edges.filter((e) => e.a === p.id || e.b === p.id).length}개 연결</div>
-      <p class="note">연결선을 따라가면 이 관계에 속한 사람과 그들이 신고한 지분이 나옵니다. 노드를 누르면 근거가 여기에 표시됩니다.</p>`;
+`;
   }
   const flows = brief.flows.filter((f) => f.person === p.name);
   const edges = brief.graph.edges.filter((e) => e.a === p.id || e.b === p.id);

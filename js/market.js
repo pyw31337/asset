@@ -261,7 +261,7 @@
       if (!UNI) { $('#tbl').innerHTML = '<div class="empty">전 종목 목록을 불러오는 중입니다.</div>'; return; }
       const f = (UGROUPS.find((g) => g[0] === st.group) || UGROUPS[0])[2];
       const all = sortUni((UNI?.items || []).filter(f));
-      $('#tbl').innerHTML = `<div class="hint" style="padding:10px 14px">${all.length.toLocaleString('ko-KR')}종목 중 ${Math.min(ust.more, all.length).toLocaleString('ko-KR')}개 · 열 제목을 누르면 정렬 · '차트' 표시가 있는 종목은 눌러서 차트를 봅니다</div>${uniTable(all.slice(0, ust.more), { more: all.length > ust.more })}`;
+      $('#tbl').innerHTML = `<div class="hint" style="padding:10px 14px">${all.length.toLocaleString('ko-KR')}종목 중 ${Math.min(ust.more, all.length).toLocaleString('ko-KR')}개</div>${uniTable(all.slice(0, ust.more), { more: all.length > ust.more })}`;
       return;
     }
     let rows = q ? SNAP.items.filter((x) => `${x.name} ${x.y} ${x.code || ''}`.toLowerCase().includes(q)) : SNAP.items.filter((x) => x.group === st.group);

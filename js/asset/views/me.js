@@ -26,7 +26,7 @@ const amt = (v) => (v === null || v === undefined ? '—' : (Math.abs(Number(v))
 function gate(root, note) {
   root.innerHTML = `
   <section class="hero me-hero">
-    <div class="kick"><span>내 자산관리</span><span class="now">통합 로그인 · 본인만</span></div>
+    <div class="kick"><span>내 자산관리</span>${tip(`통합 로그인 · 본인만`, 'tip-r', '자료 기준일')}</div>
     <h1 class="big">로그인하면 내 자산이 열립니다.</h1>
     <p class="lede">보유 주식·ETF와 우리집, 대출·현금·퇴직연금을 한 화면에서 보고 순자산과 리스크를 계산합니다.
       값은 <b>렛츠 계정에만(비공개)</b> 저장되고, 이 공개 페이지에는 <b>어떤 개인 값도 실리지 않습니다</b>.</p>

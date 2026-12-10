@@ -60,7 +60,7 @@ export async function render(root) {
 
   root.innerHTML = `
   <section class="hero">
-    <div class="kick"><span>교차 환산</span><span class="now">실거래 ${dDot(basis.last || '')} 기준 · ${esc(basis.sub)}</span></div>
+    <div class="kick"><span>교차 환산</span>${tip(`실거래 ${dDot(basis.last || '')} 기준 · ${esc(basis.sub)}`, 'tip-r', '자료 기준일')}</div>
     <div class="basisrow">
       <div class="basis" id="basis">
         <button class="basis-btn" type="button" aria-expanded="false" id="basis-btn">

@@ -278,7 +278,7 @@ table.mk td.star { width: 34px; padding-right: 0; }
 
 
 /* ---------- 다크 모드 (피클 앱 기준: 바탕 #121212 · 서피스 #1C1C1E · 본문 #F4F4F5) ---------- */
-html[data-theme="dark"] {
+html[data-theme="dark"], html[data-lets-theme="dark"] {
   color-scheme: dark;
   --bg: #121212; --surface: #1C1C1E; --subtle: #242426; --hover: #2C2C2E;
   --ink: #F4F4F5; --sub: #C4C4CA; --mute: #94949C;
@@ -286,8 +286,8 @@ html[data-theme="dark"] {
   --primary: #5B9BFF; --primary-wash: #16233A;
   --up: #FF6B6B; --up-wash: #2C1615; --down: #5B9BFF; --down-wash: #16233A; --flat: #94949C;
 }
-html[data-theme="dark"], html[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
-html[data-theme="dark"] .tabs a.on { color: var(--bg); }
-@media (max-width: 599px) { html[data-theme="dark"] .tabs a.on { color: var(--ink); background: none; } }
-html[data-theme="dark"] .brand .bx { color: #fff; }
-html[data-theme="dark"] .chip.on, html[data-theme="dark"] .chip[aria-pressed="true"] { color: var(--bg); }
+html[data-theme="dark"], html[data-lets-theme="dark"], html[data-theme="dark"], html[data-lets-theme="dark"] body { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"], html[data-lets-theme="dark"] .tabs a.on { color: var(--bg); }
+@media (max-width: 599px) { html[data-theme="dark"], html[data-lets-theme="dark"] .tabs a.on { color: var(--ink); background: none; } }
+html[data-theme="dark"], html[data-lets-theme="dark"] .brand .bx { color: #fff; }
+html[data-theme="dark"], html[data-lets-theme="dark"] .chip.on, html[data-theme="dark"], html[data-lets-theme="dark"] .chip[aria-pressed="true"] { color: var(--bg); }

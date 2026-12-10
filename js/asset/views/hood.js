@@ -281,7 +281,7 @@ function mountMapSection(body, region, trades, ctx) {
         ${rp?.pop?.length ? `<div class="ms-flow">${flowBars(p.months, rp.pop)}<span class="ms-cap">구 인구 12개월 · ${r12 === null ? '—' : pct(r12, 1)}</span></div>` : ''}
         <div class="ms-dev"><div class="ms-k">정비사업 <span>${devs.length}</span></div>
           ${devs.slice(0, 5).map((x) => `<div class="row"><b>${esc(x.name)}</b><span>${esc(x.stage)}</span></div>`).join('') || '<p class="note">자료 없음</p>'}</div>
-        <p class="ms-fine">지도에서 동을 누르면 그 동의 인구·실거래가 여기에 나옵니다.</p>`;
+
     }
   };
 
@@ -420,7 +420,7 @@ async function renderScope(root, { region, rent, trades, scope, ctx, infoOf }) {
   root.innerHTML = `
   <div class="crumb" style="margin-top:12px"><a href="#/hood">${esc(region.group_label)} ${esc(region.name)}</a><span class="csep">›</span><span>${esc(scope.umd)}</span></div>
   <section class="hero" style="padding-top:22px">
-    <div class="kick"><span>내 동네 · 동</span><span class="now">실거래 ${rows.length ? dDot(rows[rows.length - 1].date) : '—'}</span></div>
+    <div class="kick"><span>내 동네 · 동</span>${tip(`실거래 ${rows.length ? dDot(rows[rows.length - 1].date) : '—'}`, 'tip-r', '자료 기준일')}</div>
     <div class="dtitle" style="margin-top:12px"><h1>${esc(scope.umd)}</h1>
       ${star(watched, `data-star="hood" data-code="${region.code}" data-name="${esc(region.name)}" data-group="${esc(region.group_label)}" data-umd="${esc(scope.umd)}"`, '이 동')}
     </div>
@@ -622,7 +622,7 @@ function renderApt(root, route, { bldgOf, region, rent, aptData, trades, infoOf,
   root.innerHTML = `
   <div class="crumb" style="margin-top:12px"><a href="#/hood">${esc(region.group_label)} ${esc(region.name)}</a><span class="csep">›</span><a href="#/hood/r/${region.code}/${encodeURIComponent(umd)}">${esc(umd)}</a><span class="csep">›</span><span>${esc(name)}</span></div>
   <section class="hero" style="padding-top:22px">
-    <div class="kick"><span>내 동네 · 단지</span><span class="now">실거래 ${dDot(last.date)}</span></div>
+    <div class="kick"><span>내 동네 · 단지</span>${tip(`실거래 ${dDot(last.date)}`, 'tip-r', '자료 기준일')}</div>
     <div class="apthero">
       ${aptThumb(region.code, name, 'lead', info)}
       <div>
