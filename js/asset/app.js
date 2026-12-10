@@ -9,13 +9,13 @@ import { mountHeaderSearch, renderSearch } from './views/search.js';
 import * as today from './views/today.js';
 import * as cross from './views/cross.js';
 import * as capital from './views/capital.js';
-import * as hood from './views/hood.js';
+import * as hood from './views/hood.js?v=20261211d';
 import * as record from './views/record.js';
 import * as interests from './views/interests.js';
 import * as watchView from './views/watch.js';
 import * as detail from './views/detail.js';
 import * as taste from './views/taste.js?v=20261210a';
-import * as me from './views/me.js';
+import * as me from './views/me.js?v=20261211d';
 
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
 /* 상단 내비게이션은 공용 메뉴만(LDS v5.3 §14). 좋아요·내 자산은 우측 [마이페이지] 안으로. */
