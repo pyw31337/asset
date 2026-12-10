@@ -300,7 +300,7 @@ function trackSection(tracks) {
   return sec('04', '관심 아파트 · 매물 호가', `${tracks.length}곳 · ${lastDay ? dDot(lastDay) + ' 기록' : '기록 준비'}`,
     `<div class="rt-tracks">${tracks.map((t) => RT.trackCard({
       code: t.code, apt: t.apt, umd: t.umd, z: t.ask && t.ask.z, book: t.book,
-      trades: t.trades, detail: t.detail,
+      trades: t.trades, detail: t.detail, ask: t.ask,
     })).join('')}</div>
     ${!withRec.length ? `<div class="rt-cta" style="margin-top:16px"><b>아직 호가 기록이 없습니다.</b><p>내일 아침 첫 수집이 끝나면 이 자리에 단지별 매물 호가와 변동이 쌓입니다. 관심 단지는 <a href="#/hood" style="border-bottom:1px solid var(--line-2)">부동산 화면</a>에서 ♥를 눌러 담습니다.</p></div>` : ''}
     ${events.length ? `<h3 class="rt-h3">최근 매물 변동</h3><ul class="rt-ev">${events.slice(0, 8).map((e) => `<li class="${e.kind}"><span>${dDot(e.d)}</span><b>${esc(e.apt)} · ${esc(e.text)}</b></li>`).join('')}</ul>` : ''}

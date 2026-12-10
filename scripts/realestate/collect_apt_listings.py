@@ -325,6 +325,31 @@ def cmd_scan(args):
 
 
 # ---------------------------------------------------------------- ③ 추적 단지
+def cmd_enrich(args):
+    """단지 기본정보(세대수·준공·동수·사진)만 채운다 — 카드·머리말에 쓴다. 매물은 건드리지 않는다."""
+    idx = load_index()
+    done = 0
+    for key, item in idx['items'].items():
+        if item.get('hh') and item.get('bd') and item.get('img'):
+            continue
+        if args.max and done >= args.max:
+            break
+        try:
+            d = danji_detail(int(item['z']))
+        except Stop as e:
+            log(str(e))
+            break
+        for k in ('hh', 'bd', 'dn', 'img'):
+            if d.get(k):
+                item[k] = d[k]
+        done += 1
+        if done % 20 == 0:
+            write_json(os.path.join(LS, 'index.json'), idx)
+            log(f'{done}곳 기본정보 채움')
+    write_json(os.path.join(LS, 'index.json'), idx)
+    log(f'기본정보 {done}곳 · 전체 {len(idx["items"])}곳')
+
+
 def tracked_file(danji):
     return os.path.join(LS, f'{danji}.json')
 
@@ -488,7 +513,7 @@ def likes_targets(molit, token):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['discover', 'scan', 'track', 'prune'])
+    ap.add_argument('cmd', choices=['discover', 'scan', 'enrich', 'track', 'prune'])
     ap.add_argument('--region', nargs='*', default=[])
     ap.add_argument('--max', type=int, default=0)
     ap.add_argument('--force', action='store_true')
@@ -502,6 +527,8 @@ def main():
             cmd_discover(args)
         elif args.cmd == 'scan':
             cmd_scan(args)
+        elif args.cmd == 'enrich':
+            cmd_enrich(args)
         elif args.cmd == 'track':
             cmd_track(args)
         elif args.cmd == 'prune':

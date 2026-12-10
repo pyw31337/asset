@@ -209,17 +209,19 @@ function listingDetailHtml(l) {
 
 // ---------------------------------------------------------------- 단지 요약 카드(마이페이지)
 /** 관심 단지 한 곳의 추적 카드 — 실거래·호가·매물 변동을 한 장에. */
-export function trackCard({ code, apt, umd, z, book, trades, detail, index }) {
+export function trackCard({ code, apt, umd, z, book, trades, detail, ask }) {
   const band = '84';
-  const last = (detail && detail.days && detail.days[detail.days.length - 1]) || null;
-  const first = (detail && detail.days && detail.days[0]) || null;
-  const a = last && last.A1 ? (last.A1[band] || last.A1.all) : null;
-  const j = last && last.B1 ? (last.B1.all || null) : null;
+  const days = (detail && detail.days) || [];
+  const last = days.length ? days[days.length - 1] : null;
+  const first = days.length ? days[0] : null;
+  // 호가: 매일 쌓인 원장이 있으면 그것, 아직 없으면 오늘 색인의 스냅샷(첫 수집 전에도 값은 보인다).
+  const snap = ask ? (ask.t && (ask.t[band] || ask.t.all)) || null : null;
+  const a = last && last.A1 ? (last.A1[band] || last.A1.all) : snap;
+  const j = last && last.B1 ? (last.B1.all || null) : (ask && ask.j ? ask.j[band] || ask.j.all : null);
   const askMed = a ? a.med : null;
   const tMed = trades && trades.median ? trades.median : null;
   const gap = askMed && tMed ? (askMed / tMed - 1) * 100 : null;
   const act = detail ? (detail.ls || []).filter((l) => l.t === 'A1' && l.st === 'active') : [];
-  const days = (detail && detail.days) || [];
   const chg = days.length > 1 && first && first.A1 ? (() => {
     const f = first.A1[band] || first.A1.all, l = last.A1[band] || last.A1.all;
     return f && l && f.med ? (l.med / f.med - 1) * 100 : null;
@@ -232,13 +234,13 @@ export function trackCard({ code, apt, umd, z, book, trades, detail, index }) {
   const href = `#/hood/a/${code}/${encodeURIComponent(apt)}?u=${encodeURIComponent(umd || '')}${z ? '&z=' + z : ''}`;
   return `<a class="rt-track" href="${href}">
     <div class="rt-th">
-      <div class="rt-tn">${esc(apt)}<span>${esc(umd || '')}</span>${book ? `<i class="rt-book">내 집</i>` : ''}</div>
-      <div class="rt-td">${detail ? `매물 ${act.length}건 · ${dDot(detail.updated)}` : '기록 준비 중'}</div>
+      <div class="rt-tn">${esc(apt)}<span>${esc(umd || '')}</span>${book ? '<i class="rt-book">내 집</i>' : ''}</div>
+      <div class="rt-td">${detail ? `매물 ${act.length}건 · ${dDot(detail.updated)} 기록` : (snap ? `매물 ${a.n}건 · 오늘부터 기록` : '기록 준비 중')}</div>
     </div>
     <div class="rt-tg">
-      <div><span>실거래</span><b>${tMed ? won(Math.round(tMed)) : '—'}</b><i>${trades && trades.count ? trades.count + '건' : ''}</i></div>
+      <div><span>실거래 ${band}㎡</span><b>${tMed ? won(Math.round(tMed)) : '—'}</b><i>${trades && trades.count ? trades.count + '건' : ''}</i></div>
       <div><span>호가 중위</span><b>${askMed ? won(askMed) : '—'}</b><i class="${chg > 0 ? 'up' : chg < 0 ? 'down' : ''}">${chg == null ? (a ? a.n + '건' : '') : pct(chg, 1)}</i></div>
-      <div><span>최저 호가</span><b>${a ? won(a.min) : '—'}</b><i>${chg == null && a ? '판매중' : ''}</i></div>
+      <div><span>최저 호가</span><b>${a ? won(a.min) : '—'}</b><i>${j ? `전세 ${won(j.med)}` : ''}</i></div>
       ${book ? `<div><span>내 매입가</span><b>${won(Math.round(book / 1e4))}</b><i class="${askMed && book && askMed * 1e4 > book ? 'up' : 'down'}">${askMed && book ? pct((askMed * 1e4 / book - 1) * 100, 1) : ''}</i></div>` : ''}
     </div>
     <div class="rt-tb">

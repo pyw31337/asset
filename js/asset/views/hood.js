@@ -94,7 +94,7 @@ function explorerBody(region, rows, dongs, trades) {
   return `
   <section class="sec rt-sec">
     <div class="rt-head">
-      <div class="rt-hl"><h2>단지 찾기</h2><span class="rt-cnt" id="rt-cnt"></span></div>
+      <div class="rt-hl"><span class="no">01</span><h2>단지 찾기</h2><span class="rt-cnt" id="rt-cnt"></span></div>
       <div class="rt-tools">
         <label class="search rt-search"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
           <input id="rt-q" type="search" placeholder="단지 이름·동" aria-label="단지 찾기"></label>
@@ -120,9 +120,9 @@ function explorerBody(region, rows, dongs, trades) {
       </div>
       <label class="rt-sort"><span>정렬</span>
         <select id="rt-sort">
-          <option value="ask">호가 낮은 순</option>
-          <option value="recent">최근 거래순</option>
           <option value="count">거래 많은 순</option>
+          <option value="recent">최근 거래순</option>
+          <option value="ask">호가 낮은 순</option>
           <option value="pp">평당 낮은 순</option>
           <option value="name">이름순</option>
         </select></label>
@@ -169,8 +169,10 @@ function complexRows(region, trades, lsIdx, infoOf, specOf) {
     const valid = m.rows.filter((t) => !t.cancel);
     const l6 = valid.filter((t) => t.date >= cut6);
     const bands = {};
+    const bandN = {};
     for (const [bk, , lo, hi] of [['59', '', 55, 65], ['84', '', 80, 95], ['100', '', 95, 115], ['all', '', 0, 999]]) {
       const p = l6.filter((t) => t.area > lo && t.area <= hi).map((t) => t.price);
+      bandN[bk] = p.length;
       bands[bk] = p.length >= 2 ? Math.round(median(p)) : null;
     }
     // 3개월 변동 — 직전 3개월 중위 대비
@@ -184,7 +186,7 @@ function complexRows(region, trades, lsIdx, infoOf, specOf) {
     const year = info?.use_date ? +String(info.use_date).slice(0, 4) : (ask?.bd ? +String(ask.bd).slice(0, 4) : (info?.build || null));
     out.push({
       code: String(region.code), apt: m.apt, umd: m.umd, z: ask?.z || null,
-      n: valid.length, last, bands, chg,
+      n: valid.length, last, bands, bandN, chg,
       lat: info?.lat ?? ask?.lat ?? null, lon: info?.lon ?? ask?.lon ?? null,
       units, year, dongs: spec?.dongs ?? ask?.dn ?? info?.dongs ?? null,
       img: ask?.img || null,
@@ -203,27 +205,36 @@ function findAsk(lsIdx, code, apt, umd) {
 
 // ---------- 탐색 동작 ----------
 function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf }) {
-  const state = { umd: '', q: '', band: '84', price: 'all', cond: new Set(), sort: 'ask', limit: 24 };
+  const state = { umd: '', q: '', band: '84', price: 'all', cond: new Set(), sort: 'count', limit: 24 };
   const cards = body.querySelector('#rt-cards');
   const cnt = body.querySelector('#rt-cnt');
   const more = body.querySelector('#rt-more');
   let mapApi = null;
   let mapTimer = 0;
 
-  const bandVal = (r) => r.bands[state.band] ?? r.bands.all ?? null;
-  const askVal = (r) => {
-    if (!r.ask) return null;
-    if (state.band === '84') return r.ask.t84 || r.ask.tAll;
-    if (state.band === '59') return r.ask.tAll;
-    return r.ask.tAll;
+  // 화면에 보이는 값은 항상 '어떤 면적대의 값인지'를 함께 밝힌다(84㎡가 없으면 전체로 내려온다).
+  const tradeSel = (r) => {
+    const b = state.band;
+    if (b !== 'all' && r.bands[b]) return { st: { med: r.bands[b], n: r.bandN[b] }, label: b + '㎡' };
+    if (r.bands.all) return { st: { med: r.bands.all, n: r.bandN.all }, label: '전체' };
+    return { st: null, label: b === 'all' ? '전체' : b + '㎡' };
   };
+  const askSel = (r) => {
+    if (!r.ask) return { st: null, label: '' };
+    const b = state.band;
+    if (b === '84' && r.ask.t84) return { st: r.ask.t84, label: '84㎡' };
+    if (r.ask.tAll) return { st: r.ask.tAll, label: '전체' };
+    return { st: null, label: '' };
+  };
+  const bandVal = (r) => tradeSel(r).st;
+  const askVal = (r) => askSel(r).st;
 
   function filtered() {
     const q = state.q.trim().toLowerCase();
     let list = rows.filter((r) => {
       if (state.umd && r.umd !== state.umd) return false;
       if (q && !(`${r.apt} ${r.umd}`).toLowerCase().includes(q)) return false;
-      const v = bandVal(r);
+      const v = bandVal(r) ? bandVal(r).med : null;
       if (state.cond.has('ask') && !askVal(r)) return false;
       if (state.cond.has('recent') && (!r.last || r.last < shiftMonths(todayStr(), -3))) return false;
       if (state.cond.has('new') && (!r.year || r.year < new Date().getFullYear() - 10)) return false;
@@ -255,8 +266,10 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
   }
 
   function cardHtml(r) {
-    const v = bandVal(r);
-    const a = askVal(r);
+    const ts = tradeSel(r);
+    const as = askSel(r);
+    const v = ts.st ? ts.st.med : null;
+    const a = as.st;
     const gap = a && v ? (a.med / v - 1) * 100 : null;
     const starred = watch.apts.some((x) => sameApt(x, { code: r.code, apt: r.apt, umd: r.umd }));
     const href = `#/hood/a/${r.code}/${encodeURIComponent(r.apt)}?u=${encodeURIComponent(r.umd || '')}${r.z ? '&z=' + r.z : ''}`;
@@ -271,8 +284,8 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
           <button class="rt-star${starred ? ' on' : ''}" type="button" data-star="apt" data-code="${r.code}" data-region="${esc(region.name)}" data-apt="${esc(r.apt)}" data-umd="${esc(r.umd || '')}" aria-pressed="${starred}" aria-label="${esc(r.apt)} ${starred ? '좋아요 해제' : '좋아요'}">${starred ? icon.heartFill : icon.heart}</button></div>
         <div class="rt-sub">${facts || '정보 수집 중'}</div>
         <div class="rt-nums">
-          <div><span>실거래 ${state.band === 'all' ? '전체' : state.band + '㎡'}</span><b>${v ? eok(v) : '—'}</b><i class="${r.chg > 0 ? 'up' : r.chg < 0 ? 'down' : ''}">${r.chg == null ? (r.n ? r.n + '건' : '') : pctS(r.chg, 1)}</i></div>
-          <div><span>호가 ${state.band === '84' ? '84㎡' : '전체'}</span><b>${a ? eok(a.med) : '—'}</b><i>${a ? a.n + '건' : ''}</i></div>
+          <div><span>실거래 ${ts.label}</span><b>${v ? eok(v) : '—'}</b><i class="${r.chg > 0 ? 'up' : r.chg < 0 ? 'down' : ''}">${ts.st && ts.st.n ? (ts.st.n >= 2 && state.band !== 'all' ? pctS(r.chg, 1) : ts.st.n + '건') : ''}</i></div>
+          <div><span>호가 ${as.label || (state.band === 'all' ? '전체' : state.band + '㎡')}</span><b>${a ? eok(a.med) : '—'}</b><i>${a ? a.n + '건' : ''}</i></div>
         </div>
         <div class="rt-gap">${a && v ? `<span class="${gap > 0 ? 'up' : 'down'}">${gap > 0 ? '호가가 실거래보다 ' + gap.toFixed(1) + '% 높음' : '호가가 실거래보다 ' + Math.abs(gap).toFixed(1) + '% 낮음'}</span>` : (a ? '실거래 없음 · 호가만' : '호가 기록 없음')}
           ${a && a.min ? `<span class="dim">최저 ${eok(a.min)}</span>` : ''}</div>
