@@ -96,17 +96,18 @@ function parseRoute() {
   const raw = location.hash.replace(/^#/, '') || '/today';
   const [path, query] = raw.split('?');
   const seg = path.split('/').filter(Boolean).map((s) => { try { return decodeURIComponent(s); } catch { return s; } });
-  const q = new URLSearchParams(query || '').get('q') || '';
-  const tab = new URLSearchParams(query || '').get('tab') || '';
+  const q = new URLSearchParams(query || '');
+  const qs = q.get('q') || '';
+  const tab = q.get('tab') || '';
   if (seg[0] === 's' && seg[1]) return { name: 'detail', symbol: seg.slice(1).join('/') };
   if (seg[0] === 'watch') return { name: 'watch', tab };
   if (seg[0] === 'hood') {
     if (seg[1] === 'r') return { name: 'hood', code: seg[2], umd: seg[3] ? seg.slice(3).join('/') : null };
-    if (seg[1] === 'a') return { name: 'hood', code: seg[2], apt: seg.slice(3).join('/') || null };
+    if (seg[1] === 'a') return { name: 'hood', code: seg[2], apt: seg.slice(3).join('/') || null, u: q.get('u'), z: q.get('z') };
     return { name: 'hood', code: null };
   }
   if (seg[0] === 'interests') return { name: 'interests', date: seg[1] || null };
-  if (seg[0] === 'search') return { name: 'search', q };
+  if (seg[0] === 'search') return { name: 'search', q: qs };
   const known = ['today', 'cross', 'capital', 'interests', 'record', 'watch', 'taste', 'me'];
   return { name: known.includes(seg[0]) ? seg[0] : 'today' };
 }
@@ -121,7 +122,7 @@ async function route() {
     if (r.name === 'today') await today.render(app);
     else if (r.name === 'cross') await cross.render(app);
     else if (r.name === 'capital') await capital.render(app);
-    else if (r.name === 'hood') await hood.render(app, { code: r.code, umd: r.umd, apt: r.apt });
+    else if (r.name === 'hood') await hood.render(app, { code: r.code, umd: r.umd, apt: r.apt, u: r.u, z: r.z });
     else if (r.name === 'interests') await interests.render(app, { date: r.date });
     else if (r.name === 'record') await record.render(app);
     else if (r.name === 'watch') await renderWatchTabs(app, r.tab);
