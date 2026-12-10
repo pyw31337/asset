@@ -97,6 +97,16 @@ export async function render(root) {
     recordEvents().catch(() => null),
     devProjects().catch(() => null),
   ]);
+  // 내 활동 — 이 서비스(에셋) 범위만. all을 넘기지 않으면 SDK가 scope=app&app=asset으로 가져온다.
+  let act = { likes: [], views: [], memos: [] };
+  try {
+    const [likes, views, memos] = await Promise.all([
+      A.myLikes({ limit: 12 }),
+      A.myViews({ limit: 12 }),
+      A.comments({ limit: 12 }),
+    ]);
+    act = { likes, views, memos };
+  } catch (e) { /* 활동이 없어도 자산 화면은 그대로 보여 준다 */ }
   const fx = snap && snap._idx ? (snap._idx.get('KRW=X') || {}).last || null : null;
   const rows = P.holdingRows(assets, snap, UNI, fx);
   const s = P.summarize(assets, rows);
@@ -120,6 +130,7 @@ export async function render(root) {
   ${homeSection(home, loan, trades, dev)}
   ${planSection(s, rows, pen, mix, trades, loan)}
   ${manageSection(assets, staleList)}
+  ${activitySection(act)}
   <section class="sec me-fine">
     <p>값은 <b>렛츠 계정(lets-account) 비공개 표</b>에만 저장됩니다. 시세·실거래는 렛츠에셋이 모은 자료이며 기준일을 함께 적습니다.
       이 화면은 계산을 도울 뿐 <b>투자 권유가 아닙니다</b>. 세금·수수료는 반영하지 않았습니다.</p>
@@ -401,6 +412,35 @@ function planSection(s, rows, pen, mix, trades, loan) {
 }
 
 /* ---------------------------------------------------------------- 06 값 갱신 */
+/* ---------------------------------------------------------------- 06 내 활동 — 이 서비스(에셋) 범위만 */
+function activitySection(act) {
+  const likes = (act.likes || []).slice(0, 8);
+  const views = (act.views || []).slice(0, 8);
+  const memos = (act.memos || []).slice(0, 8);
+  const itemRow = (x, kind) => `<tr>
+      <td><span class="me-cat">${kind}</span></td>
+      <td><a class="nm" href="${esc(x.target_url || '#')}">${esc(x.title || x.item || '제목 없음')}</a>${x.subtitle ? `<div class="sub">${esc(x.subtitle)}</div>` : ''}</td>
+      <td class="r"><a class="me-lk" href="${esc(x.target_url || '#')}">열기</a></td></tr>`;
+  const memoRow = (c) => `<tr>
+      <td><span class="me-cat">메모</span></td>
+      <td><span class="nm">${esc(c.title || c.item || '제목 없음')}</span><div class="sub">${esc((c.body || '').replace(/\n/g, ' '))}</div></td>
+      <td class="r"></td></tr>`;
+  const rows = [
+    ...likes.map((x) => itemRow(x, '좋아요')),
+    ...views.map((x) => itemRow(x, '최근 본')),
+    ...memos.map(memoRow),
+  ].join('');
+  return sec('06', '내 활동', '에셋만',
+    `<div class="tw"><table class="tbl me-tbl">
+      <thead><tr><th>종류</th><th>내용</th><th></th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="3" class="dim">아직 렛츠에셋에서 좋아요·최근 본·메모가 없습니다.</td></tr>'}</tbody></table></div>
+     <p class="note">여기는 렛츠에셋에서 한 활동만 보입니다. 다른 서비스의 활동은 그 서비스의 마이페이지에서 봅니다.</p>
+     <div class="me-actions">
+       <a class="me-bt ghost" href="#/watch">좋아요 종목 보기</a>
+       <button type="button" class="me-bt ghost" data-act="settings">알림·화면 설정</button>
+     </div>`);
+}
+
 function manageSection(assets, staleList) {
   const manual = assets.filter((a) => a.category !== 'stock' && a.category !== 'etf');
   const rowsHtml = manual.map((a) => {
@@ -516,6 +556,7 @@ async function onClick(e) {
     const id = go.dataset.id;
     const A2 = auth();
 
+    if (act === 'settings') { const A3 = auth(); if (A3 && A3.openPanel) A3.openPanel('settings'); return; }
     if (act === 'add') { S.mode = 'add'; S.editId = null; S.err = ''; S.f = { sym: '', name: '', category: 'etf', currency: 'KRW', qty: '', avg: '' }; S.sug = []; await refresh(); return; }
     if (act === 'close') { S.mode = null; S.editId = null; S.err = ''; S.sug = []; await refresh(); return; }
     if (act === 'edit') {
