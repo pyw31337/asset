@@ -2,7 +2,7 @@
 // 개인 값은 서버(D1 user_assets)에서만 받는다. 이 파일에는 어떤 개인 값도 적지 않는다.
 import { snapshot, universe, reApt, disclosures, recordEvents, devProjects } from '../data.js';
 import { sec, errBox, logo } from '../ui.js';
-import { n, eok, pctS, esc, dDot, pct } from '../fmt.js';
+import { n, eok, pctS, esc, dDot, pct, tip } from '../fmt.js';
 import * as P from '../portfolio.js';
 
 const auth = () => window.LetsAuth;
@@ -131,10 +131,7 @@ export async function render(root) {
   ${planSection(s, rows, pen, mix, trades, loan)}
   ${manageSection(assets, staleList)}
   ${activitySection(act)}
-  <section class="sec me-fine">
-    <p>값은 <b>렛츠 계정(lets-account) 비공개 표</b>에만 저장됩니다. 시세·실거래는 렛츠에셋이 모은 자료이며 기준일을 함께 적습니다.
-      이 화면은 계산을 도울 뿐 <b>투자 권유가 아닙니다</b>. 세금·수수료는 반영하지 않았습니다.</p>
-  </section>`;
+  <div class="me-fine3">${tip('값은 렛츠 계정(lets-account) 비공개 표에만 저장됩니다. 시세·실거래는 렛츠에셋이 모은 자료이며 기준일을 함께 적습니다. 이 화면은 계산을 도울 뿐 투자 권유가 아니고, 세금·수수료는 반영하지 않았습니다.', 'tip-d', '저장 위치와 계산 기준')}</div>`;
 
   wire(root);
 }
@@ -149,7 +146,7 @@ function heroSection(s, loanBal, homeValue, assets) {
   const latest = (assets || []).map((a) => (a.meta || {}).as_of || '').filter(Boolean).sort().pop() || '';
   const ltv = P.ltv(loanBal, homeValue);
   return `<section class="hero me-hero">
-    <div class="kick"><span>내 자산관리</span><span class="now">로그인 계정에만 · 기준일 ${latest ? dDot(latest) : '—'}</span></div>
+    <div class="kick"><span>내 자산관리</span>${tip(`렛츠 계정(lets-account)에만 저장된 내 기록 · 기준일 ${latest ? dDot(latest) : '—'}`, 'tip-r', '저장 위치와 기준일')}</div>
     <h1 class="big">순자산 ${won(s.net)}</h1>
     <p class="lede">총자산 <b>${won(s.totalAssets)}</b> − 부채 <b>${won(s.debt)}</b>.
       퇴직연금 <b>${won(s.pension)}</b>은 퇴직할 때 받는 돈이라 따로 두었습니다(포함하면 <b>${won(s.netWithPension)}</b>).</p>
@@ -247,8 +244,7 @@ function holdingsSection(rows, s, snap) {
          <td class="n r"><span class="${(s.pnl || 0) > 0 ? 'up' : (s.pnl || 0) < 0 ? 'down' : 'flat'}">${s.pnl === null ? '—' : (s.pnl > 0 ? '+' : '') + money(s.pnl)}</span></td>
          <td class="n r">${s.pnlPct === null ? '—' : pctS(s.pnlPct)}</td><td class="hide-m"></td><td></td></tr></tfoot>` : ''}
      </table></div>
-     <p class="note">현재가는 렛츠에셋 시세(기준일 표시)이고, 달러 종목은 원/달러 <b>${snap && snap._idx ? n((snap._idx.get('KRW=X') || {}).last || 0, 1) : '—'}원</b>으로 환산했습니다.
-       평가손익은 증권사 화면의 매입원금을 기준으로 하며, 평단가만 넣었을 때는 수량×평단으로 계산합니다.</p>`);
+     <div style="margin-top:8px">${tip(`현재가는 렛츠에셋 시세(기준일 표시)이고, 달러 종목은 원/달러 ${snap && snap._idx ? n((snap._idx.get('KRW=X') || {}).last || 0, 1) : '—'}원으로 환산했습니다. 평가손익은 증권사 화면의 매입원금을 기준으로 하며, 평단가만 넣었을 때는 수량×평단으로 계산합니다.`, 'tip-d', '평가 기준')}</div>`);
 }
 
 /* ---------------------------------------------------------------- 04 우리집·대출 */
@@ -465,9 +461,8 @@ function manageSection(assets, staleList) {
     `<div class="tw"><table class="tbl me-tbl">
       <thead><tr><th>종류</th><th>이름</th><th class="r">금액</th><th></th></tr></thead>
       <tbody>${rowsHtml || '<tr><td colspan="4" class="dim">없습니다.</td></tr>'}</tbody></table></div>
-     <p class="note">부동산·현금·연금·부채는 자동으로 갱신되지 않습니다. 계좌에서 확인한 값을 직접 넣습니다.</p>
-     ${staleHtml}
-     <p class="me-fine2">이 화면의 값은 <b>렛츠 계정 비공개 표(user_assets)</b>에만 있습니다. 공개 페이지 소스에는 개인 값이 한 줄도 없습니다.</p>`);
+     <div style="margin-top:8px">${tip('부동산·현금·연금·부채는 자동으로 갱신되지 않습니다. 계좌에서 확인한 값을 직접 넣습니다. 이 화면의 값은 렛츠 계정 비공개 표(user_assets)에만 있고, 공개 페이지 소스에는 개인 값이 한 줄도 없습니다.', 'tip-d', '적어 둔 값')}</div>
+     ${staleHtml}`);
 }
 
 /* ---------------------------------------------------------------- 동작 */

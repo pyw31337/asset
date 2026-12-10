@@ -9,7 +9,7 @@ import { chart } from '../chart.js';
 import { mountMap, flowBars } from '../map.js';
 import { ic } from '../icons.js';
 import { spark } from '../lists.js';
-import { n, pct, pctS, eok, dDot, esc, icon, cssv } from '../fmt.js';
+import { n, pct, pctS, eok, dDot, esc, icon, cssv, tip } from '../fmt.js';
 import { prefs, savePrefs, watch, toggleHood, toggleApt, sameHood, sameApt } from '../store.js';
 
 const BANDS = [['84', '84㎡', 80, 95], ['59', '59㎡', 55, 65], ['all', '전체', 0, 999]];
@@ -65,7 +65,7 @@ function regionShell(region, rentR, regions) {
   const ratio = rentR?.ratio84;
   return `
   <section class="hero">
-    <div class="kick"><span>내 동네 · 부동산</span><span class="now">실거래 ${dDot(region.last_trade)} · 국토교통부</span></div>
+    <div class="kick"><span>내 동네 · 부동산</span>${tip(`국토교통부 아파트 매매 실거래가 · 기준 ${dDot(region.last_trade)}`, 'tip-r', '자료 기준일과 출처')}</div>
     <div class="dtitle" style="margin-top:14px">
       <h1>${esc(region.group_label)} ${esc(region.name)}</h1>
       <button class="cfgbtn" type="button" id="region-btn" aria-expanded="false">지역 바꾸기 ${icon.chev}</button>
@@ -105,8 +105,7 @@ function regionBody(region, rentR, trades, dongs, ctx) {
         <td class="dim r hide-m">${popCell(ctx.pop, region.code, d.umd)}</td>
         <td class="spkcell hide-m">${spark(d.spark, { w: 84, h: 24 })}</td></tr>`).join('')}</tbody>
     </table></div>
-    <p class="note" style="margin-top:12px">같은 구 안에서도 동마다 다릅니다. 표본이 5건 미만인 동은 중위값을 비웁니다.
-      인구는 행정동 기준(행안부 주민등록)으로, 실거래의 법정동과 이름이 다를 수 있습니다.</p>`
+    <div style="margin-top:10px">${tip('같은 구 안에서도 동마다 다릅니다. 표본이 5건 미만인 동은 중위값을 비웁니다. 인구는 행정동 기준(행안부 주민등록)으로, 실거래의 법정동과 이름이 다를 수 있습니다.', 'tip-d', '동별 비교 기준')}</div>`
       : empty('이 지역의 동별 실거래가 아직 없습니다.'))}
 
   ${sec('03', '단지로 보기', '♥로 좋아요 단지에 담습니다',
@@ -569,8 +568,7 @@ function facilityRows(info) {
 function aptInfoSection(spec, info, rows, { aptQuery, lat, lon }) {
   if (!spec) return '';
   const body = `${specGrid(spec)}${sizeBlock(spec, rows)}${facilityRows(spec)}
-    <p class="note" style="margin-top:14px">출처: 국토교통부 K-apt 공동주택 기본·상세 정보${spec.code ? ` (${esc(spec.code)})` : ''}. K-apt에 값이 없는 항목은 비워 두고 추정하지 않습니다.
-      사진·평면도·실거주 후기는 저작권이 있어 이 화면에 복제하지 않고 네이버 부동산에서 원문으로 엽니다.</p>
+    <div style="margin-top:12px">${tip(`출처: 국토교통부 K-apt 공동주택 기본·상세 정보${spec.code ? ` (${spec.code})` : ''}. K-apt에 값이 없는 항목은 비워 두고 추정하지 않습니다. 사진·평면도·실거주 후기는 저작권이 있어 복제하지 않고 네이버 부동산에서 원문으로 엽니다.`, 'tip-d', '단지 정보 출처')}</div>
     <p class="nvone"><a href="${esc(naverLandUrl(aptQuery, lat, lon))}" target="_blank" rel="noopener">네이버 부동산에서 사진·평면도·실거주 후기 보기 ${icon.ext}</a></p>`;
   return sec('01', '단지 정보', `${n(info?.units || spec.units || 0)}세대${info?.dongs ? ` · ${n(info.dongs)}개 동` : ''} · K-apt`, body);
 }
@@ -653,7 +651,7 @@ function renderApt(root, route, { bldgOf, region, rent, aptData, trades, infoOf,
       <tbody>${recent.map((t) => `<tr><td class="dim">${dDot(t.date)}</td><td class="dim r">${n(t.area, 1)}㎡</td>
         <td class="dim r">${t.floor || '—'}</td><td class="n r">${eok(t.price)}</td>
         <td class="dim r hide-m">${n(Math.round(t.price / (t.area / 3.305785)))}만</td></tr>`).join('')}</tbody></table></div>
-     <p class="note" style="margin-top:10px">출처: 국토교통부 아파트 매매 실거래가. 해제 거래는 뺐습니다. 단지 사진이 없으면 이름으로 그린 <b>단지 도식</b>을 씁니다(자유 라이선스 사진만 수집).</p>`)}
+     <div style="margin-top:10px">${tip('출처: 국토교통부 아파트 매매 실거래가. 해제 거래는 뺐습니다. 단지 사진이 없으면 이름으로 그린 단지 도식을 씁니다(자유 라이선스 사진만 수집).', 'tip-d', '실거래 출처')}</div>`)}
   ${sec(no1 === '02' ? '04' : '03', '같은 동의 다른 단지', esc(umd), aptListFor(trades.filter((t) => t.umd === umd && !t.cancel), region, umd, infoOf))}`;
 
   let band = bandDefault;

@@ -119,7 +119,7 @@ function metaHtml(m) {
   const ph = (m.photos || []).map((u) => `<img src="${esc(u)}" alt="단지 사진" loading="lazy" referrerpolicy="no-referrer" style="height:120px;border-radius:8px;margin-right:6px">`).join('');
   const pl = (m.plans || []).map((u) => `<img src="${esc(u)}" alt="평면도" loading="lazy" referrerpolicy="no-referrer" style="height:120px;border-radius:8px;margin-right:6px;background:#fff">`).join('');
   const f = Object.entries(m.facts || {}).filter(([k]) => FACT_LABEL[k]).map(([k, v]) => `<span><b>${esc(FACT_LABEL[k])}</b> ${esc(v)}</span>`).join(' · ');
-  return `${ph ? `<div style="overflow-x:auto;white-space:nowrap;margin:8px 0">${ph}</div>` : ''}${pl ? `<p class="muted small" style="margin:6px 0 0">평면도</p><div style="overflow-x:auto;white-space:nowrap;margin:4px 0">${pl}</div>` : ''}${f ? `<p class="small">${f}</p>` : ''}<p class="muted small">ⓘ 사진·정보 출처: 네이버 부동산(비공개 열람용 · 사진은 복사하지 않고 원본 주소로 표시)</p>`;
+  return `${ph ? `<div style="overflow-x:auto;white-space:nowrap;margin:8px 0">${ph}</div>` : ''}${pl ? `<p class="muted small" style="margin:6px 0 0">평면도</p><div style="overflow-x:auto;white-space:nowrap;margin:4px 0">${pl}</div>` : ''}${f ? `<p class="small">${f}</p>` : ''}<p class="muted small"><button class="lds-i" type="button" aria-label="사진·정보 출처" aria-expanded="false" data-tip="사진·정보 출처: 네이버 부동산(비공개 열람용 · 사진은 복사하지 않고 원본 주소로 표시)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg></button></p>`;
 }
 async function detail(no, q) {
   const [o, S, L] = await Promise.all([api('/api/overview'), api('/api/series?complex=' + no), api('/api/listings?complex=' + no)]);

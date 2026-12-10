@@ -202,17 +202,21 @@ async function header() {
     const ageH = (Date.now() - new Date(snap.updated_at).getTime()) / 36e5;
     // 시장 수집은 한 시간 간격으로 돈다 — 6시간이 넘게 묵었으면 수집이 멈춘 것이다.
     const late = ageH > 6 ? ` · 수집이 ${Math.floor(ageH / 24) >= 1 ? Math.floor(ageH / 24) + '일' : Math.floor(ageH) + '시간'} 늦어졌습니다` : '';
-    const foot = document.getElementById('footasof');
-    foot.textContent = `시세 ${dDot(snap.updated_at.slice(0, 10))} ${snap.updated_at.slice(11, 16)} · ${n(snap.items.length)}개 자산${late}`;
+    const foot = document.getElementById('foottip');
+    // 기준일·출처는 상시 문구가 아니라 ⓘ 를 눌렀을 때만 보여준다.
+    const footTip = `시세 ${dDot(snap.updated_at.slice(0, 10))} ${snap.updated_at.slice(11, 16)} KST · ${n(snap.items.length)}개 자산`
+      + `\n출처: 금융감독원 DART · 국토교통부 아파트 실거래가 · 네이버 증권 · 한국거래소 · 위키백과`
+      + `${late ? '\n시세 갱신이 늦어지고 있습니다(6시간 기준).' : ''}`
+      + `\n렛츠에셋은 투자 권유를 하지 않습니다.`;
+    if (foot) foot.setAttribute('data-tip', footTip);
     if (late) {
-      foot.classList.add('late');
       const bar = document.getElementById('latebar');
       if (bar) { bar.hidden = false; bar.textContent = `시세 갱신이 ${late.slice(3)}. 화면의 값은 ${dDot(snap.updated_at.slice(0, 10))} 기준입니다.`; }
     }
   } catch {
     document.getElementById('temp').innerHTML = '시장온도 <b>—</b>';
-    const foot = document.getElementById('footasof');
-    if (foot) foot.textContent = '시세 자료를 불러오지 못했습니다';
+    const foot = document.getElementById('foottip');
+    if (foot) foot.setAttribute('data-tip', '시세 자료를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.');
     // 시세 로딩 실패는 푸터만으로는 눈에 띄지 않아 상단 배너로도 알린다.
     const bar = document.getElementById('latebar');
     if (bar) { bar.hidden = false; bar.textContent = '시세 자료를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.'; }

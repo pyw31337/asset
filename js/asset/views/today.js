@@ -5,7 +5,7 @@ import { isHolderReport } from '../calc.js';
 import { spark, assetTable } from '../lists.js';
 import { ic } from '../icons.js';
 import { chart } from '../chart.js';
-import { n, pct, pctS, cls, dKr, dDot, dd, money, big, icon, MARKET_LABEL, wonShort, esc } from '../fmt.js';
+import { n, pct, pctS, cls, dKr, dDot, dd, money, big, icon, MARKET_LABEL, wonShort, esc, tip } from '../fmt.js';
 
 const CURATED = [
   ['^KS11', '코스피'], ['^KQ11', '코스닥'], ['^GSPC', 'S&P 500'], ['^IXIC', '나스닥 종합'],
@@ -107,11 +107,11 @@ export async function render(root) {
 
   root.innerHTML = `
   <section class="hero">
-    <div class="kick"><span>오늘 · 시장</span><span class="now">시세 ${dDot(ks.asof)} ${krWord} · 공시 ${disc ? dDot(disc.updated_at.slice(0, 10)) : '—'}${liveBit}</span></div>
+    <div class="kick"><span>오늘 · 시장</span>${tip(`시세 ${dDot(ks.asof)} ${krWord} · 공시 ${disc ? dDot(disc.updated_at.slice(0, 10)) : '—'}${liveBit}`, 'tip-r', '자료 기준일')}</div>
     <h1 class="big">${esc(head1)} ${esc(head2)}</h1>
     <p class="lede">${dKr(ks.asof)} ${esc(ks.name)}는 ${ledeHead}
       ${streak >= 2 ? `${streak}거래일 연속 ${ks.chg1d >= 0 ? '상승' : '하락'}, ` : ''}오늘 ${snap.items.length}개 자산 가운데 ${upCount}개가 올랐습니다.
-      다만 ${dKr(hi.d)} 고점 <b>${n(hi.v, 2)}</b>와 비교하면 아직 ${pct(offHi, 1)} 떨어진 자리입니다. 관심 종목은 검색해서 ♥를 눌러 좋아요에 담으면, 비교와 공시까지 이어서 볼 수 있어요.</p>
+      다만 ${dKr(hi.d)} 고점 <b>${n(hi.v, 2)}</b>와 비교하면 아직 ${pct(offHi, 1)} 떨어진 자리입니다.</p>
     <div class="sig">
       <div><span class="k">${esc(ks.name)}</span><span class="v">${n(ks.last, 2)}</span>
         <span class="d">${pctS(ks.chg1d)} · ${streak >= 2 ? `${streak}거래일 연속 · ` : ''}20일선 ${pct(ks.dma20)}</span></div>
@@ -124,11 +124,9 @@ export async function render(root) {
 
   ${sec('01', '1년의 위치', `코스피 · ${dDot(year[0]?.d || lastD)} – ${dDot(lastD)} · ${year.length}거래일`,
     `<div class="grid2">
-      <div><div id="ch-kospi"></div>
-        <p class="note cnote">40일 이동평균선이 기본으로 켜져 있습니다. <b>지표 · 기간</b>에서 20·60·120·200일선, 볼린저밴드, RSI, 거래량을 켜고 끌 수 있습니다. 2016년부터 받은 일봉이라 기간을 ‘전체’로 넓힐 수 있습니다.</p></div>
+      <div><div id="ch-kospi"></div></div>
       <div>
         <h3 class="h3">지금 어디쯤인가</h3>
-        <p class="note" style="margin-bottom:12px">한 줄의 ‘가격’이 아니라 1년 안에서의 자리로 읽습니다.</p>
         <div class="tw"><table class="tbl mini">
           <tr><td>1년 최고</td><td class="n r">${n(hi.v, 2)}</td><td class="dim r">${dShort(hi.d)}</td></tr>
           <tr><td>1년 최저</td><td class="n r">${n(lo.v, 2)}</td><td class="dim r">${dShort(lo.d)}</td></tr>
@@ -139,8 +137,7 @@ export async function render(root) {
           <tr><td>1년 최대 낙폭</td><td class="n r">${pct(ks.mdd1y)}</td><td class="dim r">고점→저점</td></tr>
           <tr><td>코스닥</td><td class="n r">${n(kq.last, 2)}</td><td class="dim r">${pctS(kq.chg1d)}</td></tr>
         </table></div>
-        <p class="note" style="margin-top:10px">RSI(상대강도지수)는 최근 14거래일의 상승폭과 하락폭을 비교한 0~100 지표입니다. 70 이상은 과열, 30 이하는 침체로 봅니다.</p>
-        <p class="note" style="margin-top:12px">시세 출처: 네이버 증권·야후 파이낸스 일봉. 기준 ${dDot(lastD)}${hd.phase === 'closed' || hd.phase === 'prev' ? ' 마감' : ' · 수집 ' + esc(snapAt)}.</p>
+        <div style="margin-top:12px">${tip(`시세 출처: 네이버 증권·야후 파이낸스 일봉. 기준 ${dDot(lastD)}${hd.phase === 'closed' || hd.phase === 'prev' ? ' 마감' : ' · 수집 ' + snapAt}`, 'tip-d', '시세 기준과 출처')}</div>
       </div>
     </div>`)}
 
@@ -200,8 +197,7 @@ export async function render(root) {
       }).join('')}</tbody>
     </table></div>
     <p class="note" style="margin-top:12px">시장 온도 ${temp.temp}°는 ${temp.n}개 자산 중 ${temp.up}개가 20일선 위에 있다는 비율입니다(지수 하나가 아님). 52주 위치는 1년 최저~최고 사이에서 오늘 가격의 자리이고, 오른쪽 선은 최근 3개월 종가 흐름입니다.</p>`)}
-
-  <p class="note" style="padding:22px 0 30px">자료 갱신 ${snapAt} · 종목 ${snap.items.length}개 · 공시 ${disc ? disc.items.length : '—'}건${intradayN ? ` · 해외 ${intradayN}개는 그 시장이 열려 있을 때 받은 장중 값이라 종가와 다를 수 있습니다` : ''}. 렛츠에셋은 판단하지 않고 기록을 보여줍니다.</p>`;
+`;
 
   mountToday(root, snap);
 }

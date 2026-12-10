@@ -1197,7 +1197,8 @@
     Object.assign(options, store.get('cmp_options', {}));
     restoreComparison();
     if (!SNAP.groups.some((g) => g.id === st.group) && !UGROUPS.some((g) => g[0] === st.group)) st.group = 'kr_index';
-    $('#asof').textContent = `${SNAP.updated_at.slice(0, 16).replace('T', ' ')} 갱신`;
+    const asof = $('#asof');
+    if (asof) { asof.textContent = ''; asof.hidden = true; }
     $('#all-syms').innerHTML = SNAP.items.map((x) => `<option value="${esc(marketName(x))} (${esc(x.y)})"></option>`).join('');
     renderCoverage();
     Promise.all([
@@ -1209,7 +1210,11 @@
       landForCoverage = summary;
       renderCoverage();
     });
-    $('#foot').innerHTML = `ⓘ ${esc(SNAP.source)} · 시세는 일봉 기준 · 기준일과 상태는 항목별 표시 · ${SNAP.items.length}종 · 내 설정은 이 브라우저에만 저장됩니다`;
+    const footEl = $('#foot');
+    if (footEl) {
+      const at = SNAP.updated_at ? SNAP.updated_at.slice(0, 16).replace('T', ' ') : '';
+      footEl.innerHTML = `<button class="lds-i tip-r" type="button" aria-label="자료 기준과 출처" aria-expanded="false" data-tip="${esc(`${at} 갱신 · ${SNAP.source} · 시세는 일봉 기준 · 기준일과 상태는 항목별 표시 · ${SNAP.items.length}종 · 내 설정은 이 브라우저에만 저장됩니다`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg></button>`;
+    }
     renderPulse(); renderGroups(); renderTable();
     show(location.hash.slice(1) || 'market');
     UNI = await fetch('data/market/universe.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);

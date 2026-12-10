@@ -1,8 +1,8 @@
 // 자본·공시 — DART 기록을 원문 링크와 함께. 판단하지 않고 누가 사고팔았는지만 적는다.
 import { disclosures, insiders, richList, lawyers, snapshot, interestsIndex, interestBrief, imageIndex } from '../data.js';
-import { sec, bar, srcLink, empty, tag, avatar, setImgIndex } from '../ui.js';
+import { sec, bar, srcLink, empty, tag, avatar, logo, setImgIndex } from '../ui.js';
 import { splitInsiders } from '../calc.js';
-import { n, pct, pctS, wonShort, dDot, dd, esc, icon, big } from '../fmt.js';
+import { n, pct, pctS, wonShort, dDot, dd, esc, icon, big, tip } from '../fmt.js';
 
 export async function render(root) {
   const [disc, ins, rich, law] = await Promise.all([
@@ -75,7 +75,7 @@ export async function render(root) {
         <td class="n r hide-m" data-l="변동">${pct(x.pct_change, 2)}p</td>
         <td class="dim r hide-m" style="max-width:220px;white-space:normal" data-l="사유">${esc((x.reason || '').slice(0, 40))}</td>
         <td class="r" data-l="원문">${srcLink(x.url, 'DART')}</td></tr>`).join('')}</tbody></table></div>
-      <p class="note" style="margin-top:12px">5%를 넘으면 보유 목적·수량을 신고해야 합니다. ‘변동’은 직전 보고 대비 지분율 변화입니다.</p>`
+      <div style="margin-top:10px">${tip('5%를 넘으면 보유 목적·수량을 신고해야 합니다. ‘변동’은 직전 보고 대비 지분율 변화입니다.', 'tip-d', '5% 보고 기준')}</div>`
       : empty('5% 대량보유 공시가 아직 없습니다.') )}
 
   ${sec('02', '임원은 어디로', '최근 45일 · 임원 본인의 매매 · 증감 주식 수 × 전일 종가(추정)',
@@ -93,10 +93,10 @@ export async function render(root) {
     </div>
     <h3 class="h3" style="margin-top:30px">주요주주 보유 변동 <small class="dim">매매가 아닐 수 있음</small></h3>
     ${holderMoves.length ? `<table class="tbl mini">${holderMoves.slice(0, 6).map((t) => `<tr>
-      <td><span class="nm">${esc(t.corp)}</span><div class="sub">${esc(t.reporter)} · ${esc(t.major_holder)} · ${dDot(t.date)}</div></td>
+      <td><div class="nmrow">${logo(null, t.corp)}<div><span class="nm">${esc(t.corp)}</span><div class="sub">${esc(t.reporter)} · ${esc(t.major_holder)} · ${dDot(t.date)}</div></div></div></td>
       <td class="n r">${t.change > 0 ? '+' : '−'}${wonShort(Math.abs(t.value_krw))}</td>
       <td class="r">${srcLink(t.url, '')}</td></tr>`).join('')}</table>` : empty('주주 보유 변동 기록이 없습니다.')}
-    <p class="note" style="margin-top:14px">10% 이상·사실상 지배주주의 보고는 시장 매매가 아니라 블록딜·특수관계인 간 지분 이전·상속·증여·기업 행위일 수 있어 <b>임원 매매와 합치지 않았습니다.</b> 값은 증감 주식 수에 전일 종가를 곱한 추정치입니다.</p>`)}
+    <div style="margin-top:12px">${tip('10% 이상·사실상 지배주주의 보고는 시장 매매가 아니라 블록딜·특수관계인 간 지분 이전·상속·증여·기업 행위일 수 있어 임원 매매와 합치지 않았습니다. 값은 증감 주식 수에 전일 종가를 곱한 추정치입니다.', 'tip-d', '임원 매매 집계 기준')}</div>`)}
 
   ${sec('03', '공시의 구성', `최근 ${disc.items.length}건`,
     `<div class="tw"><table class="tbl">
@@ -119,20 +119,13 @@ export async function render(root) {
         <td class="n r">${wonShort(p.value_krw)}</td>
         <td class="dim r hide-m">${p.chg1d_pct === null || p.chg1d_pct === undefined ? '' : pct(p.chg1d_pct, 2)}</td></tr>`).join('')}</tbody>
     </table></div>
-    <p class="note" style="margin-top:12px">${esc(rich?.method || '')}</p>`)}
+`)}
 
   ${sec('05', '전관, 그리고 취업심사', lawC.judicial_people ? `판검사 경력 ${n(lawC.judicial_people)}명 · 로펌 확인 ${n(lawC.with_firm)}명` : '자료 없음',
-    lawC.judicial_people ? `<div class="grid2">
-      <div><h3 class="h3">로펌별 인원</h3>
-        <table class="tbl mini">${(law.firms || []).slice(0, 8).map((f) => `<tr>
-          <td><span class="nm">${esc(f.firm)}</span></td><td class="n r">${n(f.count)}명</td></tr>`).join('')}</table></div>
-      <div><h3 class="h3">세는 기준</h3>
-        <p class="note">${esc(law.definition || '')}</p>
-        <p class="note" style="margin-top:10px">${(law.caveats || []).map((c) => '· ' + esc(c)).join('<br>')}</p>
-        <p class="note" style="margin-top:10px">출처: ${(law.sources || []).map(esc).join(' · ')}</p></div>
-    </div>
-    <p class="note" style="margin-top:14px">부정·예우 여부는 판단하지 않습니다. 인사혁신처 취업심사 결과는 해외 IP 차단으로 자동 수집이 멈춰 있어 이 화면에 넣지 않았습니다. 1,367건 같은 문서 수치는 원천 게시판을 다시 확인해야 합니다.</p>`
+    lawC.judicial_people ? `<table class="tbl mini">${(law.firms || []).slice(0, 8).map((f) => `<tr>
+        <td><span class="nm">${esc(f.firm)}</span></td><td class="n r">${n(f.count)}명</td></tr>`).join('')}</table>
+    <div style="margin-top:10px">${tip(`세는 기준: ${law.definition || ''} ${(law.caveats || []).join(' ')}`.trim(), 'tip-d', '세는 기준')}${tip(`출처: ${(law.sources || []).join(' · ')}`, 'tip-d', '출처')}</div>`
       : empty('법조 경력 자료가 아직 없습니다.'))}
 
-  <p class="note" style="padding:20px 0 30px">공시 ${disc.items.length}건 · 임원매매 ${it.length}건 · 5% ${m5.length}건 · 부자 ${people.length}명 · ${dDot(disc.updated_at.slice(0, 10))} 갱신. 모든 값은 DART 원문으로 돌아갈 수 있습니다.</p>`;
+  `;
 }

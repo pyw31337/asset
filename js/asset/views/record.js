@@ -2,7 +2,7 @@
 import { snapshot, hist, disclosures, insiders, primeLand, stories, reSummary, recordEvents, valueAt, shiftMonths } from '../data.js';
 import { sec, srcLink, empty } from '../ui.js';
 import { chart } from '../chart.js';
-import { n, pct, pctS, wonShort, dDot, dKr, esc, icon } from '../fmt.js';
+import { n, pct, pctS, wonShort, dDot, dKr, esc, icon, tip } from '../fmt.js';
 import { prefs } from '../store.js';
 
 export async function render(root) {
@@ -89,7 +89,7 @@ export async function render(root) {
        <span class="tt"><span class="kind ${e.kind === '고점' || e.kind === '매수' || e.kind === '신고가' || e.kind === '최고가 거래' ? 'up' : (e.kind === '저점' || e.kind === '매도' ? 'down' : '')}">${esc(e.cat || '')} ${esc(e.kind)}</span>${esc(e.title)}<small>${esc(e.sub)}${e.close ? ` · 그날 코스피 ${n(e.close, 2)}` : ''}</small></span>
        <span class="vv">${e.src ? srcLink(e.src, '원문') : ''}</span></div>`).join('')}</div>
      <div class="morewrap"><button type="button" class="morebtn" id="rec-more" hidden></button></div>
-     <p class="note" style="margin-top:14px">사건은 수집 자료에서 자동으로 뽑습니다 — 임원 매매 5억 이상, 5% 보고 0.5%p 이상 변동, 최대주주 변경·합병·공개매수 같은 주요 공시, 아파트 신고가·최고가 거래, 코스피·코스닥 52주 고점·저점. 하루 상한을 두어 눈에 띄는 것만 남기고, 같은 사건은 한 번만 쌓습니다.</p>`)}
+     <div style="margin-top:12px">${tip('임원 매매 5억 이상, 5% 보고 0.5%p 이상 변동, 최대주주 변경·합병·공개매수 같은 주요 공시, 아파트 신고가·최고가 거래, 코스피·코스닥 52주 고점·저점을 자동으로 뽑습니다. 하루 상한을 두고, 같은 사건은 한 번만 쌓습니다.', 'tip-d', '사건을 뽑는 규칙')}</div>`)}
 
   ${sec('02', '이 기록이 쌓이는 곳', '수집된 자료의 크기',
     `<div class="quad">
@@ -99,16 +99,7 @@ export async function render(root) {
       <div><span class="k">자동 사건</span><div class="v">${ledger ? n(ledger.count) : '—'}<small>건</small></div><div class="d">시장 ${ledger?.categories?.시장 ?? 0} · 자본 ${ledger?.categories?.자본 ?? 0} · 부동산 ${ledger?.categories?.부동산 ?? 0}</div></div>
     </div>`)}
 
-  ${sec('03', '기록의 규칙', '',
-    `<div class="cols3">
-      <div><h3 class="h3">① 원문으로 돌아간다</h3><p class="note">모든 사건에는 DART 접수번호나 국토부 실거래, 시세 출처가 붙습니다. 요약이 아니라 원문을 열 수 있어야 기록입니다.</p></div>
-      <div><h3 class="h3">② 판단하지 않는다</h3><p class="note">‘좋은 매수’인지 ‘나쁜 매도’인지는 적지 않습니다. 누가 얼마를 움직였는지만 남깁니다.</p></div>
-      <div><h3 class="h3">③ 시점을 밝힌다</h3><p class="note">시세·공시·실거래의 기준일이 다릅니다. 화면마다 기준일을 적고, 사건의 날짜는 원문 신고일을 씁니다.</p></div>
-    </div>
-    <p class="note" style="margin-top:22px">사건은 수집 자료(data/intel)에서 자동으로 뽑아 원장에 쌓습니다 — ${ledger ? `${dDot(ledger.range.from)} ~ ${dDot(ledger.range.to)} · ${n(ledger.count)}건` : '자료 준비 중'}.
-      자료가 갱신될 때마다 새 사건이 자동으로 더해지고, 목록에 사람이 손으로 넣은 항목은 없습니다.</p>`)}
-
-  <p class="note" style="padding:20px 0 30px">기록은 IT다. 렛츠에셋은 시세·공시·실거래를 읽고, 판단하지 않습니다.</p>`;
+  `;
 
   // 분류 칩 + 더 보기 — 목록만 거른다(차트는 1년 전체를 유지). 처음에는 24건만, 모바일 스크롤이 길어지지 않게
   const chipBox = root.querySelector('#rec-chips');

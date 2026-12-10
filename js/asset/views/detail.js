@@ -1,10 +1,10 @@
 // 종목·ETF 상세 — 차트(40일선 기본) + 원화/달러 수익률 + DART 공시·5%·임원·재무·지분.
 import { snapshot, universe, hist, fxSeries, disclosures, insiders, richList, fundamentals, returns, findSymbol, itemCur, valueAt, shiftMonths } from '../data.js';
-import { sec, star, srcLink, empty, tag, logo } from '../ui.js';
+import { sec, star, srcLink, empty, tag, logo, avatar } from '../ui.js';
 import { spark } from '../lists.js';
 import { ic } from '../icons.js';
 import { chart } from '../chart.js';
-import { n, pct, pctS, cls, money, big, wonShort, dDot, dd, esc, icon, MARKET_LABEL, eok, cur as curState } from '../fmt.js';
+import { n, pct, pctS, cls, money, big, wonShort, dDot, dd, esc, icon, MARKET_LABEL, eok, cur as curState, tip } from '../fmt.js';
 import { watch, toggleSymbol, sameSymbol } from '../store.js';
 
 const PERIODS = [[1, '1개월'], [3, '3개월'], [6, '6개월'], [12, '1년'], [36, '3년']];
@@ -210,10 +210,10 @@ export async function render(root, route) {
     <h3 class="h3" style="margin-top:26px">주요주주 — 상장주식 평가</h3>
     ${holders.length ? `<table class="tbl mini"><thead><tr><th>이름</th><th class="r">지분</th><th class="r">평가액</th></tr></thead><tbody>${holders.map((p) => {
       const hd = p.holdings.find((x) => x.code === code);
-      return `<tr><td><span class="nm">${esc(p.name)}</span><div class="sub">${esc(hd.relation || '')}</div></td>
+      return `<tr><td><div class="nmrow">${avatar(p.name, 'xs')}<div><span class="nm">${esc(p.name)}</span><div class="sub">${esc(hd.relation || '')}</div></div></div></td>
         <td class="dim r">${n(hd.pct, 2)}%</td><td class="n r">${wonShort(hd.value_krw)}</td></tr>`;
     }).join('')}</tbody></table>` : '<p class="note">DART 정기보고서의 최대주주·특수관계인 명단에서 확인된 인물이 없습니다.</p>'}
-    <p class="note" style="margin-top:10px">출처: ${esc(fun?.source || '')} · ${esc(fun?.note || '')}. 재무 값은 연결 우선이며 적자면 PER을 비웁니다.</p>`
+    <div style="margin-top:10px">${tip(`출처: ${fun?.source || ''} · ${fun?.note || ''}. 재무 값은 연결 우선이며 적자면 PER을 비웁니다.`, 'tip-d', '재무 출처와 기준')}</div>`
       : empty('재무 자료가 아직 없습니다.')) : ''}
 
   ${isKrEtf ? sec('07', 'ETF 안내', '운용사 · 원문', (() => {

@@ -8,10 +8,10 @@
   <title>렛츠에셋 — 오늘</title>
   <meta name="description" content="국내·미국 주식과 ETF, 아파트 실거래, 공시를 한 화면에서. 40일 이동평균선 차트와 좋아요 종목·단지.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="css/asset.css?v=20261210a">
+  <link rel="stylesheet" href="css/asset.css?v=20261211a">
   <script src="js/quote-state.js?v=20261208a"></script>
-  <script type="module" src="js/asset/app.js?v=20261209e"></script>
-  <link rel="stylesheet" href="css/lds-controls.css?v=20261208b">
+  <script type="module" src="js/asset/app.js?v=20261211a"></script>
+  <link rel="stylesheet" href="css/lds-controls.css?v=20261211a">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico?v=20261208" sizes="any">
@@ -78,11 +78,13 @@
 <main id="app" class="wrap"><div class="loading">불러오는 중…</div></main>
 
 <footer class="foot"><div class="wrap"><div class="in">
-  <div><b>렛츠에셋</b> · 시세·실거래·공시를 읽고 판단하지 않습니다. 모든 화면에 기준일과 출처를 적습니다.<br>
-    <span id="footasof">자료 불러오는 중</span></div>
-  <div>데이터: 금융감독원 DART · 국토교통부 아파트 실거래가 · 네이버 증권 시세 · 한국거래소 · 위키백과<br>
-    <span id="footsrc">렛츠에셋은 투자 권유를 하지 않습니다. · <a href="#/me">내 자산관리</a> · <a href="compare.html">자산 비교 · CSV · 공유</a></span></div>
+  <div><b>렛츠에셋</b> · 기록을 보여주고 판단은 하지 않습니다.</div>
+  <div class="foot-links">
+    <button class="lds-i tip-r" id="foottip" type="button" aria-label="자료 기준일과 출처 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></svg></button>
+    <a href="#/me">내 자산관리</a> · <a href="compare.html">자산 비교 · CSV</a>
+  </div>
 </div></div></footer>
+  <script src="js/lds-tip.js?v=20261211a" defer></script>
   <script src="js/lds-controls.js" defer></script>
 </body>
 </html>
