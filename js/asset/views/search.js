@@ -109,7 +109,7 @@ export function mountHeaderSearch() {
             <span class="vv">${x.value ? esc(x.value) : ''}${x.chg === undefined || x.chg === null ? '' : ` <span class="${x.chg > 0 ? 'up' : x.chg < 0 ? 'down' : 'flat'}">${x.chg > 0 ? '+' : ''}${n(x.chg, 2)}%</span>`}</span></div>`;
         }
       }
-      if (!items.length) html = `<div class="none">‘${esc(input.value)}’와 맞는 것이 없습니다.</div>`;
+      if (!items.length) html = `<div class="none">‘${esc(input.value)}’와 맞는 것이 없습니다. 종목코드나 단지 이름 일부로 다시 찾아 보세요.</div>`;
       const total = res.stocks.length + res.apts.length + res.dongs.length + res.regions.length + res.corps.length;
       if (total) html += `<a class="all" href="#/search?q=${encodeURIComponent(input.value)}">전체 결과 보기 (${total}건) ${icon.arrow}</a>`;
       panel.innerHTML = html;
