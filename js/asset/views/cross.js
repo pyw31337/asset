@@ -121,7 +121,7 @@ export async function render(root) {
     `<div class="tw"><table class="tbl mini">
       <thead><tr><th>항목</th><th class="r">1년 전</th><th class="r">오늘</th><th class="r hide-m">출처</th></tr></thead>
       <tbody>
-        ${rows.filter((r) => r.sym).map((r) => `<tr><td>${esc(r.name)}</td><td class="n r">${r.cur === 'KRW' ? money(r.p0, 'KRW') : n(r.p0, 0) + '원'}</td><td class="n r">${r.cur === 'KRW' ? money(r.p1, 'KRW') : n(r.p1, 0) + '원'}</td><td class="dim r hide-m">시세</td></tr>`).join('')}
+        ${rows.filter((r) => r.sym).map((r) => `<tr><td>${esc(r.name)}</td><td class="n r">${money(r.p0, 'KRW')}</td><td class="n r">${money(r.p1, 'KRW')}</td><td class="dim r hide-m">시세</td></tr>`).join('')}
         <tr><td>${esc(basisLabel)}</td><td class="n r">${eok(aptThen)}</td><td class="n r">${eok(aptNow)}</td><td class="dim r hide-m">${esc(basis.src)}</td></tr>
         <tr><td>월급</td><td class="n r">300만</td><td class="n r">300만</td><td class="dim r hide-m">가정</td></tr>
         <tr><td>전세 84㎡</td><td class="n r">—</td><td class="n r">${rr ? eok(rr.jeonse84) : '—'}</td><td class="dim r hide-m">국토부 전월세</td></tr>
