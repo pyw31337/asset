@@ -1,7 +1,7 @@
 {
  "schema": "lets_observability_v1",
- "run_id": "asset-20261211T113549Z",
- "observed_at": "2026-12-11T11:35:49.948847+00:00",
+ "run_id": "asset-20261211T121810Z",
+ "observed_at": "2026-12-11T12:18:10.509927+00:00",
  "service_id": "asset",
  "source": "ledgers+analysis",
  "stages": {
@@ -12,7 +12,7 @@
    "empty": [],
    "unreadable": [],
    "detail": "원장 11개 · 42,591건 (캐시로 복원한 시세·실거래는 건수 미측정)",
-   "seconds": 0.8
+   "seconds": 0.5
   },
   "analyze": {
    "status": "success",
@@ -20,7 +20,7 @@
    "sections": 8,
    "quality_issue_count": 2,
    "detail": "disclosures:ok · fundamentals:ok · insider:ok · rich:ok · prime_land:ok · rent:ok · apt_info:ok · people_ledgers:ok",
-   "seconds": 0.8
+   "seconds": 0.5
   },
   "quality": {
    "status": "attention",
@@ -36,7 +36,7 @@
    "status": "success",
    "ok": 66,
    "detail": "World Bank 한국 GDP",
-   "seconds": 0.2
+   "seconds": 0.1
   }
  },
  "counts": {
@@ -50,7 +50,7 @@
   "apartment_complexes": 31477,
   "apartment_coords": 717,
   "rent_regions": 221,
-  "jeonse_over_100": 57,
+  "jeonse_over_100": 56,
   "lawyers": 1004,
   "ethics_review": 5135,
   "stories": 102,
@@ -80,9 +80,9 @@
    "label": "DART 공시",
    "records": 500,
    "files": 1,
-   "bytes": 187660,
-   "last_at": "2026-12-11T20:10:56+09:00",
-   "age_hours": 0.4,
+   "bytes": 187664,
+   "last_at": "2026-12-11T21:05:39+09:00",
+   "age_hours": 0.2,
    "stale": null,
    "error": null
   },
@@ -92,8 +92,8 @@
    "records": 2600,
    "files": 1,
    "bytes": 1085246,
-   "last_at": "2026-12-11T20:10:56+09:00",
-   "age_hours": 0.4,
+   "last_at": "2026-12-11T21:05:39+09:00",
+   "age_hours": 0.2,
    "stale": null,
    "error": null
   },
@@ -103,8 +103,8 @@
    "records": 931,
    "files": 1,
    "bytes": 346334,
-   "last_at": "2026-12-11T20:10:56+09:00",
-   "age_hours": 0.4,
+   "last_at": "2026-12-11T21:05:39+09:00",
+   "age_hours": 0.2,
    "stale": null,
    "error": null
   },
@@ -114,8 +114,8 @@
    "records": 300,
    "files": 1,
    "bytes": 328899,
-   "last_at": "2026-12-11T20:10:56+09:00",
-   "age_hours": 0.4,
+   "last_at": "2026-12-11T21:05:39+09:00",
+   "age_hours": 0.2,
    "stale": null,
    "error": null
   },
@@ -125,8 +125,8 @@
    "records": 300,
    "files": 1,
    "bytes": 135136,
-   "last_at": "2026-12-11T20:10:56+09:00",
-   "age_hours": 0.4,
+   "last_at": "2026-12-11T21:05:39+09:00",
+   "age_hours": 0.2,
    "stale": null,
    "error": null
   },
@@ -135,9 +135,9 @@
    "label": "전월세·전세가율 요약",
    "records": 221,
    "files": 1,
-   "bytes": 113907,
-   "last_at": "2026-12-11T05:42:18+09:00",
-   "age_hours": 14.9,
+   "bytes": 113769,
+   "last_at": "2026-12-11T20:08:09+09:00",
+   "age_hours": 1.2,
    "stale": null,
    "error": null
   },
@@ -148,7 +148,7 @@
    "files": 1,
    "bytes": 6072660,
    "last_at": "2026-12-11T00:00:00+09:00",
-   "age_hours": 20.6,
+   "age_hours": 21.3,
    "stale": null,
    "error": null
   },
@@ -159,7 +159,7 @@
    "files": 174,
    "bytes": 22944374,
    "last_at": "2026-12-11T07:54:23+09:00",
-   "age_hours": 12.7,
+   "age_hours": 13.4,
    "stale": null,
    "error": null
   },
@@ -181,7 +181,7 @@
    "files": 1,
    "bytes": 792869,
    "last_at": "2026-12-07T09:20:12+09:00",
-   "age_hours": 107.3,
+   "age_hours": 108.0,
    "stale": null,
    "error": null
   },
@@ -192,7 +192,7 @@
    "files": 1,
    "bytes": 3026127,
    "last_at": "2026-12-09T12:55:58+09:00",
-   "age_hours": 55.7,
+   "age_hours": 56.4,
    "stale": null,
    "error": null
   },
@@ -201,9 +201,9 @@
    "label": "공개 기록(스토리)",
    "records": 102,
    "files": 1,
-   "bytes": 18877,
-   "last_at": "2026-12-11T20:10:56+09:00",
-   "age_hours": 0.4,
+   "bytes": 18878,
+   "last_at": "2026-12-11T21:05:39+09:00",
+   "age_hours": 0.2,
    "stale": null,
    "error": null
   },
@@ -214,13 +214,13 @@
    "files": 1,
    "bytes": 49152,
    "last_at": "2026-11-27T08:57:38+09:00",
-   "age_hours": 347.6,
+   "age_hours": 348.3,
    "stale": null,
    "error": null
   }
  ],
  "analysis": {
-  "generated_at": "2026-12-11T11:35:50.622119+00:00",
+  "generated_at": "2026-12-11T12:18:10.910751+00:00",
   "quality": {
    "issue_count": 2,
    "issues": [
@@ -228,7 +228,7 @@
      "level": "medium",
      "key": "jeonse-over-100",
      "title": "전세가율 100% 초과 단지",
-     "detail": "57건 — 입력 오류 또는 깡통전세 위험 신호로, 화면에서 위험 표시가 필요해요."
+     "detail": "56건 — 입력 오류 또는 깡통전세 위험 신호로, 화면에서 위험 표시가 필요해요."
     },
     {
      "level": "low",
@@ -241,10 +241,10 @@
   "sections": {
    "disclosures": {
     "source": "금융감독원 전자공시 DART",
-    "updated_at": "2026-12-11T20:10:56+09:00",
+    "updated_at": "2026-12-11T21:05:39+09:00",
     "records": 500,
-    "today": 248,
-    "unique_corps": 324,
+    "today": 249,
+    "unique_corps": 323,
     "by_tag": [
      {
       "key": "임원·주요주주 소유 변동",
@@ -252,7 +252,7 @@
      },
      {
       "key": "5% 대량보유",
-      "count": 116
+      "count": 115
      },
      {
       "key": "배당",
@@ -286,7 +286,7 @@
    },
    "fundamentals": {
     "source": "금융감독원 DART 다중회사 주요계정 + 네이버 증권 시가총액",
-    "updated_at": "2026-12-11T20:10:56+09:00",
+    "updated_at": "2026-12-11T21:05:39+09:00",
     "annual": "2025_11011",
     "quarter": "2026_11014",
     "records": 2600,
@@ -341,7 +341,7 @@
    },
    "insider": {
     "source": "금융감독원 DART 임원·주요주주 특정증권 소유 보고 · 주식 등의 대량보유 상황 보고",
-    "updated_at": "2026-12-11T20:10:56+09:00",
+    "updated_at": "2026-12-11T21:05:39+09:00",
     "records": 931,
     "insider": 653,
     "major_5pct": 278,
@@ -385,7 +385,7 @@
     ]
    },
    "rich": {
-    "updated_at": "2026-12-11T20:10:56+09:00",
+    "updated_at": "2026-12-11T21:05:39+09:00",
     "records": 300,
     "companies_covered": 4024,
     "homonym_risk": 6,
@@ -396,7 +396,7 @@
    },
    "prime_land": {
     "source": "국토교통부 아파트 매매 실거래가 (공공데이터포털)",
-    "updated_at": "2026-12-11T20:10:56+09:00",
+    "updated_at": "2026-12-11T21:05:39+09:00",
     "top_trades_90d": 100,
     "record_highs_30d": 200,
     "regions_with_data": 255,
@@ -407,12 +407,12 @@
    },
    "rent": {
     "source": "국토교통부 아파트 전월세·매매 실거래가 (공공데이터포털)",
-    "updated_at": "2026-12-11T05:42:18+09:00",
+    "updated_at": "2026-12-11T20:08:09+09:00",
     "regions": 221,
-    "trades_sum": 425187,
-    "median_ratio84": 73.9,
-    "regions_above_80_ratio84": 70,
-    "over_100_count": 57,
+    "trades_sum": 422051,
+    "median_ratio84": 73.8,
+    "regions_above_80_ratio84": 71,
+    "over_100_count": 56,
     "over_100_top": [
      {
       "region": "전북 군산시",
@@ -456,7 +456,7 @@
     "lawyers": 1004,
     "lawyers_updated_at": "2026-12-07T09:20:12+09:00",
     "stories": 102,
-    "stories_updated_at": "2026-12-11T20:10:56+09:00"
+    "stories_updated_at": "2026-12-11T21:05:39+09:00"
    }
   }
  },
