@@ -229,6 +229,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 .cplot svg,.csub svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block;pointer-events:none}
 .csub{position:relative;border-bottom:1px solid var(--hair)}
 .csub .sl{position:absolute;left:0;top:2px;font-size:12px;color:var(--sub);background:var(--bg);padding-right:5px;z-index:2}
+.csub[data-vol] .sl,.csub[data-rsi] .sl{left:auto;right:0;padding:0 0 0 5px} /* 보조지표 라벨은 오른쪽 — 왼쪽 아래 가격 눈금(맨 아래 값)을 가리지 않게 */
 .csub .gl{position:absolute;left:0;right:0;border-top:1px dashed #E4E4DF;pointer-events:none}
 .csub .gl span{position:absolute;left:0;top:-8px;background:var(--bg);padding-right:5px;font-size:12px;color:var(--sub2)}
 .cx{position:relative;height:22px;margin-top:6px}
