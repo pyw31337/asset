@@ -262,8 +262,10 @@ function mountAssetBoard(root, snap) {
         </div>
       ${assetTable(list)}`;
   };
-  // 처음에는 국내 ETF가 비어 있으면 미국 ETF를 보여준다
+  // 처음에는 국내 ETF가 비어 있으면 미국 ETF를 보여준다 — 그때는
+  // 미국 ETF 탭에 'on'을 붙인다. 그려진 내용과 다른 탭이 켜져 있으면 안 된다.
   const first = groups.some((i) => i.group === 'kr_etf') ? 'kr_etf' : 'etf';
+  tabs.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.tab === first));
   paint(first);
   tabs.addEventListener('click', (e) => {
     const b = e.target.closest('[data-tab]');
