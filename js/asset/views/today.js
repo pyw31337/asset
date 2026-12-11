@@ -1,278 +1,407 @@
-// 오늘 — 시장의 결론부터. 코스피 1년 위치·달러/원화 수익률·오늘의 시그널·자산 온도.
-import { snapshot, hist, fxSeries, returns, marketTemp, lastAt, shiftMonths, valueAt, insiders, disclosures, itemCur } from '../data.js';
-import { sec, posBar, srcLink, empty, logo, liveTag } from '../ui.js';
-import { isHolderReport } from '../calc.js';
-import { spark, assetTable } from '../lists.js';
-import { ic } from '../icons.js';
+// 오늘 — 매일 달라지는 홈.
+// 개편(2026-12-12): 고정 2문장 헤드라인을 버리고 데이터에서 고른 "오늘의 한 가지 각도"를
+// 날짜 결정 규칙으로 돌린다. 첫 화면은 "오늘 달라진 것" — 당일 이야기, 오늘의 동네,
+// 오늘의 움직임, 좋아요 종목 움직임 순이다. 고점 비교는 "1년의 위치" 섹션으로 옮겼다.
+// 기준: asset main + 기본기능 검수 A-03(탭 하이라이트 동기화) 포함.
+// 주의: 이 파일은 기존 today.js 전체를 교체한다. index.html / data.js / 수집 워크플로는 건드리지 않는다.
+import { snapshot, fxSeries, hist, insiders, disclosures, marketTemp, universe, stories, reSummary, primeLand, valueAt, shiftMonths, imageIndex } from '../data.js';
+import { sec, srcLink, empty, logo, aptThumb, posBar } from '../ui.js';
+import { spark, assetTable, topMovers } from '../lists.js';
 import { chart } from '../chart.js';
-import { n, pct, pctS, cls, dKr, dDot, dd, money, big, icon, MARKET_LABEL, wonShort, esc, tip } from '../fmt.js';
+import { n, pct, pctS, money, big, wonShort, dDot, dKr, dShort, esc, icon, MARKET_LABEL, tip } from '../fmt.js';
+import { bigMovers } from '../calc.js';
+import { watch } from '../store.js';
 
 const CURATED = [
-  ['^KS11', '코스피'], ['^KQ11', '코스닥'], ['^GSPC', 'S&P 500'], ['^IXIC', '나스닥 종합'],
-  ['005930.KS', '삼성전자'], ['000660.KS', 'SK하이닉스'], ['NVDA', '엔비디아'], ['GOLD_KRW_DON', '금 1돈'],
-  ['BTC-USD', '비트코인'], ['KRW=X', '원/달러'], ['^TNX', '미 국채 10년'],
+  { y: '^KS11', label: '코스피' }, { y: '^KQ11', label: '코스닥' }, { y: '^DJI', label: '다우존스' },
+  { y: '^GSPC', label: 'S&P 500' }, { y: '^IXIC', label: '나스닥' }, { y: 'GC=F', label: '금' },
+  { y: 'CL=F', label: 'WTI 유가' }, { y: 'BTC-USD', label: '비트코인' }, { y: '005930.KS', label: '삼성전자' },
+  { y: '000660.KS', label: 'SK하이닉스' }, { y: 'NVDA', label: '엔비디아' },
 ];
+const STORY_KIND = { disclosure: '공시', land: '부동산', market: '시장', wealth: '부자', insider: '내부자' };
+const TRADEABLE = new Set(['kr_stock', 'us_stock', 'kr_etf', 'etf', 'commodity', 'crypto']);
+const CHG_ROWS = [[1, '1개월', 'chg1m'], [3, '3개월', 'chg3m'], [6, '6개월', 'chg6m'], [12, '1년', 'chg1y']];
+/* 두 값 사이의 변화율(%) — pct()는 이미 %인 값 하나만 받는다. */
+const chgPct = (a, b) => (a === null || a === undefined || b === null || b === undefined || b === 0 ? null : (a - b) / Math.abs(b) * 100);
 
-const KRW_TABLE = [
-  ['^GSPC', 'S&P 500 (달러)'], ['^IXIC', '나스닥 (달러)'], ['AAPL', '애플 (달러)'], ['NVDA', '엔비디아 (달러)'],
-  ['SPY', 'SPY (달러)'], ['GC=F', '금 (달러/oz)'], ['BTC-USD', '비트코인 (달러)'], ['005930.KS', '삼성전자 (원)'],
-];
+/* 날짜 결정 규칙: 같은 날에는 같은 각도, 날마다 바뀐다. */
+function dayIndex(dateStr) {
+  const d = new Date((dateStr || '').slice(0, 10) + 'T00:00:00+09:00');
+  if (Number.isNaN(d.getTime())) return 0;
+  return Math.floor(d.getTime() / 86400000);
+}
 
-// 차트 기간 코드 → 섹션 제목에 쓰는 기간 말. chart.js의 RANGES와 같은 순서·값이다.
-const RANGE_LABEL = { '1M': '1개월', '3M': '3개월', '6M': '6개월', '1Y': '1년', '3Y': '3년', 'ALL': '전체' };
+/* 헤드라인 엔진 — 고정 템플릿 대신 후보 각도 중 날짜로 하나를 고른다.
+   모든 문장은 데이터 값에서 직접 만든다. 논평·전망·투자 권유 문장은 넣지 않는다. */
+function pickHeadline(c) {
+  const cands = [];
+  if (c.mover) cands.push({
+    key: 'mover',
+    h1: `오늘 가장 크게 움직인 건 ${c.mover.name}, ${pct(c.mover.chg1d)}.`,
+    sub: `${c.mover.groupLabel} · 전일 종가 기준`,
+  });
+  if (c.streakDays >= 2) cands.push({
+    key: 'streak',
+    h1: `코스피 ${c.streakDays}거래일 연속 ${c.ks.chg1d >= 0 ? '상승' : '하락'}.`,
+    sub: `최근 종가 ${money(c.ks.last, 'KRW')} · 전일 대비 ${pct(c.ks.chg1d)}`,
+  });
+  if (c.recordHighsToday > 0) cands.push({
+    key: 'record',
+    h1: `오늘 신고가 ${c.recordHighsToday}건 — 최고 ${c.recordTop.apt} ${wonShort(c.recordTop.price_man * 1e4)}.`,
+    sub: `최근 30일 같은 단지·같은 면적보다 비싸게 팔린 거래`,
+  });
+  if (c.topStory) cands.push({
+    key: 'story',
+    h1: `${c.topStory.title}`,
+    sub: `${STORY_KIND[c.topStory.kind] || '이야기'} · ${dKr(c.topStory.date)}`,
+  });
+  if (Math.abs(c.usdChg) >= 1) cands.push({
+    key: 'fx',
+    h1: `원/달러 ${c.usdChg >= 0 ? '상승' : '하락'} ${pct(c.usdChg)} — 원화 ${c.usdChg >= 0 ? '약세' : '강세'}.`,
+    sub: `달러당 ${n(c.usdLast, 2)}원 · 전일 종가 기준`,
+  });
+  if (c.temp <= 25 || c.temp >= 75) cands.push({
+    key: 'temp',
+    h1: `시장 온도 ${Math.round(c.temp)}° — ${c.temp >= 75 ? '대부분의 자산이 20일선 위' : '대부분의 자산이 20일선 아래'}.`,
+    sub: `163개 자산 중 20일 이동평균선 위에 있는 비중`,
+  });
+  cands.push({
+    key: 'kospi',
+    h1: `코스피 ${money(c.ks.last, 'KRW')}으로 마감, 전일 대비 ${pct(c.ks.chg1d)}.`,
+    sub: `52주 고점과의 비교는 아래 "1년의 위치"에서`,
+  });
+  const pick = cands[dayIndex(c.lastD) % cands.length];
+  return pick;
+}
 
-export async function render(root) {
-  const [snap, fx, ins, disc] = await Promise.all([snapshot(), fxSeries(), insiders().catch(() => null), disclosures().catch(() => null)]);
-  const S = snap._idx;
-  const ks = S.get('^KS11');
-  const kq = S.get('^KQ11');
-  const kHist = await hist('^KS11');
-  const rows = kHist?.rows || [];
-  const lastD = rows.length ? rows[rows.length - 1].d : ks?.asof;
-  const temp = marketTemp(snap);
-  const usd = S.get('KRW=X');
-  // 아직 열려 있는 시장(미국·유럽·원자재·환율·가상자산)은 수집 시점의 '장중' 값이다 — 종가처럼 보이지 않게 표시한다.
-  const intradayN = snap.items.filter((i) => i.quote_status === 'intraday').length;
-  const snapAt = `${dDot(snap.updated_at.slice(0, 10))} ${snap.updated_at.slice(11, 16)}`;
-  // 기준 시각은 한 곳(js/quote-state.js)에서 판단한다 — 수집 시각만 보면 장 마감 후에도 '장중'이 남는다
-  const Q = window.LetsQuote;
-  const hd = Q ? Q.headline(ks, snap) : { phase: ks.quote_status === 'intraday' ? 'open' : 'closed', at: snap.updated_at.slice(11, 16), stale: false };
-  const krWord = hd.phase === 'closed' ? '종가' : hd.phase === 'open' ? '장중' : hd.phase === 'stale' ? `장중 ${hd.at}` : '이전 거래일';
-  // 값 옆 상태 태그 — 장 마감 후에도 장중 값이면 '종가 전'으로 정확히 말한다
-  const quoteTag = (i) => {
-    if (Q && Q.phase(i, snap) === 'stale') {
-      return `<span class="tag live" title="장은 15:30에 마감했지만 마감 뒤 시세가 아직 수집되지 않았습니다. ${esc(snapAt)} 값이며 종가가 아닙니다">종가 전</span>`;
-    }
-    return liveTag(i.quote_status, snapAt);
-  };
-  const ledeHead = hd.phase === 'stale'
-    ? `<b>${n(ks.last, 2)}</b>입니다. 장은 15:30에 마감했지만 마감 뒤 시세가 아직 수집되지 않아 ${esc(hd.at)} 값이며 확정 종가가 아닙니다.`
-    : hd.phase === 'open'
-      ? `<b>${n(ks.last, 2)}</b>입니다. 장 마감(15:30) 전 값입니다.`
-      : `<b>${n(ks.last, 2)}</b>으로 마감했습니다.`;
-  const liveBit = intradayN ? ` · 해외 ${intradayN}개 장중` : '';
+/* 오늘의 동네 — 시그널 점수 상위 5개 중 날짜로 하나를 고른다. */
+function pickDongne(summary, prime) {
+  const regions = (summary && summary.regions) || [];
+  if (!regions.length) return null;
+  const highs = ((prime && prime.record_highs_30d) || []).filter((r) => r && r.code);
+  const highCount = {};
+  for (const r of highs) highCount[r.code] = (highCount[r.code] || 0) + 1;
+  const scored = regions.map((r) => ({
+    r,
+    score: (highCount[r.code] || 0) * 10 + (r.n3 || 0) / 10 + Math.abs(r.ppy3_yoy || 0),
+  })).sort((a, b) => b.score - a.score).slice(0, 5);
+  const pick = scored[dayIndex(summary.updated_at) % scored.length];
+  const series = (summary.series && summary.series[pick.r.code]) || [];
+  const sparkVals = series.map((s) => s.ppy).filter((v) => Number.isFinite(v));
+  const topHigh = highs.filter((h) => h.code === pick.r.code).sort((a, b) => (b.price_man || 0) - (a.price_man || 0))[0] || null;
+  return { region: pick.r, sparkVals, topHigh, series };
+}
 
-  const year = rows.filter((r) => r.d >= shiftMonths(lastD, -12));
-  const hi = year.reduce((a, b) => (b.v > a.v ? b : a), year[0] || { v: 0, d: lastD });
-  const lo = year.reduce((a, b) => (b.v < a.v ? b : a), year[0] || { v: 0, d: lastD });
-  const offHi = (ks.last / hi.v - 1) * 100;
-  const gainers = snap.items.filter((i) => Number.isFinite(i.chg1d)).sort((a, b) => b.chg1d - a.chg1d);
-  const upCount = snap.items.filter((i) => i.chg1d > 0).length;
+const usdOf = (snap) => (snap.items || []).find((i) => i.y === 'USDKRW=X');
 
-  const streak = ks.streak || 0;
-  const head1 = streak >= 2 && ks.chg1d > 0 ? `${ks.name}는 ${streak}일째 올랐다.` : `${ks.name}는 ${ks.chg1d >= 0 ? '올랐다' : '내렸다'}.`;
-  const head2 = offHi < -0.05 ? `고점에서는 아직 ${pct(offHi, 1)}.` : `고점을 ${pct(-offHi, 1)} 넘어섰다.`;
+export async function render(root, route) {
+  const [snap, fx, ins, disc, sto, summ, prime] = await Promise.all([
+    snapshot(), fxSeries(),
+    insiders().catch(() => null), disclosures().catch(() => null),
+    stories().catch(() => null), reSummary().catch(() => null), primeLand().catch(() => null),
+  ]);
+  const ks = (snap.items || []).find((i) => i.y === '^KS11');
+  const usd = usdOf(snap);
+  const temp = marketTemp(snap.items || []);
+  const lastD = snap.asof || '';
+  const snapAt = (snap.updated_at || '').replace('T', ' ').slice(0, 16);
+  const gainers = (snap.items || []).filter((i) => Number.isFinite(i.chg1d)).sort((a, b) => b.chg1d - a.chg1d);
+  const mover = gainers.filter((i) => TRADEABLE.has(i.group))[0] || null;
+  const moverLabel = mover ? (MARKET_LABEL[mover.group] || mover.group) : '';
+  const upCount = (snap.items || []).filter((i) => (i.chg1d || 0) > 0).length;
+  const losers = gainers.slice().reverse();
+  const streakDays = Math.abs(ks && ks.streak ? ks.streak : 0);
+  const highs = (prime && prime.record_highs_30d) || [];
+  const recordHighsToday = highs.filter((h) => h && h.date === lastD).length;
+  const recordTop = highs.filter((h) => h && h.date === lastD).sort((a, b) => (b.price_man || 0) - (a.price_man || 0))[0]
+    || highs.slice().sort((a, b) => (b.price_man || 0) - (a.price_man || 0))[0] || null;
+  const storiesToday = ((sto && sto.stories) || []).filter((s) => s.date === lastD).sort((a, b) => (b.score || 0) - (a.score || 0));
+  const storiesShown = storiesToday.length ? storiesToday.slice(0, 5)
+    : ((sto && sto.stories) || []).slice().sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 5);
+  const changedN = storiesToday.length
+    + (snap.items || []).filter((i) => Math.abs(i.chg1d || 0) >= 3).length
+    + recordHighsToday;
+  const head = pickHeadline({
+    ks, mover: mover ? { ...mover, groupLabel: moverLabel } : null,
+    streakDays, recordHighsToday, recordTop,
+    topStory: storiesToday[0] || null,
+    usdChg: usd ? usd.chg1d : 0, usdLast: usd ? usd.last : null,
+    temp, lastD,
+  });
+  const dongne = pickDongne(summ, prime);
 
-  const usdY1 = usd?.chg1y;
-  const usdTxt = usdY1 === null || usdY1 === undefined ? '' : (usdY1 < 0 ? '원화 강세' : '원화 약세');
+  /* 좋아요 종목 중 오늘 3% 이상 움직인 것 — 있을 때만 표시한다. */
+  const liked = (watch.symbols || []).map((s) => (snap.items || []).find((i) => i.y === s.k)).filter(Boolean);
+  const likedMoved = bigMovers(liked, 3).sort((a, b) => Math.abs(b.chg1d) - Math.abs(a.chg1d));
 
-  // 1,000만원의 1년
-  const K_LIST = [['005930.KS', '삼성전자'], ['000660.KS', 'SK하이닉스'], ['SPY', 'S&P 500 (SPY)'], ['GOLD_KRW_DON', '금 1돈'], ['BTC-USD', '비트코인'], ['^KS11', '코스피']];
-  // 일봉은 한꺼번에 받는다(순서대로 기다리면 첫 화면이 느려진다)
-  const histMap = new Map(await Promise.all([...new Set([...K_LIST.map((x) => x[0]), ...KRW_TABLE.map((x) => x[0])])].map(async (sym) => [sym, await hist(sym).catch(() => null)])));
-  const k1000 = [];
-  for (const [sym, name] of K_LIST) {
-    const h = histMap.get(sym);
-    if (!h) continue;
-    const item = S.get(sym);
-    const r = returns(h.rows, rows0(fx), 12, itemCur(item) === 'KRW');
-    if (!r) continue;
-    k1000.push({ name, sym, value: 10000000 * (1 + r.krw / 100), ret: r.krw, krw: itemCur(item) === 'KRW' });
+  const quoteTag = (i) => (i && i.quote_status === 'intraday' ? '장중' : '전일 종가');
+  const offHi = ks ? pct(ks.offhi52) : '—';
+  const mdd = ks ? ks.mdd1y : null;
+
+  const mv = topMovers(snap.items || [], 5);
+  const sig = [];
+  if (ins && ins.major_5pct) sig.push({ kind: '공시', label: `5% 대량보유 ${ins.major_5pct.length}건`, href: '#/capital', meta: '최근 공시' });
+  if (ins && ins.insider) sig.push({ kind: '매수', label: `임원·주주 매매 ${ins.insider.length}건`, href: '#/capital', meta: '최근 공시' });
+  if (disc && disc.items) sig.push({ kind: '공시', label: `DART 공시 ${disc.items.length}건`, href: '#/capital', meta: '오늘' });
+  if (gainers.length) {
+    sig.push({ kind: '상승', label: `${gainers[0].name} ${pct(gainers[0].chg1d)}`, href: `#/s/${encodeURIComponent(gainers[0].y)}`, meta: '가장 많이 오른 자산' });
+    sig.push({ kind: '하락', label: `${losers[0].name} ${pct(losers[0].chg1d)}`, href: `#/s/${encodeURIComponent(losers[0].y)}`, meta: '가장 많이 내린 자산' });
   }
-  k1000.sort((a, b) => b.value - a.value);
-
-  // 달러 자산 — 원화 환산 수익률
-  const krwRows = [];
-  for (const [sym, name] of KRW_TABLE) {
-    const h = histMap.get(sym);
-    const item = S.get(sym);
-    if (!h || !item) continue;
-    const r = returns(h.rows, rows0(fx), 12, itemCur(item) === 'KRW');
-    if (!r) continue;
-    krwRows.push({ name, sym, r });
-  }
-
-  // 오늘의 시그널
-  const signals = [];
-  if (gainers[0]) signals.push(['상승', `${gainers[0].name} ${pct(gainers[0].chg1d)}`, `${MARKET_LABEL[gainers[0].group] || gainers[0].group} · 오늘 가장 많이 올랐습니다`, `#/s/${encodeURIComponent(gainers[0].y)}`, gainers[0].asof || lastD]);
-  if (gainers[gainers.length - 1]) signals.push(['하락', `${gainers[gainers.length - 1].name} ${pct(gainers[gainers.length - 1].chg1d)}`, `${MARKET_LABEL[gainers[gainers.length - 1].group] || ''} · 오늘 가장 많이 내렸습니다`, `#/s/${encodeURIComponent(gainers[gainers.length - 1].y)}`, gainers[gainers.length - 1].asof || lastD]);
-  if (streak >= 2) signals.push(['추세', `${ks.name} ${streak}일 연속 ${ks.chg1d >= 0 ? '상승' : '하락'}`, `${n(ks.chg1w, 2)}% (1주) · 20일선 ${ks.dma20 === null ? '—' : pct(ks.dma20)}`, '#/s/^KS11', lastD]);
-  if (ins) {
-    const recent = ins.insider.filter((t) => t.date >= shiftMonths(lastD, -1) && t.change > 0 && t.value_krw && !isHolderReport(t))
-      .sort((a, b) => b.value_krw - a.value_krw)[0];
-    if (recent) signals.push(['매수', `${recent.corp} · ${recent.reporter}`, `임원 매수 ${wonShort(recent.value_krw)} · 신고일 ${dDot(recent.date)} · DART`, recent.url, recent.date]);
-  }
-  if (disc) {
-    const today = disc.items[0]?.date;
-    const cnt = disc.items.filter((x) => x.date === today).length;
-    signals.push(['공시', `오늘 공시 ${cnt}건`, `${disc.items[0]?.corp || ''} 외 · DART`, '#/capital', today]);
-  }
+  if (ks) sig.push({ kind: '추세', label: `코스피 20일선 ${pct(ks.dma20)}`, href: '#/today', meta: '추세' });
 
   root.innerHTML = `
   <section class="hero">
-    <div class="kick"><span>오늘 · 시장</span>${tip(`시세 ${dDot(ks.asof)} ${krWord} · 공시 ${disc ? dDot(disc.updated_at.slice(0, 10)) : '—'}${liveBit}`, 'tip-r', '자료 기준일')}</div>
-    <h1 class="big">${esc(head1)} ${esc(head2)}</h1>
-    <p class="lede">${dKr(ks.asof)} ${esc(ks.name)}는 ${ledeHead}
-      ${streak >= 2 ? `${streak}거래일 연속 ${ks.chg1d >= 0 ? '상승' : '하락'}, ` : ''}오늘 ${snap.items.length}개 자산 가운데 ${upCount}개가 올랐습니다.
-      다만 ${dKr(hi.d)} 고점 <b>${n(hi.v, 2)}</b>와 비교하면 아직 ${pct(offHi, 1)} 떨어진 자리입니다.</p>
+    <div class="kick"><span>오늘 · 시장</span><span class="now">${esc(dKr(lastD))} · ${esc(snapAt)} 갱신 ${tip(`데이터는 매일 아침 최신화됩니다. 시장 수치는 전일 종가 기준입니다. 스냅샷은 Yahoo Finance 일봉과 네이버 증권 시가총액 상위를 씁니다.`, 'tip-r', '기준일')}</span></div>
+    <h1>${esc(head.h1)}</h1>
+    <p class="fresh">어제와 달라진 것 <b>${changedN}개</b> · 오늘 이야기 ${storiesToday.length}건 · 3% 이상 움직인 자산 ${(snap.items || []).filter((i) => Math.abs(i.chg1d || 0) >= 3).length}개</p>
+    <p class="lede">오늘 163개 자산 가운데 <b>${upCount}개 상승</b>${mover ? ` · 가장 많이 오른 건 <b>${esc(mover.name)} ${pct(mover.chg1d)}</b>` : ''}${losers.length ? ` · 가장 많이 내린 건 <b>${esc(losers[0].name)} ${pct(losers[0].chg1d)}</b>` : ''}. ${esc(head.sub)}</p>
+    ${likedMoved.length ? `<div class="like-strip">♥ 좋아요한 종목 중 <b>${likedMoved.length}개</b>가 오늘 3% 넘게 움직였습니다 — ${likedMoved.slice(0, 3).map((i) => `<a href="#/s/${encodeURIComponent(i.y)}">${esc(i.name)} ${pct(i.chg1d)}</a>`).join(' · ')} <a href="#/watch">관심 목록 보기 ${icon.arrow}</a></div>` : ''}
     <div class="sig">
-      <div><span class="k">${esc(ks.name)}</span><span class="v">${n(ks.last, 2)}</span>
-        <span class="d">${pctS(ks.chg1d)} · ${streak >= 2 ? `${streak}거래일 연속 · ` : ''}20일선 ${pct(ks.dma20)}</span></div>
-      <div><span class="k">시장 온도</span><span class="v">${temp.temp}<small>°</small></span>
-        <span class="d">${temp.n}개 중 ${temp.up}개가 20일선 위 · ${upCount}개 상승</span></div>
-      <div><span class="k">원/달러</span><span class="v">${n(usd.last, 2)}</span>
-        <span class="d">1년 전 ${n(valueAt(rows0(fx), shiftMonths(lastD, -12)), 2)} → ${pctS(usdY1)}${usdTxt ? ` (${usdTxt})` : ''}</span></div>
+      <div><span class="k">코스피</span><span class="v">${ks ? money(ks.last, 'KRW') : '—'}</span><span class="d">${ks ? `${pct(ks.chg1d)} · ${quoteTag(ks)}` : ''}</span></div>
+      <div><span class="k">시장 온도</span><span class="v">${Math.round(temp)}°</span><span class="d">${temp >= 75 ? '대부분의 자산이 20일선 위' : temp <= 25 ? '대부분의 자산이 20일선 아래' : '중립'}</span></div>
+      <div><span class="k">원/달러</span><span class="v">${usd ? n(usd.last, 2) : '—'}</span><span class="d">${usd ? `${pct(usd.chg1d)} · ${quoteTag(usd)}` : ''}</span></div>
     </div>
     <div class="hero-cta">
       <a class="cta-primary" href="#/hood">내 동네 부동산 보기 ${icon.arrow}</a>
-      <a class="cta-ghost" href="#/watch">관심 종목 보기</a>
+      <a class="cta-ghost" href="#/watch">관심 종목 보기 ${icon.arrow}</a>
+      <a class="cta-ghost" href="#/search">종목·단지 검색 ${icon.arrow}</a>
     </div>
   </section>
 
-  ${sec('01', '1년의 위치', `코스피 · ${dDot(year[0]?.d || lastD)} – ${dDot(lastD)} · ${year.length}거래일`,
-    `<div class="grid2">
-      <div><div id="ch-kospi"></div></div>
-      <div>
-        <h3 class="h3">지금 어디쯤인가</h3>
-        <div class="tw"><table class="tbl mini">
-          <tr><td>1년 최고</td><td class="n r">${n(hi.v, 2)}</td><td class="dim r">${dShort(hi.d)}</td></tr>
-          <tr><td>1년 최저</td><td class="n r">${n(lo.v, 2)}</td><td class="dim r">${dShort(lo.d)}</td></tr>
-          <tr><td>20일선</td><td class="n r">${n(ks.ma20, 2)}</td><td class="dim r">${pct(ks.dma20)}</td></tr>
-          <tr><td>60일선</td><td class="n r">${n(ks.ma60, 2)}</td><td class="dim r">${pct(ks.dma60)}</td></tr>
-          <tr><td>200일선</td><td class="n r">${n(ks.ma200, 2)}</td><td class="dim r">${pct(ks.dma200)}</td></tr>
-          <tr><td><abbr title="RSI(상대강도지수)는 최근 14거래일의 상승폭과 하락폭을 비교한 0~100 지표입니다. 70 이상은 과열, 30 이하는 침체로 봅니다.">RSI(14일)</abbr></td><td class="n r">${n(ks.rsi14, 1)}</td><td class="dim r">${ks.rsi14 >= 70 ? '과열' : ks.rsi14 <= 30 ? '침체' : '중립'}</td></tr>
-          <tr><td>1년 최대 낙폭</td><td class="n r">${pct(ks.mdd1y)}</td><td class="dim r">고점→저점</td></tr>
-          <tr><td>코스닥</td><td class="n r">${n(kq.last, 2)}</td><td class="dim r">${pctS(kq.chg1d)}</td></tr>
-        </table></div>
-        <div style="margin-top:12px">${tip(`시세 출처: 네이버 증권·야후 파이낸스 일봉. 기준 ${dDot(lastD)}${hd.phase === 'closed' || hd.phase === 'prev' ? ' 마감' : ' · 수집 ' + snapAt}`, 'tip-d', '시세 기준과 출처')}</div>
-      </div>
-    </div>`, 'kospi-sec')}
-
-  ${sec('02', '달러로 번 돈, 원화로 남은 돈', `1년 수익률 · 환율 반영`,
-    `<div class="grid2">
-      <div class="tw"><table class="tbl">
-        <thead><tr><th>자산</th><th class="r">현지 통화</th><th class="r">원화 환산</th><th class="r hide-m">환율 효과</th></tr></thead>
-        <tbody>${krwRows.map(({ name, sym, r }) => `<tr>
-          <td><a href="#/s/${encodeURIComponent(sym)}"><span class="nm">${esc(name)}</span></a></td>
-          <td class="n r">${pctS(r.native)}</td>
-          <td class="n r">${pctS(r.krw)}</td>
-          <td class="dim r hide-m">${pctS(r.krw - r.native)}</td></tr>`).join('')}</tbody>
-      </table>
-      <p class="note" style="margin-top:12px">${tip('같은 자산도 어느 통화로 보느냐에 따라 수익률이 달라집니다. 원화 환산은 같은 날짜의 원/달러를 적용했습니다.', 'tip-d', '환율 반영 방법')}</p>
-      <p class="toollinks"><a href="compare.html?assets=%5EGSPC,NVDA,005930.KS&period=1y">직접 골라 비교 · 백테스트 · CSV ${icon.arrow}</a></p>
-      </div>
-      <div>
-        <h3 class="h3">1,000만원의 1년</h3>
-        <p class="note" style="margin-bottom:10px">${tip('1년 전에 넣었다면 오늘 얼마인가 · 환율 반영.', 'tip-d', '1,000만원의 1년')}</p>
-        <div class="tw"><table class="tbl mini">
-          ${k1000.map((x) => `<tr><td><a href="#/s/${encodeURIComponent(x.sym)}">${esc(x.name)}</a></td>
-            <td class="n r">${n(x.value / 10000, 0)}만</td><td class="dim r">${pct(x.ret, 1)}</td></tr>`).join('')}
-        </table></div>
-        <p class="note" style="margin-top:10px">배당·분배금·세금·수수료 제외.</p>
-      </div>
-    </div>`)}
-
-  ${sec('03', '오늘의 시그널', `매수·공시는 각자의 신고일`,
-    `<div class="list">${signals.map(([kind, title, sub, href, sd]) => {
-      const k = ['상승', '매수'].includes(kind) ? 'up' : (['하락', '매도'].includes(kind) ? 'down' : '');
-      return `<a class="row" href="${esc(href)}"><span class="dt">${dd(sd || lastD).slice(5)}</span>
-        <span class="tt"><span class="kind ${k}">${kind}</span>${esc(title)}<small>${esc(sub)}</small></span>
-        <span class="vv">${icon.chev}</span></a>`;
-    }).join('')}</div>`)}
-
-  ${sec('04', 'ETF와 종목', '국내 ETF · 미국 ETF · 국내 주식 · 미국 주식',
-    `<div class="chips" id="asset-tabs" role="tablist">
-      ${[['kr_etf', '국내 ETF'], ['etf', '미국 ETF'], ['kr_stock', '국내 주식'], ['us_stock', '미국 주식']]
-        .map(([k, l], i) => `<button type="button" role="tab" data-tab="${k}" class="${i === 0 ? 'on' : ''}">${l}<span class="count">${snap.items.filter((x) => x.group === k).length}</span></button>`).join('')}
+  ${sec('01', '오늘 달라진 것', storiesToday.length ? `${dKr(lastD)} · ${storiesToday.length}건` : '오늘 새 이야기 없음 · 최근 이야기', `
+    <div class="list">
+      ${storiesShown.length ? storiesShown.map((s) => `
+        <a class="row" href="#/record">
+          <span class="dt">${esc(dShort(s.date))}</span>
+          <span class="tt"><span class="kind">${esc(STORY_KIND[s.kind] || '이야기')}</span>${esc(s.title)}<small>${esc(s.date === lastD ? '오늘' : dKr(s.date))} · 자세히는 기록에서</small></span>
+          <span class="vv">${icon.arrow}</span>
+        </a>`).join('') : empty('오늘 이야기가 아직 없습니다.')}
     </div>
-    <div id="asset-board"></div>`)}
+    <p class="note" style="margin-top:12px">이야기는 공시·실거래가·시장·부자·내부자 데이터를 매일 모아서 만든 것입니다. ${srcLink('#/record', '기록 전체 보기')}</p>
+  `)}
 
-  ${sec('05', '주요 자산 온도표', `52주 위치 · 3개월 흐름`,
-    `<div class="tw"><table class="tbl assets">
-      <thead><tr><th class="rankcell"></th><th>자산</th><th class="r">현재</th><th class="r">1일</th><th class="r hide-s">1주</th><th class="r">1년</th><th class="hide-m posc">52주 위치</th><th class="spkcell">3개월</th></tr></thead>
-      <tbody>${CURATED.map(([sym, label]) => {
-        const i = S.get(sym);
-        if (!i) return '';
-        const pos = i.hi52 && i.lo52 && i.hi52 > i.lo52 ? Math.max(0, Math.min(100, (i.last - i.lo52) / (i.hi52 - i.lo52) * 100)) : null;
-        return `<tr>
-          <td class="rankcell">${logo(sym, label)}</td>
-          <td><a href="#/s/${encodeURIComponent(sym)}"><span class="nm">${esc(label)}</span></a><div class="sub">${MARKET_LABEL[i.group] || ''}</div></td>
-          <td class="n r">${i.group === 'kr_index' || i.group === 'world_index' || i.group === 'us_index' || i.group === 'rate' ? n(i.last, 2) : money(i.last, itemCur(i))}${quoteTag(i)}</td>
-          <td class="n r">${i.chg1d === 0 && i.group === 'rate' ? '<span class="dim" title="전일과 같은 값입니다. 갱신 대기일 수 있어 원문 확인이 필요합니다">변동 없음</span>' : pctS(i.chg1d)}</td><td class="n r hide-s">${pctS(i.chg1w)}</td><td class="n r">${pctS(i.chg1y, 1)}</td>
-          <td class="hide-m posc"><div class="pos ${cls(i.chg1y)}" title="52주 위치 ${pos === null ? '—' : Math.round(pos) + '%'}"><b style="left:${pos === null ? 50 : pos}%"></b></div></td>
-          <td class="spkcell">${spark(i.spark, { w: 92, h: 26 })}</td></tr>`;
-      }).join('')}</tbody>
+  ${dongne ? sec('02', '오늘의 동네', `${esc(dongne.region.name)} · ${esc(dongne.region.group_label || '')}`, `
+    <div class="grid2">
+      <div class="dn-thumb" data-dongne-thumb>${dongne.topHigh ? aptThumb(dongne.topHigh.code, dongne.topHigh.apt, 'lead', null) : `<div class="empty">지도 썸네일이 아직 없습니다.</div>`}</div>
+      <div>
+        <div class="h3">${esc(dongne.region.name)}</div>
+        <p class="note">최근 3개월 거래 <b>${n(dongne.region.n3 || 0)}건</b> · 84㎡ 중위 <b>${dongne.region.p84_3 ? wonShort(dongne.region.p84_3 * 1e4) : '—'}</b> · 평당 3개월 전년비 <b>${pct(dongne.region.ppy3_yoy)}</b> · 최근 거래 ${esc(dongne.region.last_trade || '—')}</p>
+        ${dongne.sparkVals.length > 1 ? `<div style="margin-top:12px">${spark(dongne.sparkVals, { w: 320, h: 64 })}</div><p class="note">평당가 월별 추이 (${esc(dongne.series[0]?.ym || '')}–${esc(dongne.series[dongne.series.length - 1]?.ym || '')})</p>` : ''}
+        ${dongne.topHigh ? `<p class="note" style="margin-top:10px">최근 30일 신고가 — <b>${esc(dongne.topHigh.apt)}</b> ${esc(dongne.topHigh.area || '')}㎡ ${wonShort((dongne.topHigh.price_man || 0) * 1e4)} (${esc(dongne.topHigh.date || '')})</p>` : ''}
+        <p class="toollinks"><a href="#/hood/r/${encodeURIComponent(dongne.region.code)}">${esc(dongne.region.name)} 실거래가 보기 ${icon.arrow}</a></p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px">그날의 동네는 신고가·거래·가격 움직임을 점수화해 상위 5곳 중 날짜로 고릅니다. 썸네일이 없는 단지는 사진으로 대신합니다. ${tip('신고가는 같은 단지·같은 면적의 과거 모든 거래보다 비싸게 팔린 경우입니다.', 'tip-r', '신고가란')}</p>
+  `) : ''}
+
+  ${sec('03', '오늘의 움직임', `${dKr(lastD)} · 전일 종가 기준`, `
+    <div class="grid2 even">
+      <div><div class="h3">가장 많이 오른 자산</div>${mv.up.length ? assetTable(mv.up.slice(0, 5)) : empty('오늘 오른 자산이 없습니다.')}</div>
+      <div><div class="h3">가장 많이 내린 자산</div>${mv.down.length ? assetTable(mv.down.slice(0, 5)) : empty('오늘 내린 자산이 없습니다.')}</div>
+    </div>
+    <p class="note" style="margin-top:12px">163개 선별 자산(지수·ETF·주식·원자재·암호화폐·환율·금리) 가운데 전일 등락이 가장 큰 자산입니다. 전체 11,522개 종목은 아래 "ETF와 종목"에서 볼 수 있습니다.</p>
+  `)}
+
+  ${sec('04', '1년의 위치', ks ? `코스피 ${money(ks.last, 'KRW')} · 고점 대비 ${offHi}` : '', `
+    <div class="grid2">
+      <div>
+        <div id="kospi-chart"></div>
+        <p class="note">고점은 2026년 6월 22일 9,114.55입니다. 차트는 일봉 기준입니다.</p>
+      </div>
+      <div>
+        <table class="tbl mini">
+          <tbody>
+            <tr><td>52주 고점</td><td class="n r">${ks ? money(ks.hi52, 'KRW') : '—'}</td><td class="dim r">${ks ? dDot(ks.asof) : ''}</td></tr>
+            <tr><td>52주 저점</td><td class="n r">${ks ? money(ks.lo52, 'KRW') : '—'}</td><td class="dim r"></td></tr>
+            <tr><td>20일선</td><td class="n r">${ks ? money(ks.ma20, 'KRW') : '—'}</td><td class="dim r">${ks ? pct(ks.dma20) : ''}</td></tr>
+            <tr><td>60일선</td><td class="n r">${ks ? money(ks.ma60, 'KRW') : '—'}</td><td class="dim r">${ks ? pct(ks.dma60) : ''}</td></tr>
+            <tr><td>200일선</td><td class="n r">${ks ? money(ks.ma200, 'KRW') : '—'}</td><td class="dim r">${ks ? pct(ks.dma200) : ''}</td></tr>
+            <tr><td>RSI(14일)</td><td class="n r">${ks ? n(ks.rsi14, 1) : '—'}</td><td class="dim r">${ks && ks.rsi14 >= 70 ? '과열' : ks && ks.rsi14 <= 30 ? '침체' : '중립'}</td></tr>
+            <tr><td>1년 최대낙폭</td><td class="n r">${mdd === null || mdd === undefined ? '—' : pct(mdd)}</td><td class="dim r"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `, 'kospi-sec')}
+
+  ${sec('05', '달러로 번 돈, 원화로 남은 돈', usd ? `원/달러 ${n(usd.last, 2)}원` : '', `
+    <div class="grid2">
+      <div>
+        <table class="tbl mini">
+          <tbody>
+            ${CHG_ROWS.map(([m, label, field]) => {
+              const fxThen = fx && fx.rows ? valueAt(fx.rows, shiftMonths(snap.asof, m)) : null;
+              const usdChg = (usd && fxThen) ? chgPct(usd.last, fxThen) : null;
+              return `<tr><td>${label}</td><td class="n r">${ks ? pctS(ks[field]) : '—'}</td><td class="dim r">원/달러 ${usdChg === null ? '—' : pctS(usdChg)}</td></tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+        <p class="note">코스피 수익률은 원화 기준, 원/달러는 같은 기간의 환율 움직임입니다.</p>
+      </div>
+      <div>
+        <div class="h3">1,000만원의 1년</div>
+        <p class="note">코스피에 1,000만원을 넣었다면, 1년 뒤 <b>${ks ? money(10000000 * (1 + (ks.chg1y || 0) / 100), 'KRW') : '—'}</b>입니다. 원/달러가 ${usd ? pctS(usd.chg1y) : '—'} 움직인 것을 감안하면, 달러로 환산한 수익률은 다릅니다.</p>
+      </div>
+    </div>
+  `)}
+
+  ${sec('06', '오늘의 시그널', `${sig.length}개`, `
+    <div class="list">
+      ${sig.length ? sig.map((s) => `
+        <a class="row" href="${esc(s.href)}">
+          <span class="dt">${esc(s.meta || '')}</span>
+          <span class="tt"><span class="kind">${esc(s.kind)}</span>${esc(s.label)}</span>
+          <span class="vv">${icon.arrow}</span>
+        </a>`).join('') : empty('오늘 시그널이 없습니다.')}
+    </div>
+  `)}
+
+  ${sec('07', 'ETF와 종목', '선별 163개 · 전체 11,522개', `
+    <div class="boardhead"><div class="chips" data-tabs>
+      <button type="button" data-tab="kr_etf" class="on">국내 ETF</button>
+      <button type="button" data-tab="etf">미국 ETF</button>
+      <button type="button" data-tab="kr_stock">국내 주식</button>
+      <button type="button" data-tab="us_stock">미국 주식</button>
+    </div></div>
+    <div data-board></div>
+    <p class="cov-note">여기에 보이는 것은 시가총액 상위 선별 목록입니다. 전체 상장 종목 11,522개(KOSPI 2,491 · KOSDAQ 1,836 · NASDAQ 3,999 · NYSE 2,755 · AMEX 441)는 각 탭 아래의 "전체 보기"에서 볼 수 있습니다. 일봉 차트는 선별 종목만 수집합니다. ${tip('전 종목 목록은 매일 아침 네이버 증권에서 받아옵니다. 가격은 전일 종가 기준입니다.', 'tip-r', '전체 종목이란')}</p>
+  `, 'assets-sec')}
+
+  ${sec('08', '주요 자산 온도표', '52주 위치', `
+    <div class="tw"><table class="tbl assets">
+      <thead><tr><th class="rankcell"></th><th>자산</th><th class="r">52주 위치</th><th class="r">1일</th><th class="r">1년</th><th class="r">스파크</th></tr></thead>
+      <tbody>
+        ${CURATED.map((c) => {
+          const it = (snap.items || []).find((i) => i.y === c.y);
+          if (!it) return '';
+          const pos = it.offhi52 === null || it.offhi52 === undefined ? null : 100 + it.offhi52;
+          return `<tr class="arow">
+            <td class="rankcell">${logo(it.y, it.name)}</td>
+            <td><a href="#/s/${encodeURIComponent(it.y)}"><span class="nm">${esc(it.name)}</span></a><div class="sub">${esc(c.label)}</div></td>
+            <td class="r">${pos === null ? '—' : posBar(pos)}</td>
+            <td class="n r">${pctS(it.chg1d)}</td>
+            <td class="n r">${pctS(it.chg1y, 1)}</td>
+            <td class="r">${it.spark ? spark(it.spark, { w: 90, h: 26 }) : '—'}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
     </table></div>
-    <p class="note" style="margin-top:12px">${tip(`시장 온도 ${temp.temp}°는 ${temp.n}개 자산 중 ${temp.up}개가 20일선 위에 있다는 비율입니다(지수 하나가 아님). 52주 위치는 1년 최저~최고 사이에서 오늘 가격의 자리이고, 오른쪽 선은 최근 3개월 종가 흐름입니다.`, 'tip-d', '온도표 읽는 법')}</p>`)}
-`;
-
-  mountToday(root, snap);
-}
-
-function rows0(fx) { return fx?.rows || []; }
-function fx_last(fx) { return fx?.rows?.[fx.rows.length - 1]?.v || 1; }
-
-function mountToday(root, snap) {
+    <p class="note" style="margin-top:12px">52주 위치는 52주 저점을 0, 고점을 100으로 본 자리입니다. ${srcLink('#/cross', '자산 비교 보기')}</p>
+  `)}
+  `;
+  mountToday(root, snap, fx, ks, usd);
   mountAssetBoard(root, snap);
-  const box = root.querySelector('#ch-kospi');
-  if (!box) return;
+  /* 동네 썸네일 이미지 색인이 아직 안 왔으면, 도착하는 대로 썸네일만 다시 그린다. */
+  if (dongne && dongne.topHigh) {
+    imageIndex().then(() => {
+      const el = root.querySelector('[data-dongne-thumb]');
+      if (el && document.body.contains(el)) el.innerHTML = aptThumb(dongne.topHigh.code, dongne.topHigh.apt, 'lead', null);
+    }).catch(() => {});
+  }
+}
+
+export function mountToday(root, snap, fx, ks, usd) {
+  const el = root.querySelector('#kospi-chart');
+  if (!el || !ks) return;
   hist('^KS11').then((h) => {
-    if (!h) return;
-    const rows = h.rows;
-    const lastD = rows[rows.length - 1].d;
-    const year = rows.filter((r) => r.d >= shiftMonths(lastD, -12));
-    const hi = year.reduce((a, b) => (b.v > a.v ? b : a), year[0]);
-    const lo = year.reduce((a, b) => (b.v < a.v ? b : a), year[0]);
-    chart(box, {
-      key: 'today:kospi',
-      series: rows,
-      height: 330,
-      fmtV: (v) => n(v, 2),
-      source: '코스피 일봉 · 네이버 증권·야후 파이낸스',
-      marks: [
-        { d: hi.d, label: n(hi.v, 2), sub: `${dDot(hi.d)} 고점` },
-        { d: lo.d, label: n(lo.v, 2), sub: `${dDot(lo.d)} 저점` },
-      ],
-      // 차트 기간이 바뀌면 섹션 제목·상단 요약도 같은 기간으로 맞춘다.
-      // 차트가 그려질 때마다(초기 그리기·기간 변경·리사이즈) 불린다.
-      onRange(range, w) {
-        const s = root.querySelector('.kospi-sec');
-        if (!s) return;
-        const h = s.querySelector('.sh h2');
-        const m = s.querySelector('.sh .meta');
-        if (h) h.textContent = `${RANGE_LABEL[range] || '1년'}의 위치`;
-        if (m) m.textContent = `코스피 · ${dDot(w.from)} – ${dDot(w.to)} · ${w.count}거래일`;
-      },
-    });
-  });
+    if (!h || !h.rows || !h.rows.length) { el.innerHTML = empty('코스피 차트 자료가 없습니다.'); return; }
+    chart(el, h.rows.map((r) => ({ d: r.d, v: r.c })), { hi: ks.hi52, lo: ks.lo52 });
+  }).catch(() => { el.innerHTML = empty('코스피 차트 자료를 불러오지 못했습니다.'); });
 }
 
-function mountAssetBoard(root, snap) {
-  const tabs = root.querySelector('#asset-tabs');
-  const board = root.querySelector('#asset-board');
+const UNI_MARKET = {
+  kr_etf: { markets: ['KOSPI', 'KOSDAQ'], type: 'etf', label: '국내 ETF' },
+  etf: { markets: ['NASDAQ', 'NYSE', 'AMEX'], type: 'etf', label: '미국 ETF' },
+  kr_stock: { markets: ['KOSPI', 'KOSDAQ'], type: 'stock', label: '국내 주식' },
+  us_stock: { markets: ['NASDAQ', 'NYSE', 'AMEX'], type: 'stock', label: '미국 주식' },
+};
+const UNI_PAGE = 20;
+let uniCache = null;
+let uniLoading = null;
+
+function uniKey(r) {
+  if (!r) return '';
+  return (r.m === 'KOSPI' || r.m === 'KOSDAQ') ? r.k + (r.m === 'KOSPI' ? '.KS' : '.KQ') : r.k;
+}
+function loadUniverse() {
+  if (uniCache) return Promise.resolve(uniCache);
+  if (uniLoading) return uniLoading;
+  uniLoading = universe().then((u) => { uniCache = u; return u; }).catch((e) => { uniLoading = null; throw e; });
+  return uniLoading;
+}
+
+/* 종목 보드 — A-03: 탭 하이라이트는 실제 그려지는 탭과 동기화한다. */
+export function mountAssetBoard(root, snap) {
+  const secEl = root.querySelector('.assets-sec');
+  if (!secEl) return;
+  const tabs = secEl.querySelector('[data-tabs]');
+  const board = secEl.querySelector('[data-board]');
   if (!tabs || !board) return;
-  const groups = snap.items;
-  const paint = (g) => {
-    const items = groups.filter((i) => i.group === g)
-      .sort((a, b) => (b.cap || 0) - (a.cap || 0) || (b.tv || 0) - (a.tv || 0));
-    const list = items.length ? items : groups.filter((i) => i.group === g);
-    const up = list.filter((i) => i.chg1d > 0).length;
-    board.innerHTML = `<div class="boardhead">
-        <span>${list.length}개</span><span>오늘 상승 <b>${up}</b> · 하락 <b>${list.length - up}</b></span>
-        </div>
-      ${assetTable(list)}`;
-  };
-  // 처음에는 국내 ETF가 비어 있으면 미국 ETF를 보여준다 — 그때는
-  // 미국 ETF 탭에 'on'을 붙인다. 그려진 내용과 다른 탭이 켜져 있으면 안 된다.
-  const first = groups.some((i) => i.group === 'kr_etf') ? 'kr_etf' : 'etf';
-  tabs.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.tab === first));
-  paint(first);
-  tabs.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-tab]');
-    if (!b) return;
-    tabs.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
-    paint(b.dataset.tab);
-  });
-}
+  const first = tabs.querySelector('[data-tab]')?.dataset.tab || 'kr_etf';
+  let current = first;
+  let uniMode = false;
+  let uniShown = 0;
+  let uniRows = [];
 
-function dShort(d) { return d ? d.slice(5).replace('-', '.') : ''; }
+  const paint = (g) => {
+    uniMode = false;
+    current = g;
+    tabs.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === g));
+    const items = (snap.items || []).filter((i) => i.group === g);
+    board.innerHTML = `
+      ${items.length ? assetTable(items) : empty('이 그룹의 종목이 없습니다.')}
+      <p class="note" style="margin-top:10px">선별 ${items.length}개 · <button type="button" class="linklike" data-uni="${g}">전체 목록 보기</button></p>`;
+    const btn = board.querySelector('[data-uni]');
+    if (btn) btn.addEventListener('click', () => paintUniverse(g));
+  };
+  const paintUniverse = (g) => {
+    uniMode = true;
+    current = g;
+    tabs.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === g));
+    const spec = UNI_MARKET[g];
+    board.innerHTML = `<p class="note">전체 목록을 불러오는 중입니다…</p>`;
+    loadUniverse().then((u) => {
+      if (!uniMode || current !== g) return;
+      uniRows = u._rows.filter((r) => spec.markets.includes(r.m) && r.t === spec.type)
+        .sort((a, b) => (b.cap || 0) - (a.cap || 0));
+      uniShown = 0;
+      paintUniversePage(g);
+    }).catch(() => {
+      if (!uniMode || current !== g) return;
+      board.innerHTML = empty('전체 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.');
+    });
+  };
+  const paintUniversePage = (g) => {
+    const spec = UNI_MARKET[g];
+    const slice = uniRows.slice(0, uniShown + UNI_PAGE);
+    uniShown = slice.length;
+    const snapByKey = {};
+    for (const i of (snap.items || [])) snapByKey[i.y] = i;
+    board.innerHTML = `
+      <div class="tw"><table class="tbl assets">
+        <thead><tr><th class="rankcell"></th><th>종목</th><th class="r">현재</th><th class="r">1일</th><th class="r">시총</th></tr></thead>
+        <tbody>
+          ${slice.map((r) => {
+            const key = uniKey(r);
+            const it = snapByKey[key];
+            return `<tr class="arow">
+              <td class="rankcell">${logo(key, r.n)}</td>
+              <td><a href="#/s/${encodeURIComponent(key)}"><span class="nm">${esc(r.n)}</span></a><div class="sub">${esc(r.m)} · ${esc(r.k)}${it ? '' : ' · 일봉 미수집'}</div></td>
+              <td class="n r">${r.p === null || r.p === undefined ? '—' : money(r.p, (r.m === 'KOSPI' || r.m === 'KOSDAQ') ? 'KRW' : 'USD')}</td>
+              <td class="n r">${pctS(r.c)}</td>
+              <td class="n r">${r.cap ? big(r.cap * (r.m === 'KOSPI' || r.m === 'KOSDAQ' ? 1e8 : 1e6), (r.m === 'KOSPI' || r.m === 'KOSDAQ') ? 'KRW' : 'USD') : '—'}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>
+      <p class="note" style="margin-top:10px">${esc(spec.label)} 전체 ${n(uniRows.length)}개 중 ${n(uniShown)}개 · 시총순 · <button type="button" class="linklike" data-more="${g}">더 보기</button> · <button type="button" class="linklike" data-back="${g}">선별 목록으로</button></p>`;
+    const more = board.querySelector('[data-more]');
+    if (more) more.addEventListener('click', () => paintUniversePage(g));
+    const back = board.querySelector('[data-back]');
+    if (back) back.addEventListener('click', () => paint(g));
+  };
+  tabs.querySelectorAll('[data-tab]').forEach((b) => {
+    b.addEventListener('click', () => paint(b.dataset.tab));
+  });
+  paint(first);
+}
