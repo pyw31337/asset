@@ -1,25 +1,25 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-11",
- "generated_at": "2026-12-11T21:17:45+09:00",
- "title": "정몽구 · 정성이 — 한 집안이 든 상장주식 6.4조",
+ "generated_at": "2026-12-11T22:31:32+09:00",
+ "title": "담철곤 · 이화경 — 한 집안이 든 상장주식 9,898억",
  "kicker": "혈연 · 자본",
- "lede": "렛츠피플에 기록된 가족 관계(위키데이터 P22·P25·P26·P40)로 이어진 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>6.4조</b>입니다.",
+ "lede": "렛츠피플에 기록된 가족 관계(위키데이터 P22·P25·P26·P40)로 이어진 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>9,898억</b>입니다. 최근 45일 안에 남긴 공시 기록은 <b>1건</b>입니다.",
  "theme": {
   "type": "family",
   "type_label": "혈연",
-  "key": "정몽구+정성이",
-  "label": "정몽구 · 정성이",
+  "key": "담철곤+이화경",
+  "label": "담철곤 · 이화경",
   "basis": "위키데이터 가족 기록(P22·P25·P26·P40) — 렛츠피플 프로필",
   "shared_corp": []
  },
  "stats": {
   "people": 2,
-  "cap_krw": 6385617618200,
-  "flows": 5,
-  "dated_flows": 0,
-  "edges": 6,
-  "family_pairs": 3,
+  "cap_krw": 989825941600,
+  "flows": 4,
+  "dated_flows": 1,
+  "edges": 5,
+  "family_pairs": 1,
   "corp_pairs": 0
  },
  "facts": [
@@ -29,11 +29,11 @@
   },
   {
    "label": "신고된 상장주식",
-   "value": "6.4조"
+   "value": "9,898억"
   },
   {
    "label": "가족 연결",
-   "value": "3쌍"
+   "value": "1쌍"
   },
   {
    "label": "공동 지분",
@@ -43,139 +43,111 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:정몽구+정성이",
+    "id": "h:담철곤+이화경",
     "kind": "hub",
     "type": "혈연",
-    "name": "정몽구 · 정성이",
+    "name": "담철곤 · 이화경",
     "desc": "위키데이터 가족 기록(P22·P25·P26·P40) — 렛츠피플 프로필",
     "count": 2,
     "total": null
    },
    {
-    "id": "p:정몽구",
+    "id": "p:담철곤",
     "kind": "person",
-    "name": "정몽구",
+    "name": "담철곤",
     "role": "지분",
-    "desc": "대한민국의 기업인, 현대자동차그룹의 회장",
-    "cap_krw": 6256798719000,
-    "rank": 6,
-    "top_corp": "현대자동차",
-    "pct": 5.6,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Mong-Koo.jpg?width=320",
-    "qid": "Q488446",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EA%B5%AC",
-    "source": "https://www.wikidata.org/wiki/Q488446",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 463464336250,
+    "rank": 81,
+    "top_corp": "오리온홀딩스",
+    "pct": 29.92,
+    "photo": null,
+    "qid": "Q22973436",
+    "people": "https://pyw31337.github.io/people/?q=%EB%8B%B4%EC%B2%A0%EA%B3%A4",
+    "source": "https://www.wikidata.org/wiki/Q22973436",
     "educations": [
-     "경복고등학교",
-     "한양대학교 공업경영학 학사"
+     "조지 워싱턴 대학교"
     ],
-    "birth": [
-     "강원특별자치도"
-    ],
+    "birth": [],
     "family": {
-     "father": [
-      "정주영"
-     ],
-     "mother": [
-      "변중석"
+     "spouse": [
+      "이화경"
      ]
     }
    },
    {
-    "id": "p:정성이",
+    "id": "p:이화경",
     "kind": "person",
-    "name": "정성이",
-    "role": "지분",
-    "desc": "대한민국의 기업가",
-    "cap_krw": 128818899200,
-    "rank": 275,
-    "top_corp": "이노션",
-    "pct": 17.69,
+    "name": "이화경",
+    "role": "지분 · 5%",
+    "desc": "오리온그룹 주요 간부",
+    "cap_krw": 526361605350,
+    "rank": 75,
+    "top_corp": "오리온홀딩스",
+    "pct": 33.98,
     "photo": null,
-    "qid": "Q130360428",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%84%B1%EC%9D%B4",
-    "source": "https://www.wikidata.org/wiki/Q130360428",
+    "qid": "Q116694689",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%ED%99%94%EA%B2%BD",
+    "source": "https://www.wikidata.org/wiki/Q116694689",
     "educations": [
      "이화여자대학교"
     ],
     "birth": [],
     "family": {
      "father": [
-      "정몽구"
+      "이양구"
      ],
      "spouse": [
-      "선두훈"
+      "담철곤"
      ]
     }
    },
    {
-    "id": "c:정주영",
+    "id": "c:이양구",
     "kind": "context",
-    "name": "정주영",
+    "name": "이양구",
     "rel": "부",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
-   },
-   {
-    "id": "c:변중석",
-    "kind": "context",
-    "name": "변중석",
-    "rel": "모",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
-   },
-   {
-    "id": "c:선두훈",
-    "kind": "context",
-    "name": "선두훈",
-    "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:정몽구+정성이",
-    "b": "p:정몽구",
+    "a": "h:담철곤+이화경",
+    "b": "p:담철곤",
     "type": "혈연",
-    "label": "정몽구 · 정성이",
+    "label": "담철곤 · 이화경",
     "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
     "conf": "사실"
    },
    {
-    "a": "h:정몽구+정성이",
-    "b": "p:정성이",
+    "a": "h:담철곤+이화경",
+    "b": "p:이화경",
     "type": "혈연",
-    "label": "정몽구 · 정성이",
+    "label": "담철곤 · 이화경",
     "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
     "conf": "사실"
    },
    {
-    "a": "p:정성이",
-    "b": "p:정몽구",
-    "type": "부",
-    "label": "부",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   },
-   {
-    "a": "p:정몽구",
-    "b": "c:정주영",
-    "type": "가족",
-    "label": "부",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   },
-   {
-    "a": "p:정몽구",
-    "b": "c:변중석",
-    "type": "가족",
-    "label": "모",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   },
-   {
-    "a": "p:정성이",
-    "b": "c:선두훈",
-    "type": "가족",
+    "a": "p:이화경",
+    "b": "p:담철곤",
+    "type": "배우자",
     "label": "배우자",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:담철곤",
+    "b": "p:이화경",
+    "type": "배우자",
+    "label": "배우자",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이화경",
+    "b": "c:이양구",
+    "type": "가족",
+    "label": "부",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    }
@@ -183,69 +155,57 @@
  },
  "flows": [
   {
-   "person": "정몽구",
-   "kind": "지분",
-   "corp": "현대자동차",
-   "code": "005380",
-   "shares": 11395859,
-   "pct": 5.6,
-   "value_krw": 3150955013500,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8",
-   "naver": "https://m.stock.naver.com/domestic/stock/005380"
+   "person": "이화경",
+   "kind": "5% 대량보유",
+   "corp": "오리온홀딩스",
+   "code": "001800",
+   "shares": 0,
+   "pct": 66.54,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-11-09",
+   "basis": "5% 대량보유 · 주요 계약내용 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000279",
+   "naver": "https://m.stock.naver.com/domestic/stock/001800"
   },
   {
-   "person": "정몽구",
+   "person": "이화경",
    "kind": "지분",
-   "corp": "현대모비스",
-   "code": "012330",
-   "shares": 6778966,
-   "pct": 7.55,
-   "value_krw": 2613291393000,
+   "corp": "오리온홀딩스",
+   "code": "001800",
+   "shares": 20441121,
+   "pct": 33.98,
+   "value_krw": 526358865750,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EB%AA%A8%EB%B9%84%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/012330"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%98%A4%EB%A6%AC%EC%98%A8%ED%99%80%EB%94%A9%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/001800"
   },
   {
-   "person": "정몽구",
+   "person": "담철곤",
    "kind": "지분",
-   "corp": "현대제철",
-   "code": "004020",
-   "shares": 15761674,
-   "pct": 11.81,
-   "value_krw": 492552312500,
+   "corp": "오리온홀딩스",
+   "code": "001800",
+   "shares": 17998615,
+   "pct": 29.92,
+   "value_krw": 463464336250,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EC%A0%9C%EC%B2%A0",
-   "naver": "https://m.stock.naver.com/domestic/stock/004020"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%98%A4%EB%A6%AC%EC%98%A8%ED%99%80%EB%94%A9%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/001800"
   },
   {
-   "person": "정성이",
+   "person": "이화경",
    "kind": "지분",
-   "corp": "이노션",
-   "code": "214320",
-   "shares": 7078000,
-   "pct": 17.69,
-   "value_krw": 124572800000,
+   "corp": "쇼박스",
+   "code": "086980",
+   "shares": 1800,
+   "pct": 0.0,
+   "value_krw": 2739600,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%9D%B4%EB%85%B8%EC%85%98",
-   "naver": "https://m.stock.naver.com/domestic/stock/214320"
-  },
-  {
-   "person": "정성이",
-   "kind": "지분",
-   "corp": "코렌텍",
-   "code": "104540",
-   "shares": 947790,
-   "pct": 7.07,
-   "value_krw": 4246099200,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%BD%94%EB%A0%8C%ED%85%8D",
-   "naver": "https://m.stock.naver.com/domestic/stock/104540"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%87%BC%EB%B0%95%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/086980"
   }
  ],
  "sources": [
@@ -270,6 +230,6 @@
   "major5_rows": 278,
   "disclosures": 500
  },
- "theme_key": "family:정몽구+정성이",
+ "theme_key": "family:담철곤+이화경",
  "backfill": false
 }

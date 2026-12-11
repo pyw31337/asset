@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-11T21:17:45+09:00",
+ "updated_at": "2026-12-11T22:31:32+09:00",
  "count": 10,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
   {
    "date": "2026-12-11",
-   "title": "정몽구 · 정성이 — 한 집안이 든 상장주식 6.4조",
+   "title": "담철곤 · 이화경 — 한 집안이 든 상장주식 9,898억",
    "theme_type": "family",
-   "theme_label": "정몽구 · 정성이",
-   "theme_key": "family:정몽구+정성이",
+   "theme_label": "담철곤 · 이화경",
+   "theme_key": "family:담철곤+이화경",
    "people": 2,
-   "cap_krw": 6385617618200,
-   "flows": 5
+   "cap_krw": 989825941600,
+   "flows": 4
   },
   {
    "date": "2026-12-10",
