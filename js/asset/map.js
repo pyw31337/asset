@@ -1,39 +1,48 @@
-// 지도 — 실제 지도 타일(한국어 지명·도로·철도) 위에 동 경계·가격 배지·보조지표 레이어를 얹는다.
-// 타일·Leaflet 을 못 받으면 저장소 경계(SVG)로 자동 대체한다.
+// 지도 — 카카오 지도(한국어 지명·도로·철도) 위에 동 경계·가격 배지·보조지표 레이어를 얹는다.
+// 카카오 SDK를 못 받으면 저장소 경계(SVG)로 자동 대체한다.
 //
-//  · 기본 타일: OpenStreetMap 표준(한국어 지명·역명·건물 구획) — CSS 로 채도를 낮춰 라이트 파스텔톤
-//  · 차분한 타일: CARTO Positron(모노톤)
+//  · 기본 지도: 카카오 지도(ROADMAP). 위성은 HYBRID.
 //  · 배지: 네이버 부동산식 알약(동 이름 + 84㎡ 중위가). 줌·겹침에 따라 라벨만 접는다.
+//  · 키: <meta name="kakao-js-key"> — 배포 워크플로(.github/workflows/pages.yml)가 빌드 시 주입한다.
+//    (JavaScript 키. REST 키와는 별개다. 코드·저장소에는 키 값을 두지 않는다.)
 import { esc, n, pct, eok, cssv } from './fmt.js';
 
-const CDN = {
-  css: 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css',
-  js: 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
-};
-const TILE = {
-  osm: { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', attr: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자', max: 19 },
-  mono: { url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', attr: '© OpenStreetMap 기여자 · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>', max: 20, sub: 'abcd' },
-};
+// 카카오 지도 JavaScript SDK. autoload=false 로 받아 kakao.maps.load() 로 초기화한다.
+const SDK_BASE = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=';
 
-let leafletP = null;
-function loadLeaflet() {
-  if (window.L) return Promise.resolve(window.L);
-  if (leafletP) return leafletP;
-  leafletP = new Promise((resolve, reject) => {
-    if (!document.querySelector('link[data-leaflet]')) {
-      const link = document.createElement('link');
-      link.rel = 'stylesheet'; link.href = CDN.css; link.dataset.leaflet = '1';
-      document.head.appendChild(link);
-    }
+let kakaoP = null;
+function loadKakao() {
+  if (window.kakao?.maps?.Map) return Promise.resolve(window.kakao.maps);
+  if (kakaoP) return kakaoP;
+  kakaoP = new Promise((resolve, reject) => {
+    const key = document.querySelector('meta[name="kakao-js-key"]')?.content?.trim();
+    if (!key) { reject(new Error('kakao key missing')); return; }
     const s = document.createElement('script');
-    s.src = CDN.js; s.async = true; s.crossOrigin = '';
-    s.onload = () => (window.L ? resolve(window.L) : reject(new Error('leaflet missing')));
-    s.onerror = () => reject(new Error('leaflet load failed'));
+    s.src = SDK_BASE + encodeURIComponent(key) + '&autoload=false';
+    s.async = true;
+    s.onload = () => {
+      try {
+        if (!window.kakao?.maps?.load) { reject(new Error('kakao sdk incomplete')); return; }
+        window.kakao.maps.load(() => {
+          if (window.kakao?.maps?.Map) resolve(window.kakao.maps);
+          else reject(new Error('kakao maps missing'));
+        });
+      } catch (e) { reject(e); }
+    };
+    s.onerror = () => reject(new Error('kakao sdk load failed'));
     document.head.appendChild(s);
-    setTimeout(() => { if (!window.L) reject(new Error('leaflet timeout')); }, 9000);
-  }).catch((e) => { leafletP = null; throw e; });
-  return leafletP;
+    setTimeout(() => { if (!window.kakao?.maps?.Map) reject(new Error('kakao timeout')); }, 9000);
+  });
+  // 실패하면 캐시를 비워 다음 호출이 다시 시도하게 한다(거부는 그대로 호출자에게 전달).
+  kakaoP.catch(() => { kakaoP = null; });
+  return kakaoP;
 }
+
+// 데이터 좌표는 [경도, 위도] 순서. 카카오 LatLng(위도, 경도)로 바꾼다.
+const ll = ([lon, lat]) => new kakao.maps.LatLng(lat, lon);
+// 카카오 레벨 ↔ 기존 줌 근사 변환 (레벨 = 19 - 줌). declutter 임계값·초기 배율을 기존 기준으로 재사용하기 위함.
+// (카카오 레벨 1~14, 숫자가 작을수록 확대. 기존 줌 13 ≈ 레벨 6, 줌 15 ≈ 레벨 4.)
+const zoomOf = (level) => 19 - level;
 
 function rate(pop) {
   if (!pop || pop.length < 2) return null;
@@ -58,16 +67,16 @@ const nextFrame = () => new Promise((r) => requestAnimationFrame(() => requestAn
 
 export async function mountMap(box, ctx) {
   try {
-    const L = await loadLeaflet();
-    return await mountTiled(L, box, ctx);
+    await loadKakao();
+    return await mountKakao(box, ctx);
   } catch (e) {
-    console.warn('[map] 타일 지도를 열지 못해 경계 도면으로 대체합니다', e);
+    console.warn('[map] 카카오 지도를 열지 못해 경계 도면으로 대체합니다', e);
     return mountFallback(box, ctx);
   }
 }
 
-// ---------- 실제 타일 지도 ----------
-async function mountTiled(L, box, ctx) {
+// ---------- 카카오 지도 ----------
+async function mountKakao(box, ctx) {
   const {
     bounds, population, dev, regionCode, regionLabel, umd, layers, metro,
     aptsByDong = {}, aptPoints = [], onPick, initialView,
@@ -86,9 +95,9 @@ async function mountTiled(L, box, ctx) {
   const stations = (metro?.stations || []).filter((s) => s.lat && s.lon && near(s));
 
   let selected = umd && dongs.some((d) => d.name === umd) ? umd : null;
-  let baseKey = 'osm';
+  let baseKey = 'roadmap';
 
-  box.innerHTML = `<div class="mapwrap tilemap" data-base="osm">
+  box.innerHTML = `<div class="mapwrap tilemap" data-base="roadmap">
       <div class="lmap" role="application" aria-label="${esc(regionLabel || '내 동네')} 지도"></div>
       <div class="mapctl" role="group" aria-label="지도 조작">
         <button type="button" data-z="in" aria-label="확대">+</button>
@@ -96,8 +105,8 @@ async function mountTiled(L, box, ctx) {
         <button type="button" data-z="home" aria-label="내 동네로"><span>내 동네</span></button>
       </div>
       <div class="mapstyle" role="group" aria-label="지도 스타일">
-        <button type="button" data-base="osm" class="on">한국어 지도</button>
-        <button type="button" data-base="mono">모노톤</button>
+        <button type="button" data-base="roadmap" class="on">지도</button>
+        <button type="button" data-base="hybrid">위성</button>
       </div>
       <div class="mapchips" id="mapchips" hidden></div>
       <div class="maptip" id="maptip" hidden></div>
@@ -110,60 +119,104 @@ async function mountTiled(L, box, ctx) {
   await nextFrame();
 
   const center = region?.center || [126.888, 37.525];
-  const map = L.map(el, {
-    center: [center[1], center[0]],
-    zoom: 13,
-    zoomControl: false,
-    attributionControl: true,
-    preferCanvas: false,
-    minZoom: 7,
-    maxZoom: 19,
-    zoomAnimation: false,       // 타일이 겹쳐 보이거나 원점이 어긋나는 것을 막는다
-    fadeAnimation: false,
-    markerZoomAnimation: false,
+  const map = new kakao.maps.Map(el, {
+    center: ll(center),
+    level: 6,
+    mapTypeId: kakao.maps.MapTypeId.ROADMAP,
   });
-  map.attributionControl.setPrefix(false);
-  const tile = (key) => {
-    const t = TILE[key];
-    return L.tileLayer(t.url, { maxZoom: t.max, attribution: t.attr, subdomains: t.sub || 'abc', detectRetina: true });
-  };
-  let base = tile(baseKey).addTo(map);
-  L.control.scale({ imperial: false, position: 'bottomleft', maxWidth: 90 }).addTo(map);
+  map.setMinLevel(1);
+  map.setMaxLevel(12);
+  const zoom = () => zoomOf(map.getLevel());
+
+  // 커스텀 오버레이 — 기존 divIcon(iconSize 0, iconAnchor 0,0)과 동일하게,
+  // 내용의 왼쪽 위를 좌표에 맞춘다(xAnchor 0, yAnchor 0). 내용은 position:relative 로 두고
+  // 안쪽 .dot/.lb(absolute)가 그 기준으로 붙게 한다. asset.css는 건드리지 않는다.
+  function overlayAt(lat, lon, cls, html, { z = 400, clickable = true } = {}) {
+    const node = document.createElement('div');
+    node.className = cls;
+    node.style.position = 'relative';
+    node.innerHTML = html;
+    const ov = new kakao.maps.CustomOverlay({
+      map,
+      position: new kakao.maps.LatLng(lat, lon),
+      content: node,
+      xAnchor: 0,
+      yAnchor: 0,
+      zIndex: z,
+      clickable,
+    });
+    ov._el = node;
+    return ov;
+  }
+  const ringPath = (rings) => rings.map((ring) => ring.map(([lon, lat]) => new kakao.maps.LatLng(lat, lon)));
 
   // ---------- 경계 ----------
-  const geojson = {
-    type: 'FeatureCollection',
-    features: dongs.map((d) => ({ type: 'Feature', properties: { name: d.name }, geometry: { type: 'Polygon', coordinates: d.rings } })),
-  };
   const styleFor = (name) => {
     const on = selected === name;
     const dp = dongPop[name];
     const r = layers.pop ? rate(dp?.pop) : null;
     return {
-      color: on ? cssv('--ink','#111') : cssv('--sub','#55554F'), weight: on ? 1.6 : 1, opacity: on ? 0.7 : 0.28,
-      fill: true, fillColor: r === null || r === undefined ? cssv('--ink','#111') : (r >= 0 ? cssv('--up','#D92D20') : cssv('--down','#1570EF')),
+      strokeColor: on ? cssv('--ink', '#111') : cssv('--sub', '#55554F'),
+      strokeWeight: on ? 1.6 : 1,
+      strokeOpacity: on ? 0.7 : 0.28,
+      strokeStyle: on ? 'solid' : 'shortdash',
+      fillColor: r === null || r === undefined ? cssv('--ink', '#111') : (r >= 0 ? cssv('--up', '#D92D20') : cssv('--down', '#1570EF')),
       fillOpacity: layers.pop ? (r === null ? 0 : 0.14 + Math.min(0.22, Math.abs(r) / 12)) : (on ? 0.05 : 0),
-      dashArray: on ? null : '3 4',
     };
   };
-  const dongLayer = L.geoJSON(geojson, {
-    style: (f) => styleFor(f.properties.name),
-    onEachFeature: (f, layer) => {
-      layer.bindTooltip(esc(f.properties.name), { direction: 'center', className: 'maptt' });
-      layer.on('click', () => select(f.properties.name));
-    },
-  }).addTo(map);
+  // 동 이름 말풍선(폴리곤 호버) — 클릭을 가로채지 않게 clickable:false
+  const tipNode = document.createElement('div');
+  tipNode.className = 'maptt';
+  tipNode.style.position = 'relative';
+  const tipOv = new kakao.maps.CustomOverlay({
+    content: tipNode,
+    xAnchor: 0.5,
+    yAnchor: 1,
+    zIndex: 1000,
+    clickable: false,
+  });
+  const dongPolys = dongs.map((d) => {
+    const poly = new kakao.maps.Polygon({
+      map,
+      path: ringPath(d.rings),
+      ...styleFor(d.name),
+    });
+    kakao.maps.event.addListener(poly, 'click', () => select(d.name));
+    kakao.maps.event.addListener(poly, 'mouseover', (e) => {
+      tipNode.textContent = d.name;
+      tipOv.setPosition(e.latLng);
+      tipOv.setMap(map);
+    });
+    kakao.maps.event.addListener(poly, 'mousemove', (e) => tipOv.setPosition(e.latLng));
+    kakao.maps.event.addListener(poly, 'mouseout', () => tipOv.setMap(null));
+    return { name: d.name, polygon: poly };
+  });
   // 우리 구 경계 — 동 경계보다 진하게 한 겹
+  const regionPolys = [];
   if (region) {
-    L.polygon(region.rings.map((ring) => ring.map(([lon, lat]) => [lat, lon])), {
-      color: cssv('--ink','#111'), weight: 2, opacity: 0.6, fill: false, interactive: false,
-    }).addTo(map);
+    regionPolys.push(new kakao.maps.Polygon({
+      map,
+      path: ringPath(region.rings),
+      strokeColor: cssv('--ink', '#111'),
+      strokeWeight: 2,
+      strokeOpacity: 0.6,
+      strokeStyle: 'solid',
+      fillColor: cssv('--ink', '#111'),
+      fillOpacity: 0,
+    }));
   }
   // 이웃 구 — 같은 톤의 옅은 선만
   (sgg.filter((s) => s.legal !== regionCode)).forEach((s) => {
-    L.polygon(s.rings.map((ring) => ring.map(([lon, lat]) => [lat, lon])), {
-      color: cssv('--sub','#55554F'), weight: 0.7, opacity: 0.10, fill: false, interactive: false, dashArray: '2 5',
-    }).addTo(map);
+    regionPolys.push(new kakao.maps.Polygon({
+      map,
+      path: ringPath(s.rings),
+      strokeColor: cssv('--sub', '#55554F'),
+      strokeWeight: 0.7,
+      strokeOpacity: 0.10,
+      strokeStyle: 'shortdash',
+      fillColor: cssv('--sub', '#55554F'),
+      fillOpacity: 0,
+    }));
   });
 
   // ---------- 자본·가격 배지 (동) ----------
@@ -176,7 +229,6 @@ async function mountTiled(L, box, ctx) {
     return { med, cnt, apts: list };
   };
   const pillMarkers = [];
-  const markerLayer = L.layerGroup().addTo(map);
   dongs.forEach((d) => {
     const p = dongPrice(d.name);
     const dp = dongPop[d.name];
@@ -184,81 +236,101 @@ async function mountTiled(L, box, ctx) {
     const sub = layers.pop
       ? (r === null ? '' : pct(r, 1))
       : (p.med ? eok(p.med, true) : (p.cnt ? `${n(p.cnt)}건` : ''));
-    const mk = L.marker([d.center[1], d.center[0]], {
-      icon: L.divIcon({
-        className: 'dmark' + (selected === d.name ? ' on' : ''),
-        html: `<i class="dot"></i><span class="lb"><b>${esc(d.name)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</span>`,
-        iconSize: [0, 0], iconAnchor: [0, 0],
-      }),
-      keyboard: true, title: d.name, riseOnHover: true, zIndexOffset: selected === d.name ? 900 : 400,
-    });
-    mk.on('click', () => select(d.name));
-    mk.dongName = d.name;
-    mk.priority = (p.cnt || 0) + (p.med ? p.med / 10000 : 0) + (dongs.length - dongs.indexOf(d)) * 0.01;
-    mk.addTo(markerLayer);
-    pillMarkers.push(mk);
+    const ov = overlayAt(d.center[1], d.center[0], 'dmark' + (selected === d.name ? ' on' : ''),
+      `<i class="dot"></i><span class="lb"><b>${esc(d.name)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</span>`,
+      { z: selected === d.name ? 900 : 400 });
+    ov._el.addEventListener('click', () => select(d.name));
+    ov._el.setAttribute('role', 'button');
+    ov._el.setAttribute('tabindex', '0');
+    ov._el.setAttribute('title', d.name);
+    ov._el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(d.name); } });
+    ov.dongName = d.name;
+    ov.priority = (p.cnt || 0) + (p.med ? p.med / 10000 : 0) + (dongs.length - dongs.indexOf(d)) * 0.01;
+    pillMarkers.push(ov);
   });
 
   // ---------- 단지 핀 (좌표가 확보된 단지) ----------
   // 줌 15 이상에서만 보인다 — 동 배지가 읽히는 배율을 해치지 않게. 가격은 84㎡ 중위(최근 전체 거래).
-  const aptLayer = L.layerGroup().addTo(map);
-  aptPoints.forEach((a) => {
+  const aptOvs = aptPoints.map((a) => {
     const label = a.p84 ? eok(a.p84, true) : (a.n ? `${n(a.n)}건` : '');
     const meta = [a.units ? `${n(a.units)}세대` : '', a.year ? `${a.year}년` : ''].filter(Boolean).join(' · ');
-    const mk = L.marker([a.lat, a.lon], {
-      icon: L.divIcon({
-        className: 'amark',
-        html: `<i></i><span class="lb"><b>${esc(a.apt)}</b>${label ? `<em>${esc(label)}</em>` : ''}${meta ? `<small>${esc(meta)}</small>` : ''}</span>`,
-        iconSize: [0, 0], iconAnchor: [0, 0],
-      }),
-      keyboard: true, title: `${a.apt}${label ? ' · ' + label : ''}`, riseOnHover: true, zIndexOffset: 300,
-    });
-    mk.on('click', () => onPick?.({ type: 'apt', apt: a.apt, umd: a.umd }));
-    mk.aptName = a.apt;
-    mk.priority = 300 + Math.min(200, (a.n || 0) / 2);
-    mk.addTo(aptLayer);
+    const ov = overlayAt(a.lat, a.lon, 'amark',
+      `<i></i><span class="lb"><b>${esc(a.apt)}</b>${label ? `<em>${esc(label)}</em>` : ''}${meta ? `<small>${esc(meta)}</small>` : ''}</span>`,
+      { z: 300 });
+    ov._el.addEventListener('click', () => onPick?.({ type: 'apt', apt: a.apt, umd: a.umd }));
+    ov._el.setAttribute('role', 'button');
+    ov._el.setAttribute('tabindex', '0');
+    ov._el.setAttribute('title', `${a.apt}${label ? ' · ' + label : ''}`);
+    ov._el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick?.({ type: 'apt', apt: a.apt, umd: a.umd }); } });
+    ov.aptName = a.apt;
+    ov.priority = 300 + Math.min(200, (a.n || 0) / 2);
+    return ov;
   });
   const syncApt = () => {
-    const show = map.getZoom() >= 15;
-    aptLayer.eachLayer((m) => m.getElement()?.classList.toggle('hide', !show));
+    const show = zoom() >= 15;
+    aptOvs.forEach((o) => o._el.classList.toggle('hide', !show));
     // 세대수·준공은 줌 17 이상에서만 — 좁은 화면에서 이름·가격이 먼저 읽히게
-    wrap.classList.toggle('apt-spec', map.getZoom() >= 17);
+    wrap.classList.toggle('apt-spec', zoom() >= 17);
   };
 
   // ---------- 지하철역 ----------
-  const stationLayer = L.layerGroup().addTo(map);
-  stations.forEach((s) => {
-    const mk = L.marker([s.lat, s.lon], {
-      icon: L.divIcon({ className: 'smark', html: `<i></i><span class="lb">${esc(s.n)}</span>`, iconSize: [0, 0], iconAnchor: [0, 0] }),
-      interactive: false, keyboard: false,
-    });
-    mk.stationName = s.n;
-    mk.priority = 100; // 역 이름은 동 배지보다 먼저 자리를 잡는다
-    mk.addTo(stationLayer);
+  const stationOvs = stations.map((s) => {
+    const ov = overlayAt(s.lat, s.lon, 'smark', `<i></i><span class="lb">${esc(s.n)}</span>`, { z: 100, clickable: false });
+    ov.stationName = s.n;
+    ov.priority = 100; // 역 이름은 동 배지보다 먼저 자리를 잡는다
+    return ov;
   });
 
   // ---------- 개발호재 ----------
-  const devLayer = L.layerGroup();
+  const devOvs = [];
+  const devCircles = [];
+  // 개발 팝업 — 한 번만 만들어 내용·위치만 갈아 끼운다
+  const popNode = document.createElement('div');
+  popNode.className = 'mpop';
+  popNode.style.position = 'relative';
+  popNode.style.width = '280px';
+  popNode.style.maxWidth = 'calc(100vw - 32px)';
+  const popOv = new kakao.maps.CustomOverlay({
+    content: popNode,
+    xAnchor: 0.5,
+    yAnchor: 1,
+    zIndex: 2000,
+    clickable: true,
+  });
+  const closePop = () => popOv.setMap(null);
   if (layers.dev) {
     projects.filter((p) => {
       if (p.region === regionCode) return true;
       if (!region) return false;
       return Math.hypot(p.lon - region.center[0], p.lat - region.center[1]) < 0.22;
     }).slice(0, 60).forEach((p) => {
-      const mk = L.marker([p.lat, p.lon], {
-        icon: L.divIcon({ className: 'devmark' + (p.stage === '착공' ? ' work' : ''), html: '<i></i>', iconSize: [0, 0], iconAnchor: [0, 0] }),
-        title: `${p.name} · ${p.stage}`, keyboard: true,
-      });
-      mk.on('click', () => mk.bindPopup(devCard(p), { className: 'mpop2', offset: [0, -6] }).openPopup());
-      mk.addTo(devLayer);
+      const ov = overlayAt(p.lat, p.lon, 'devmark' + (p.stage === '착공' ? ' work' : ''), '<i></i>', { z: 500 });
+      ov._el.setAttribute('role', 'button');
+      ov._el.setAttribute('tabindex', '0');
+      ov._el.setAttribute('title', `${p.name} · ${p.stage}`);
+      const open = () => {
+        popNode.innerHTML = devCard(p) + '<button type="button" class="x" aria-label="닫기">×</button>';
+        popNode.querySelector('.x')?.addEventListener('click', closePop);
+        popOv.setPosition(new kakao.maps.LatLng(p.lat, p.lon));
+        popOv.setMap(map);
+      };
+      ov._el.addEventListener('click', open);
+      ov._el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      devOvs.push(ov);
     });
     rail.forEach((r) => {
-      L.circle([r.lat, r.lon], {
-        radius: r.radius_m || 800, color: cssv('--ink','#111'), weight: 1, opacity: 0.35, dashArray: '3 4',
-        fillColor: cssv('--ink','#111'), fillOpacity: 0.03, interactive: false,
-      }).addTo(devLayer);
+      devCircles.push(new kakao.maps.Circle({
+        map,
+        center: new kakao.maps.LatLng(r.lat, r.lon),
+        radius: r.radius_m || 800,
+        strokeWeight: 1,
+        strokeColor: cssv('--ink', '#111'),
+        strokeOpacity: 0.35,
+        strokeStyle: 'shortdash',
+        fillColor: cssv('--ink', '#111'),
+        fillOpacity: 0.03,
+      }));
     });
-    devLayer.addTo(map);
   }
 
   // ---------- 라벨 겹침 정리 (네이버 지도처럼) ----------
@@ -267,15 +339,15 @@ async function mountTiled(L, box, ctx) {
   function declutter() {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(() => {
-      const z = map.getZoom();
+      const z = zoom();
+      const proj = map.getProjection();
       const items = [];
-      for (const m of [...markerLayer.getLayers(), ...stationLayer.getLayers(), ...(map.getZoom() >= 15 ? aptLayer.getLayers() : [])]) {
-        const node = m.getElement();
-        const lb = node?.querySelector('.lb');
+      for (const o of [...pillMarkers, ...stationOvs, ...(z >= 15 ? aptOvs : [])]) {
+        const lb = o._el.querySelector('.lb');
         if (!lb) continue;
         lb.classList.remove('off'); // 다시 재기 전에 전부 펴 둔다
-        const pt = map.latLngToContainerPoint(m.getLatLng());
-        items.push({ m, lb, x: pt.x, y: pt.y, pr: m.priority || 0, station: m.stationName != null, apt: m.aptName != null });
+        const pt = proj.containerPointFromCoords(o.getPosition());
+        items.push({ o, lb, x: pt.x, y: pt.y, pr: o.priority || 0, station: o.stationName != null, apt: o.aptName != null });
       }
       items.sort((a, b) => b.pr - a.pr);
       const boxes = [];
@@ -291,7 +363,7 @@ async function mountTiled(L, box, ctx) {
         const used = o.apt ? shownApt : o.station ? shownSt : shownDong;
         const w = o.lb.offsetWidth || 54, h = o.lb.offsetHeight || 15;
         const box = { x1: o.x + 3, y1: o.y - 18, x2: o.x + 3 + w + 6, y2: o.y - 18 + h + 4 };
-        const forced = !o.station && !o.apt && o.m.dongName === selected; // 고른 동은 항상 보이게
+        const forced = !o.station && !o.apt && o.o.dongName === selected; // 고른 동은 항상 보이게
         let show = forced || (used < cap && o.x > -50 && o.x < W + 50 && o.y > -30 && o.y < H + 30);
         if (show && !forced && boxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2))) show = false;
         if (show) { boxes.push(box); if (o.apt) shownApt += 1; else if (o.station) shownSt += 1; else shownDong += 1; }
@@ -299,19 +371,21 @@ async function mountTiled(L, box, ctx) {
       }
     });
   }
-  map.on('zoomend moveend', () => { syncApt(); declutter(); });
-  map.whenReady(() => { syncApt(); setTimeout(declutter, 80); });
+  kakao.maps.event.addListener(map, 'zoom_changed', () => { syncApt(); declutter(); });
+  kakao.maps.event.addListener(map, 'dragend', () => { syncApt(); declutter(); });
+  syncApt();
+  setTimeout(declutter, 80);
 
   // ---------- 선택 ----------
   function select(name, { notify = true } = {}) {
     selected = name;
-    dongLayer.eachLayer((l) => l.setStyle(styleFor(l.feature.properties.name)));
-    markerLayer.eachLayer((m) => {
-      m.getElement()?.querySelector('.lb')?.parentElement?.classList.toggle('on', m.dongName === name);
-      m.setZIndexOffset(m.dongName === name ? 900 : 400);
+    dongPolys.forEach((d) => d.polygon.setOptions(styleFor(d.name)));
+    pillMarkers.forEach((o) => {
+      o._el.classList.toggle('on', o.dongName === name);
+      o.setZIndex(o.dongName === name ? 900 : 400);
     });
-    map.panInside([dongs.find((d) => d.name === name)?.center[1] || map.getCenter().lat,
-      dongs.find((d) => d.name === name)?.center[0] || map.getCenter().lng], { padding: [60, 60] });
+    const d = dongs.find((x) => x.name === name);
+    if (d) map.panTo(new kakao.maps.LatLng(d.center[1], d.center[0]), 60);
     paintChips(name);
     declutter();
     if (notify) onPick?.({ type: 'dong', umd: name });
@@ -332,8 +406,8 @@ async function mountTiled(L, box, ctx) {
   wrap.querySelectorAll('[data-z]').forEach((b) => {
     b.addEventListener('click', () => {
       const k = b.dataset.z;
-      if (k === 'in') map.zoomIn();
-      else if (k === 'out') map.zoomOut();
+      if (k === 'in') map.setLevel(map.getLevel() - 1);
+      else if (k === 'out') map.setLevel(map.getLevel() + 1);
       else {
         fitRegion(true);
         if (selected) setTimeout(() => onPick?.({ type: 'dong', umd: selected }), 10);
@@ -345,46 +419,42 @@ async function mountTiled(L, box, ctx) {
       const k = b.dataset.base;
       if (k === baseKey) return;
       baseKey = k;
-      map.removeLayer(base);
-      base = tile(k).addTo(map);
-      base.bringToBack();
+      map.setMapTypeId(k === 'hybrid' ? kakao.maps.MapTypeId.HYBRID : kakao.maps.MapTypeId.ROADMAP);
       wrap.dataset.base = k;
       wrap.querySelectorAll('[data-base]').forEach((x) => x.classList.toggle('on', x.dataset.base === k));
     });
   });
 
-  // 구 전체가 들어오는 배율 — 타일 배율 공식으로 직접 계산한다
+  // 구 전체가 들어오는 배율 — 영역에 맞춘다
   function fitRegion(animate = false) {
-    if (!region) { map.setView([center[1], center[0]], 13, { animate }); return; }
+    void animate;
+    if (!region) { map.setCenter(ll(center)); map.setLevel(6); return; }
     const b = region.bbox;
-    const W = Math.max(320, el.clientWidth), H = Math.max(240, el.clientHeight);
-    const lat = (b[1] + b[3]) / 2;
-    const mPerPx = 156543.03392 * Math.cos(lat * Math.PI / 180);
-    const wm = Math.abs(b[2] - b[0]) * 111320 * Math.cos(lat * Math.PI / 180);
-    const hm = Math.abs(b[3] - b[1]) * 110574;
-    const z = Math.min(15, Math.max(10, Math.floor(Math.log2((mPerPx * Math.min(W / wm, H / hm)) || 13))));
-    map.setView([lat, (b[0] + b[2]) / 2], z, { animate });
+    map.setBounds(new kakao.maps.LatLngBounds(
+      new kakao.maps.LatLng(b[1], b[0]),
+      new kakao.maps.LatLng(b[3], b[2]),
+    ));
   }
-  map.invalidateSize(false);
 
   // 처음 화면 — 내 동네가 있으면 그 동, 없으면 구 전체
   if (initialView === 'dong' && selected) {
     const d = dongs.find((x) => x.name === selected);
-    map.setView([d.center[1], d.center[0]], 15, { animate: false });
+    map.setCenter(new kakao.maps.LatLng(d.center[1], d.center[0]));
+    map.setLevel(4);
   } else {
     fitRegion();
   }
   paintChips(selected);
   // 크기가 늦게 확정되는 환경(폰트·그리드)에서도 타일 원점을 다시 맞춘다
   const relayout = (fit) => {
-    map.invalidateSize(false);
+    map.relayout();
     if (fit) fitRegion();
     declutter();
   };
   setTimeout(() => relayout(true), 120);
   setTimeout(() => relayout(false), 700);
   if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(() => map.invalidateSize());
+    const ro = new ResizeObserver(() => map.relayout());
     ro.observe(el);
   }
 
@@ -403,8 +473,8 @@ async function mountTiled(L, box, ctx) {
       const p = dongPrice(d.name);
       const r = rate(dongPop[d.name]?.pop);
       const sub = layers.pop ? (r === null ? '' : pct(r, 1)) : (p.med ? eok(p.med, true) : (p.cnt ? `${n(p.cnt)}건` : ''));
-      const mk = pillMarkers.find((m) => m.dongName === d.name);
-      const lb = mk?.getElement()?.querySelector('.lb');
+      const ov = pillMarkers.find((m) => m.dongName === d.name);
+      const lb = ov?._el?.querySelector('.lb');
       if (lb) lb.innerHTML = `<b>${esc(d.name)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}`;
     });
   }
@@ -415,13 +485,27 @@ async function mountTiled(L, box, ctx) {
     setLayers(s) {
       layers.pop = !!s.pop;
       layers.dev = !!s.dev;
-      dongLayer.eachLayer((l) => l.setStyle(styleFor(l.feature.properties.name)));
+      dongPolys.forEach((d) => d.polygon.setOptions(styleFor(d.name)));
       repaintBadges();
-      if (layers.dev) devLayer.addTo(map); else map.removeLayer(devLayer);
+      if (layers.dev) {
+        devOvs.forEach((o) => o.setMap(map));
+        devCircles.forEach((c) => c.setMap(map));
+      } else {
+        devOvs.forEach((o) => o.setMap(null));
+        devCircles.forEach((c) => c.setMap(null));
+        closePop();
+      }
       declutter();
       paintChips(selected);
     },
-    destroy() { map.remove(); },
+    destroy() {
+      [...pillMarkers, ...aptOvs, ...stationOvs, ...devOvs].forEach((o) => o.setMap(null));
+      devCircles.forEach((c) => c.setMap(null));
+      dongPolys.forEach((d) => d.polygon.setMap(null));
+      regionPolys.forEach((p) => p.setMap(null));
+      tipOv.setMap(null);
+      popOv.setMap(null);
+    },
   };
 }
 
@@ -459,7 +543,7 @@ function mountFallback(box, ctx) {
   let selected = umd && dongs.some((d) => d.name === umd) ? umd : null;
 
   box.innerHTML = `<div class="mapwrap"><div class="mapcanvas"></div><div class="maplayers"></div>
-    <p class="mapnote">지도 타일을 불러오지 못해 경계 도면으로 표시합니다.</p></div>`;
+    <p class="mapnote">지도를 불러오지 못했어요. 네트워크를 확인한 뒤 다시 시도해 주세요.</p></div>`;
   const wrap = box.querySelector('.mapwrap');
   const canvas = box.querySelector('.mapcanvas');
   const layerBox = box.querySelector('.maplayers');

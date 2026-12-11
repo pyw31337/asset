@@ -123,6 +123,16 @@ jobs:
           python3 scripts/package_site.py _site
           python3 scripts/validate_data_quality.py --directory _site --report _site/data/observability/quality.json
           python3 scripts/check_site.py --directory _site
+      # 카카오 지도 키 주입 (빌드 시점) — <meta name="kakao-js-key"> 를 _site/index.html 에 넣는다.
+      # 키는 JavaScript 키(공개 키, 도메인 제한)이며, REST 키와는 별개다. 코드·저장소에는 키 값을 두지 않는다.
+      # 원본 index.html 은 건드리지 않고(디자인 규칙 작업과 충돌 방지), 빌드 산출물에만 주입한다.
+      - name: 카카오 지도 키 주입 (빌드 시점)
+        env:
+          KAKAO_JS_KEY: ${{ vars.KAKAO_JS_KEY || secrets.KAKAO_JS_KEY }}
+        run: |
+          test -n "$KAKAO_JS_KEY" || { echo "::error::KAKAO_JS_KEY가 없습니다."; exit 1; }
+          sed -i 's#<meta charset="utf-8">#<meta charset="utf-8">\n  <meta name="kakao-js-key" content="'"${KAKAO_JS_KEY}"'" />#' _site/index.html
+          grep -q '<meta name="kakao-js-key" content="[^"]\+"' _site/index.html || { echo "::error::index.html에 카카오 키를 넣지 못했습니다."; exit 1; }
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

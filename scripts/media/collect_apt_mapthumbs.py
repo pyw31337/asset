@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""단지 지도 썸네일 — 확보한 좌표 주변의 OpenStreetMap 타일을 이어 붙여 작은 미리보기를 만든다.
+"""단지 지도 썸네일 — 확보한 좌표 주변의 카카오 정적 지도로 작은 미리보기를 만든다.
 
-외부 부동산 사이트 사진을 가져오지 않고, 공개 지도 타일(OpenStreetMap)로 '어디에 있는 단지인지'를
-보여준다. 한 번 만들어 저장소에 넣으므로 화면은 타일을 다시 부르지 않는다(전송·정책 부담 없음).
+외부 부동산 사이트 사진을 가져오지 않고, 카카오 정적 지도 API로 '어디에 있는 단지인지'를
+보여준다. 한 번 만들어 저장소에 넣으므로 화면은 지도를 다시 부르지 않는다(전송·정책 부담 없음).
 
 - 대상: `data/realestate/apt_info.json` 중 좌표가 있는 단지, 시군구별 거래 많은 순 `--per-gu`곳
   (수도권은 `--per-gu-priority`곳까지 — 서울·인천·경기 단지를 먼저·많이 만든다)
 - 저장: `data/img/aptmap/<시군구>-<해시>.webp` (420×280, 45KB 이하) + `data/img/index.json` 의 `aptmap`
-- 표기: © OpenStreetMap contributors (ODbL). 타일 서버 예절: 0.15초 간격, 실패 시 재시도 1회.
+- 표기: 카카오 CI 로고는 정적 지도 이미지에 이미 포함돼 있다(별도 표기 불필요).
+- 인증: `KAKAO_REST_API_KEY` 환경 변수(카카오 REST 키). 워크플로(collect.yml)에서 주입한다.
+  키 값은 코드·커밋·로그에 적지 않는다.
 
 사용: python3 scripts/media/collect_apt_mapthumbs.py [--per-gu 12] [--zoom 16] [--force]
+  (기존 OSM 타일 방식에서 카카오 정적 지도로 바꿈. --zoom은 카카오 레벨로 환산한다: lv = 19 - zoom.)
 """
 
 from __future__ import annotations
@@ -18,7 +21,7 @@ import argparse
 import hashlib
 import io
 import json
-import math
+import os
 import time
 import urllib.request
 from pathlib import Path
@@ -29,16 +32,22 @@ INDEX = ROOT / "data/img/index.json"
 INFO = ROOT / "data/realestate/apt_info.json"
 UA = "LetsAsset/1.0 (static neighbourhood preview; contact pyw213@naver.com)"
 W, H = 420, 280
+STATICMAP_URL = "https://dapi.kakao.com/v2/maps/staticmap"
 
 
-def tile_url(z: int, x: int, y: int) -> str:
-    return f"https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+def kakao_level(zoom: int) -> int:
+    # OSM 줌 → 카카오 레벨 근사 (레벨 = 19 - 줌). 기본 줌 16 → 레벨 3.
+    return max(1, min(15, 19 - zoom))
 
 
-def fetch(url: str) -> bytes | None:
+def fetch_staticmap(lat: float, lon: float, lv: int, api_key: str) -> bytes | None:
+    url = f"{STATICMAP_URL}?center={lon},{lat}&lv={lv}&size={W}x{H}&scale=1"
     for _ in range(2):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Referer": "https://pyw31337.github.io/asset/"})
+            req = urllib.request.Request(url, headers={
+                "Authorization": f"KakaoAK {api_key}",
+                "User-Agent": UA,
+            })
             with urllib.request.urlopen(req, timeout=20) as r:
                 return r.read()
         except Exception:  # noqa: BLE001
@@ -46,49 +55,25 @@ def fetch(url: str) -> bytes | None:
     return None
 
 
-def deg2num(lat: float, lon: float, z: int) -> tuple[float, float]:
-    n = 2 ** z
-    x = (lon + 180.0) / 360.0 * n
-    y = (1.0 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2.0 * n
-    return x, y
-
-
-def make(lat: float, lon: float, z: int, dest: Path) -> bool:
+def make(lat: float, lon: float, z: int, dest: Path, api_key: str) -> bool:
     from PIL import Image, ImageDraw
-    xf, yf = deg2num(lat, lon, z)
-    # 화면에 필요한 타일 범위: 420×280 + 여유 → 3×2 타일
-    tx0, ty0 = int(xf) - 1, int(yf) - 1
-    cols, rows = 3, 3
-    canvas = Image.new("RGB", (cols * 256, rows * 256), "#EEEEE9")
-    got = 0
-    for ty in range(rows):
-        for tx in range(cols):
-            blob = fetch(tile_url(z, tx0 + tx, ty0 + ty))
-            time.sleep(0.15)
-            if not blob:
-                continue
-            try:
-                im = Image.open(io.BytesIO(blob)).convert("RGB")
-            except Exception:
-                continue
-            canvas.paste(im, (tx * 256, ty * 256))
-            got += 1
-    if got < 4:
+    lv = kakao_level(z)
+    blob = fetch_staticmap(lat, lon, lv, api_key)
+    if not blob:
         return False
-    # 단지 지점을 화면 중앙에 두고 자른다
-    px = (xf - tx0) * 256
-    py = (yf - ty0) * 256
-    left = int(max(0, min(canvas.width - W, px - W / 2)))
-    top = int(max(0, min(canvas.height - H, py - H / 2)))
-    crop = canvas.crop((left, top, left + W, top + H))
+    try:
+        im = Image.open(io.BytesIO(blob)).convert("RGB")
+    except Exception:
+        return False
+    # 정적 지도는 이미 420×280 · 중심이 단지다. 크기가 다르면 중앙 기준으로 맞춘다.
+    if im.size != (W, H):
+        im = im.resize((W, H))
+    crop = im.copy()
     d = ImageDraw.Draw(crop, "RGBA")
-    cx, cy = px - left, py - top
+    cx, cy = W // 2, H // 2
     d.ellipse((cx - 9, cy - 9, cx + 9, cy + 9), fill=(255, 255, 255, 235))
     d.ellipse((cx - 5.5, cy - 5.5, cx + 5.5, cy + 5.5), fill=(13, 13, 13, 255))
-    label = "© OpenStreetMap"
-    tw = d.textlength(label)
-    d.rectangle((W - tw - 8, H - 15, W - 2, H - 2), fill=(255, 255, 255, 200))
-    d.text((W - tw - 5, H - 14), label, fill=(70, 70, 66, 255))
+    # 카카오 CI 로고는 정적 지도 이미지에 이미 포함돼 있다.
     dest.parent.mkdir(parents=True, exist_ok=True)
     q = 78
     while q >= 50:
@@ -106,6 +91,11 @@ def main() -> int:
     ap.add_argument("--zoom", type=int, default=16)
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
+
+    api_key = os.environ.get("KAKAO_REST_API_KEY", "").strip()
+    if not api_key:
+        print("KAKAO_REST_API_KEY가 없습니다. 카카오 정적 지도를 부를 수 없습니다.")
+        return 1
 
     info = json.loads(INFO.read_text())
     prev = {}
@@ -151,10 +141,10 @@ def main() -> int:
                                         "lat": v["lat"], "lon": v["lon"], "z": args.zoom}
                 kept += 1
                 continue
-            if make(v["lat"], v["lon"], args.zoom, dest):
+            if make(v["lat"], v["lon"], args.zoom, dest, api_key):
                 index["aptmap"][short] = {"f": dest.name, "lat": v["lat"], "lon": v["lon"],
                                         "z": args.zoom, "b": dest.stat().st_size,
-                                        "src": "© OpenStreetMap contributors"}
+                                        "src": "© Kakao"}
                 made += 1
             else:
                 failed += 1
