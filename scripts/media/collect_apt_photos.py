@@ -6,6 +6,7 @@
 없으면 화면이 단지 도식(SVG)으로 대체한다. (수집 0건도 정상 결과다 — 그대로 보고한다.)
 
 - 대상: `data/realestate/apt/<시군구>.json`의 단지 중 거래가 많은 순
+  (수도권은 `--per-gu-priority`곳까지 — 서울·인천·경기 단지를 먼저·많이 찾는다)
 - 저장: `data/img/apt/<시군구>-<해시>.webp` (가로 420px, 40KB 이하) + `data/img/index.json`의 `apt`
 - 매니페스트에 작가·라이선스·원문 URL을 남겨 화면에서 출처를 표시한다.
 
@@ -86,6 +87,7 @@ def watch_keys() -> set[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-gu", type=int, default=12)
+    ap.add_argument("--per-gu-priority", type=int, default=0, help="수도권(서울·인천·경기) 시군구별 상한(0이면 --per-gu와 같음)")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
@@ -100,14 +102,24 @@ def main() -> int:
     index["count"] = len(index.get("items") or {})
 
     apt_dir = ROOT / "data/realestate/apt"
+    # 수도권 우선: 서울·인천·경기 시군구부터, 수도권은 더 많은 단지를 찾는다
+    try:
+        _cfg = json.loads((ROOT / "config/realestate_regions.json").read_text())
+        _prio = {g: i for i, g in enumerate(_cfg.get("priority_groups", ["seoul", "incheon", "gyeonggi"]))}
+        _group_of = {str(c): g["id"] for g in _cfg.get("groups", []) for c, _n in g.get("regions", [])}
+        _rank = lambda c: _prio.get(_group_of.get(c, ""), len(_prio))  # noqa: E731
+    except Exception:
+        _prio, _rank = {}, lambda c: 0  # noqa: E731
+    per_gu_priority = args.per_gu_priority or args.per_gu
     got = tried = 0
-    for path in sorted(apt_dir.glob("*.json")):
+    for path in sorted(apt_dir.glob("*.json"), key=lambda p: _rank(p.stem)):
         code = path.stem
         data = json.loads(path.read_text())
         favs = watch_keys()
         ordered = sorted(data.items(), key=lambda kv: -len(kv[1]))
         # 즐겨찾기 단지는 거래 순위와 무관하게 먼저, 그다음 거래 상위 per_gu 곳.
-        ranked = [kv for kv in ordered if f"{code}|{kv[0]}" in favs] + ordered[: args.per_gu]
+        cap = per_gu_priority if _rank(code) < len(_prio) else args.per_gu
+        ranked = [kv for kv in ordered if f"{code}|{kv[0]}" in favs] + ordered[:cap]
         for apt, rows in ranked:
             umd = next((r[6] for r in rows if len(r) > 6), "") or ""
             key = f"{code}|{apt}"
