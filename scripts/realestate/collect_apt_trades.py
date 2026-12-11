@@ -205,6 +205,9 @@ def month_keys(offset_months: int) -> list[str]:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--summarize-only", action="store_true")
+    ap.add_argument("--regions", default="",
+                    help="쉼표 구분 법정동 시군구 코드만 다시 받기(예: 28110,28140,28260,28720). "
+                         "비우면 전체 순회. collect.yml 수동 실행 backfill_regions용.")
     a = ap.parse_args()
     cfg = json.loads(CFG.read_text(encoding="utf-8"))
     started = datetime.now(timezone.utc)
@@ -225,6 +228,10 @@ def main():
             prio = {g: i for i, g in enumerate(cfg.get("priority_groups", ["seoul", "incheon", "gyeonggi"]))}
             ordered_groups = sorted(cfg["groups"], key=lambda g: prio.get(g["id"], len(prio)))
             targets = [(c, n) for g in ordered_groups for c, n in g["regions"]] + [(c, v["name"]) for c, v in cfg.get("legacy", {}).items()]
+            if a.regions:
+                want = {c.strip() for c in a.regions.split(",") if c.strip()}
+                targets = [t for t in targets if str(t[0]) in want]
+                print(f"[realestate] --regions 지정: {sorted(want)}만 받는다 ({len(targets)}곳)")
             deadline = started + timedelta(minutes=float(os.environ.get("RE_DEADLINE_MIN", "45")))
             pending = ((ym, code, name) for ym in months for code, name in targets)
             for ym, code, name in pending:

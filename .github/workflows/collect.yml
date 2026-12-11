@@ -11,6 +11,15 @@ on:
   schedule:
     - cron: '17 1-23/4 * * *' # 4시간마다 — 한 번에 다 못 받는 전국 실거래·DART 를 하루 한도 안에서 이어 받기
   workflow_dispatch:
+    inputs:
+      backfill_regions:
+        description: '특정 시군구만 다시 받기 (쉼표 구분 법정동 코드, 예: 28110,28140,28260,28720 — 비우면 전체 순회)'
+        required: false
+        default: ''
+      force_mapthumbs:
+        description: '단지 지도 썸네일을 카카오 정적 지도로 전부 다시 받기 (--force)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # data/intel (매일 쌓이는 이야기·순위·원장)을 커밋한다
@@ -71,7 +80,11 @@ jobs:
           key: market-data-read
           restore-keys: market-data-
       - name: 아파트 매매 실거래가 수집 (국토교통부 · 공공데이터포털)
-        run: python3 scripts/realestate/collect_apt_trades.py
+        # 수동 실행에서 backfill_regions를 주면 그 시군구만 다시 받는다(인천 4곳 빈틈 채우기용).
+        run: |
+          args=""
+          if [ -n "${{ inputs.backfill_regions }}" ]; then args="--regions ${{ inputs.backfill_regions }}"; fi
+          python3 scripts/realestate/collect_apt_trades.py $args
         env:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
         continue-on-error: true   # 키·한도 문제여도 지난 자료로 배포
@@ -115,7 +128,11 @@ jobs:
         timeout-minutes: 10
       # ---- 단지 기본정보·좌표·지도 썸네일, 인물 썸네일 (2026-12-04 보강) ----
       - name: 단지 기본정보 (K-apt 세대수·사용승인일·주소 — 실거래 단지명과 매칭)
-        run: python3 scripts/realestate/collect_apt_info.py --workers 4 --budget-min 12   # 12분이 지나면 받은 만큼 저장하고 다음 실행에서 이어 받음
+        # 수동 실행에서 backfill_regions를 주면 그 시군구만 다시 받는다.
+        run: |
+          args="--workers 4 --budget-min 12"
+          if [ -n "${{ inputs.backfill_regions }}" ]; then args="$args --regions ${{ inputs.backfill_regions }}"; fi
+          python3 scripts/realestate/collect_apt_info.py $args   # 12분이 지나면 받은 만큼 저장하고 다음 실행에서 이어 받음
         env:
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
         continue-on-error: true
@@ -127,11 +144,21 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
       - name: 단지 좌표 (OpenStreetMap 단지 폴리곤 이름 · 같은 법정동 안에서만)
-        run: python3 scripts/realestate/collect_apt_coords.py
+        # 수동 실행에서 backfill_regions를 주면 그 시군구만 다시 받는다.
+        # (경계 폴리곤 원천은 OSM 그대로 — 국내 지도 규칙의 예외로 이미 정해진 범위다.)
+        run: |
+          args=""
+          if [ -n "${{ inputs.backfill_regions }}" ]; then args="--regions ${{ inputs.backfill_regions }}"; fi
+          python3 scripts/realestate/collect_apt_coords.py $args
         continue-on-error: true
         timeout-minutes: 20
       - name: 단지 지도 썸네일 (좌표 주변 카카오 정적 지도 · 시군구별 거래 상위 8곳)
-        run: python3 scripts/media/collect_apt_mapthumbs.py --per-gu 8 --per-gu-priority 16   # 수도권은 시군구별 16곳까지
+        # 평소에는 있는 파일을 그대로 둔다. OSM 시절 썸네일 32곳을 카카오로 바꾸려면
+        # 수동 실행에서 force_mapthumbs를 켠다(--force, 1회성).
+        run: |
+          args="--per-gu 8 --per-gu-priority 16"
+          if [ "${{ inputs.force_mapthumbs }}" = "true" ]; then args="$args --force"; fi
+          python3 scripts/media/collect_apt_mapthumbs.py $args   # 수도권은 시군구별 16곳까지
         env:
           KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
         continue-on-error: true

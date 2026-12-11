@@ -66,6 +66,9 @@ function tint(v, cap = 3) {
 const nextFrame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
 export async function mountMap(box, ctx) {
+  // SDK를 받는 동안(최대 9초) 빈 박스 대신 높이가 맞는 스켈레톤을 먼저 보여준다.
+  // mountKakao()/mountFallback()이 box를 통째로 갈아끼우므로, 스켈레톤은 여기서만 둔다.
+  box.innerHTML = '<div class="mapwrap tilemap mapskeleton" role="status" aria-label="지도를 불러오는 중"><div class="mapskel-bar"></div><span class="mapskel-note">지도를 불러오는 중…</span></div>';
   try {
     await loadKakao();
     return await mountKakao(box, ctx);
@@ -373,6 +376,9 @@ async function mountKakao(box, ctx) {
   }
   kakao.maps.event.addListener(map, 'zoom_changed', () => { syncApt(); declutter(); });
   kakao.maps.event.addListener(map, 'dragend', () => { syncApt(); declutter(); });
+  // panTo()(동 선택·'내 동네로')는 dragend가 안 뜬다 — 움직임이 끝나는 idle에서 다시 정리해야
+  // 이동 뒤 라벨이 겹친 채로 남지 않는다.
+  kakao.maps.event.addListener(map, 'idle', () => { syncApt(); declutter(); });
   syncApt();
   setTimeout(declutter, 80);
 
@@ -454,7 +460,8 @@ async function mountKakao(box, ctx) {
   setTimeout(() => relayout(true), 120);
   setTimeout(() => relayout(false), 700);
   if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(() => map.relayout());
+    // 크기만 다시 맞추면 라벨 위치가 어긋난다 — relayout 뒤 declutter까지 돌린다.
+    const ro = new ResizeObserver(() => relayout(false));
     ro.observe(el);
   }
 

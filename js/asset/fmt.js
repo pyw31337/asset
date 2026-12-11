@@ -85,6 +85,21 @@ export function money(v, native = 'KRW', dec) {
   return '$' + n(v, dec ?? 2);
 }
 
+// 원화 금액(v원)을 현재 표시 통화로. 환율이 없으면 원화로 물러난다.
+// (me.js의 합계·순자산처럼 fmt.money()를 거치지 않던 KRW 전용 표시용.)
+export function moneyKr(v) {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  if (cur.mode === 'USD' && cur.fx) return '$' + n(v / cur.fx, Math.abs(v / cur.fx) >= 10000 ? 0 : 2);
+  return n(Math.round(v)) + '원';
+}
+
+// 만원 단위 부동산 금액을 현재 표시 통화로. 환율이 없으면 eok() 그대로.
+export function eokKr(man) {
+  if (man === null || man === undefined || Number.isNaN(man)) return '—';
+  if (cur.mode === 'USD' && cur.fx) return '$' + n((Number(man) * 1e4) / cur.fx, 0);
+  return eok(man);
+}
+
 export function big(v, native = 'KRW') {
   if (v === null || v === undefined || Number.isNaN(v)) return '—';
   if (native === 'KRW') {

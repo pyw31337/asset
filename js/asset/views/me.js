@@ -2,7 +2,7 @@
 // 개인 값은 서버(D1 user_assets)에서만 받는다. 이 파일에는 어떤 개인 값도 적지 않는다.
 import { snapshot, universe, reApt, disclosures, recordEvents, devProjects } from '../data.js';
 import { sec, errBox, logo } from '../ui.js';
-import { n, eok, pctS, esc, dDot, pct, tip } from '../fmt.js';
+import { n, eok, pctS, esc, dDot, pct, tip, moneyKr, eokKr } from '../fmt.js';
 import * as P from '../portfolio.js';
 import * as RT from '../realty.js?v=20261211h';
 import { watch } from '../store.js';
@@ -15,14 +15,17 @@ let SCEN = {};           // 맞춤 계산 입력값(서버 settings.asset_scenar
 let hooked = false;
 let UNI = null;
 
-const won = (v) => (v === null || v === undefined || Number.isNaN(Number(v)) ? '—' : eok(Math.round(Number(v) / 1e4)));
+// 내 자산관리 합계·순자산은 원화 기준 값이다. 헤더 통화 토글이 달러면 여기서도 달러로
+// 보여야 한다 — 예전에는 이 파일만의 money()/won()이 토글을 무시하고 항상 '원'이었다.
+// (개별 종목의 현재가 칸은 원래 통화 그대로 두는 것이 맞아 손대지 않는다.)
+const won = (v) => (v === null || v === undefined || Number.isNaN(Number(v)) ? '—' : eokKr(Math.round(Number(v) / 1e4)));
 const money = (v) => {
   if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
-  if (Math.abs(v) >= 1e8) return eok(Math.round(Number(v) / 1e4));
-  return n(Math.round(Number(v))) + '원';
+  if (Math.abs(v) >= 1e8) return eokKr(Math.round(Number(v) / 1e4));
+  return moneyKr(Math.round(Number(v)));
 };
 const share = (v, total) => (total ? (v / total) * 100 : null);
-const amt = (v) => (v === null || v === undefined ? '—' : (Math.abs(Number(v)) >= 1e6 ? won(v) : n(Math.round(Number(v))) + '원'));
+const amt = (v) => (v === null || v === undefined ? '—' : (Math.abs(Number(v)) >= 1e6 ? won(v) : moneyKr(Math.round(Number(v)))));
 
 /** 로그인 전 — 기능만 소개하고 개인 값은 한 글자도 그리지 않는다. */
 function gate(root, note) {

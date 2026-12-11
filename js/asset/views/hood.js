@@ -25,6 +25,18 @@ const ADMIN_TO_LEGAL = {
 };
 const legalOf = (umd) => ADMIN_TO_LEGAL[umd] || umd;
 
+// 헤더 '내 동네'와 prefs.hood 동기화 — 지역 선택기·지도 구 선택·직접 해시 이동 모두 여기서.
+// paintLoc()(app.js)은 부팅 때만 돌기 때문에, 여기서 바꾸지 않으면 헤더는 예전 동
+// (기본값 오류동)에 머문다. 바뀔 때만 저장하고 'lets:hood-change'를 쏘면 app.js가 헤더를 다시 그린다.
+function syncHeaderHood(region, umd) {
+  const next = { code: String(region.code), name: region.name, group: region.group_label || '', umd: umd || null };
+  const cur = prefs.hood || {};
+  if (cur.code === next.code && (cur.umd || null) === next.umd && cur.name === next.name) return;
+  prefs.hood = next;
+  savePrefs();
+  window.dispatchEvent(new CustomEvent('lets:hood-change'));
+}
+
 export async function render(root, route) {
   const [sum, rent, bounds, pop, dev, img, metro, info, bldg] = await Promise.all([
     reSummary(),
@@ -42,6 +54,9 @@ export async function render(root, route) {
   let code = route.code || prefs.hood.code;
   let region = regions.find((r) => r.code === code) || regions.find((r) => r.code === '11530') || regions[0];
   code = region.code;
+  // 이 화면이 보여주는 지역이 곧 '내 동네'다 — 헤더 표시도 같이 바꾼다.
+  // 동 화면(#/hood/r/<code>/<umd>)이면 그 동까지, 단지 화면이면 ?u= 동까지 저장한다.
+  syncHeaderHood(region, route.umd ? legalOf(route.umd) : (route.apt ? (route.u || null) : null));
 
   const [aptData, recentData, lsIdx] = await Promise.all([
     reApt(code).catch(() => null),
@@ -331,6 +346,11 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
 
   function paintMap(list) {
     clearTimeout(mapTimer);
+    // 지도를 다시 그리기 전 120ms + SDK 로딩 동안 빈 박스 대신 스켈레톤을 먼저 보여준다.
+    const box0 = body.querySelector('#hood-map');
+    if (box0 && !box0.querySelector('.mapskeleton')) {
+      box0.innerHTML = '<div class="mapwrap tilemap mapskeleton" role="status" aria-label="지도를 불러오는 중"><div class="mapskel-bar"></div><span class="mapskel-note">지도를 불러오는 중…</span></div>';
+    }
     mapTimer = setTimeout(async () => {
       const box = body.querySelector('#hood-map');
       const sum = body.querySelector('#rt-mapsum');
@@ -460,6 +480,11 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
   pop.addEventListener('click', (e) => {
     const b = e.target.closest('[data-code]');
     if (!b) return;
+    // 예전에는 해시만 바꿔 화면만 강남구로 가고 prefs.hood·헤더는 그대로였다.
+    // 고른 지역을 먼저 저장하고 헤더를 다시 그리면, 다시 그려지기 전에도 헤더가 맞는다.
+    const picked = regions.find((r) => String(r.code) === b.dataset.code);
+    if (picked) syncHeaderHood(picked, null);
+    closePop();
     location.hash = `#/hood/r/${b.dataset.code}`;
   });
   document.addEventListener('pointerdown', function close(ev) {
