@@ -7,15 +7,15 @@ import { errBox, setImgIndex } from './ui.js';
 import { bigMovers } from './calc.js';
 import { mountHeaderSearch, renderSearch } from './views/search.js';
 import * as today from './views/today.js';
-import * as cross from './views/cross.js';
+import * as cross from './views/cross.js?v=20261211i';
 import * as capital from './views/capital.js';
-import * as hood from './views/hood.js?v=20261211h';
+import * as hood from './views/hood.js?v=20261211i';
 import * as record from './views/record.js';
 import * as interests from './views/interests.js';
 import * as watchView from './views/watch.js';
 import * as detail from './views/detail.js';
 import * as taste from './views/taste.js?v=20261210a';
-import * as me from './views/me.js?v=20261211h';
+import * as me from './views/me.js?v=20261211i';
 
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
 /* 상단 내비게이션은 공용 메뉴만(LDS v5.3 §14). 좋아요·내 자산은 우측 [마이페이지] 안으로. */
@@ -225,6 +225,14 @@ function paintCur() {
   b1.classList.toggle('usd', prefs.mode === 'USD');
   const b2 = document.getElementById('curbtn-m');
   b2.innerHTML = prefs.mode === 'USD' ? '<b>$ 달러</b>' : '<b>원화</b>';
+  // 달러 모드인데 환율(KRW=X)이 아직 없으면 money()는 조용히 원화로 물러난다.
+  // 버튼에 이유를 적어 두면 '눌러도 안 바뀐다'는 혼란이 없다.
+  const noFx = prefs.mode === 'USD' && !curState.fx;
+  const hint = noFx ? '달러 환율 자료가 없어 원화로 표시합니다'
+    : (curState.fx ? `원/달러 ${n(curState.fx, 2)} 기준` : '');
+  b1.title = hint;
+  b1.setAttribute('aria-label', noFx ? '표시 통화 바꾸기 — 환율 자료 없음' : '표시 통화 바꾸기');
+  if (b2) b2.title = hint;
   curState.mode = prefs.mode;
 }
 
@@ -234,10 +242,20 @@ function paintLoc() {
   document.querySelectorAll('[data-locname]').forEach((el) => { el.textContent = label; });
 }
 
-function toggleCur() {
+async function toggleCur() {
   prefs.mode = prefs.mode === 'USD' ? 'KRW' : 'USD';
   savePrefs();
   paintCur();
+  // 부팅 때 시세 스냅샷이 아직 안 왔거나 실패했으면 cur.fx가 비어 달러 표시가 안 된다.
+  // 토글할 때 한 번 더 받아오면, 늦게 온 환율에도 달러 표시가 붙는다.
+  if (prefs.mode === 'USD' && !curState.fx) {
+    try {
+      const snap = await snapshot();
+      const fx = snap._idx.get('KRW=X');
+      if (fx) setFx(fx.last);
+    } catch { /* 환율 없이 원화로 표시 — paintCur()이 버튼에 이유를 적는다 */ }
+    paintCur();
+  }
   route();
 }
 
@@ -316,6 +334,9 @@ document.getElementById('curbtn-m').addEventListener('click', toggleCur);
 document.getElementById('locbtn').addEventListener('click', (e) => locPanel(e.currentTarget));
 document.getElementById('locbtn-m').addEventListener('click', (e) => locPanel(e.currentTarget));
 window.addEventListener('hashchange', route);
+// 지역 선택기·지도·동 화면에서 prefs.hood가 바뀌면 헤더 '내 동네' 표시를 다시 그린다.
+// (예전에는 header() 부팅 때만 paintLoc()이 돌아 헤더가 예전 동에 머물렀다.)
+window.addEventListener('lets:hood-change', paintLoc);
 window.addEventListener('watch-change', syncTargets);
 mountHeaderSearch();
 header();

@@ -15,11 +15,14 @@ export function logo(sym, name, cls = '') {
   return `<span class="lgimg ${cls}"><img src="${root}data/img/logo/${esc(f)}" alt="${esc(name ? name + ' 로고' : '')}" width="20" height="20" loading="lazy" data-lg>${fallback}</span>`;
 }
 
-// 단지 썸네일 — ① 좌표가 있으면 OSM 미니 지도 ② 자유 라이선스 사진 ③ 세대수·준공 스펙 도식 ④ 건물 도식
+// 단지 썸네일 — ① 좌표가 있으면 카카오 정적 지도 ② 자유 라이선스 사진 ③ 세대수·준공 스펙 도식 ④ 건물 도식
+// 출처 표기는 파일마다 다르다: 새로 받은 파일은 index.json에 src:'© Kakao'가 있고,
+// src가 없는 기존 32곳은 OSM 시절 파일이라 OSM 표기를 그대로 둔다(--force로 다시 받으면 바뀐다).
 export function aptThumb(code, apt, cls = '', info = null) {
   const map = IMG?.aptmap?.[`${code}|${apt}`];
   if (map?.f) {
-    return `<span class="at map ${cls}" title="${esc(apt)} 위치 · © OpenStreetMap contributors"><img src="${root}data/img/aptmap/${esc(map.f)}" alt="${esc(apt)} 위치 지도" loading="lazy" width="420" height="280"></span>`;
+    const credit = map.src || '© OpenStreetMap contributors';
+    return `<span class="at map ${cls}" title="${esc(apt)} 위치 · ${esc(credit)}"><img src="${root}data/img/aptmap/${esc(map.f)}" alt="${esc(apt)} 위치 지도" loading="lazy" width="420" height="280"></span>`;
   }
   const it = IMG?.apt?.[`${code}|${apt}`];
   if (it?.f) {
