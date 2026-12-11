@@ -36,8 +36,6 @@ export async function render(root) {
   <section class="hero">
     <div class="kick"><span>자본 · 공시</span>${tip(`공시 ${dDot(disc.updated_at.slice(0, 10))} ${disc.updated_at.slice(11, 16)} · DART`, 'tip-r', '자료 기준일')}</div>
     <h1 class="big">누가 사고, 누가 팔았나.</h1>
-    <p class="lede">금융감독원 DART에 올라온 <b>${disc.items.length}건</b>의 공시, 최근 45일 <b>${it.length}건</b>의 임원·주요주주 매매,
-      5% 대량보유 <b>${m5.length}건</b>을 원문 링크와 함께 모았습니다.</p>
     <div class="sig q4">
       <div><span class="k">5% 대량보유</span><span class="v">${n(m5.length)}<small>건</small></span>
         <span class="d">신규·증가 ${m5.filter((x) => x.pct_change > 0).length} · 감소 ${m5.filter((x) => x.pct_change < 0).length}</span></div>

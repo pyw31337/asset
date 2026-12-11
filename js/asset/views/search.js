@@ -174,7 +174,7 @@ export async function renderSearch(root, route) {
   <section class="hero" style="padding-bottom:26px">
     <div class="kick"><span>통합 검색</span><span class="now">국내·미국 주식 · ETF · 단지 · 동네 · 공시</span></div>
     <h1 class="big" style="font-size:clamp(26px,3.6vw,40px)">${q ? `‘${esc(q)}’ ${total}건` : '무엇을 찾나'}</h1>
-    <p class="lede">${q ? (total ? '' : '맞는 것이 없습니다. 종목코드나 단지 이름 일부로 다시 찾아 보세요.') : '종목명·종목코드·단지명·동 이름으로 찾습니다.'}</p>
+    ${q && !total ? '<p class="lede">맞는 것이 없습니다. 종목코드나 단지 이름 일부로 다시 찾아 보세요.</p>' : ''}
   </section>
   ${q && total ? groups.map(([label, list], gi) => sec(String(gi + 1).padStart(2, '0'), label, `${list.length}건${list.length >= 60 ? ' 이상' : ''}`,
     `<div class="list flat">${list.map((x) => `<a class="row" href="${esc(x.href)}">

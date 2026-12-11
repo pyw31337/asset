@@ -3,7 +3,7 @@
 // 계산은 브라우저에서 하고 후보 색인(data/taste_pool.json)만 받는다.
 import { optional } from '../data.js';
 import { watch, mergeAccountWatch } from '../store.js';
-import { esc, n, pctS } from '../fmt.js';
+import { esc, n, pctS, tip } from '../fmt.js';
 
 const KIND_W = { 자산군: 1.0, 시장: 0.45, 규모: 0.55, 가격대: 0.35, 밸류: 0.4, 수익성: 0.3, 추세: 0.25, 섹터: 0.5, 지역: 0.8, 지역구: 0.4 };
 const DOWN_W = 1.5;   // 별로예요는 같은 축에서 1.5배로 덜어낸다
@@ -267,7 +267,7 @@ export async function render(root) {
 
   const signedIn = !!(window.LetsAuth && window.LetsAuth.token);
   const head = `<div class="t-head"><div><span class="eyebrow">MY TASTE</span><h1>내 취향</h1>
-    <p class="lede"><b>👍 추천해요 · 👎 별로예요</b>로 남긴 종목·동네·단지를 <b>자산군 · 시장 · 규모 · 가격대 · 밸류에이션</b>으로 겹쳐 봅니다. <b>♥ 좋아요</b>는 마이페이지에 모으는 목록으로, 취향과 따로 쌓입니다.</p></div>
+    <p class="lede">${tip('👍 추천해요 · 👎 별로예요로 남긴 종목·동네·단지를 자산군 · 시장 · 규모 · 가격대 · 밸류에이션으로 겹쳐 봅니다. ♥ 좋아요는 마이페이지에 모으는 목록으로, 취향과 따로 쌓입니다.', 'tip-d', '내 취향이란')}</p></div>
     <span class="t-count">♥ <b>${likedRows.length}</b> · 취향 <b>${rows.length}</b></span></div>`;
 
   if (!rows.length) {

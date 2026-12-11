@@ -221,19 +221,17 @@ export async function render(root, route) {
       : name.startsWith('TIGER') ? { n: '미래에셋자산운용', u: 'https://www.tigeretf.com/' } : null;
     return `<div class="grid2 even">
       <div><h3 class="h3">운용사</h3>
-        <p class="lead">${issuer ? `<b>${esc(issuer.n)}</b> — ETF의 구성 종목·총보수·분배 일정은 운용사 페이지가 원문입니다. 이 화면은 시세와 수익률만 옮깁니다.` : 'ETF 운용사 정보를 이름에서 확인하지 못했습니다. 상장 보고서를 참고하세요.'}</p>
+        <p class="lead">${issuer ? `<b>${esc(issuer.n)}</b> ${tip('ETF의 구성 종목·총보수·분배 일정은 운용사 페이지가 원문입니다. 이 화면은 시세와 수익률만 옮깁니다.', 'tip-d', 'ETF 안내')}` : 'ETF 운용사 정보를 이름에서 확인하지 못했습니다. 상장 보고서를 참고하세요.'}</p>
         ${issuer ? `<p style="margin-top:10px">${srcLink(issuer.u, issuer.n + ' ETF 페이지')}</p>` : ''}</div>
       <div><h3 class="h3">읽는 법</h3>
-        <p class="note">ETF는 개별 기업이 아니라 <b>지수(바스켓)</b>입니다. 그래서 5% 대량보유·임원 매매·재무제표 항목을 이 화면에서 채우지 않습니다.
-          분배금은 DART 공시로, 추적 지수와 총보수는 운용사 페이지로 확인합니다. 같은 지수를 따르는 ETF끼리는 위 ‘같은 ETF와 비교’에서 나란히 봅니다.</p></div>
+        <p class="note">${tip('ETF는 개별 기업이 아니라 지수(바스켓)입니다. 그래서 5% 대량보유·임원 매매·재무제표 항목을 이 화면에서 채우지 않습니다. 분배금은 DART 공시로, 추적 지수와 총보수는 운용사 페이지로 확인합니다. 같은 지수를 따르는 ETF끼리는 위 ‘같은 ETF와 비교’에서 나란히 봅니다.', 'tip-d', 'ETF 읽는 법')}</p></div>
     </div>`;
   })()) : ''}
 
   ${!isKR && !isEtf ? sec('03', '공시·지분', '해외 종목',
-    `<p class="note">DART 공시·5% 대량보유·임원 매매는 <b>국내 상장사</b>만 대상입니다. 해외 종목은 이 화면에서 차트와 원화 환산 수익률만 보여줍니다.
-      ${srcLink('https://www.sec.gov/edgar/search/', 'SEC EDGAR')}에서 미국 공시를 직접 볼 수 있습니다.</p>`) : ''}
+    `<p class="note">${tip('DART 공시·5% 대량보유·임원 매매는 국내 상장사만 대상입니다. 해외 종목은 이 화면에서 차트와 원화 환산 수익률만 보여줍니다.', 'tip-d', '해외 종목 범위')} ${srcLink('https://www.sec.gov/edgar/search/', 'SEC EDGAR')}에서 미국 공시를 직접 볼 수 있습니다.</p>`) : ''}
 
-  <p class="note" style="padding:20px 0 30px">시세 ${dDot(item?.asof || '')} · ${item ? '네이버 증권·야후 파이낸스' : '네이버 증권'} · 판단하지 않습니다.</p>`;
+  <p class="note" style="padding:20px 0 30px">판단하지 않습니다. ${tip(`시세 ${dDot(item?.asof || '')} · ${item ? '네이버 증권·야후 파이낸스' : '네이버 증권'}`, 'tip-d', '시세 기준과 출처')}</p>`;
 
   if (h) {
     chart(root.querySelector('#detail-chart'), {

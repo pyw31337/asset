@@ -2,7 +2,7 @@
 // 관계망은 노드·연결선으로, 자본 이동은 원문(DART) 링크와 함께. 판단은 하지 않는다.
 import { interestsIndex, interestBrief, snapshot, imageIndex } from '../data.js';
 import { sec, srcLink, empty, avatar, avatarUrl, hasAvatar, setImgIndex } from '../ui.js';
-import { n, dDot, esc, wonShort, icon } from '../fmt.js';
+import { n, dDot, esc, wonShort, icon, tip } from '../fmt.js';
 
 const TYPE_KO = { school: '학연', family: '혈연', corp: '한 회사', region: '지연' };
 
@@ -35,7 +35,7 @@ export async function render(root, route = {}) {
       <div><span class="k">공시 기록</span><span class="v">${n(brief.stats.dated_flows)}<small>건</small></span><span class="d">최근 45일 · 날짜가 있는 이동</span></div>
       <div><span class="k">연결선</span><span class="v">${n(brief.stats.edges)}<small>개</small></span><span class="d">가족 ${brief.stats.family_pairs} · 공동지분 ${brief.stats.corp_pairs}</span></div>
     </div>
-    ${brief.backfill ? `<p class="note" style="margin-top:14px">첫 공개를 위해 ${dDot(brief.generated_at.slice(0, 10))} 자료로 채운 편입니다.</p>` : ''}
+    ${brief.backfill ? `<p class="note" style="margin-top:14px">${tip(`첫 공개를 위해 ${dDot(brief.generated_at.slice(0, 10))} 자료로 채운 편입니다.`, 'tip-d', '첫 편 자료')}</p>` : ''}
   </section>
 
   ${sec('01', '관계망', `${brief.graph.nodes.filter((x) => x.kind === 'person').length}명 · 연결선 ${brief.graph.edges.length}개`,
@@ -50,7 +50,7 @@ export async function render(root, route = {}) {
       <span class="dim">테두리·점선 = 자본 자료가 없는 참고 인물</span>
     </div>`)}
 
-  ${sec('02', '이해관계 속 자본 이동', `${brief.flows.length}건 · 금액은 추정치 · 원문 DART`,
+  ${sec('02', '이해관계 속 자본 이동', `${brief.flows.length}건 · 금액은 추정치`,
     brief.flows.length ? `<div class="tw"><table class="tbl flow">
       <thead><tr><th>인물 · 회사</th><th>구분</th><th class="r">지분·변동</th><th class="r hide-m">평가액·금액</th><th class="r hide-m">신고일</th><th class="r"></th></tr></thead>
       <tbody>${brief.flows.map((f) => `<tr>
@@ -61,16 +61,16 @@ export async function render(root, route = {}) {
         <td class="dim r hide-m" data-l="신고일">${f.date ? dDot(f.date) : '정기보고'}</td>
         <td class="r" data-l="원문">${f.dart ? srcLink(f.dart, 'DART') : (f.naver ? srcLink(f.naver, '시세') : '')}</td>
       </tr>`).join('')}</tbody></table></div>
-      <p class="note" style="margin-top:14px">지분은 정기보고서(최대주주·특수관계인)의 보유 주식 수 × 종가, 임원 매매는 증감 주식 수 × 전일 종가로 계산한 <b>추정 평가액</b>입니다. 5% 대량보유는 신고된 지분율을 그대로 적었습니다.</p>`
+      <p class="note" style="margin-top:14px">${tip('지분은 정기보고서(최대주주·특수관계인)의 보유 주식 수 × 종가, 임원 매매는 증감 주식 수 × 전일 종가로 계산한 추정 평가액입니다. 5% 대량보유는 신고된 지분율을 그대로 적었습니다.', 'tip-d', '평가액 계산 방법')}</p>`
       : empty('이 편의 인물에게서 확인된 지분·매매 기록이 없습니다.') )}
 
-  ${sec('03', '지난 편', `${idx.count}편 누적 · 매일 1편 자동`,
+  ${sec('03', '지난 편', `${idx.count}편 누적`,
     `<div class="itolist">${days.map((d) => `<a class="itol${d.date === brief.date ? ' on' : ''}" href="#/interests/${d.date}">
       <span class="dt">${dDot(d.date)}</span>
       <span class="tt">${esc(d.title)}</span>
       <span class="tag2">${esc(TYPE_KO[d.theme_type] || '')}</span>
       <span class="vv">${n(d.people)}명 · ${wonShort(d.cap_krw)}</span></a>`).join('')}</div>
-    <p class="note" style="margin-top:12px">매일 04:17·08:17 등 수집 주기마다 렛츠피플 관계 기록과 DART 지분·공시를 다시 맞춰 새 편을 만듭니다. 지난 편은 그날 만든 그대로 남습니다.</p>`)}
+    <p class="note" style="margin-top:12px">${tip('매일 04:17·08:17 등 수집 주기마다 렛츠피플 관계 기록과 DART 지분·공시를 다시 맞춰 새 편을 만듭니다. 지난 편은 그날 만든 그대로 남습니다.', 'tip-d', '편 발행 주기')}</p>`)}
 
   <details class="meta-fold">
     <summary>근거와 한계 · 출처 보기</summary>
@@ -221,7 +221,7 @@ function detail(p, brief, overview = false) {
     return `<div class="is-h withav">${avatar(p.name, 'md')}<div class="tx"><span class="k">가족 · 참고 인물</span><b>${esc(p.name)}</b>
       <p class="note">${esc(p.desc)}</p></div></div>
       <div class="is-rel">${rel}</div>
-      <p class="note">이 사람은 가족 기록에만 있어 지분·매매 자료가 없습니다. 관계를 보여주기 위해 함께 표시했습니다.</p>`;
+      <p class="note">${tip('이 사람은 가족 기록에만 있어 지분·매매 자료가 없습니다. 관계를 보여주기 위해 함께 표시했습니다.', 'tip-d', '자료가 없는 이유')}</p>`;
   }
   return `<div class="is-h withav">${avatar(p.name, 'md')}<div class="tx"><span class="k">${esc(p.role || '인물')}</span><b>${esc(p.name)}</b>
       <p class="note">${esc(p.desc || '')}</p></div></div>

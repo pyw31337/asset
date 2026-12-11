@@ -151,12 +151,12 @@ export async function render(root) {
           <td class="n r">${pctS(r.krw)}</td>
           <td class="dim r hide-m">${pctS(r.krw - r.native)}</td></tr>`).join('')}</tbody>
       </table>
-      <p class="note" style="margin-top:12px">같은 자산도 어느 통화로 보느냐에 따라 수익률이 달라집니다. 원화 환산은 같은 날짜의 원/달러를 적용했습니다.</p>
+      <p class="note" style="margin-top:12px">${tip('같은 자산도 어느 통화로 보느냐에 따라 수익률이 달라집니다. 원화 환산은 같은 날짜의 원/달러를 적용했습니다.', 'tip-d', '환율 반영 방법')}</p>
       <p class="toollinks"><a href="compare.html?assets=%5EGSPC,NVDA,005930.KS&period=1y">직접 골라 비교 · 백테스트 · CSV ${icon.arrow}</a></p>
       </div>
       <div>
         <h3 class="h3">1,000만원의 1년</h3>
-        <p class="note" style="margin-bottom:10px">1년 전에 넣었다면 오늘 얼마인가 · 환율 반영.</p>
+        <p class="note" style="margin-bottom:10px">${tip('1년 전에 넣었다면 오늘 얼마인가 · 환율 반영.', 'tip-d', '1,000만원의 1년')}</p>
         <div class="tw"><table class="tbl mini">
           ${k1000.map((x) => `<tr><td><a href="#/s/${encodeURIComponent(x.sym)}">${esc(x.name)}</a></td>
             <td class="n r">${n(x.value / 10000, 0)}만</td><td class="dim r">${pct(x.ret, 1)}</td></tr>`).join('')}
@@ -165,7 +165,7 @@ export async function render(root) {
       </div>
     </div>`)}
 
-  ${sec('03', '오늘의 시그널', `시세 ${dDot(lastD)} 종가${liveBit} · 매수·공시는 각자의 신고일`,
+  ${sec('03', '오늘의 시그널', `매수·공시는 각자의 신고일`,
     `<div class="list">${signals.map(([kind, title, sub, href, sd]) => {
       const k = ['상승', '매수'].includes(kind) ? 'up' : (['하락', '매도'].includes(kind) ? 'down' : '');
       return `<a class="row" href="${esc(href)}"><span class="dt">${dd(sd || lastD).slice(5)}</span>
@@ -196,7 +196,7 @@ export async function render(root) {
           <td class="spkcell">${spark(i.spark, { w: 92, h: 26 })}</td></tr>`;
       }).join('')}</tbody>
     </table></div>
-    <p class="note" style="margin-top:12px">시장 온도 ${temp.temp}°는 ${temp.n}개 자산 중 ${temp.up}개가 20일선 위에 있다는 비율입니다(지수 하나가 아님). 52주 위치는 1년 최저~최고 사이에서 오늘 가격의 자리이고, 오른쪽 선은 최근 3개월 종가 흐름입니다.</p>`)}
+    <p class="note" style="margin-top:12px">${tip(`시장 온도 ${temp.temp}°는 ${temp.n}개 자산 중 ${temp.up}개가 20일선 위에 있다는 비율입니다(지수 하나가 아님). 52주 위치는 1년 최저~최고 사이에서 오늘 가격의 자리이고, 오른쪽 선은 최근 3개월 종가 흐름입니다.`, 'tip-d', '온도표 읽는 법')}</p>`)}
 `;
 
   mountToday(root, snap);
