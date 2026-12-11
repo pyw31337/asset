@@ -130,7 +130,7 @@
   const COLMAP = Object.fromEntries(COLS.map((c) => [c.k, c]));
   function cell(c, it) {
     const v = it[c.k];
-    if (c.t === 'price') return `<span class="num">${fmtPrice(v, it)}</span>${it.unit && !['pt', '원'].includes(it.unit) ? ` <span class="muted" style="font-size:11.5px">${esc(it.unit)}</span>` : ''}<span class="quote-status"><span>${esc(it.asof)}</span><span>${quoteLabel(it)}</span></span>`;
+    if (c.t === 'price') return `<span class="num">${fmtPrice(v, it)}</span>${it.unit && !['pt', '원'].includes(it.unit) ? ` <span class="muted" style="font-size:12px">${esc(it.unit)}</span>` : ''}<span class="quote-status"><span>${esc(it.asof)}</span><span>${quoteLabel(it)}</span></span>`;
     if (c.t === 'pct') return pctCell(v);
     if (c.t === 'num') return v == null ? '—' : `<span class="${v >= 70 ? 'up' : v <= 30 ? 'down' : ''}">${v.toFixed(1)}</span>`;
     if (c.t === 'num1') return v == null ? '—' : `${v.toFixed(1)}%`;
