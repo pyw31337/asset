@@ -110,6 +110,14 @@ h1.big em{font-style:normal;border-bottom:3px solid var(--rule);padding-bottom:2
 .sig .v small{font-size:13.5px;font-weight:700;letter-spacing:0;margin-left:4px;color:var(--sub)}
 .sig .d{display:block;font-size:12.5px;color:var(--sub);margin-top:5px}
 .sig .d .ic{display:inline-block;vertical-align:-2px;margin-left:2px}
+/* 홈 1차 액션 — 히어로 바로 아래, 눈에 띄는 시작 버튼 (3차 UX 개선).
+   v3 톤 유지: 카드·그림자·라운드 없이, 채운 버튼은 .chips button.on과 같은 잉크 채움이다. */
+.hero-cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero-cta a{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:11px 18px;white-space:nowrap}
+.hero-cta .cta-primary{background:var(--ink);color:var(--on-ink)}
+.hero-cta .cta-primary:hover{opacity:.88}
+.hero-cta .cta-ghost{border:1px solid var(--hair);color:var(--ink)}
+.hero-cta .cta-ghost:hover{border-color:var(--ink)}
 
 /* ---------- 섹션 ---------- */
 .sec{padding:64px 0 68px;border-top:2px solid var(--rule)}
@@ -367,6 +375,8 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
   .sig .v{margin-top:0;font-size:25px;text-align:right;grid-column:2}
   .sig .k{grid-column:1}
   .sig .d{display:block;grid-column:1/-1;margin-top:2px}
+  .hero-cta{margin-top:20px}
+  .hero-cta a{flex:1 1 auto;justify-content:center}
   .sec{padding:40px 0 44px}
   .sh{gap:10px;margin-bottom:20px}
   .sh .no{font-size:11.5px;min-width:26px;padding-bottom:2px;border-bottom-width:2px}

@@ -325,6 +325,9 @@ export function chart(host, spec) {
 
     $('[data-asof]').textContent = `${series[a].d.replace(/-/g, '.')} – ${series[b].d.replace(/-/g, '.')} · ${nPts.toLocaleString()}개 지점`;
     $('[data-src]').textContent = spec.source || '';
+    // 기간이 바뀔 때마다(초기 그리기 포함) 바깥 화면에 알린다 — 섹션 제목·요약이
+    // 차트와 같은 기간을 가리키게 한다. 콜백이 없으면 아무 일도 일어나지 않는다.
+    if (typeof spec.onRange === 'function') spec.onRange(state.range, { from: series[a].d, to: series[b].d, count: nPts });
     bindHover(a, b, ind, X, Y, lo, hi);
     drawLegendForRange();
   }

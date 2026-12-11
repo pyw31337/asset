@@ -18,6 +18,9 @@ const KRW_TABLE = [
   ['SPY', 'SPY (달러)'], ['GC=F', '금 (달러/oz)'], ['BTC-USD', '비트코인 (달러)'], ['005930.KS', '삼성전자 (원)'],
 ];
 
+// 차트 기간 코드 → 섹션 제목에 쓰는 기간 말. chart.js의 RANGES와 같은 순서·값이다.
+const RANGE_LABEL = { '1M': '1개월', '3M': '3개월', '6M': '6개월', '1Y': '1년', '3Y': '3년', 'ALL': '전체' };
+
 export async function render(root) {
   const [snap, fx, ins, disc] = await Promise.all([snapshot(), fxSeries(), insiders().catch(() => null), disclosures().catch(() => null)]);
   const S = snap._idx;
@@ -120,6 +123,10 @@ export async function render(root) {
       <div><span class="k">원/달러</span><span class="v">${n(usd.last, 2)}</span>
         <span class="d">1년 전 ${n(valueAt(rows0(fx), shiftMonths(lastD, -12)), 2)} → ${pctS(usdY1)}${usdTxt ? ` (${usdTxt})` : ''}</span></div>
     </div>
+    <div class="hero-cta">
+      <a class="cta-primary" href="#/hood">내 동네 부동산 보기 ${icon.arrow}</a>
+      <a class="cta-ghost" href="#/watch">관심 종목 보기</a>
+    </div>
   </section>
 
   ${sec('01', '1년의 위치', `코스피 · ${dDot(year[0]?.d || lastD)} – ${dDot(lastD)} · ${year.length}거래일`,
@@ -139,7 +146,7 @@ export async function render(root) {
         </table></div>
         <div style="margin-top:12px">${tip(`시세 출처: 네이버 증권·야후 파이낸스 일봉. 기준 ${dDot(lastD)}${hd.phase === 'closed' || hd.phase === 'prev' ? ' 마감' : ' · 수집 ' + snapAt}`, 'tip-d', '시세 기준과 출처')}</div>
       </div>
-    </div>`)}
+    </div>`, 'kospi-sec')}
 
   ${sec('02', '달러로 번 돈, 원화로 남은 돈', `1년 수익률 · 환율 반영`,
     `<div class="grid2">
@@ -226,6 +233,16 @@ function mountToday(root, snap) {
         { d: hi.d, label: n(hi.v, 2), sub: `${dDot(hi.d)} 고점` },
         { d: lo.d, label: n(lo.v, 2), sub: `${dDot(lo.d)} 저점` },
       ],
+      // 차트 기간이 바뀌면 섹션 제목·상단 요약도 같은 기간으로 맞춘다.
+      // 차트가 그려질 때마다(초기 그리기·기간 변경·리사이즈) 불린다.
+      onRange(range, w) {
+        const s = root.querySelector('.kospi-sec');
+        if (!s) return;
+        const h = s.querySelector('.sh h2');
+        const m = s.querySelector('.sh .meta');
+        if (h) h.textContent = `${RANGE_LABEL[range] || '1년'}의 위치`;
+        if (m) m.textContent = `코스피 · ${dDot(w.from)} – ${dDot(w.to)} · ${w.count}거래일`;
+      },
     });
   });
 }
