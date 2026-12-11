@@ -305,7 +305,7 @@ export function mountToday(root, snap, fx, ks, usd) {
   if (!el || !ks) return;
   hist('^KS11').then((h) => {
     if (!h || !h.rows || !h.rows.length) { el.innerHTML = empty('코스피 차트 자료가 없습니다.'); return; }
-    chart(el, { key: 'today-kospi', series: [{ label: '코스피', color: 'var(--accent)', rows: h.rows }], height: 260, fmtV: (v) => n(v, 0), source: 'Yahoo Finance 일봉', marks: [{ d: ks.asof, v: ks.hi52, label: '52주 고점 ' + n(ks.hi52, 0) }] });
+    chart(el, { key: 'today-kospi', series: h.rows, height: 260, fmtV: (v) => n(v, 0), source: 'Yahoo Finance 일봉', marks: [{ d: ks.asof, v: ks.hi52, label: '52주 고점 ' + n(ks.hi52, 0) }] });
   }).catch(() => { el.innerHTML = empty('코스피 차트 자료를 불러오지 못했습니다.'); });
 }
 
