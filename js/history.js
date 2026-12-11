@@ -3,6 +3,8 @@
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   })[c]);
+  /* ⓘ — lds-tip.js(문서 단위 위임)가 동작을 맡는다. fmt.js tip()과 같은 마크업. */
+  const tipBtn = (text, label) => `<button class="lds-i tip-d" type="button" aria-label="${esc(label || '자세히 보기')}" aria-expanded="false" data-tip="${esc(text)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg></button>`;
   function link(label, value) {
     if (typeof value !== 'string' || !value) return '';
     try {
@@ -148,7 +150,7 @@
         const q = query.trim().toLowerCase();
         const selected = rows.filter((r) => [r.name, r.corp, r.report, r.reporter, r.apt, r.region, r.firm, r.top_corp]
           .some((value) => String(value || '').toLowerCase().includes(q)));
-        status.textContent = `${formatDate(data.updated_at)} 기준 · 검색 결과 ${countLabel(selected.length)}${section.note ? ` · ${section.note(data)}` : ''}`;
+        status.innerHTML = `검색 결과 ${countLabel(selected.length)} ${tipBtn(`기준: ${formatDate(data.updated_at)}${section.note ? ` · ${section.note(data)}` : ''}`, '자료 기준')}`;
         results.innerHTML = selected.slice(0, visible).map((row) => section.render(row, data)).join('');
         if (selected.length > visible) {
           const more = document.createElement('button');

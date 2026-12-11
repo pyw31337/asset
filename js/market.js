@@ -36,6 +36,10 @@
     if (window.LetsQuote) return ['open', 'stale'].includes(window.LetsQuote.phase(it, SNAP));
     return ['장중 일봉', '마감 미확인'].includes(quoteLabel(it));
   }
+  /* ⓘ — lds-tip.js(문서 단위 위임)가 동작을 맡는다. fmt.js tip()과 같은 마크업. */
+  function tipBtn(text, label) {
+    return `<button class="lds-i tip-d" type="button" aria-label="${esc(label || '자세히 보기')}" aria-expanded="false" data-tip="${esc(text)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg></button>`;
+  }
   function quoteNotes(it) {
     const op = { mul: '×', div: '÷', sub: '−' };
     const expression = it.expression || ({ GOLD_KRW_DON: ['mul', 'GC=F', 'KRW=X', 0.120565],
@@ -44,8 +48,8 @@
     const sources = symbols.map((sym) => `<a href="https://finance.yahoo.com/quote/${encodeURIComponent(sym)}/history/" target="_blank" rel="noopener noreferrer">Yahoo Finance ${esc(sym)}</a>`).join(' · ');
     const naverIdx = { '^KS11': 'KOSPI', '^KQ11': 'KOSDAQ' }[it.y];
     const filled = it.filled_from && naverIdx ? ` · 최근 거래일 보충 <a href="https://m.stock.naver.com/domestic/index/${naverIdx}/total" target="_blank" rel="noopener noreferrer">${esc(it.filled_from)}</a>` : '';
-    const formula = expression ? `<p class="hint">산식 ${esc(symbols.join(` ${op[expression[0]]} `))}${expression[3] ? ` × ${expression[3]}` : ''} · 거래일이 다르면 직전 값 사용</p>` : '';
-    return `<p class="hint quote-note">ⓘ ${sources} ${filled} · 수집 ${esc(capturedAt(it.fetched_at || (it.quote_status ? null : SNAP.updated_at)))}${it.timezone ? ` · 거래일 기준 ${esc(it.timezone)}` : ''}</p>${formula}`;
+    const basisTxt = `수집 ${capturedAt(it.fetched_at || (it.quote_status ? null : SNAP.updated_at))}${it.timezone ? ` · 거래일 기준 ${it.timezone}` : ''}${expression ? ` · 산식 ${symbols.join(` ${op[expression[0]]} `)}${expression[3] ? ` × ${expression[3]}` : ''} · 거래일이 다르면 직전 값 사용` : ''}`;
+    return `<p class="hint quote-note">${sources} ${filled} ${tipBtn(basisTxt, '시세 기준')}</p>`;
   }
 
   let sheetTrigger = null;
@@ -184,12 +188,12 @@
     const x = UBY[key]; if (!x) return;
     const s = snapOf(x); if (s) { openSheet(s.y, trigger); return; }
     const F = (l, v) => `<div class="fact"><div class="l">${esc(l)}</div><div class="v num">${v}</div></div>`;
-    $('#sheet').innerHTML = `<div class="sh-h"><div><div class="t">${esc(x[1])}</div><div class="s fav-s"><span class="pt">${esc(uSym(x))} · ${esc(x[2])}${uKind(x) ? ` · ${uKind(x)}` : ''}</span><span class="pt">목록 수집 ${esc(capturedAt(UNI.updated_at))} · 개별 거래 시각 미제공</span></div></div>
+    $('#sheet').innerHTML = `<div class="sh-h"><div><div class="t">${esc(x[1])}</div><div class="s fav-s"><span class="pt">${esc(uSym(x))} · ${esc(x[2])}${uKind(x) ? ` · ${uKind(x)}` : ''}</span><span class="pt">${tipBtn(`목록 수집 ${capturedAt(UNI.updated_at)} · 개별 거래 시각 미제공`, '목록 기준')}</span></div></div>
       <button class="btn starb ${st.watch.includes(`u:${key}`) ? 'on' : ''}" data-star="u:${esc(key)}">${icon(STAR)}관심</button>
       <button class="btn x" data-close aria-label="닫기">${icon(X)}</button></div>
       <div class="sh-v"><span class="v">${upFmt(x)}</span><span class="c ${sgn(x[5])}">${fmtPct(x[5])}</span></div>
       <div class="facts-g">${[F('시가총액', capFmt(x)), F('거래대금', tvFmt(x)), x[9] != null ? F('NAV', x[9].toLocaleString('ko-KR')) : '', x[10] != null ? F('3개월 수익률', pctCell(x[10])) : '', uInd(x) ? F('업종', esc(uInd(x))) : '', !isKR(x) && (x[8] || '').split('|')[1] ? F('영문 이름', esc((x[8] || '').split('|')[1])) : ''].join('')}</div>
-      <p class="hint" style="margin:14px 0 10px">이 종목은 일봉 기록을 따로 받지 않아 여기서는 차트가 없습니다. 차트·재무·뉴스는 네이버 증권에서 보실 수 있습니다.</p>
+      <p class="hint" style="margin:14px 0 10px">${tipBtn('이 종목은 일봉 기록을 따로 받지 않아 여기서는 차트가 없습니다. 차트·재무·뉴스는 네이버 증권에서 보실 수 있습니다.', '차트가 없는 이유')}</p>
       ${nvLink(uniUrl(x), '네이버 증권에서 보기', 'btn pri nvb')}`;
     showSheet(trigger);
   }
@@ -1023,7 +1027,7 @@
     const data = await rentData;
     const target = $('#rent-summary');
     if (!target) return;
-    $('#rent-meta').textContent = data?.updated_at ? capturedAt(data.updated_at) : '';
+    $('#rent-meta').innerHTML = data?.updated_at ? tipBtn(`전월세 집계 수집 ${capturedAt(data.updated_at)}`, '전월세 집계 기준') : '';
     const regions = data?.regions || [];
     const area = RP.tbl;
     const selected = regions.filter((r) => (!area.g || r.group === area.g) && (!area.c || r.code === area.c));
@@ -1031,7 +1035,7 @@
       target.innerHTML = '<p class="hint">이 지역의 공개 전월세 집계가 아직 없습니다.</p>';
       return;
     }
-    target.innerHTML = `<p class="hint">지역별 전용 59㎡·84㎡대 · 최근 6개월 · 전세가율은 같은 면적대의 전세 중위가 ÷ 매매 중위가</p>
+    target.innerHTML = `<p class="hint">${tipBtn('지역별 전용 59㎡·84㎡대 · 최근 6개월 · 전세가율은 같은 면적대의 전세 중위가 ÷ 매매 중위가', '전월세 집계 기준')}</p>
       <div class="result-scroll" tabindex="0" aria-label="지역별 전월세 집계"><table class="results"><thead><tr>
       <th scope="col">지역</th><th scope="col">거래 수</th><th scope="col">59㎡ 전세 중위가</th><th scope="col">59㎡ 전세가율</th>
       <th scope="col">84㎡ 전세 중위가</th><th scope="col">84㎡ 전세가율</th><th scope="col">월세 비중</th>

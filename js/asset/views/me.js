@@ -30,8 +30,7 @@ function gate(root, note) {
   <section class="hero me-hero">
     <div class="kick"><span>내 자산관리</span>${tip(`통합 로그인 · 본인만`, 'tip-r', '자료 기준일')}</div>
     <h1 class="big">로그인하면 내 자산이 열립니다.</h1>
-    <p class="lede">보유 주식·ETF와 우리집, 대출·현금·퇴직연금을 한 화면에서 보고 순자산과 리스크를 계산합니다.
-      값은 <b>렛츠 계정에만(비공개)</b> 저장되고, 이 공개 페이지에는 <b>어떤 개인 값도 실리지 않습니다</b>.</p>
+    <p class="lede">값은 <b>렛츠 계정에만(비공개)</b> 저장되고, 이 공개 페이지에는 <b>어떤 개인 값도 실리지 않습니다</b>.</p>
     ${note ? `<p class="me-note">${esc(note)}</p>` : ''}
     <div class="me-gate">
       <button type="button" class="me-bt" data-lauth="login">로그인 · 회원가입</button>
@@ -43,14 +42,7 @@ function gate(root, note) {
       <div><span class="k">우리집</span><span class="v">—</span><span class="d">실거래·LTV</span></div>
     </div>
   </section>
-  <section class="sec">
-    <div class="sh"><span class="no">01</span><h2>이 화면이 하는 일</h2><span class="meta">로그인 뒤 열립니다</span></div>
-    <div class="me-about">
-      <div><b>내 자산 원장</b><p>주식·ETF는 수량과 평단가로, 부동산·현금·연금·대출은 금액과 기준일로 적어 둡니다. 렛츠에셋의 시세·실거래와 붙여 평가금액과 손익을 다시 계산합니다.</p></div>
-      <div><b>퇴직 대비 현금흐름</b><p>월 고정지출과 현금성 자산으로 몇 달을 버틸 수 있는지(런웨이), 퇴직연금까지 더하면 얼마나 늘어나는지 계산합니다.</p></div>
-      <div><b>리스크 진단</b><p>부동산 편중도, LTV, 달러 노출, 퇴직연금 위험자산 한도(70%)를 점검하고 손이 필요한 곳을 짚습니다.</p></div>
-    </div>
-  </section>`;
+`;
 }
 
 /* ---------------------------------------------------------------- 데이터 */

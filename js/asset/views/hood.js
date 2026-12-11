@@ -756,7 +756,7 @@ async function renderApt(root, route, { bldgOf, region, rent, aptData, trades, i
   const noInfo = hasTrack ? '02' : '01';
   const infoSec = aptInfoSection(spec, info, rows, { aptQuery: navQuery, lat: info?.lat || zinfo?.lat || null, lon: info?.lon || zinfo?.lon || null }, noInfo);
   const bl = bldgOf ? bldgOf(name, umd) : null;
-  const bldgSec = bl ? `<p class="note" style="margin:10px 0 0">건축물대장 · ${[bl.far && `용적률 ${n(bl.far, 1)}%`, bl.bcr && `건폐율 ${n(bl.bcr, 1)}%`, bl.floor_up && `지상 ${bl.floor_up}층`, bl.floor_down && `지하 ${bl.floor_down}층`, bl.parking && `주차 ${n(bl.parking)}대`, bl.elevators && `승기 ${n(bl.elevators)}대`].filter(Boolean).join(' · ')} <span class="dim">(국토교통부 건축HUB)</span></p>` : '';
+  const bldgSec = bl ? `<p class="note" style="margin:10px 0 0">건축물대장 · ${[bl.far && `용적률 ${n(bl.far, 1)}%`, bl.bcr && `건폐율 ${n(bl.bcr, 1)}%`, bl.floor_up && `지상 ${bl.floor_up}층`, bl.floor_down && `지하 ${bl.floor_down}층`, bl.parking && `주차 ${n(bl.parking)}대`, bl.elevators && `승기 ${n(bl.elevators)}대`].filter(Boolean).join(' · ')} ${tip('출처: 국토교통부 건축HUB', 'tip-d', '출처')}</p>` : '';
   const tsec = trackSection({ detail, rows, name, code: region.code, umd, z: ask?.z, reg: zinfo?.reg, p84: p84.length >= 2 ? Math.round(median(p84)) : null, no: '01' });
 
   root.innerHTML = `

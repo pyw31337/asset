@@ -73,12 +73,11 @@
 </header>
 
 <div id="alertbar" class="alertbar" role="status" hidden></div>
-<!-- 데이터 갱신 시각: 런타임에 data/market/snapshot.json의 updated_at을 js/asset/app.js가 읽어 푸터와 상단 latebar에 표시한다(6시간 넘게 묵으면 수집 중단으로 판단). 날짜를 여기에 하드코딩하지 말 것. -->
-<div id="latebar" class="latebar" role="status" hidden></div>
+<!-- 데이터 갱신 시각: 런타임에 data/market/snapshot.json의 updated_at을 js/asset/app.js가 읽어 푸터 (i)에 표시한다(6시간 넘게 묵으면 수집 중단으로 판단). 날짜를 여기에 하드코딩하지 말 것. -->
 <main id="app" class="wrap"><div class="loading">불러오는 중…</div></main>
 
 <footer class="foot"><div class="wrap"><div class="in">
-  <div><b>렛츠에셋</b> · 기록을 보여주고 판단은 하지 않습니다.</div>
+  <div><b>렛츠에셋</b></div>
   <div class="foot-links">
     <button class="lds-i tip-r" id="foottip" type="button" aria-label="자료 기준일과 출처 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></svg></button>
     <a href="#/me">내 자산관리</a> · <a href="compare.html">자산 비교 · CSV</a>

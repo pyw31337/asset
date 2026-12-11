@@ -1017,8 +1017,6 @@ table.tbl.assets tr.me td{background:var(--surface)}
 .morewrap{margin-top:14px}
 .morebtn{width:100%;padding:13px 0;border:1px solid var(--ink);background:transparent;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .morebtn:hover{background:var(--ink);color:var(--on-ink)}
-.latebar{background:#FFF4D6;color:#6B4E00;font-size:12.5px;font-weight:600;text-align:center;padding:8px 16px;border-bottom:1px solid #E8D59A}
-.latebar[hidden]{display:none}
 .foot .late{color:#B54708;font-weight:600}
 .list .row[hidden]{display:none}
 
@@ -1125,7 +1123,6 @@ html[data-theme="dark"], html[data-lets-theme="dark"] .sres .opt:hover,html[data
 html[data-theme="dark"], html[data-lets-theme="dark"] .pop .opt:hover,html[data-theme="dark"], html[data-lets-theme="dark"] .pop .opt.sel,
 html[data-theme="dark"], html[data-lets-theme="dark"] .basis-pop button.opt:hover,html[data-theme="dark"], html[data-lets-theme="dark"] .me-sug button:hover{background:var(--hover)}
 html[data-theme="dark"], html[data-lets-theme="dark"] .alertbar{background:var(--info-bg);color:var(--info-ink);border-bottom-color:var(--info-line)}
-html[data-theme="dark"], html[data-lets-theme="dark"] .latebar{background:var(--warn-bg);color:var(--warn-ink);border-bottom-color:var(--warn-line)}
 html[data-theme="dark"], html[data-lets-theme="dark"] .foot .late{color:var(--warn-strong)}
 html[data-theme="dark"], html[data-lets-theme="dark"] .tag.live{color:var(--live-ink);border-color:var(--live-line);background:var(--live-bg)}
 /* 지도 — 타일은 어둡게 뒤집고, 위에 얹는 배지·핀은 토큰을 따른다 */

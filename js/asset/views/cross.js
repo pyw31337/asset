@@ -5,7 +5,7 @@ import {
 } from '../data.js';
 import { sec, dbar, empty, logo } from '../ui.js';
 import { ic, monogram } from '../icons.js';
-import { n, pct, pctS, eok, money, dDot, esc, icon } from '../fmt.js';
+import { n, pct, pctS, eok, money, dDot, esc, icon, tip } from '../fmt.js';
 import { prefs, savePrefs, watch } from '../store.js';
 
 const SALARY = 300;               // 만원 — 사용자가 밝힌 월급(가정)
@@ -114,7 +114,7 @@ export async function render(root) {
         <div class="d">${r.note}</div></div>`).join('')}
       <div><span class="k">월급 300만</span><div class="v">${n(basis.umdMedian / SALARY, 0)}<small>개월</small></div>
         <div class="d">${Math.floor(basis.umdMedian / SALARY / 12)}년 ${Math.round(basis.umdMedian / SALARY % 12)}개월</div></div>
-    </div><p class="note" style="margin-top:12px">${esc(basis.umd)} 최근 실거래 84㎡(전용 80~95㎡) 중위값. 표본이 적은 동은 하루 이틀 거래에 흔들립니다.</p>`
+    </div><p class="note" style="margin-top:12px">${tip(`${basis.umd} 최근 실거래 84㎡(전용 80~95㎡) 중위값. 표본이 적은 동은 하루 이틀 거래에 흔들립니다.`, 'tip-d', '중위값 기준')}</p>`
       : `<div class="empty">${esc(basis.umd || basis.label)}의 단지별 실거래 자료가 아직 없습니다. <b>내 동네</b>에서 다른 지역을 골라 보세요.</div>`)}
 
   ${sec('04', '무엇으로 계산했나', '기준가와 가정',
@@ -128,12 +128,12 @@ export async function render(root) {
       </tbody>
     </table></div>
     <div class="cols3" style="margin-top:24px">
-      <div><h3 class="h3">기준가 1년 전</h3><p class="note">${basis.type === 'gu' ? `오늘 중위가에서 평당가 상승률 ${pct(yoy, 1)}를 역산했습니다.` : `최근 6개월 84㎡ 중위를 1년 전 6개월 중위와 비교해 ${pct(yoy, 1)}로 잡았습니다.`} 표본 시점 차이로 ±1% 안팎 오차가 있을 수 있고, 수량 변화는 이 값에 민감합니다.</p></div>
-      <div><h3 class="h3">월급 300만원</h3><p class="note">세후 실수령 기준으로 단가를 고정한 <b>가정</b>입니다. 소득이 바뀌면 ‘몇 개월’도 바뀝니다.</p></div>
+      <div><h3 class="h3">기준가 1년 전</h3><p class="note">${tip((basis.type === 'gu' ? `오늘 중위가에서 평당가 상승률 ${pct(yoy, 1)}를 역산했습니다.` : `최근 6개월 84㎡ 중위를 1년 전 6개월 중위와 비교해 ${pct(yoy, 1)}로 잡았습니다.`) + ' 표본 시점 차이로 ±1% 안팎 오차가 있을 수 있고, 수량 변화는 이 값에 민감합니다.', 'tip-d', '기준가 계산 방법')}</p></div>
+      <div><h3 class="h3">월급 300만원</h3><p class="note">${tip('세후 실수령 기준으로 단가를 고정한 가정입니다. 소득이 바뀌면 ‘몇 개월’도 바뀝니다.', 'tip-d', '월급 가정')}</p></div>
       <div><h3 class="h3">주담대 조건 <span class="tag">가정</span></h3><p class="note">6억 · 4.05% (6개월 변동·1년 거치)로 계산하면 거치 기간 이자 <b>월 ${n(monthly / 1e4, 1)}만원</b>(월급의 ${pct(monthly / 1e4 / SALARY * 100, 1, false)}), 30년 원리금 균등 <b>월 ${n(equal / 1e4, 1)}만원</b>입니다. 실제 금리·상환 방식에 따라 달라지는 가정입니다.</p></div>
     </div>`)}
 
-  <p class="note" style="padding:20px 0 30px">시세 ${dDot(snap.updated_at.slice(0, 10))} · 실거래 ${dDot(basis.last || '')} · 전월세 ${rent ? dDot(rent.updated_at.slice(0, 10)) : '—'}. 배당·세금·수수료 제외.</p>`;
+  <p class="note" style="padding:20px 0 30px">배당·세금·수수료 제외. ${tip(`시세 ${dDot(snap.updated_at.slice(0, 10))} · 실거래 ${dDot(basis.last || '')} · 전월세 ${rent ? dDot(rent.updated_at.slice(0, 10)) : '—'}`, 'tip-d', '자료 기준일')}</p>`;
 
   mountBasis(root, { regions, re, current: basis });
 }
