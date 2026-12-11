@@ -92,7 +92,7 @@ function pickDongne(summary, prime) {
   return { region: pick.r, sparkVals, topHigh, series };
 }
 
-const usdOf = (snap) => (snap.items || []).find((i) => i.y === 'USDKRW=X');
+const usdOf = (snap) => (snap.items || []).find((i) => i.y === 'KRW=X' || i.y === 'USDKRW=X');
 
 export async function render(root, route) {
   const [snap, fx, ins, disc, sto, summ, prime] = await Promise.all([
@@ -102,8 +102,8 @@ export async function render(root, route) {
   ]);
   const ks = (snap.items || []).find((i) => i.y === '^KS11');
   const usd = usdOf(snap);
-  const temp = marketTemp(snap.items || []);
-  const lastD = snap.asof || '';
+  const temp = marketTemp(snap).temp ?? 0;
+  const lastD = snap.asof || (ks && ks.asof) || '';
   const snapAt = (snap.updated_at || '').replace('T', ' ').slice(0, 16);
   const gainers = (snap.items || []).filter((i) => Number.isFinite(i.chg1d)).sort((a, b) => b.chg1d - a.chg1d);
   const mover = gainers.filter((i) => TRADEABLE.has(i.group))[0] || null;
@@ -305,7 +305,7 @@ export function mountToday(root, snap, fx, ks, usd) {
   if (!el || !ks) return;
   hist('^KS11').then((h) => {
     if (!h || !h.rows || !h.rows.length) { el.innerHTML = empty('코스피 차트 자료가 없습니다.'); return; }
-    chart(el, h.rows.map((r) => ({ d: r.d, v: r.c })), { hi: ks.hi52, lo: ks.lo52 });
+    chart(el, { key: 'today-kospi', series: [{ label: '코스피', color: 'var(--accent)', rows: h.rows }], height: 260, fmtV: (v) => n(v, 0), source: 'Yahoo Finance 일봉', marks: [{ d: ks.asof, v: ks.hi52, label: '52주 고점 ' + n(ks.hi52, 0) }] });
   }).catch(() => { el.innerHTML = empty('코스피 차트 자료를 불러오지 못했습니다.'); });
 }
 
