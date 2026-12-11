@@ -1672,3 +1672,40 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
   .rt-t b{font-size:14.5px}
   .rt-nums{grid-template-columns:1fr;gap:4px}
 }
+
+/* 렛츠에셋 전면 개편 1단계 — 새 홈 모듈용 추가 규칙.
+   적용 방법: 이 파일의 내용을 css/asset.css 맨 뒤에 그대로 붙인다.
+   기존 규칙은 건드리지 않는다. (asset 개편 2026-12-12, today.js 전체 교체와 함께 적용) */
+
+/* 히어로 신선도 라인 — "어제와 달라진 것 N개" */
+.fresh{margin-top:14px;font-size:13px;line-height:1.6;color:var(--sub)}
+.fresh b{color:var(--ink2);font-weight:800}
+
+/* 좋아요 종목 움직임 스트립 — 움직인 종목이 있을 때만 뜬다 */
+.like-strip{margin-top:16px;background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;color:var(--body)}
+.like-strip b{color:var(--ink);font-weight:800}
+.like-strip a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.like-strip a:hover{opacity:.75}
+
+/* 오늘의 동네 — 썸네일이 왼쪽 칼럼을 채우게 */
+.dn-thumb .at.lead{width:100%;height:220px}
+.dn-thumb .empty{min-height:220px;display:flex;align-items:center;justify-content:center}
+
+/* 스토리·시그널 행의 작은 설명줄 */
+.list .tt small{display:block;font-size:12px;color:var(--sub);font-weight:500;margin-top:3px;line-height:1.55}
+
+/* 종목 보드 — 링크처럼 보이는 버튼 (전체 목록 보기 / 더 보기 / 선별 목록으로) */
+.linklike{background:none;border:0;padding:0;font:inherit;font-size:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.linklike:hover{opacity:.75}
+.linklike:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* 종목 보드 아래 커버리지 안내 */
+.cov-note{margin-top:14px;font-size:12.5px;color:var(--sub);line-height:1.72}
+.cov-note b{color:var(--ink2);font-weight:700}
+
+@media(max-width:640px){
+  .fresh{font-size:12.5px}
+  .like-strip{font-size:13.5px;padding:11px 12px}
+  .dn-thumb .at.lead{height:180px}
+  .dn-thumb .empty{min-height:180px}
+}
