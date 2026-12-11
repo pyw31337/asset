@@ -130,8 +130,10 @@ jobs:
         run: python3 scripts/realestate/collect_apt_coords.py
         continue-on-error: true
         timeout-minutes: 20
-      - name: 단지 지도 썸네일 (좌표 주변 OSM 타일 · 시군구별 거래 상위 8곳)
+      - name: 단지 지도 썸네일 (좌표 주변 카카오 정적 지도 · 시군구별 거래 상위 8곳)
         run: python3 scripts/media/collect_apt_mapthumbs.py --per-gu 8 --per-gu-priority 16   # 수도권은 시군구별 16곳까지
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
         continue-on-error: true
         timeout-minutes: 15
       - name: 인물 썸네일 (위키미디어 사진 → 128px WebP)
