@@ -1,5 +1,5 @@
 // 앱 셸 — 라우팅, 관제 헤더(시장온도·통화·내 동네), 통합 검색, 좋아요(♥).
-import { snapshot, marketTemp, itemCur, imageIndex } from './data.js';
+import { snapshot, marketTemp, itemCur, imageIndex, reSummary } from './data.js';
 import { syncTargets } from './sync.js';
 import { prefs, savePrefs, watch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt, mergeAccountWatch } from './store.js';
 import { setFx, cur as curState, n, dDot, esc, icon, pct } from './fmt.js';
@@ -268,12 +268,42 @@ function locPanel(anchor) {
   el.innerHTML = `<div class="hd2">내 동네</div>
     <button class="opt on" type="button" data-set="current"><span>${esc(prefs.hood.umd || prefs.hood.name)}</span><small>${esc(prefs.hood.name)}</small></button>
     ${w ? `<div class="hd2">좋아요 동네</div>${w}` : `<div class="empty">아직 좋아요한 동네가 없습니다. 내 동네 화면에서 동네를 골라 ♥를 눌러 좋아요에 모입니다.</div>`}
+    <div class="hd2">전체 지역</div>
+    <div style="padding:2px 14px 6px"><label class="search" style="width:100%">
+      <input id="loc-q" placeholder="시·군·구 찾기" aria-label="지역 찾기" autocomplete="off"></label></div>
+    <div id="loc-regions" style="max-height:min(56vh,420px);overflow:auto"><div class="empty">지역 목록을 불러오는 중…</div></div>
     <div class="foot2"><a href="#/hood/r/${prefs.hood.code}${prefs.hood.umd ? '/' + encodeURIComponent(prefs.hood.umd) : ''}">내 동네 화면 열기 ${icon.arrow}</a></div>`;
   document.body.appendChild(el);
   const rect = anchor.getBoundingClientRect();
   el.style.position = 'fixed';
   el.style.top = rect.bottom + 8 + 'px';
   el.style.right = Math.max(12, Math.min(window.innerWidth - rect.right, window.innerWidth - el.offsetWidth - 12)) + 'px';
+  // 전체 지역 목록 — 좋아요가 없어도 헤더에서 바로 지역을 바꿀 수 있게 한다.
+  // hood 화면의 '지역 바꾸기'와 같은 시도별 전체 목록 + 검색이다.
+  const listEl = el.querySelector('#loc-regions');
+  let regions = null;
+  const paintRegions = (v = '') => {
+    if (!regions) return;
+    const norm = v.trim();
+    const optHtml = (r) => `<button class="opt${r.code === prefs.hood.code ? ' on' : ''}" type="button" data-code="${r.code}">
+      <span>${esc(r.name)}</span><small>${esc(r.group_label)}</small></button>`;
+    if (!norm) {
+      const groups = [];
+      for (const r of regions) {
+        const g = groups.find((x) => x.label === r.group_label);
+        if (g) g.items.push(r); else groups.push({ label: r.group_label, items: [r] });
+      }
+      listEl.innerHTML = groups.map((g) => `<div class="hd2">${esc(g.label)} · ${g.items.length}곳</div>${g.items.map(optHtml).join('')}`).join('');
+      return;
+    }
+    const list = regions.filter((r) => r.name.includes(norm) || r.group_label.includes(norm));
+    listEl.innerHTML = list.map(optHtml).join('') || '<div class="empty" style="padding:12px">없습니다</div>';
+  };
+  reSummary().then((sum) => {
+    regions = sum.regions.filter((r) => r.months && r.n3);
+    paintRegions(el.querySelector('#loc-q')?.value || '');
+  }).catch(() => { listEl.innerHTML = '<div class="empty" style="padding:12px">지역 목록을 불러오지 못했습니다.</div>'; });
+  el.querySelector('#loc-q').addEventListener('input', (e) => paintRegions(e.target.value));
   el.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -283,6 +313,12 @@ function locPanel(anchor) {
       prefs.hood = { code: b.dataset.hood, name: b.dataset.name || b.dataset.hood, group: b.dataset.group || '', umd: b.dataset.umd || null };
       savePrefs(); paintLoc();
       location.hash = `#/hood/r/${prefs.hood.code}${prefs.hood.umd ? '/' + encodeURIComponent(prefs.hood.umd) : ''}`;
+    } else if (b.dataset.code) {
+      const picked = regions && regions.find((r) => String(r.code) === b.dataset.code);
+      if (!picked) return;
+      prefs.hood = { code: String(picked.code), name: picked.name, group: picked.group_label || '', umd: null };
+      savePrefs(); paintLoc();
+      location.hash = `#/hood/r/${picked.code}`;
     }
     el.remove();
   });
