@@ -210,17 +210,10 @@ async function header() {
       + `${late ? '\n시세 갱신이 늦어지고 있습니다(6시간 기준).' : ''}`
       + `\n렛츠에셋은 투자 권유를 하지 않습니다.`;
     if (foot) foot.setAttribute('data-tip', footTip);
-    if (late) {
-      const bar = document.getElementById('latebar');
-      if (bar) { bar.hidden = false; bar.textContent = `시세 갱신이 ${late.slice(3)}. 화면의 값은 ${dDot(snap.updated_at.slice(0, 10))} 기준입니다.`; }
-    }
   } catch {
     document.getElementById('temp').innerHTML = '시장온도 <b>—</b>';
     const foot = document.getElementById('foottip');
     if (foot) foot.setAttribute('data-tip', '시세 자료를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.');
-    // 시세 로딩 실패는 푸터만으로는 눈에 띄지 않아 상단 배너로도 알린다.
-    const bar = document.getElementById('latebar');
-    if (bar) { bar.hidden = false; bar.textContent = '시세 자료를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.'; }
   }
   paintLoc();
   paintCur();

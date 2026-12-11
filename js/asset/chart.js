@@ -1,7 +1,7 @@
 // 공통 차트 엔진 — 주식·ETF·부동산 실거래에 같은 엔진을 쓴다.
 // 기본 40일 이동평균선, 20/60/120/200일선·볼린저(20,2)·RSI(14)·거래량을 켜고 끈다.
 import { chartSaved, chartStore } from './store.js';
-import { dShort, n } from './fmt.js';
+import { dShort, n, tip } from './fmt.js';
 
 // 색은 CSS 토큰에서 읽는다 — 다크 모드에서 선·축·글자가 배경에 묻히지 않게.
 function cssv(name, fb) {
@@ -423,7 +423,7 @@ export function chart(host, spec) {
         <button type="button" data-set="vol" class="${state.vol ? 'on' : ''}">거래량</button>
       </div></div>
       <div class="r"><span class="lb"></span><div class="tg"><button type="button" data-set="reset">기본값(40일선)으로</button></div></div>
-      <p class="tip">40일 이동평균선은 기본으로 켜 둡니다. 설정은 이 브라우저에 저장됩니다.</p>`;
+      <p class="tip">${tip('40일 이동평균선은 기본으로 켜 둡니다. 설정은 이 브라우저에 저장됩니다.', 'tip-d', '차트 설정')}</p>`;
     pop.hidden = !open;
     cfgBtn.classList.toggle('open', open);
     cfgBtn.setAttribute('aria-expanded', String(open));
