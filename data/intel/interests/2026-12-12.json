@@ -1,0 +1,358 @@
+{
+ "schema": "lets_asset_interests_v1",
+ "date": "2026-12-12",
+ "generated_at": "2026-12-12T08:14:13+09:00",
+ "title": "LG — 지분이 겹치는 4명, 4.3조",
+ "kicker": "한 회사 · 자본",
+ "lede": "렛츠에셋 DART 자료에 <b>LG</b> 지분·매매가 함께 나오는 사람 중 <b>4명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>4.3조</b>입니다. 이 가운데 <b>2쌍</b>은 가족 기록으로도 이어져 있습니다.",
+ "theme": {
+  "type": "corp",
+  "type_label": "한 회사",
+  "key": "LG",
+  "label": "LG",
+  "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
+  "shared_corp": []
+ },
+ "stats": {
+  "people": 4,
+  "cap_krw": 4267351333700,
+  "flows": 6,
+  "dated_flows": 0,
+  "edges": 12,
+  "family_pairs": 2,
+  "corp_pairs": 6
+ },
+ "facts": [
+  {
+   "label": "관계로 묶인 사람",
+   "value": "4명"
+  },
+  {
+   "label": "신고된 상장주식",
+   "value": "4.3조"
+  },
+  {
+   "label": "가족 연결",
+   "value": "2쌍"
+  },
+  {
+   "label": "공동 지분",
+   "value": "6쌍"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "h:LG",
+    "kind": "hub",
+    "type": "한 회사",
+    "name": "LG",
+    "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
+    "count": 4,
+    "total": null
+   },
+   {
+    "id": "p:구광모",
+    "kind": "person",
+    "name": "구광모",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 2779750002400,
+    "rank": 12,
+    "top_corp": "LG",
+    "pct": 16.6,
+    "photo": null,
+    "qid": "Q12585346",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EA%B4%91%EB%AA%A8",
+    "source": "https://www.wikidata.org/wiki/Q12585346",
+    "educations": [
+     "경복초등학교",
+     "봉은중학교",
+     "영동고등학교 (서울)",
+     "로체스터 공과대학교 컴퓨터과학 학사"
+    ],
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {
+     "father": [
+      "구본능"
+     ]
+    }
+   },
+   {
+    "id": "p:구본능",
+    "kind": "person",
+    "name": "구본능",
+    "role": "지분",
+    "desc": "대한민국의 기업가, 희성 그룹 회장",
+    "cap_krw": 513533345600,
+    "rank": 77,
+    "top_corp": "LG",
+    "pct": 3.17,
+    "photo": null,
+    "qid": "Q16177963",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EB%B3%B8%EB%8A%A5",
+    "source": "https://www.wikidata.org/wiki/Q16177963",
+    "educations": [
+     "고려대학교"
+    ],
+    "birth": [
+     "부산광역시"
+    ],
+    "family": {
+     "father": [
+      "구자경 (기업인)"
+     ]
+    }
+   },
+   {
+    "id": "p:구본식",
+    "kind": "person",
+    "name": "구본식",
+    "role": "지분",
+    "desc": "South Korean executive (born 1958)",
+    "cap_krw": 755256803200,
+    "rank": 51,
+    "top_corp": "LG",
+    "pct": 4.66,
+    "photo": null,
+    "qid": "Q55736658",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EB%B3%B8%EC%8B%9D",
+    "source": "https://www.wikidata.org/wiki/Q55736658",
+    "educations": [
+     "신일고등학교"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:구본준",
+    "kind": "person",
+    "name": "구본준",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 218811182500,
+    "rank": 169,
+    "top_corp": "LG",
+    "pct": 1.08,
+    "photo": null,
+    "qid": "p-c620e360b786",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EB%B3%B8%EC%A4%80",
+    "source": "https://www.wikidata.org/wiki/p-c620e360b786",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "c:구자경 (기업인)",
+    "kind": "context",
+    "name": "구자경 (기업인)",
+    "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   }
+  ],
+  "edges": [
+   {
+    "a": "h:LG",
+    "b": "p:구광모",
+    "type": "한 회사",
+    "label": "LG",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:LG",
+    "b": "p:구본능",
+    "type": "한 회사",
+    "label": "LG",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:LG",
+    "b": "p:구본식",
+    "type": "한 회사",
+    "label": "LG",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:LG",
+    "b": "p:구본준",
+    "type": "한 회사",
+    "label": "LG",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구광모",
+    "b": "p:구본능",
+    "type": "가족",
+    "label": "부",
+    "evidence": "위키데이터 가족 기록",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구광모",
+    "b": "p:구본능",
+    "type": "공동 지분",
+    "label": "LG",
+    "evidence": "DART 공시에 두 사람의 LG 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구광모",
+    "b": "p:구본식",
+    "type": "공동 지분",
+    "label": "LG",
+    "evidence": "DART 공시에 두 사람의 LG 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구광모",
+    "b": "p:구본준",
+    "type": "공동 지분",
+    "label": "LG",
+    "evidence": "DART 공시에 두 사람의 LG 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구본능",
+    "b": "p:구본식",
+    "type": "공동 지분",
+    "label": "LG",
+    "evidence": "DART 공시에 두 사람의 LG 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구본능",
+    "b": "p:구본준",
+    "type": "공동 지분",
+    "label": "LG",
+    "evidence": "DART 공시에 두 사람의 LG 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구본식",
+    "b": "p:구본준",
+    "type": "공동 지분",
+    "label": "LG",
+    "evidence": "DART 공시에 두 사람의 LG 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구본능",
+    "b": "c:구자경 (기업인)",
+    "type": "가족",
+    "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "person": "구광모",
+   "kind": "지분",
+   "corp": "LG",
+   "code": "003550",
+   "shares": 25096717,
+   "pct": 16.6,
+   "value_krw": 2690368062400,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG",
+   "naver": "https://m.stock.naver.com/domestic/stock/003550"
+  },
+  {
+   "person": "구본식",
+   "kind": "지분",
+   "corp": "LG",
+   "code": "003550",
+   "shares": 7045306,
+   "pct": 4.66,
+   "value_krw": 755256803200,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG",
+   "naver": "https://m.stock.naver.com/domestic/stock/003550"
+  },
+  {
+   "person": "구본능",
+   "kind": "지분",
+   "corp": "LG",
+   "code": "003550",
+   "shares": 4790423,
+   "pct": 3.17,
+   "value_krw": 513533345600,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG",
+   "naver": "https://m.stock.naver.com/domestic/stock/003550"
+  },
+  {
+   "person": "구본준",
+   "kind": "지분",
+   "corp": "LG",
+   "code": "003550",
+   "shares": 1637024,
+   "pct": 1.08,
+   "value_krw": 175488972800,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG",
+   "naver": "https://m.stock.naver.com/domestic/stock/003550"
+  },
+  {
+   "person": "구광모",
+   "kind": "지분",
+   "corp": "LG씨엔에스",
+   "code": "064400",
+   "shares": 972600,
+   "pct": 1.0,
+   "value_krw": 89381940000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG%EC%94%A8%EC%97%94%EC%97%90%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/064400"
+  },
+  {
+   "person": "구본준",
+   "kind": "지분",
+   "corp": "LX홀딩스",
+   "code": "383800",
+   "shares": 5626261,
+   "pct": 7.38,
+   "value_krw": 43322209700,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LX%ED%99%80%EB%94%A9%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/383800"
+  }
+ ],
+ "sources": [
+  {
+   "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
+   "url": "https://pyw31337.github.io/people/"
+  },
+  {
+   "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
+   "url": "https://dart.fss.or.kr"
+  }
+ ],
+ "caveats": [
+  "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
+  "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
+  "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
+  "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
+ ],
+ "inputs": {
+  "rich_people": 300,
+  "insider_rows": 644,
+  "major5_rows": 273,
+  "disclosures": 500
+ },
+ "theme_key": "corp:LG",
+ "backfill": false
+}
