@@ -376,6 +376,15 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
           aptsByDong: byDong, aptPoints: pts,
           onPick: (p) => {
             if (p.type === 'gu') { location.hash = `#/hood/r/${p.code}`; return; }
+            // 지도에서 동을 누르면 목록도 그 동으로 좁힌다 — 동 탭 버튼과 같은 동작.
+            // 좁은 화면에서는 동 알약(chips)이 안 보여 탭만으로는 동 선택이 끝났는지 알 수 없다.
+            if (p.type === 'dong') {
+              // 지도 동 이름은 행정동, 목록의 동은 법정동 — legalOf로 맞춘다.
+              state.umd = legalOf(p.umd) || '';
+              body.querySelectorAll('#rt-dongs button').forEach((x) => x.classList.toggle('on', (x.dataset.umd || '') === state.umd));
+              paint(true);
+              return;
+            }
             if (p.type === 'apt') {
               const hit = list.find((r) => r.apt === p.apt && r.umd === p.umd);
               location.hash = `#/hood/a/${region.code}/${encodeURIComponent(p.apt)}?u=${encodeURIComponent(p.umd || '')}${hit?.z ? '&z=' + hit.z : ''}`;
