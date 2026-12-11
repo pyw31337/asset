@@ -553,6 +553,8 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 .mpin.on .dot{background:var(--ink);transform:scale(1.9);box-shadow:0 0 0 3px rgba(17,17,17,.12)}
 .mpin.on .lb{background:var(--ink);color:var(--on-ink);font-weight:800}
 .mpin.on .lb i{color:var(--on-ink)}
+/* 폴백 타일맵 declutterFallback()이 접은 라벨을 숨긴다. 점(.dot)은 남는다. */
+.mpin .lb.off{display:none}
 
 /* 구 핀(전체 보기) */
 .gpin{position:absolute;transform:translate(-50%,-50%);font-size:11px;color:var(--ink2);background:rgba(var(--bg-rgb),.82);padding:0 2px;white-space:nowrap;
