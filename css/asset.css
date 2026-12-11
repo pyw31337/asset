@@ -789,13 +789,14 @@ table.tbl.assets tr.me td{background:var(--surface)}
 /* ---------- 지도 (Phase 3 — 실제 타일 + 네이버식 배지) ---------- */
 .mapwrap.tilemap{position:relative;border:1px solid var(--hair);background:var(--surface);overflow:hidden}
 .lmap{width:100%;height:clamp(340px,48vw,560px);z-index:1;background:var(--surface)}
-.leaflet-container{font-family:inherit;font-size:12px;background:var(--surface)}
-.leaflet-container a{color:var(--ink2)}
-/* 타일 톤 — 채도를 낮춰 라이트 파스텔(네이버 지도 느낌). 글자는 살린다 */
-.tilemap[data-base="osm"] .leaflet-tile-pane{filter:saturate(.42) contrast(.9) brightness(1.07)}
-.tilemap[data-base="mono"] .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.05)}
-.leaflet-control-attribution{font-size:10px;background:rgba(var(--bg-rgb),.86)!important;color:var(--sub2)}
-.leaflet-control-scale-line{font-size:10px;color:var(--sub);border-color:var(--line-2);background:rgba(var(--bg-rgb),.7)}
+/* 지도 로딩 스켈레톤 — SDK를 받는 동안 빈 박스 대신, 실제 지도와 같은 높이의 자리 표시자.
+   .rt-mapbox 안에서는 그 박스를 꽉 채워 레이아웃이 뛰지 않게 한다. */
+.mapskeleton{display:grid;place-items:center;align-content:center;gap:14px;min-height:clamp(340px,48vw,560px)}
+.rt-mapbox>.mapskeleton{min-height:100%;height:100%}
+.mapskel-bar{width:min(220px,60%);height:10px;border-radius:5px;background:linear-gradient(90deg,var(--surface) 25%,var(--hair) 50%,var(--surface) 75%);background-size:200% 100%;animation:mapskel 1.4s linear infinite}
+.mapskel-note{font-size:12px;color:var(--sub)}
+@keyframes mapskel{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion: reduce){.mapskel-bar{animation:none}}
 
 /* 동 배지 — 알약 */
 .dmark,.smark,.devmark{background:none;border:0}
