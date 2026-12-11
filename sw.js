@@ -1,7 +1,7 @@
 // 렛츠에셋 서비스워커 — 항상 새 파일을 먼저 받고(네트워크 우선), 끊겼을 때만 저장본을 쓴다.
 // 저장은 화면을 여는 데 필요한 것(HTML·CSS·JS)과 작은 핵심 자료만, 개수 상한을 둔다.
 // 일봉(data/market/hist)·실거래(data/realestate/trades)·이미지는 크고 많아 저장하지 않는다(2026-12-05).
-const CACHE = 'lets-asset-v4';
+const CACHE = 'lets-asset-v5';
 const MAX_ENTRIES = 160;
 const SKIP = /\/data\/(market\/hist|realestate\/(trades|rent)|img|raw)\//;
 self.addEventListener('install', () => { self.skipWaiting(); });
