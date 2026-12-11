@@ -230,7 +230,7 @@ export async function render(root, route) {
         <table class="tbl mini">
           <tbody>
             ${CHG_ROWS.map(([m, label, field]) => {
-              const fxThen = fx && fx.rows ? valueAt(fx.rows, shiftMonths(snap.asof, m)) : null;
+              const fxThen = fx && fx.rows ? valueAt(fx.rows, shiftMonths(lastD, m)) : null;
               const usdChg = (usd && fxThen) ? chgPct(usd.last, fxThen) : null;
               return `<tr><td>${label}</td><td class="n r">${ks ? pctS(ks[field]) : '—'}</td><td class="dim r">원/달러 ${usdChg === null ? '—' : pctS(usdChg)}</td></tr>`;
             }).join('')}
