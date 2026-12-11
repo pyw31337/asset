@@ -600,6 +600,43 @@ function mountFallback(box, ctx) {
     }
     layerBox.innerHTML = pins.join('');
     layerBox.style.height = H + 'px';
+    declutterFallback();
+  }
+
+    // ---------- 폴백 타일맵 라벨 겹침 정리 (AS-P1-1, 320px) ----------
+  // 카카오 경로의 declutter()와 같은 원칙을 폴백에도 적용한다.
+  // 폴백에는 줌이 없어 지도 폭으로 표시 상한을 정한다: 320px 뷰포트에서
+  // 지도 폭 292px(.wrap 좌우 14px)일 때 최대 6개, 560px 미만 12개.
+  // 선택된 동은 항상 표시하고, 겹치는 라벨은 접고 점(.dot)만 남긴다.
+  // draw()가 다시 그릴 때마다(선택 변경·리사이즈) 처음부터 다시 정리한다.
+  function declutterFallback() {
+    const pins = [...layerBox.querySelectorAll('.mpin')];
+    if (!pins.length) return;
+    const W = wrap.clientWidth || 0;
+    const cap = W < 380 ? 6 : W < 560 ? 12 : 999;
+    const wr = wrap.getBoundingClientRect();
+    const items = pins.map((pin) => {
+      const lb = pin.querySelector('.lb');
+      const r = lb ? lb.getBoundingClientRect() : null;
+      return {
+        pin, lb,
+        x: r ? r.left - wr.left : 0, y: r ? r.top - wr.top : 0,
+        w: r ? r.width : 0, h: r ? r.height : 0,
+        on: pin.classList.contains('on'),
+      };
+    });
+    // 선택된 동을 먼저 배치해 항상 보이게 한다.
+    items.sort((a, b) => (b.on ? 1 : 0) - (a.on ? 1 : 0));
+    const boxes = [];
+    let shown = 0;
+    for (const it of items) {
+      if (!it.lb) continue;
+      const box = { x1: it.x - 2, y1: it.y - 2, x2: it.x + it.w + 2, y2: it.y + it.h + 2 };
+      const overlap = boxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2));
+      const show = it.on || (shown < cap && !overlap);
+      if (show) { boxes.push(box); shown += 1; }
+      it.lb.classList.toggle('off', !show);
+    }
   }
 
   function dongPrice(name) {
