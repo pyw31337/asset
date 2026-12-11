@@ -5,6 +5,7 @@
 보여준다. 한 번 만들어 저장소에 넣으므로 화면은 타일을 다시 부르지 않는다(전송·정책 부담 없음).
 
 - 대상: `data/realestate/apt_info.json` 중 좌표가 있는 단지, 시군구별 거래 많은 순 `--per-gu`곳
+  (수도권은 `--per-gu-priority`곳까지 — 서울·인천·경기 단지를 먼저·많이 만든다)
 - 저장: `data/img/aptmap/<시군구>-<해시>.webp` (420×280, 45KB 이하) + `data/img/index.json` 의 `aptmap`
 - 표기: © OpenStreetMap contributors (ODbL). 타일 서버 예절: 0.15초 간격, 실패 시 재시도 1회.
 
@@ -101,6 +102,7 @@ def make(lat: float, lon: float, z: int, dest: Path) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-gu", type=int, default=12)
+    ap.add_argument("--per-gu-priority", type=int, default=0, help="수도권(서울·인천·경기) 시군구별 상한(0이면 --per-gu와 같음)")
     ap.add_argument("--zoom", type=int, default=16)
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
@@ -120,16 +122,26 @@ def main() -> int:
         if v.get("lat") and v.get("lon"):
             code = key.split("|")[0]
             by_region.setdefault(code, []).append((key, v))
+    # 수도권 우선: 서울·인천·경기 시군구부터, 수도권은 더 많은 단지를 만든다
+    try:
+        _cfg = json.loads((ROOT / "config/realestate_regions.json").read_text())
+        _prio = {g: i for i, g in enumerate(_cfg.get("priority_groups", ["seoul", "incheon", "gyeonggi"]))}
+        _group_of = {str(c): g["id"] for g in _cfg.get("groups", []) for c, _n in g.get("regions", [])}
+        _rank = lambda c: _prio.get(_group_of.get(c, ""), len(_prio))  # noqa: E731
+    except Exception:
+        _prio, _rank = {}, lambda c: 0  # noqa: E731
+    per_gu_priority = args.per_gu_priority or args.per_gu
     made = kept = failed = 0
-    for code, items in by_region.items():
+    for code, items in sorted(by_region.items(), key=lambda kv: _rank(kv[0])):
         items.sort(key=lambda kv: -(kv[1].get("trades") or 0))
         favs = set()
         try:
             favs = {f"{a['code']}|{a['apt']}" for a in json.loads((ROOT / "config/watch_apts.json").read_text()).get("apts", [])}
         except Exception:
             pass
-        top = items[: args.per_gu]
-        top += [kv for kv in items[args.per_gu:] if f"{code}|{kv[1]['name']}" in favs]  # ★ 단지는 순위 밖이어도 포함
+        cap = per_gu_priority if _rank(code) < len(_prio) else args.per_gu
+        top = items[:cap]
+        top += [kv for kv in items[cap:] if f"{code}|{kv[1]['name']}" in favs]  # ★ 단지는 순위 밖이어도 포함
         for key, v in top:
             short = f"{code}|{v['name']}"  # 화면은 시군구|단지명 으로 찾는다
             h = hashlib.sha1(key.encode()).hexdigest()[:8]

@@ -147,7 +147,10 @@ def main():
         months = month_list(int(cfg.get("rent_backfill_months", 24)))
         recent3 = set(months[:3])
         cap = int(cfg.get("rent_max_calls_per_run", 2000))
-        targets = [(c, n) for g in cfg["groups"] for c, n in g["regions"]]
+        # 수도권 우선: 호출 한도·마감에 걸려도 서울·인천·경기부터 채워진다
+        prio = {g: i for i, g in enumerate(cfg.get("priority_groups", ["seoul", "incheon", "gyeonggi"]))}
+        ordered_groups = sorted(cfg["groups"], key=lambda g: prio.get(g["id"], len(prio)))
+        targets = [(c, n) for g in ordered_groups for c, n in g["regions"]]
         consec = 0
         for ym in months:
             for code, name in targets:

@@ -221,7 +221,10 @@ def main():
             cap = int(cfg.get("max_calls_per_run", 1200))
             consec = 0
             # 최근 달부터, 지역을 번갈아 → 한도에 걸려도 모든 지역의 최근 자료부터 채워진다
-            targets = [(c, n) for g in cfg["groups"] for c, n in g["regions"]] + [(c, v["name"]) for c, v in cfg.get("legacy", {}).items()]
+            # 수도권 우선: 호출 한도·마감에 걸려도 서울·인천·경기부터 채워진다
+            prio = {g: i for i, g in enumerate(cfg.get("priority_groups", ["seoul", "incheon", "gyeonggi"]))}
+            ordered_groups = sorted(cfg["groups"], key=lambda g: prio.get(g["id"], len(prio)))
+            targets = [(c, n) for g in ordered_groups for c, n in g["regions"]] + [(c, v["name"]) for c, v in cfg.get("legacy", {}).items()]
             deadline = started + timedelta(minutes=float(os.environ.get("RE_DEADLINE_MIN", "45")))
             pending = ((ym, code, name) for ym in months for code, name in targets)
             for ym, code, name in pending:

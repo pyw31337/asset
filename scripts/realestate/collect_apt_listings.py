@@ -236,6 +236,14 @@ def stats_bands(rows):
 
 
 # ---------------------------------------------------------------- ① 동 훑기
+def priority_rank():
+    """시군구 코드 → 우선순위(0 = 서울·인천·경기). config/realestate_regions.json 의 priority_groups 기준."""
+    cfg = read_json(os.path.join(ROOT, 'config', 'realestate_regions.json'), {})
+    prio = {g: i for i, g in enumerate(cfg.get('priority_groups', ['seoul', 'incheon', 'gyeonggi']))}
+    return {str(c): prio.get(g.get('id'), len(prio))
+            for g in cfg.get('groups', []) for c, _n in g.get('regions', [])}
+
+
 def load_regions():
     """구 코드 → 구 이름(국토부 요약)."""
     s = read_json(os.path.join(RE, 'summary.json'), {'regions': []})
@@ -288,8 +296,10 @@ def cmd_scan(args):
     dmap = load_danjis()
     molit = load_molit()
     pool = [d for d in dmap.values() if not args.region or str(d.get('code')) in args.region]
-    # 거래가 많은 단지부터 — 탐색 화면에서 먼저 보이는 곳에 호가가 붙는다
-    pool.sort(key=lambda d: -(molit.get((str(d['code']), d['name'], d['umd']), {}).get('n') or 0))
+    # 수도권 우선 + 거래 많은 순 — --max 한도에 걸려도 서울·인천·경기 단지의 호가부터 갱신한다
+    _rank = priority_rank()
+    pool.sort(key=lambda d: (_rank.get(str(d.get('code')), len(_rank)),
+                             -(molit.get((str(d['code']), d['name'], d['umd']), {}).get('n') or 0)))
     done = 0
     for d in pool:
         if args.max and done >= args.max:

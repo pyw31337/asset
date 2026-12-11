@@ -102,6 +102,14 @@ def main() -> int:
     codes = sorted({k.split("|")[0] for k in info["items"]})
     if args.regions:
         codes = [c for c in codes if c in args.regions.split(",")]
+    # 수도권 우선: 서울·인천·경기 단지의 좌표부터 채운다
+    try:
+        _cfg = json.loads((ROOT / "config/realestate_regions.json").read_text())
+        _prio = {g: i for i, g in enumerate(_cfg.get("priority_groups", ["seoul", "incheon", "gyeonggi"]))}
+        _group_of = {str(c): g["id"] for g in _cfg.get("groups", []) for c, _n in g.get("regions", [])}
+        codes.sort(key=lambda c: _prio.get(_group_of.get(c, ""), len(_prio)))
+    except Exception:
+        pass
     found = total = 0
     for code in codes:
         region = sgg.get(code)

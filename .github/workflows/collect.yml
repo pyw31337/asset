@@ -110,7 +110,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
       - name: 단지 사진 (Wikimedia Commons 자유 라이선스만 · 0건이면 그대로 둔다)
-        run: python3 scripts/media/collect_apt_photos.py --per-gu 6
+        run: python3 scripts/media/collect_apt_photos.py --per-gu 6 --per-gu-priority 10   # 수도권은 시군구별 10곳까지
         continue-on-error: true
         timeout-minutes: 10
       # ---- 단지 기본정보·좌표·지도 썸네일, 인물 썸네일 (2026-12-04 보강) ----
@@ -131,7 +131,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 20
       - name: 단지 지도 썸네일 (좌표 주변 OSM 타일 · 시군구별 거래 상위 8곳)
-        run: python3 scripts/media/collect_apt_mapthumbs.py --per-gu 8
+        run: python3 scripts/media/collect_apt_mapthumbs.py --per-gu 8 --per-gu-priority 16   # 수도권은 시군구별 16곳까지
         continue-on-error: true
         timeout-minutes: 15
       - name: 인물 썸네일 (위키미디어 사진 → 128px WebP)

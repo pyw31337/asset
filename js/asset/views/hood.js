@@ -420,26 +420,43 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
   paintWatch(body);
   drawRegionChart(body, region, trades);
 
-  // 지역 선택 패널
+  // 지역 선택 패널 — 검색 + 시도별 전체 목록. 목록이 상단 헤더에 가려지지 않게
+  // .cfgpop 은 .dtitle 기준 절대 위치·z-index 300 으로 헤더(60) 위에 뜬다(css/asset.css).
   const btn = document.querySelector('#region-btn');
   const pop = document.querySelector('#region-pop');
   if (!btn || !pop) return;
-  pop.innerHTML = `<div style="padding:4px 0 8px"><label class="search" style="width:100%">
+  pop.innerHTML = `<div style="padding:2px 0 10px"><label class="search" style="width:100%">
       <input id="region-q" placeholder="시·군·구 찾기" aria-label="지역 찾기"></label></div>
-    <div id="region-list" style="max-height:300px;overflow:auto"></div>`;
+    <div id="region-list"></div>`;
+  const optHtml = (r) => `<button class="opt${r.code === region.code ? ' on' : ''}" type="button" data-code="${r.code}">
+      <span>${esc(r.name)}</span><small>${esc(r.group_label)}</small></button>`;
   const paintRegions = (v = '') => {
     const norm = v.trim();
-    const list = regions.filter((r) => !norm || r.name.includes(norm) || r.group_label.includes(norm));
-    pop.querySelector('#region-list').innerHTML = list.slice(0, 80).map((r) => `<button class="opt ${r.code === region.code ? 'on' : ''}" type="button" data-code="${r.code}">
-      <span>${esc(r.name)}</span><small>${esc(r.group_label)}</small></button>`).join('') || '<div class="empty" style="padding:12px">없습니다</div>';
+    const listEl = pop.querySelector('#region-list');
+    if (!norm) {
+      // 검색어가 없을 땐 시도별로 묶은 전체 목록(자름 없음)
+      const groups = [];
+      for (const r of regions) {
+        const g = groups.find((x) => x.label === r.group_label);
+        if (g) g.items.push(r); else groups.push({ label: r.group_label, items: [r] });
+      }
+      listEl.innerHTML = groups.map((g) => `<div class="rg-h">${esc(g.label)} · ${g.items.length}곳</div>
+        <div class="rg-grid">${g.items.map(optHtml).join('')}</div>`).join('');
+      return;
+    }
+    const list = regions.filter((r) => r.name.includes(norm) || r.group_label.includes(norm));
+    listEl.innerHTML = list.map(optHtml).join('') || '<div class="empty" style="padding:12px">없습니다</div>';
   };
   paintRegions();
+  const closePop = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.classList.remove('open'); };
   btn.addEventListener('click', () => {
     pop.hidden = !pop.hidden;
     btn.setAttribute('aria-expanded', String(!pop.hidden));
+    btn.classList.toggle('open', !pop.hidden);
     if (!pop.hidden) pop.querySelector('#region-q').focus();
   });
   pop.querySelector('#region-q').addEventListener('input', (e) => paintRegions(e.target.value));
+  pop.querySelector('#region-q').addEventListener('keydown', (e) => { if (e.key === 'Escape') closePop(); });
   pop.addEventListener('click', (e) => {
     const b = e.target.closest('[data-code]');
     if (!b) return;
@@ -447,7 +464,7 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
   });
   document.addEventListener('pointerdown', function close(ev) {
     if (pop.hidden) return;
-    if (!pop.contains(ev.target) && !btn.contains(ev.target)) { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+    if (!pop.contains(ev.target) && !btn.contains(ev.target)) closePop();
   });
 }
 

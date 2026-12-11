@@ -293,6 +293,10 @@ def main() -> int:
     if ar.regions:
         codes = [c.strip() for c in ar.regions.split(",") if c.strip()]
     cfg = load(ROOT / "config/realestate_regions.json", {})
+    # 수도권 우선: --budget-min 시간 예산에 걸려도 서울·인천·경기 단지를 먼저 받는다
+    prio = {g: i for i, g in enumerate(cfg.get("priority_groups", ["seoul", "incheon", "gyeonggi"]))}
+    group_of = {str(c): g["id"] for g in cfg.get("groups", []) for c, _n in g.get("regions", [])}
+    codes.sort(key=lambda c: prio.get(group_of.get(c, ""), len(prio)))
     region_names: dict[str, str] = {}
     for g in cfg.get("groups", []):
         for c, n in g.get("regions", []):
