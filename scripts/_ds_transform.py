@@ -12,6 +12,8 @@ for p in E.rglob('*'):
         continue
     if str(p) == 'docs/LETS_DESIGN_SYSTEM_ADOPTION.md':
         continue
+    if str(p) in {'scripts/_ds_transform.py', '.github/workflows/_ds-transform.yml'}:
+        continue
     if p.suffix.lower() not in {'.html', '.js', '.css', '.json', '.md', '.py', '.yml', '.yaml', '.txt'}:
         continue
     try:
