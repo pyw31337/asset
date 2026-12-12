@@ -1,5 +1,5 @@
 // 종목·ETF 상세 — 차트(40일선 기본) + 원화/달러 수익률 + DART 공시·5%·임원·재무·지분.
-import { snapshot, universe, hist, fxSeries, disclosures, insiders, richList, fundamentals, returns, findSymbol, itemCur, valueAt, shiftMonths } from '../data.js';
+import { snapshot, universe, hist, fxSeries, disclosures, insiders, richList, fundamentals, returns, findSymbol, itemCur, valueAt, shiftMonths, intraday, kstMarketOpen, intraFresh } from '../data.js';
 import { sec, star, srcLink, empty, tag, logo, avatar } from '../ui.js';
 import { spark } from '../lists.js';
 import { ic } from '../icons.js';
@@ -57,6 +57,14 @@ export async function render(root, route) {
   // 없는 종목 코드로 들어오면 빈 표 대신 안내와 대체 경로를 보여준다(차트 JSON 404도 부르지 않는다).
   if (!item && !u) { notFound(root, route.symbol, snap); return; }
   const h = await hist(key);
+  // 장중 1분봉 — 스냅샷 수집 대상(파생 항목 제외)만 파일이 있다. 없으면 null.
+  const intra = item && !item.derived ? await intraday(item.y).catch(() => null) : null;
+  const intraOk = !!(intra && intraFresh(intra.updated_at) && (intra.points || []).length >= 2);
+  const mktNow = kstMarketOpen();
+  const myMktOpen = !item ? false
+    : String(item.group || '').startsWith('kr_') ? mktNow.kr
+      : ['us_stock', 'etf'].includes(item.group) ? mktNow.us : mktNow.any;
+  const intraStale = !!(item && !item.derived && !intraOk && myMktOpen);
   const name = item?.name || u?.n || route.symbol;
   const g = item?.group || '';
   const isEtf = g === 'etf' || g === 'kr_etf' || u?.t === 'etf';
@@ -127,6 +135,16 @@ export async function render(root, route) {
         ${cur === 'USD' ? '달러 자산이라 차트는 달러 기준입니다. 원화 환산 수익률은 아래 표에 있습니다.' : ''}</p>`
       : `<div class="empty"><b>${esc(name)}</b>의 일봉이 아직 수집되지 않았습니다. 검색·시세는 되지만 차트는 일봉 수집 대상 종목만 그립니다.
          <br>시세·차트는 네이버 증권에서도 볼 수 있습니다. ${srcLink(u ? `https://m.stock.naver.com/domestic/stock/${u.k}` : 'https://finance.naver.com', '네이버 증권')}</div>`)}
+
+  ${intraOk ? sec('01a', '장중 흐름', `장중 · 15분 지연 · ${(intra.updated_at || '').slice(11, 16)} 수집`,
+    `<div class="dprice" style="margin-top:0"><span class="p">${priceParts(intra.last, cur).num}${priceParts(intra.last, cur).unit ? `<span class="u">${priceParts(intra.last, cur).unit}</span>` : ''}</span><span class="c ${cls(intra.chg)}">${pct(intra.chg)}</span>
+      <span class="tag live">장중 · 15분 지연</span>
+      <span class="when">전일 종가 ${intra.prev_close === null || intra.prev_close === undefined ? '—' : (cur ? money(intra.prev_close, cur) : n(intra.prev_close, 2))} 기준</span></div>
+    <div style="margin-top:10px">${spark(intra.points.map((pt) => pt[1]), { w: 640, h: 96, cls: 'intra-spk' })}</div>
+    <p class="note">오늘 정규장 1분봉 ${n(intra.points.length)}개입니다. 시세는 15분 지연되며, 수집이 늦어지면 이 칸은 사라지고 전일 종가만 보여줍니다.</p>`)
+    : intraStale ? sec('01a', '장중 흐름', '장중 시세 갱신 지연',
+      `<p class="note">장중 시세 수집이 늦어지고 있어 전일 종가를 보여줍니다. 잠시 뒤 다시 열어 주세요.</p>`)
+      : ''}
 
   ${isEtf ? sec('01b', '같은 ETF와 비교', g === 'kr_etf' ? '국내 ETF · 1년 수익률' : '미국 ETF · 1년 수익률',
     (() => {

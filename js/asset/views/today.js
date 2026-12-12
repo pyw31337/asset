@@ -4,7 +4,7 @@
 // 오늘의 움직임, 좋아요 종목 움직임 순이다. 고점 비교는 "1년의 위치" 섹션으로 옮겼다.
 // 기준: asset main + 기본기능 검수 A-03(탭 하이라이트 동기화) 포함.
 // 주의: 이 파일은 기존 today.js 전체를 교체한다. index.html / data.js / 수집 워크플로는 건드리지 않는다.
-import { snapshot, fxSeries, hist, insiders, disclosures, marketTemp, universe, stories, reSummary, primeLand, valueAt, shiftMonths, imageIndex } from '../data.js';
+import { snapshot, fxSeries, hist, insiders, disclosures, marketTemp, universe, stories, reSummary, primeLand, valueAt, shiftMonths, imageIndex, intradaySnapshot, kstMarketOpen, intraFresh } from '../data.js';
 import { sec, srcLink, empty, logo, aptThumb, posBar } from '../ui.js';
 import { spark, assetTable, topMovers } from '../lists.js';
 import { chart } from '../chart.js';
@@ -95,11 +95,24 @@ function pickDongne(summary, prime) {
 const usdOf = (snap) => (snap.items || []).find((i) => i.y === 'KRW=X' || i.y === 'USDKRW=X');
 
 export async function render(root, route) {
-  const [snap, fx, ins, disc, sto, summ, prime] = await Promise.all([
+  const [snap, fx, ins, disc, sto, summ, prime, intra] = await Promise.all([
     snapshot(), fxSeries(),
     insiders().catch(() => null), disclosures().catch(() => null),
     stories().catch(() => null), reSummary().catch(() => null), primeLand().catch(() => null),
+    intradaySnapshot().catch(() => null),
   ]);
+  /* 장중 값 — 장이 열려 있고 수집이 신선할 때만 쓴다. 아니면 전일 종가 그대로. */
+  const mkt = kstMarketOpen();
+  const intraOk = !!(intra && mkt.any && intraFresh(intra.updated_at));
+  const intraOf = (y) => (intraOk ? intra._idx.get(y) || null : null);
+  const intraAt = intraOk ? (intra.updated_at || '').slice(11, 16) : '';
+  const ksIntra = intraOf('^KS11');
+  const usdIntra = intraOf('KRW=X');
+  const intraMovers = intraOk
+    ? (snap.items || []).filter((i) => TRADEABLE.has(i.group) && intra._idx.has(i.y) && Number.isFinite(intra._idx.get(i.y).chg))
+      .map((i) => ({ name: i.name, y: i.y, chg: intra._idx.get(i.y).chg }))
+      .sort((a, b) => b.chg - a.chg)
+    : [];
   const ks = (snap.items || []).find((i) => i.y === '^KS11');
   const usd = usdOf(snap);
   const temp = marketTemp(snap).temp ?? 0;
@@ -157,10 +170,12 @@ export async function render(root, route) {
     <p class="lede">오늘 163개 자산 가운데 <b>${upCount}개 상승</b>${mover ? ` · 가장 많이 오른 건 <b>${esc(mover.name)} ${pct(mover.chg1d)}</b>` : ''}${losers.length ? ` · 가장 많이 내린 건 <b>${esc(losers[0].name)} ${pct(losers[0].chg1d)}</b>` : ''}. ${esc(head.sub)}</p>
     ${likedMoved.length ? `<div class="like-strip">♥ 좋아요한 종목 중 <b>${likedMoved.length}개</b>가 오늘 3% 넘게 움직였습니다 — ${likedMoved.slice(0, 3).map((i) => `<a href="#/s/${encodeURIComponent(i.y)}">${esc(i.name)} ${pct(i.chg1d)}</a>`).join(' · ')} <a href="#/watch">관심 목록 보기 ${icon.arrow}</a></div>` : ''}
     <div class="sig">
-      <div><span class="k">코스피</span><span class="v">${ks ? money(ks.last, 'KRW') : '—'}</span><span class="d">${ks ? `${pct(ks.chg1d)} · ${quoteTag(ks)}` : ''}</span></div>
+      <div><span class="k">코스피</span><span class="v">${ksIntra ? money(ksIntra.last, 'KRW') : ks ? money(ks.last, 'KRW') : '—'}</span><span class="d">${ksIntra ? `${pct(ksIntra.chg)} · 장중 · 15분 지연 · ${intraAt} 수집` : ks ? `${pct(ks.chg1d)} · ${quoteTag(ks)}` : ''}</span></div>
       <div><span class="k">시장 온도</span><span class="v">${Math.round(temp)}°</span><span class="d">${temp >= 75 ? '대부분의 자산이 20일선 위' : temp <= 25 ? '대부분의 자산이 20일선 아래' : '중립'}</span></div>
-      <div><span class="k">원/달러</span><span class="v">${usd ? n(usd.last, 2) : '—'}</span><span class="d">${usd ? `${pct(usd.chg1d)} · ${quoteTag(usd)}` : ''}</span></div>
+      <div><span class="k">원/달러</span><span class="v">${usdIntra ? n(usdIntra.last, 2) : usd ? n(usd.last, 2) : '—'}</span><span class="d">${usdIntra ? `${pct(usdIntra.chg)} · 장중 · 15분 지연 · ${intraAt} 수집` : usd ? `${pct(usd.chg1d)} · ${quoteTag(usd)}` : ''}</span></div>
     </div>
+    ${intraOk && intraMovers.length >= 6 ? `<div class="like-strip">장중 움직임 <b>15분 지연 · ${intraAt} 수집</b> — 오른 쪽 ${intraMovers.slice(0, 3).map((i) => `<a href="#/s/${encodeURIComponent(i.y)}">${esc(i.name)} ${pct(i.chg)}</a>`).join(' · ')} / 내린 쪽 ${intraMovers.slice(-3).reverse().map((i) => `<a href="#/s/${encodeURIComponent(i.y)}">${esc(i.name)} ${pct(i.chg)}</a>`).join(' · ')}</div>`
+      : mkt.any ? `<div class="like-strip">장중 시세 갱신 지연 — 지금은 전일 종가를 보여줍니다.</div>` : ''}
     <div class="hero-cta">
       <a class="cta-primary" href="#/hood">내 동네 부동산 보기 ${icon.arrow}</a>
       <a class="cta-ghost" href="#/watch">관심 종목 보기 ${icon.arrow}</a>
