@@ -1,25 +1,25 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-12",
- "generated_at": "2026-12-12T08:14:13+09:00",
- "title": "LG — 지분이 겹치는 4명, 4.3조",
+ "generated_at": "2026-12-12T12:02:41+09:00",
+ "title": "HD현대 — 지분이 겹치는 4명, 4.1조",
  "kicker": "한 회사 · 자본",
- "lede": "렛츠에셋 DART 자료에 <b>LG</b> 지분·매매가 함께 나오는 사람 중 <b>4명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>4.3조</b>입니다. 이 가운데 <b>2쌍</b>은 가족 기록으로도 이어져 있습니다.",
+ "lede": "렛츠에셋 DART 자료에 <b>HD현대</b> 지분·매매가 함께 나오는 사람 중 <b>4명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>4.1조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
  "theme": {
   "type": "corp",
   "type_label": "한 회사",
-  "key": "LG",
-  "label": "LG",
+  "key": "HD현대",
+  "label": "HD현대",
   "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
   "shared_corp": []
  },
  "stats": {
   "people": 4,
-  "cap_krw": 4267351333700,
-  "flows": 6,
-  "dated_flows": 0,
-  "edges": 12,
-  "family_pairs": 2,
+  "cap_krw": 4073933632000,
+  "flows": 5,
+  "dated_flows": 2,
+  "edges": 14,
+  "family_pairs": 4,
   "corp_pairs": 6
  },
  "facts": [
@@ -29,11 +29,11 @@
   },
   {
    "label": "신고된 상장주식",
-   "value": "4.3조"
+   "value": "4.1조"
   },
   {
    "label": "가족 연결",
-   "value": "2쌍"
+   "value": "4쌍"
   },
   {
    "label": "공동 지분",
@@ -43,209 +43,251 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:LG",
+    "id": "h:HD현대",
     "kind": "hub",
     "type": "한 회사",
-    "name": "LG",
+    "name": "HD현대",
     "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
     "count": 4,
     "total": null
    },
    {
-    "id": "p:구광모",
+    "id": "p:김명수",
     "kind": "person",
-    "name": "구광모",
-    "role": "지분",
+    "name": "김명수",
+    "role": "임원",
     "desc": "대한민국의 기업인",
-    "cap_krw": 2779750002400,
-    "rank": 12,
-    "top_corp": "LG",
-    "pct": 16.6,
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "HD현대",
+    "pct": null,
     "photo": null,
-    "qid": "Q12585346",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EA%B4%91%EB%AA%A8",
-    "source": "https://www.wikidata.org/wiki/Q12585346",
+    "qid": "Q31178947",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EB%AA%85%EC%88%98",
+    "source": "https://www.wikidata.org/wiki/Q31178947",
     "educations": [
-     "경복초등학교",
-     "봉은중학교",
-     "영동고등학교 (서울)",
-     "로체스터 공과대학교 컴퓨터과학 학사"
+     "서울수송국민학교",
+     "경복중학교",
+     "경복고등학교",
+     "서울대학교 행정학과 학사"
     ],
     "birth": [
-     "서울특별시"
+     "일제강점기 충청남도 보령군"
     ],
+    "family": {}
+   },
+   {
+    "id": "p:정기선",
+    "kind": "person",
+    "name": "정기선",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 1203828024000,
+    "rank": 27,
+    "top_corp": "HD현대",
+    "pct": 9.67,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Kisun.jpg?width=320",
+    "qid": "Q55734052",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EA%B8%B0%EC%84%A0",
+    "source": "https://www.wikidata.org/wiki/Q55734052",
+    "educations": [
+     "Stanford Graduate School of Business"
+    ],
+    "birth": [],
     "family": {
      "father": [
-      "구본능"
+      "정몽준"
+     ],
+     "mother": [
+      "김영명"
      ]
     }
    },
    {
-    "id": "p:구본능",
+    "id": "p:정몽준",
     "kind": "person",
-    "name": "구본능",
+    "name": "정몽준",
     "role": "지분",
-    "desc": "대한민국의 기업가, 희성 그룹 회장",
-    "cap_krw": 513533345600,
-    "rank": 77,
-    "top_corp": "LG",
-    "pct": 3.17,
-    "photo": null,
-    "qid": "Q16177963",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EB%B3%B8%EB%8A%A5",
-    "source": "https://www.wikidata.org/wiki/Q16177963",
+    "desc": "정치인 가문이며, 기업인",
+    "cap_krw": 2870105608000,
+    "rank": 10,
+    "top_corp": "HD현대",
+    "pct": 23.05,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Mong-joon_%283x4_cropped%29.jpg?width=320",
+    "qid": "Q490114",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EC%A4%80",
+    "source": "https://www.wikidata.org/wiki/Q490114",
     "educations": [
-     "고려대학교"
+     "서울장충국민학교",
+     "중앙중학교",
+     "중앙고등학교",
+     "서울대학교 경제학 학사"
     ],
     "birth": [
      "부산광역시"
     ],
     "family": {
      "father": [
-      "구자경 (기업인)"
+      "정주영"
+     ],
+     "mother": [
+      "변중석"
+     ],
+     "spouse": [
+      "김영명"
      ]
     }
    },
    {
-    "id": "p:구본식",
+    "id": "p:조영철",
     "kind": "person",
-    "name": "구본식",
-    "role": "지분",
-    "desc": "South Korean executive (born 1958)",
-    "cap_krw": 755256803200,
-    "rank": 51,
-    "top_corp": "LG",
-    "pct": 4.66,
+    "name": "조영철",
+    "role": "임원",
+    "desc": "파이오링크 파이오링크 대표이사",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "HD현대",
+    "pct": null,
     "photo": null,
-    "qid": "Q55736658",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EB%B3%B8%EC%8B%9D",
-    "source": "https://www.wikidata.org/wiki/Q55736658",
-    "educations": [
-     "신일고등학교"
-    ],
-    "birth": [],
-    "family": {}
-   },
-   {
-    "id": "p:구본준",
-    "kind": "person",
-    "name": "구본준",
-    "role": "지분",
-    "desc": "대한민국의 기업인",
-    "cap_krw": 218811182500,
-    "rank": 169,
-    "top_corp": "LG",
-    "pct": 1.08,
-    "photo": null,
-    "qid": "p-c620e360b786",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EB%B3%B8%EC%A4%80",
-    "source": "https://www.wikidata.org/wiki/p-c620e360b786",
+    "qid": "elite-1f8a08fdfccd",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A1%B0%EC%98%81%EC%B2%A0",
+    "source": "https://www.wikidata.org/wiki/elite-1f8a08fdfccd",
     "educations": [],
     "birth": [],
     "family": {}
    },
    {
-    "id": "c:구자경 (기업인)",
+    "id": "c:김영명",
     "kind": "context",
-    "name": "구자경 (기업인)",
+    "name": "김영명",
+    "rel": "모",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:정주영",
+    "kind": "context",
+    "name": "정주영",
     "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:변중석",
+    "kind": "context",
+    "name": "변중석",
+    "rel": "모",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:LG",
-    "b": "p:구광모",
+    "a": "h:HD현대",
+    "b": "p:김명수",
     "type": "한 회사",
-    "label": "LG",
+    "label": "HD현대",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:LG",
-    "b": "p:구본능",
+    "a": "h:HD현대",
+    "b": "p:정기선",
     "type": "한 회사",
-    "label": "LG",
+    "label": "HD현대",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:LG",
-    "b": "p:구본식",
+    "a": "h:HD현대",
+    "b": "p:정몽준",
     "type": "한 회사",
-    "label": "LG",
+    "label": "HD현대",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:LG",
-    "b": "p:구본준",
+    "a": "h:HD현대",
+    "b": "p:조영철",
     "type": "한 회사",
-    "label": "LG",
+    "label": "HD현대",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "p:구광모",
-    "b": "p:구본능",
+    "a": "p:정기선",
+    "b": "p:정몽준",
     "type": "가족",
     "label": "부",
     "evidence": "위키데이터 가족 기록",
     "conf": "사실"
    },
    {
-    "a": "p:구광모",
-    "b": "p:구본능",
+    "a": "p:김명수",
+    "b": "p:정기선",
     "type": "공동 지분",
-    "label": "LG",
-    "evidence": "DART 공시에 두 사람의 LG 지분·매매가 함께 있다",
+    "label": "HD현대",
+    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:구광모",
-    "b": "p:구본식",
+    "a": "p:김명수",
+    "b": "p:정몽준",
     "type": "공동 지분",
-    "label": "LG",
-    "evidence": "DART 공시에 두 사람의 LG 지분·매매가 함께 있다",
+    "label": "HD현대",
+    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:구광모",
-    "b": "p:구본준",
+    "a": "p:김명수",
+    "b": "p:조영철",
     "type": "공동 지분",
-    "label": "LG",
-    "evidence": "DART 공시에 두 사람의 LG 지분·매매가 함께 있다",
+    "label": "HD현대",
+    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:구본능",
-    "b": "p:구본식",
+    "a": "p:정기선",
+    "b": "p:정몽준",
     "type": "공동 지분",
-    "label": "LG",
-    "evidence": "DART 공시에 두 사람의 LG 지분·매매가 함께 있다",
+    "label": "HD현대",
+    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:구본능",
-    "b": "p:구본준",
+    "a": "p:정기선",
+    "b": "p:조영철",
     "type": "공동 지분",
-    "label": "LG",
-    "evidence": "DART 공시에 두 사람의 LG 지분·매매가 함께 있다",
+    "label": "HD현대",
+    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:구본식",
-    "b": "p:구본준",
+    "a": "p:정몽준",
+    "b": "p:조영철",
     "type": "공동 지분",
-    "label": "LG",
-    "evidence": "DART 공시에 두 사람의 LG 지분·매매가 함께 있다",
+    "label": "HD현대",
+    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:구본능",
-    "b": "c:구자경 (기업인)",
+    "a": "p:정기선",
+    "b": "c:김영명",
+    "type": "가족",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:정몽준",
+    "b": "c:정주영",
     "type": "가족",
     "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:정몽준",
+    "b": "c:변중석",
+    "type": "가족",
+    "label": "모",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    }
@@ -253,82 +295,71 @@
  },
  "flows": [
   {
-   "person": "구광모",
-   "kind": "지분",
-   "corp": "LG",
-   "code": "003550",
-   "shares": 25096717,
-   "pct": 16.6,
-   "value_krw": 2690368062400,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG",
-   "naver": "https://m.stock.naver.com/domestic/stock/003550"
+   "person": "조영철",
+   "kind": "임원·주요주주",
+   "corp": "HD현대",
+   "code": "267250",
+   "shares": 2460,
+   "pct": 0.0,
+   "pct_change": 0.0,
+   "value_krw": 387696000,
+   "date": "2026-11-24",
+   "basis": "부회장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000300",
+   "naver": "https://m.stock.naver.com/domestic/stock/267250"
   },
   {
-   "person": "구본식",
-   "kind": "지분",
-   "corp": "LG",
-   "code": "003550",
-   "shares": 7045306,
-   "pct": 4.66,
-   "value_krw": 755256803200,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG",
-   "naver": "https://m.stock.naver.com/domestic/stock/003550"
+   "person": "김명수",
+   "kind": "임원·주요주주",
+   "corp": "HD현대",
+   "code": "267250",
+   "shares": 883,
+   "pct": 0.0,
+   "pct_change": 0.0,
+   "value_krw": 139160800,
+   "date": "2026-12-01",
+   "basis": "부사장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000069",
+   "naver": "https://m.stock.naver.com/domestic/stock/267250"
   },
   {
-   "person": "구본능",
+   "person": "정몽준",
    "kind": "지분",
-   "corp": "LG",
-   "code": "003550",
-   "shares": 4790423,
-   "pct": 3.17,
-   "value_krw": 513533345600,
+   "corp": "HD현대",
+   "code": "267250",
+   "shares": 18211330,
+   "pct": 23.05,
+   "value_krw": 2870105608000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG",
-   "naver": "https://m.stock.naver.com/domestic/stock/003550"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80",
+   "naver": "https://m.stock.naver.com/domestic/stock/267250"
   },
   {
-   "person": "구본준",
+   "person": "정기선",
    "kind": "지분",
-   "corp": "LG",
-   "code": "003550",
-   "shares": 1637024,
-   "pct": 1.08,
-   "value_krw": 175488972800,
+   "corp": "HD현대",
+   "code": "267250",
+   "shares": 7637985,
+   "pct": 9.67,
+   "value_krw": 1203746436000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG",
-   "naver": "https://m.stock.naver.com/domestic/stock/003550"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80",
+   "naver": "https://m.stock.naver.com/domestic/stock/267250"
   },
   {
-   "person": "구광모",
+   "person": "정기선",
    "kind": "지분",
-   "corp": "LG씨엔에스",
-   "code": "064400",
-   "shares": 972600,
-   "pct": 1.0,
-   "value_krw": 89381940000,
+   "corp": "HD현대일렉트릭",
+   "code": "267260",
+   "shares": 156,
+   "pct": 0.0,
+   "value_krw": 81588000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG%EC%94%A8%EC%97%94%EC%97%90%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/064400"
-  },
-  {
-   "person": "구본준",
-   "kind": "지분",
-   "corp": "LX홀딩스",
-   "code": "383800",
-   "shares": 5626261,
-   "pct": 7.38,
-   "value_krw": 43322209700,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LX%ED%99%80%EB%94%A9%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/383800"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD",
+   "naver": "https://m.stock.naver.com/domestic/stock/267260"
   }
  ],
  "sources": [
@@ -353,6 +384,6 @@
   "major5_rows": 273,
   "disclosures": 500
  },
- "theme_key": "corp:LG",
+ "theme_key": "corp:HD현대",
  "backfill": false
 }

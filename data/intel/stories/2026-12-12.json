@@ -82,7 +82,7 @@
    }
   ],
   "score": 9.0,
-  "generated_at": "2026-12-12T08:03:36+09:00"
+  "generated_at": "2026-12-12T11:41:44+09:00"
  },
  {
   "id": "2026-12-12-land-3",
@@ -104,54 +104,54 @@
     "value": "15억 9,000만 (이전 14억 9,500만)"
    },
    {
+    "label": "거성파스텔 84.99㎡",
+    "value": "15억 4,000만 (이전 15억 3,300만)"
+   },
+   {
     "label": "삼성 84.87㎡",
     "value": "14억 5,000만 (이전 14억)"
    },
    {
     "label": "천연뜨란채 84.74㎡",
     "value": "13억 7,000만 (이전 12억 9,000만)"
-   },
-   {
-    "label": "삼성래미안트리베라2단지 113.89㎡",
-    "value": "12억 5,000만 (이전 12억 4,000만)"
    }
   ],
   "entities": [
    {
     "type": "apt",
-    "name": "광안에일린의뜰",
-    "region": "부산 수영구",
-    "naver_land": "https://m.land.naver.com/search/result/%EA%B4%91%EC%95%88%EC%97%90%EC%9D%BC%EB%A6%B0%EC%9D%98%EB%9C%B0"
-   },
-   {
-    "type": "apt",
-    "name": "한샘",
-    "region": "대구 달서구",
-    "naver_land": "https://m.land.naver.com/search/result/%ED%95%9C%EC%83%98"
-   },
-   {
-    "type": "apt",
-    "name": "그린빌2",
-    "region": "충남 천안 서북구",
-    "naver_land": "https://m.land.naver.com/search/result/%EA%B7%B8%EB%A6%B0%EB%B9%8C2"
-   },
-   {
-    "type": "apt",
-    "name": "럭키",
-    "region": "충북 청주 청원구",
-    "naver_land": "https://m.land.naver.com/search/result/%EB%9F%AD%ED%82%A4"
-   },
-   {
-    "type": "apt",
-    "name": "영통로효성해링턴플레이스1차",
-    "region": "경기 용인 기흥구",
-    "naver_land": "https://m.land.naver.com/search/result/%EC%98%81%ED%86%B5%EB%A1%9C%ED%9A%A8%EC%84%B1%ED%95%B4%EB%A7%81%ED%84%B4%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A41%EC%B0%A8"
-   },
-   {
-    "type": "apt",
-    "name": "동탄숲속마을 모아미래도1단지",
+    "name": "동탄역푸르지오",
     "region": "경기 화성 동탄구",
-    "naver_land": "https://m.land.naver.com/search/result/%EB%8F%99%ED%83%84%EC%88%B2%EC%86%8D%EB%A7%88%EC%9D%84%20%EB%AA%A8%EC%95%84%EB%AF%B8%EB%9E%98%EB%8F%841%EB%8B%A8%EC%A7%80"
+    "naver_land": "https://m.land.naver.com/search/result/%EB%8F%99%ED%83%84%EC%97%AD%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4"
+   },
+   {
+    "type": "apt",
+    "name": "강릉유천유승한내들더퍼스트",
+    "region": "강원 강릉시",
+    "naver_land": "https://m.land.naver.com/search/result/%EA%B0%95%EB%A6%89%EC%9C%A0%EC%B2%9C%EC%9C%A0%EC%8A%B9%ED%95%9C%EB%82%B4%EB%93%A4%EB%8D%94%ED%8D%BC%EC%8A%A4%ED%8A%B8"
+   },
+   {
+    "type": "apt",
+    "name": "신안풍림",
+    "region": "경기 수원 권선구",
+    "naver_land": "https://m.land.naver.com/search/result/%EC%8B%A0%EC%95%88%ED%92%8D%EB%A6%BC"
+   },
+   {
+    "type": "apt",
+    "name": "e편한세상신곡포레스타뷰",
+    "region": "경기 의정부시",
+    "naver_land": "https://m.land.naver.com/search/result/e%ED%8E%B8%ED%95%9C%EC%84%B8%EC%83%81%EC%8B%A0%EA%B3%A1%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%83%80%EB%B7%B0"
+   },
+   {
+    "type": "apt",
+    "name": "오목천역 서희스타힐스 아파트",
+    "region": "경기 수원 권선구",
+    "naver_land": "https://m.land.naver.com/search/result/%EC%98%A4%EB%AA%A9%EC%B2%9C%EC%97%AD%20%EC%84%9C%ED%9D%AC%EC%8A%A4%ED%83%80%ED%9E%90%EC%8A%A4%20%EC%95%84%ED%8C%8C%ED%8A%B8"
+   },
+   {
+    "type": "apt",
+    "name": "관저더샵2",
+    "region": "대전 서구",
+    "naver_land": "https://m.land.naver.com/search/result/%EA%B4%80%EC%A0%80%EB%8D%94%EC%83%B52"
    }
   ],
   "sources": [
@@ -161,7 +161,7 @@
    }
   ],
   "score": 3.0,
-  "generated_at": "2026-12-12T08:03:36+09:00"
+  "generated_at": "2026-12-12T11:41:44+09:00"
  },
  {
   "id": "2026-12-12-market-1",
@@ -204,7 +204,7 @@
    }
   ],
   "score": 2.95,
-  "generated_at": "2026-12-12T08:03:36+09:00"
+  "generated_at": "2026-12-12T11:41:44+09:00"
  },
  {
   "id": "2026-12-12-disclosure-5",
@@ -289,7 +289,7 @@
    }
   ],
   "score": 2.85,
-  "generated_at": "2026-12-12T08:03:36+09:00"
+  "generated_at": "2026-12-12T11:41:44+09:00"
  },
  {
   "id": "2026-12-12-disclosure-6",
@@ -319,7 +319,7 @@
    }
   ],
   "score": 2.05,
-  "generated_at": "2026-12-12T08:03:36+09:00"
+  "generated_at": "2026-12-12T11:41:44+09:00"
  },
  {
   "id": "2026-12-12-wealth-2",
@@ -382,7 +382,7 @@
    }
   ],
   "score": 1.95,
-  "generated_at": "2026-12-12T08:03:36+09:00"
+  "generated_at": "2026-12-12T11:41:44+09:00"
  },
  {
   "id": "2026-12-12-insider-10",
@@ -471,7 +471,7 @@
    }
   ],
   "score": 1.7,
-  "generated_at": "2026-12-12T08:03:36+09:00"
+  "generated_at": "2026-12-12T11:41:44+09:00"
  },
  {
   "id": "2026-12-12-insider-11",
@@ -556,7 +556,7 @@
    }
   ],
   "score": 1.63,
-  "generated_at": "2026-12-12T08:03:36+09:00"
+  "generated_at": "2026-12-12T11:41:44+09:00"
  },
  {
   "id": "2026-12-12-disclosure-7",
@@ -641,7 +641,7 @@
    }
   ],
   "score": 1.5,
-  "generated_at": "2026-12-12T08:03:36+09:00"
+  "generated_at": "2026-12-12T11:41:44+09:00"
  },
  {
   "id": "2026-12-12-disclosure-9",
@@ -682,7 +682,7 @@
    }
   ],
   "score": 1.1,
-  "generated_at": "2026-12-12T08:03:36+09:00"
+  "generated_at": "2026-12-12T11:41:44+09:00"
  },
  {
   "id": "2026-12-12-land-4",
@@ -731,6 +731,6 @@
    }
   ],
   "score": 0.9,
-  "generated_at": "2026-12-12T08:03:36+09:00"
+  "generated_at": "2026-12-12T11:41:44+09:00"
  }
 ]
