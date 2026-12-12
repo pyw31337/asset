@@ -1709,3 +1709,8 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
   .dn-thumb .at.lead{height:180px}
   .dn-thumb .empty{min-height:180px}
 }
+
+
+/* 렛츠에셋 개편 2단계 — 장중 흐름 미니 차트.
+   적용 방법: 이 파일 내용을 css/asset.css 맨 뒤에 그대로 붙인다. */
+.intra-spk{width:100%;max-width:640px;height:auto;display:block}
