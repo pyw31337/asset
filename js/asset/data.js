@@ -59,6 +59,48 @@ export function hist(sym) {
   return p;
 }
 
+// ---------- 장중 시세 (2단계) ----------
+// 수집기: scripts/market/collect_intraday.py — 스냅샷 종목만, 15분 간격, 장 시간대만.
+// 파일이 없으면(첫 수집 전·장 마감) null — 화면은 전일 종가로 돌아간다.
+const intraCache = new Map();
+export function intraday(sym) {
+  const key = histKey(sym);
+  if (intraCache.has(key)) return intraCache.get(key);
+  const p = optional(`data/market/intraday/${key}.json`);
+  intraCache.set(key, p);
+  return p;
+}
+
+export async function intradaySnapshot() {
+  const d = await optional('data/market/intraday.json');
+  if (!d) return null;
+  if (!d._idx) d._idx = new Map((d.items || []).map((i) => [i.y, i]));
+  return d;
+}
+
+/* 지금 한국장·미국장이 열려 있는가 (KST 기준, 수집기와 같은 규칙).
+   한국장 월–금 09:00–15:30, 미국장 저녁 월–금 21:30–24:00·새벽 화–토 00:00–06:00.
+   공휴일은 거르지 못하므로, 표시 여부는 intraFresh(신선도)와 함께 판단한다. */
+export function kstMarketOpen(now = new Date()) {
+  const kst = new Date(now.getTime() + 9 * 3600000);
+  const wd = (kst.getUTCDay() + 6) % 7; // 월=0
+  const mins = kst.getUTCHours() * 60 + kst.getUTCMinutes();
+  const kr = wd < 5 && mins >= 540 && mins <= 930;
+  const us = (wd < 5 && mins >= 1290) || (wd >= 1 && wd <= 5 && mins <= 360);
+  return { kr, us, any: kr || us };
+}
+
+/* 장중 파일이 지금 보여줄 만큼 새로운가.
+   수집 15분 + 배포 수 분 + cron 지연을 감안해 45분까지 허용한다.
+   이보다 오래됐으면 수집 실패·장 마감으로 보고 전일 종가를 보여준다. */
+export function intraFresh(updatedAt, now = new Date()) {
+  if (!updatedAt) return false;
+  const t = Date.parse(updatedAt);
+  if (Number.isNaN(t)) return false;
+  const ageMin = (now.getTime() - t) / 60000;
+  return ageMin >= -5 && ageMin <= 45;
+}
+
 // ---------- 인텔 ----------
 export const disclosures = () => json('data/intel/disclosures.json');
 export const insiders = () => json('data/intel/insider_trades.json');
