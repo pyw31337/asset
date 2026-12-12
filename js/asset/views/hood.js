@@ -26,7 +26,15 @@ const ADMIN_TO_LEGAL = {
     '서초1동': '서초동', '서초2동': '서초동', '서초3동': '서초동', '서초4동': '서초동', '양재1동': '양재동', '양재2동': '양재동',
   '수궁동': '궁동', '항동': '항동', '신도림동': '신도림동', '가리봉동': '가리봉동',
 };
-const legalOf = (umd) => ADMIN_TO_LEGAL[umd] || umd;
+const legalOf = (umd, known) => {
+  if (!umd) return umd;
+  if (ADMIN_TO_LEGAL[umd]) return ADMIN_TO_LEGAL[umd];
+  if (known?.has(umd)) return umd;
+  const cand = umd.replace(/(?:본|[0-9]+(?:·[0-9]+)*)(?=동$)/, '');
+  if (cand !== umd && (!known || known.has(cand))) return cand;
+  return umd;
+};
+
 
 // 헤더 '내 동네'와 prefs.hood 동기화 — 지역 선택기·지도 구 선택·직접 해시 이동 모두 여기서.
 // paintLoc()(app.js)은 부팅 때만 돌기 때문에, 여기서 바꾸지 않으면 헤더는 예전 동
@@ -383,7 +391,7 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
             // 좁은 화면에서는 동 알약(chips)이 안 보여 탭만으로는 동 선택이 끝났는지 알 수 없다.
             if (p.type === 'dong') {
               // 지도 동 이름은 행정동, 목록의 동은 법정동 — legalOf로 맞춘다.
-              state.umd = legalOf(p.umd) || '';
+              state.umd = legalOf(p.umd, new Set(dongs)) || '';
               body.querySelectorAll('#rt-dongs button').forEach((x) => x.classList.toggle('on', (x.dataset.umd || '') === state.umd));
               paint(true);
               return;
@@ -567,9 +575,9 @@ function dongTable(trades, dongs) {
 }
 
 function popCell(pop, code, umd) {
-  const admin = Object.keys(ADMIN_TO_LEGAL).find((a) => ADMIN_TO_LEGAL[a] === umd && pop?.dongs?.[code]?.dongs?.[a]);
   const d = pop?.dongs?.[code]?.dongs;
   if (!d) return '—';
+  const admin = Object.keys(d).find((a) => legalOf(a) === umd);
   const entry = admin ? d[admin] : Object.values(d).find((x) => x.name === umd);
   if (!entry?.pop?.length || entry.pop.length < 2) return '—';
   const a = entry.pop[0], b = entry.pop[entry.pop.length - 1];
