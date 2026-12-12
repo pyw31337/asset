@@ -35,7 +35,6 @@ const legalOf = (umd, known) => {
   return umd;
 };
 
-
 // 헤더 '내 동네'와 prefs.hood 동기화 — 지역 선택기·지도 구 선택·직접 해시 이동 모두 여기서.
 // paintLoc()(app.js)은 부팅 때만 돌기 때문에, 여기서 바꾸지 않으면 헤더는 예전 동
 // (기본값 오류동)에 머문다. 바뀔 때만 저장하고 'lets:hood-change'를 쏘면 app.js가 헤더를 다시 그린다.
