@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-13T06:39:35+09:00",
+ "updated_at": "2026-12-13T18:58:34+09:00",
  "count": 12,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
   {
    "date": "2026-12-13",
-   "title": "경복고등학교 동문 5명의 상장주식 33.5조",
-   "theme_type": "school",
-   "theme_label": "경복고등학교",
-   "theme_key": "school:경복고등학교",
+   "title": "SYTS — 지분이 겹치는 5명, 1.1조",
+   "theme_type": "corp",
+   "theme_label": "SYTS",
+   "theme_key": "corp:SYTS",
    "people": 5,
-   "cap_krw": 33538525136440,
-   "flows": 13
+   "cap_krw": 1109841540000,
+   "flows": 10
   },
   {
    "date": "2026-12-12",
