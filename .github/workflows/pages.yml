@@ -112,6 +112,51 @@ jobs:
             data/observability/intraday.json
           key: intraday-data-read
           restore-keys: intraday-data-
+      # 장중 수집 예약 실행이 누락돼도 배포가 돌 때 깨운다 (2026-12-14: 15분 슬롯 연속 미실행 실측).
+      # 최근 20분 내 수집 실행이 있으면 깨우지 않아 루프와 429 악화를 막는다.
+      - name: 장중 시세가 오래됐으면 수집 깨우기
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          wake=$(python3 - <<'PY'
+          import json, os, subprocess
+          from datetime import datetime, timezone, timedelta
+
+          KST = timezone(timedelta(hours=9))
+          now = datetime.now(KST)
+          wd, mins = now.weekday(), now.hour * 60 + now.minute
+          kr = wd < 5 and 9 * 60 <= mins <= 15 * 60 + 30
+          us = (wd < 5 and mins >= 22 * 60 + 30) or (1 <= wd <= 5 and mins <= 6 * 60)
+          if not (kr or us):
+              print("0"); raise SystemExit
+          age_min = None
+          try:
+              with open("data/market/intraday.json") as f:
+                  upd = datetime.fromisoformat(json.load(f)["updated_at"])
+              age_min = (now - upd.astimezone(KST)).total_seconds() / 60
+          except Exception:
+              age_min = None
+          if age_min is not None and age_min < 20:
+              print("0"); raise SystemExit
+          # 최근 20분 안에 장중 수집 실행이 있었으면 깨우지 않는다 (루프·429 악화 방지)
+          try:
+              out = subprocess.run(
+                  ["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/collect_intraday.yml/runs?per_page=1",
+                   "--jq", ".workflow_runs[0].created_at // empty"],
+                  capture_output=True, text=True, timeout=30)
+              last = out.stdout.strip()
+              if last:
+                  last_dt = datetime.fromisoformat(last.replace("Z", "+00:00"))
+                  if (datetime.now(timezone.utc) - last_dt).total_seconds() < 20 * 60:
+                      print("0"); raise SystemExit
+          except Exception:
+              pass
+          print("1")
+          PY
+          )
+          echo "장중 수집 깨우기 여부: $wake"
+          if [ "$wake" = "1" ]; then gh workflow run collect_intraday.yml --ref main; fi
       - name: 초기 배포용 필수 시장 자료 복구
         if: ${{ hashFiles('data/market/snapshot.json') == '' }}
         run: python3 scripts/market/collect_market.py
