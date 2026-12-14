@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: read
+  actions: write   # 깨우기로 실행됐을 때 배포를 직접 디스패치 (봇 토큰 완료는 workflow_run을 못 깨움)
 
 concurrency:
   group: collect-intraday-data
@@ -68,3 +69,10 @@ jobs:
             data/market/intraday.json
             data/observability/intraday.json
           key: intraday-data-${{ github.run_id }}-${{ github.run_attempt }}
+      # 깨우기(pages)로 실행된 경우 봇 토큰이라 완료 후 workflow_run 배포가 안 걸린다 — 직접 디스패치한다.
+      - name: 깨우기로 실행됐으면 배포 디스패치
+        if: github.actor == 'github-actions[bot]'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
