@@ -1,8 +1,18 @@
 {
- "updated_at": "2026-12-14T11:01:02+09:00",
- "count": 13,
+ "updated_at": "2026-12-15T01:39:35+09:00",
+ "count": 14,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
+  {
+   "date": "2026-12-15",
+   "title": "정의선 · 정지선 — 한 집안이 든 상장주식 7.2조",
+   "theme_type": "family",
+   "theme_label": "정의선 · 정지선",
+   "theme_key": "family:정의선+정지선",
+   "people": 2,
+   "cap_krw": 7177221961740,
+   "flows": 6
+  },
   {
    "date": "2026-12-14",
    "title": "중앙고등학교 동문 2명의 상장주식 3.6조",

@@ -1,457 +1,79 @@
 {
- "updated_at": "2026-12-14T10:38:06+09:00",
+ "updated_at": "2026-12-15T01:17:39+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 64,
+  "ok": 109,
   "mismatch": [
-   {
-    "symbol": "005930.KS",
-    "name": "삼성전자",
-    "yahoo": 175900.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 179300.0,
-    "diff_pct": -1.9,
-    "ok": false
-   },
-   {
-    "symbol": "000660.KS",
-    "name": "SK하이닉스",
-    "yahoo": 1165000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 1200000.0,
-    "diff_pct": -2.92,
-    "ok": false
-   },
-   {
-    "symbol": "005935.KS",
-    "name": "삼성전자우",
-    "yahoo": 147800.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 150300.0,
-    "diff_pct": -1.66,
-    "ok": false
-   },
    {
     "symbol": "402340.KS",
     "name": "SK스퀘어",
-    "yahoo": 680000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 692000.0,
-    "diff_pct": -1.73,
-    "ok": false
-   },
-   {
-    "symbol": "373220.KS",
-    "name": "LG에너지솔루션",
-    "yahoo": 330000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 335500.0,
-    "diff_pct": -1.64,
-    "ok": false
-   },
-   {
-    "symbol": "009150.KS",
-    "name": "삼성전기",
-    "yahoo": 895000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 911000.0,
-    "diff_pct": -1.76,
-    "ok": false
-   },
-   {
-    "symbol": "005380.KS",
-    "name": "현대차",
-    "yahoo": 271500.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 275500.0,
-    "diff_pct": -1.45,
-    "ok": false
-   },
-   {
-    "symbol": "032830.KS",
-    "name": "삼성생명",
-    "yahoo": 261000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 267500.0,
-    "diff_pct": -2.43,
-    "ok": false
-   },
-   {
-    "symbol": "105560.KS",
-    "name": "KB금융",
-    "yahoo": 143400.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 144900.0,
-    "diff_pct": -1.04,
+    "yahoo": 695000.0,
+    "yahoo_date": "2026-12-14",
+    "naver": 686000.0,
+    "diff_pct": 1.31,
     "ok": false
    },
    {
     "symbol": "028260.KS",
     "name": "삼성물산",
     "yahoo": 296500.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 301500.0,
-    "diff_pct": -1.66,
+    "yahoo_date": "2026-12-14",
+    "naver": 293500.0,
+    "diff_pct": 1.02,
     "ok": false
    },
    {
-    "symbol": "034730.KS",
-    "name": "SK",
-    "yahoo": 572000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 586000.0,
-    "diff_pct": -2.39,
-    "ok": false
-   },
-   {
-    "symbol": "000270.KS",
-    "name": "기아",
-    "yahoo": 97400.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 98900.0,
-    "diff_pct": -1.52,
-    "ok": false
-   },
-   {
-    "symbol": "006400.KS",
-    "name": "삼성SDI",
-    "yahoo": 453500.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 465500.0,
-    "diff_pct": -2.58,
-    "ok": false
-   },
-   {
-    "symbol": "012330.KS",
-    "name": "현대모비스",
-    "yahoo": 374000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 396500.0,
-    "diff_pct": -5.67,
-    "ok": false
-   },
-   {
-    "symbol": "086790.KS",
-    "name": "하나금융지주",
-    "yahoo": 114000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 115300.0,
-    "diff_pct": -1.13,
-    "ok": false
-   },
-   {
-    "symbol": "034020.KS",
-    "name": "두산에너빌리티",
-    "yahoo": 47750.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 48450.0,
-    "diff_pct": -1.44,
-    "ok": false
-   },
-   {
-    "symbol": "066570.KS",
-    "name": "LG전자",
-    "yahoo": 145700.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 148600.0,
-    "diff_pct": -1.95,
-    "ok": false
-   },
-   {
-    "symbol": "011200.KS",
-    "name": "HMM",
-    "yahoo": 23800.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 23500.0,
-    "diff_pct": 1.28,
-    "ok": false
-   },
-   {
-    "symbol": "005490.KS",
-    "name": "POSCO홀딩스",
-    "yahoo": 277000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 280000.0,
-    "diff_pct": -1.07,
-    "ok": false
-   },
-   {
-    "symbol": "018260.KS",
-    "name": "삼성에스디에스",
-    "yahoo": 277000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 273500.0,
-    "diff_pct": 1.28,
-    "ok": false
-   },
-   {
-    "symbol": "010130.KS",
-    "name": "고려아연",
-    "yahoo": 960000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 972000.0,
-    "diff_pct": -1.23,
-    "ok": false
-   },
-   {
-    "symbol": "009540.KS",
-    "name": "HD한국조선해양",
-    "yahoo": 252500.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 255500.0,
-    "diff_pct": -1.17,
-    "ok": false
-   },
-   {
-    "symbol": "051910.KS",
-    "name": "LG화학",
-    "yahoo": 246000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 251000.0,
-    "diff_pct": -1.99,
-    "ok": false
-   },
-   {
-    "symbol": "015760.KS",
-    "name": "한국전력",
-    "yahoo": 26500.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 27650.0,
-    "diff_pct": -4.16,
-    "ok": false
-   },
-   {
-    "symbol": "003670.KS",
-    "name": "포스코퓨처엠",
-    "yahoo": 181000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 186100.0,
-    "diff_pct": -2.74,
-    "ok": false
-   },
-   {
-    "symbol": "086280.KS",
-    "name": "현대글로비스",
-    "yahoo": 213000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 218500.0,
-    "diff_pct": -2.52,
+    "symbol": "010120.KS",
+    "name": "LS ELECTRIC",
+    "yahoo": 142100.0,
+    "yahoo_date": "2026-12-14",
+    "naver": 140500.0,
+    "diff_pct": 1.14,
     "ok": false
    },
    {
     "symbol": "042700.KS",
     "name": "한미반도체",
-    "yahoo": 158900.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 161500.0,
-    "diff_pct": -1.61,
-    "ok": false
-   },
-   {
-    "symbol": "035720.KS",
-    "name": "카카오",
-    "yahoo": 30350.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 30850.0,
-    "diff_pct": -1.62,
-    "ok": false
-   },
-   {
-    "symbol": "006800.KS",
-    "name": "미래에셋증권",
-    "yahoo": 24450.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 25000.0,
-    "diff_pct": -2.2,
-    "ok": false
-   },
-   {
-    "symbol": "196170.KQ",
-    "name": "알테오젠",
-    "yahoo": 168700.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 171400.0,
-    "diff_pct": -1.58,
-    "ok": false
-   },
-   {
-    "symbol": "277810.KQ",
-    "name": "레인보우로보틱스",
-    "yahoo": 551000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 582000.0,
-    "diff_pct": -5.33,
-    "ok": false
-   },
-   {
-    "symbol": "247540.KQ",
-    "name": "에코프로비엠",
-    "yahoo": 93300.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 96600.0,
-    "diff_pct": -3.42,
-    "ok": false
-   },
-   {
-    "symbol": "086520.KQ",
-    "name": "에코프로",
-    "yahoo": 70000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 71800.0,
-    "diff_pct": -2.51,
-    "ok": false
-   },
-   {
-    "symbol": "036930.KQ",
-    "name": "주성엔지니어링",
-    "yahoo": 137100.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 140400.0,
-    "diff_pct": -2.35,
-    "ok": false
-   },
-   {
-    "symbol": "108490.KQ",
-    "name": "로보티즈",
-    "yahoo": 289500.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 297000.0,
-    "diff_pct": -2.53,
-    "ok": false
-   },
-   {
-    "symbol": "000250.KQ",
-    "name": "삼천당제약",
-    "yahoo": 180100.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 183000.0,
-    "diff_pct": -1.58,
-    "ok": false
-   },
-   {
-    "symbol": "222800.KQ",
-    "name": "심텍",
-    "yahoo": 97400.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 99200.0,
-    "diff_pct": -1.81,
-    "ok": false
-   },
-   {
-    "symbol": "058470.KQ",
-    "name": "리노공업",
-    "yahoo": 50300.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 51600.0,
-    "diff_pct": -2.52,
+    "yahoo": 164800.0,
+    "yahoo_date": "2026-12-14",
+    "naver": 163100.0,
+    "diff_pct": 1.04,
     "ok": false
    },
    {
     "symbol": "039030.KQ",
     "name": "이오테크닉스",
-    "yahoo": 279500.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 285000.0,
-    "diff_pct": -1.93,
-    "ok": false
-   },
-   {
-    "symbol": "310210.KQ",
-    "name": "보로노이",
-    "yahoo": 176800.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 182000.0,
-    "diff_pct": -2.86,
-    "ok": false
-   },
-   {
-    "symbol": "403870.KQ",
-    "name": "HPSP",
-    "yahoo": 39150.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 40300.0,
-    "diff_pct": -2.85,
-    "ok": false
-   },
-   {
-    "symbol": "031980.KQ",
-    "name": "피에스케이홀딩스",
-    "yahoo": 121900.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 124000.0,
-    "diff_pct": -1.69,
-    "ok": false
-   },
-   {
-    "symbol": "437730.KQ",
-    "name": "삼현",
-    "yahoo": 81400.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 83100.0,
-    "diff_pct": -2.05,
-    "ok": false
-   },
-   {
-    "symbol": "145020.KQ",
-    "name": "휴젤",
-    "yahoo": 210500.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 214500.0,
-    "diff_pct": -1.86,
-    "ok": false
-   },
-   {
-    "symbol": "214450.KQ",
-    "name": "파마리서치",
-    "yahoo": 240000.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 242500.0,
-    "diff_pct": -1.03,
-    "ok": false
-   },
-   {
-    "symbol": "058610.KQ",
-    "name": "에스피지",
-    "yahoo": 109200.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 111500.0,
-    "diff_pct": -2.06,
+    "yahoo": 286000.0,
+    "yahoo_date": "2026-12-14",
+    "naver": 283000.0,
+    "diff_pct": 1.06,
     "ok": false
    },
    {
     "symbol": "298380.KQ",
     "name": "에이비엘바이오",
-    "yahoo": 42850.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 43800.0,
-    "diff_pct": -2.17,
+    "yahoo": 47700.0,
+    "yahoo_date": "2026-12-14",
+    "naver": 48800.0,
+    "diff_pct": -2.25,
     "ok": false
    },
    {
-    "symbol": "069500.KS",
-    "name": "KODEX 200",
-    "yahoo": 78885.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 80180.0,
-    "diff_pct": -1.62,
+    "symbol": "031980.KQ",
+    "name": "피에스케이홀딩스",
+    "yahoo": 121800.0,
+    "yahoo_date": "2026-12-14",
+    "naver": 119500.0,
+    "diff_pct": 1.92,
     "ok": false
    },
    {
-    "symbol": "102110.KS",
-    "name": "TIGER 200",
-    "yahoo": 78600.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 79890.0,
-    "diff_pct": -1.61,
-    "ok": false
-   },
-   {
-    "symbol": "133690.KS",
-    "name": "TIGER 미국나스닥100",
-    "yahoo": 151275.0,
-    "yahoo_date": "2026-12-11",
-    "naver": 154505.0,
-    "diff_pct": -2.09,
+    "symbol": "122630.KS",
+    "name": "KODEX 레버리지",
+    "yahoo": 53610.0,
+    "yahoo_date": "2026-12-14",
+    "naver": 52850.0,
+    "diff_pct": 1.44,
     "ok": false
    }
   ],
@@ -609,13 +231,6 @@
     "insider_date": "2026-05-11"
    },
    {
-    "name": "김동원",
-    "corp": "한화머시너리앤서비스홀딩스",
-    "report_shares": 4908642,
-    "insider_shares": 1527642,
-    "insider_date": "2026-11-05"
-   },
-   {
     "name": "박석원",
     "corp": "두산",
     "report_shares": 494669,
@@ -628,6 +243,13 @@
     "report_shares": 5433,
     "insider_shares": 500102,
     "insider_date": "2026-03-05"
+   },
+   {
+    "name": "김동원",
+    "corp": "한화머시너리앤서비스홀딩스",
+    "report_shares": 4908642,
+    "insider_shares": 1527642,
+    "insider_date": "2026-11-05"
    },
    {
     "name": "진양곤",
@@ -707,24 +329,24 @@
     "insider_date": "2026-11-30"
    },
    {
-    "name": "김남용",
-    "corp": "큐리옥스바이오시스템즈",
-    "report_shares": 2810368,
-    "insider_shares": 2240368,
-    "insider_date": "2026-10-30"
-   },
-   {
     "name": "박동현",
     "corp": "메지온",
     "report_shares": 1854723,
     "insider_shares": 1860263,
     "insider_date": "2026-10-29"
+   },
+   {
+    "name": "김남용",
+    "corp": "큐리옥스바이오시스템즈",
+    "report_shares": 2810368,
+    "insider_shares": 2240368,
+    "insider_date": "2026-10-30"
    }
   ],
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 6786,
+  "duplicate_rows": 6787,
   "over_5x_region_ppy": 8,
   "samples": [
    {
@@ -795,7 +417,7 @@
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."
  },
  "photos": {
-  "checked": 157,
+  "checked": 158,
   "with_photo": 16,
   "match_corp": 19,
   "match_biz_only": 22
@@ -806,7 +428,7 @@
   "firm_confirmed": 1
  },
  "fundamentals_sanity": {
-  "companies": 2581,
+  "companies": 2592,
   "per_over_1000": 18,
   "pbr_over_50": 18,
   "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"
