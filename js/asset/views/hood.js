@@ -573,13 +573,26 @@ function dongTable(trades, dongs) {
   }).sort((a, b) => (b.p84 || 0) - (a.p84 || 0));
 }
 
-function popCell(pop, code, umd) {
+// 법정동 하나에 행정동이 여럿이면(반포본동·반포1~4동 → 반포동) 월별로 모두 합산한다.
+// 첫 행정동만 쓰면 한 동의 급증·급감이 법정동 전체 변화로 잘못 표시된다.
+function popAgg(pop, code, umd) {
   const d = pop?.dongs?.[code]?.dongs;
-  if (!d) return '—';
-  const admin = Object.keys(d).find((a) => legalOf(a) === umd);
-  const entry = admin ? d[admin] : Object.values(d).find((x) => x.name === umd);
+  if (!d) return null;
+  let entries = Object.entries(d).filter(([admin]) => legalOf(admin) === umd).map(([, e]) => e);
+  if (!entries.length) entries = Object.values(d).filter((x) => x.name === umd);
+  entries = entries.filter((e) => e?.pop?.length);
+  if (!entries.length) return null;
+  const len = Math.min(...entries.map((e) => e.pop.length));
+  const sum = (key) => Array.from({ length: len }, (_, i) =>
+    entries.every((e) => e[key]?.[i] != null) ? entries.reduce((s, e) => s + e[key][i], 0) : null);
+  return { pop: sum('pop'), hh: sum('hh') };
+}
+
+function popCell(pop, code, umd) {
+  const entry = popAgg(pop, code, umd);
   if (!entry?.pop?.length || entry.pop.length < 2) return '—';
   const a = entry.pop[0], b = entry.pop[entry.pop.length - 1];
+  if (!a || !b) return '—';
   const v = ((b / a - 1) * 100);
   return `<span class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${pct(v, 1)}</span>`;
 }
@@ -590,8 +603,8 @@ async function renderScope(root, { region, rent, trades, scope, ctx, infoOf }) {
   const prices84 = rows.filter((t) => t.area >= 80 && t.area <= 95 && t.date >= sixMonthsAgo(trades)).map((t) => t.price);
   const med = prices84.length >= 5 ? Math.round(median(prices84)) : null;
   const watched = watch.hoods.some((h) => sameHood(h, { code: region.code, umd: scope.umd }));
-  const dp = ctx?.pop?.dongs?.[region.code]?.dongs?.[scope.umd] || null;
-  const r12 = dp?.pop?.length > 1 ? (dp.pop[dp.pop.length - 1] / dp.pop[0] - 1) * 100 : null;
+  const dp = popAgg(ctx?.pop, region.code, scope.umd);
+  const r12 = dp?.pop?.length > 1 && dp.pop[0] && dp.pop[dp.pop.length - 1] ? (dp.pop[dp.pop.length - 1] / dp.pop[0] - 1) * 100 : null;
   const dgeo = ctx?.bounds?.dong?.[region.code]?.find((x) => x.name === scope.umd);
   const asks = [];
   for (const [key, item] of Object.entries((ctx.ls && ctx.ls.items) || {})) {
