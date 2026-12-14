@@ -14,6 +14,8 @@
 - 월별 통계라 이미 받은 최신 달이 같으면(그리고 대상 구가 모두 들어 있으면) 네트워크를 쓰지 않고 끝낸다(--force 로 무시).
 - 시도·구 조회는 서로 독립이라 --workers 개를 동시에 보낸다(기본 4 — 행안부 서버에 무리가 없는 수준).
   예전에는 120여 개 구를 한 줄로 조회하다 Actions 단계 제한(15분)에 걸려 매번 결과를 쓰지 못하고 끝났다.
+- last-good 가드: 조회 실패가 있거나 기존 파일 대비 시군구·행정동 수/최신 인구 합이 급감하면
+  기존 파일을 덮어쓰지 않고 1로 끝낸다(--dry 에서도 같은 검사를 한다).
 """
 
 from __future__ import annotations
@@ -118,6 +120,41 @@ def norm(name: str) -> str:
     return (name or "").replace(" ", "").replace("제", "")
 
 
+def last_good_reasons(old: dict | None, out: dict, status: dict) -> list[str]:
+    """새 수집 결과가 기존(last-good) 파일을 덮어써도 되는지 검사한다.
+
+    조회 실패가 하나라도 있거나, 기존 대비 시군구·행정동 수나 최신 달 인구 합이
+    급감(5% 초과 감소)하면 사유를 돌려준다. 호출자는 사유가 있으면 파일을 쓰지
+    않고 return 1 해야 한다 — 부분 수집 결과가 좋은 자료를 지우지 않게.
+    구조적으로 매핑이 없는 dong_missing은 실패로 보지 않는다.
+    """
+    reasons = []
+    if status.get("sido_fail"):
+        reasons.append(f"시도 조회 실패 {len(status['sido_fail'])}곳")
+    if status.get("dong_fail"):
+        reasons.append(f"행정동 조회 실패 {len(status['dong_fail'])}곳")
+    if not out.get("regions"):
+        reasons.append("시군구 결과 없음")
+    if not out.get("dongs"):
+        reasons.append("행정동 결과 없음")
+    if old:
+        def dong_count(data: dict) -> int:
+            return sum(len(v.get("dongs", {})) for v in data.get("dongs", {}).values())
+
+        def latest_pop(data: dict) -> int:
+            return sum((v.get("pop") or [0])[-1] or 0 for v in data.get("regions", {}).values())
+
+        for label, before, after in (
+            ("시군구 수", len(old.get("regions", {})), len(out.get("regions", {}))),
+            ("행정동 구 수", len(old.get("dongs", {})), len(out.get("dongs", {}))),
+            ("행정동 수", dong_count(old), dong_count(out)),
+            ("최신 달 인구 합", latest_pop(old), latest_pop(out)),
+        ):
+            if before and after < before * 0.95:
+                reasons.append(f"{label} 급감 {before} → {after}")
+    return reasons
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--months", type=int, default=12)
@@ -131,15 +168,20 @@ def main() -> int:
     back = max(2, min(24, args.months))
     months = month_list(back)
     path = ROOT / "data/geo/population.json"
-    if not args.force and not args.dry and path.exists():
+    old = None
+    if path.exists():
         try:
             old = json.loads(path.read_text())
+        except ValueError:
+            old = None
+    if old and not args.force and not args.dry:
+        try:
             have_apt0 = {f.stem for f in (ROOT / "data/realestate/apt").glob("*.json")} if (ROOT / "data/realestate/apt").exists() else set()
             missing = [c for c in have_apt0 if c not in old.get("dongs", {})]
             if old.get("months", [])[-1:] == months[-1:] and old.get("regions") and len(missing) <= len(old.get("status", {}).get("dong_missing", [])):
                 print(f"population: 최신 달({months[-1]}) 자료가 이미 있어 건너뜀 · 시군구 {len(old['regions'])} · 구 {len(old.get('dongs', {}))}")
                 return 0
-        except (ValueError, KeyError, IndexError):
+        except (KeyError, IndexError):
             pass
     y0, m0 = map(int, months[0].split("-"))
     y1, m1 = map(int, months[-1].split("-"))
@@ -172,6 +214,9 @@ def main() -> int:
     for name, rows, err in pool.map(sido_rows, sido.items()):
         if err is not None:
             status["sido_fail"].append(f"{name}: {err}")
+            continue
+        if not rows:
+            status["sido_fail"].append(f"{name}: 빈 결과")
             continue
         status["sido_ok"] += 1
         for r in rows:
@@ -222,6 +267,9 @@ def main() -> int:
         if err is not None:
             status.setdefault("dong_fail", []).append(f"{gname}: {err}")
             continue
+        if not rows:
+            status.setdefault("dong_fail", []).append(f"{gname}: 빈 결과")
+            continue
         dongs, gu_row = {}, None
         for r in rows:
             if norm(r["name"]) == norm(gname):
@@ -248,6 +296,11 @@ def main() -> int:
         "dongs": out_dongs,
         "status": status,
     }
+    reasons = last_good_reasons(old, out, status)
+    if reasons:
+        pool.shutdown()
+        print("population: last-good 가드 — " + " · ".join(reasons) + " · 기존 파일을 덮어쓰지 않음")
+        return 1
     if args.dry:
         print(json.dumps({"months": [months[0], months[-1]], "regions": len(out_regions),
                           "dongs": {k: len(v["dongs"]) for k, v in out_dongs.items()},
