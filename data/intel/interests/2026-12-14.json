@@ -1,0 +1,262 @@
+{
+ "schema": "lets_asset_interests_v1",
+ "date": "2026-12-14",
+ "generated_at": "2026-12-14T11:01:02+09:00",
+ "title": "중앙고등학교 동문 2명의 상장주식 3.6조",
+ "kicker": "학연 · 자본",
+ "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>중앙고등학교</b>이 있는 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>3.6조</b>입니다. 이 가운데 <b>3쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
+ "theme": {
+  "type": "school",
+  "type_label": "학연",
+  "key": "중앙고등학교",
+  "label": "중앙고등학교",
+  "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
+  "shared_corp": []
+ },
+ "stats": {
+  "people": 2,
+  "cap_krw": 3576987169500,
+  "flows": 4,
+  "dated_flows": 2,
+  "edges": 5,
+  "family_pairs": 3,
+  "corp_pairs": 0
+ },
+ "facts": [
+  {
+   "label": "관계로 묶인 사람",
+   "value": "2명"
+  },
+  {
+   "label": "신고된 상장주식",
+   "value": "3.6조"
+  },
+  {
+   "label": "가족 연결",
+   "value": "3쌍"
+  },
+  {
+   "label": "공동 지분",
+   "value": "—"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "h:중앙고등학교",
+    "kind": "hub",
+    "type": "학연",
+    "name": "중앙고등학교",
+    "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
+    "count": 2,
+    "total": 33
+   },
+   {
+    "id": "p:정몽윤",
+    "kind": "person",
+    "name": "정몽윤",
+    "role": "지분 · 임원 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 726914024500,
+    "rank": 53,
+    "top_corp": "현대해상",
+    "pct": 23.08,
+    "photo": null,
+    "qid": "Q16175491",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EC%9C%A4",
+    "source": "https://www.wikidata.org/wiki/Q16175491",
+    "educations": [
+     "중앙고등학교",
+     "샌프란시스코 주립대학"
+    ],
+    "birth": [],
+    "family": {
+     "father": [
+      "정주영"
+     ],
+     "mother": [
+      "변중석"
+     ]
+    }
+   },
+   {
+    "id": "p:정몽준",
+    "kind": "person",
+    "name": "정몽준",
+    "role": "지분",
+    "desc": "정치인 가문이며, 기업인",
+    "cap_krw": 2850073145000,
+    "rank": 10,
+    "top_corp": "HD현대",
+    "pct": 23.05,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Mong-joon_%283x4_cropped%29.jpg?width=320",
+    "qid": "Q490114",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EC%A4%80",
+    "source": "https://www.wikidata.org/wiki/Q490114",
+    "educations": [
+     "서울장충국민학교",
+     "중앙중학교",
+     "중앙고등학교",
+     "서울대학교 경제학 학사"
+    ],
+    "birth": [
+     "부산광역시"
+    ],
+    "family": {
+     "father": [
+      "정주영"
+     ],
+     "mother": [
+      "변중석"
+     ],
+     "spouse": [
+      "김영명"
+     ]
+    }
+   },
+   {
+    "id": "c:정주영",
+    "kind": "context",
+    "name": "정주영",
+    "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:변중석",
+    "kind": "context",
+    "name": "변중석",
+    "rel": "모",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:김영명",
+    "kind": "context",
+    "name": "김영명",
+    "rel": "배우자",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   }
+  ],
+  "edges": [
+   {
+    "a": "h:중앙고등학교",
+    "b": "p:정몽윤",
+    "type": "학연",
+    "label": "중앙고등학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:중앙고등학교",
+    "b": "p:정몽준",
+    "type": "학연",
+    "label": "중앙고등학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:정몽윤",
+    "b": "c:정주영",
+    "type": "가족",
+    "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:정몽윤",
+    "b": "c:변중석",
+    "type": "가족",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:정몽준",
+    "b": "c:김영명",
+    "type": "가족",
+    "label": "배우자",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "person": "정몽윤",
+   "kind": "임원·주요주주",
+   "corp": "현대해상",
+   "code": "001450",
+   "shares": -5114895,
+   "pct": 17.08,
+   "pct_change": -6.0,
+   "value_krw": -188995370250,
+   "date": "2026-11-09",
+   "basis": "회장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000325",
+   "naver": "https://m.stock.naver.com/domestic/stock/001450"
+  },
+  {
+   "person": "정몽윤",
+   "kind": "5% 대량보유",
+   "corp": "현대해상",
+   "code": "001450",
+   "shares": 0,
+   "pct": 23.97,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-11-09",
+   "basis": "5% 대량보유 · 보고자 및 특별관계자 보유주식 수 변동",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000344",
+   "naver": "https://m.stock.naver.com/domestic/stock/001450"
+  },
+  {
+   "person": "정몽준",
+   "kind": "지분",
+   "corp": "HD현대",
+   "code": "267250",
+   "shares": 18211330,
+   "pct": 23.05,
+   "value_krw": 2850073145000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80",
+   "naver": "https://m.stock.naver.com/domestic/stock/267250"
+  },
+  {
+   "person": "정몽윤",
+   "kind": "지분",
+   "corp": "현대해상",
+   "code": "001450",
+   "shares": 19672910,
+   "pct": 23.08,
+   "value_krw": 726914024500,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%ED%95%B4%EC%83%81",
+   "naver": "https://m.stock.naver.com/domestic/stock/001450"
+  }
+ ],
+ "sources": [
+  {
+   "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
+   "url": "https://pyw31337.github.io/people/"
+  },
+  {
+   "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
+   "url": "https://dart.fss.or.kr"
+  }
+ ],
+ "caveats": [
+  "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
+  "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
+  "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
+  "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
+ ],
+ "inputs": {
+  "rich_people": 300,
+  "insider_rows": 602,
+  "major5_rows": 258,
+  "disclosures": 500
+ },
+ "theme_key": "school:중앙고등학교",
+ "backfill": false
+}

@@ -1090,5 +1090,12 @@
   "photo": null,
   "desc": "대한민국의 기업인",
   "match": "biz"
+ },
+ "문승호": {
+  "checked_at": "2026-12-14T10:38:06+09:00",
+  "qid": null,
+  "photo": null,
+  "desc": null,
+  "match": null
  }
 }
