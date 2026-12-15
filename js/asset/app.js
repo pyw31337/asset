@@ -1,14 +1,14 @@
-// 앱 셸 — 라우팅, 관제 헤더(시장온도·통화·내 동네), 통합 검색, 좋아요(♥).
-import { snapshot, marketTemp, itemCur, imageIndex, reSummary } from './data.js';
+// 앱 셸 — 라우팅, 축소 헤더(검색·통화·내 동네·계정), 통합 검색, 좋아요(♥). 시장온도는 홈 시장 스트립에 있다.
+import { snapshot, itemCur, imageIndex, reSummary } from './data.js';
 import { syncTargets } from './sync.js';
 import { prefs, savePrefs, watch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt, mergeAccountWatch } from './store.js';
 import { setFx, cur as curState, n, dDot, esc, icon, pct } from './fmt.js';
 import { errBox, setImgIndex } from './ui.js';
 import { bigMovers } from './calc.js';
 import { mountHeaderSearch, renderSearch } from './views/search.js';
-import * as today from './views/today.js';
+import * as today from './views/today.js?v=20261215d';
 import * as capital from './views/capital.js';
-import * as hood from './views/hood.js?v=20261211i';
+import * as hood from './views/hood.js?v=20261215d';
 import * as watchView from './views/watch.js';
 import * as detail from './views/detail.js';
 import * as taste from './views/taste.js?v=20261210a';
@@ -55,7 +55,7 @@ function foldLong(root, name) {
   if (!window.matchMedia || !window.matchMedia('(max-width: 640px)').matches) return;
   if (!['today', 'capital'].includes(name)) return;
   const secs = [...root.querySelectorAll('.sec')];
-  secs.slice(name === 'today' ? 3 : 2).forEach((s) => {
+  secs.slice(name === 'today' ? 4 : 2).forEach((s) => {
     s.classList.add('fold');
     const sh = s.querySelector('.sh');
     if (!sh) return;
@@ -86,7 +86,7 @@ function paintSub(active, tab = '') {
   const list = ax ? SUB[ax] : [];
   const cur = active === 'stocks' || active === 'hood' ? tab : (active === 'detail' ? '' : active);
   const hc = prefs.hood.code;
-  const a = list.map(([k, label, href0]) => { const href = ax === 'estate' ? `#/hood/r/${hc}?v=${href0}` : href0; return `<a href="${href}" class="${k === cur ? 'on' : ''}">${label}</a>`; }).join('');
+  const a = list.map(([k, label, href0]) => { const href = ax === 'estate' ? (prefs.hood.set ? `#/hood/r/${hc}?v=${href0}` : '#/hood') : href0; return `<a href="${href}" class="${k === cur ? 'on' : ''}">${label}</a>`; }).join('');
   el.innerHTML = `<div class="wrap"><div class="subin"><nav aria-label="2차 메뉴">${a}</nav></div></div>`;
 }
 
@@ -203,12 +203,8 @@ async function header() {
   imageIndex().then(setImgIndex).catch(() => {});
   try {
     const snap = await snapshot();
-    const t = marketTemp(snap);
     const fx = snap._idx.get('KRW=X');
     if (fx) setFx(fx.last);
-    const txt = `시장온도 <b>${t.temp ?? '—'}°</b>`;
-    document.getElementById('temp').innerHTML = txt;
-    document.querySelectorAll('[data-temp]').forEach((el) => { el.innerHTML = txt; });
     // 좋아요한 종목이 하루에 5% 이상 움직였으면 알린다(이 브라우저 안에서만 계산)
     const moved = bigMovers(watch.symbols.map((w) => snap._idx.get(w.k) || snap._byCode.get(String(w.k).replace(/\.(KS|KQ)$/, ''))), 5);
     const ab = document.getElementById('alertbar');
@@ -227,7 +223,6 @@ async function header() {
       + `\n렛츠에셋은 투자 권유를 하지 않습니다.`;
     if (foot) foot.setAttribute('data-tip', footTip);
   } catch {
-    document.getElementById('temp').innerHTML = '시장온도 <b>—</b>';
     const foot = document.getElementById('foottip');
     if (foot) foot.setAttribute('data-tip', '시세 자료를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.');
   }
@@ -237,7 +232,7 @@ async function header() {
 
 function paintCur() {
   const b1 = document.getElementById('curbtn');
-  b1.innerHTML = `<b>원화</b><em>/</em><span>달러</span>`;
+  b1.innerHTML = prefs.mode === 'USD' ? '<b>$ 달러</b>' : '<b>원화</b>';
   b1.classList.toggle('usd', prefs.mode === 'USD');
   const b2 = document.getElementById('curbtn-m');
   b2.innerHTML = prefs.mode === 'USD' ? '<b>$ 달러</b>' : '<b>원화</b>';
@@ -253,7 +248,7 @@ function paintCur() {
 }
 
 function paintLoc() {
-  const label = prefs.hood.umd || prefs.hood.name || '오류동';
+  const label = prefs.hood.set ? (prefs.hood.umd || prefs.hood.name || '내 동네') : '내 동네';
   document.getElementById('locname').textContent = label;
   document.querySelectorAll('[data-locname]').forEach((el) => { el.textContent = label; });
 }
@@ -282,13 +277,13 @@ function locPanel(anchor) {
   const w = watch.hoods.map((h) => `<button class="opt" type="button" data-hood="${h.code}" data-name="${esc(h.name)}" data-group="${esc(h.group || '')}" data-umd="${esc(h.umd || '')}">
       <span>${esc(h.umd || h.name)}</span><small>${esc(h.name)}</small></button>`).join('');
   el.innerHTML = `<div class="hd2">내 동네</div>
-    <button class="opt on" type="button" data-set="current"><span>${esc(prefs.hood.umd || prefs.hood.name)}</span><small>${esc(prefs.hood.name)}</small></button>
+    ${prefs.hood.set ? `<button class="opt on" type="button" data-set="current"><span>${esc(prefs.hood.umd || prefs.hood.name)}</span><small>${esc(prefs.hood.name)}</small></button>` : '<div class="empty">아직 고른 동네가 없습니다. 아래에서 내 동네를 골라 주세요.</div>'}
     ${w ? `<div class="hd2">좋아요 동네</div>${w}` : `<div class="empty">아직 좋아요한 동네가 없습니다. 내 동네 화면에서 동네를 골라 ♥를 눌러 좋아요에 모입니다.</div>`}
     <div class="hd2">전체 지역</div>
     <div style="padding:2px 14px 6px"><label class="search" style="width:100%">
       <input id="loc-q" placeholder="시·군·구 찾기" aria-label="지역 찾기" autocomplete="off"></label></div>
     <div id="loc-regions" style="max-height:min(56vh,420px);overflow:auto"><div class="empty">지역 목록을 불러오는 중…</div></div>
-    <div class="foot2"><a href="#/hood/r/${prefs.hood.code}${prefs.hood.umd ? '/' + encodeURIComponent(prefs.hood.umd) : ''}">내 동네 화면 열기 ${icon.arrow}</a></div>`;
+    ${prefs.hood.set ? `<div class="foot2"><a href="#/hood/r/${prefs.hood.code}${prefs.hood.umd ? '/' + encodeURIComponent(prefs.hood.umd) : ''}">내 동네 화면 열기 ${icon.arrow}</a></div>` : ''}`;
   document.body.appendChild(el);
   const rect = anchor.getBoundingClientRect();
   el.style.position = 'fixed';
@@ -301,7 +296,7 @@ function locPanel(anchor) {
   const paintRegions = (v = '') => {
     if (!regions) return;
     const norm = v.trim();
-    const optHtml = (r) => `<button class="opt${r.code === prefs.hood.code ? ' on' : ''}" type="button" data-code="${r.code}">
+    const optHtml = (r) => `<button class="opt${prefs.hood.set && r.code === prefs.hood.code ? ' on' : ''}" type="button" data-code="${r.code}">
       <span>${esc(r.name)}</span><small>${esc(r.group_label)}</small></button>`;
     if (!norm) {
       const groups = [];
@@ -326,13 +321,13 @@ function locPanel(anchor) {
     if (b.dataset.set === 'current') {
       location.hash = `#/hood/r/${prefs.hood.code}${prefs.hood.umd ? '/' + encodeURIComponent(prefs.hood.umd) : ''}`;
     } else if (b.dataset.hood) {
-      prefs.hood = { code: b.dataset.hood, name: b.dataset.name || b.dataset.hood, group: b.dataset.group || '', umd: b.dataset.umd || null };
+      prefs.hood = { code: b.dataset.hood, name: b.dataset.name || b.dataset.hood, group: b.dataset.group || '', umd: b.dataset.umd || null, set: true };
       savePrefs(); paintLoc();
       location.hash = `#/hood/r/${prefs.hood.code}${prefs.hood.umd ? '/' + encodeURIComponent(prefs.hood.umd) : ''}`;
     } else if (b.dataset.code) {
       const picked = regions && regions.find((r) => String(r.code) === b.dataset.code);
       if (!picked) return;
-      prefs.hood = { code: String(picked.code), name: picked.name, group: picked.group_label || '', umd: null };
+      prefs.hood = { code: String(picked.code), name: picked.name, group: picked.group_label || '', umd: null, set: true };
       savePrefs(); paintLoc();
       location.hash = `#/hood/r/${picked.code}`;
     }
@@ -358,7 +353,7 @@ document.addEventListener('click', (e) => {
   } else if (type === 'hood') {
     const h = { code: b.dataset.code, name: b.dataset.name, group: b.dataset.group, umd: b.dataset.umd || null };
     added = toggleHood(h);
-    if (added) { prefs.hood = { ...h }; savePrefs(); paintLoc(); }
+    if (added) { prefs.hood = { ...h, set: true }; savePrefs(); paintLoc(); }
   } else if (type === 'apt') {
     added = toggleApt({ code: b.dataset.code, region: b.dataset.region, apt: b.dataset.apt, umd: b.dataset.umd });
   }
