@@ -1767,3 +1767,5 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .rt-legend .lgd i{display:block;height:8px}
 .rt-legend .lgd.level i{background:linear-gradient(90deg,rgba(13,13,13,.06),rgba(13,13,13,.35))}
 .rt-legend .lgd.diverge i{background:linear-gradient(90deg,rgba(21,112,239,.4),rgba(237,237,231,.6),rgba(217,45,32,.4))}
+.dc-tip{position:absolute;top:8px;z-index:5;min-width:130px;padding:8px 10px;background:var(--paper);border:1px solid var(--hair);font-size:var(--lds-fs-caption, 12px);line-height:1.6;pointer-events:none}
+.dc-tip b{display:block;color:var(--ink)}.dc-tip i{font-style:normal;color:var(--sub)}

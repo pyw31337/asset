@@ -1,7 +1,7 @@
 // 내 동네 — 부동산 탐색(지도·단지 카드·호가) + 단지별 실거래·매물 호가 추적.
 // 실거래는 국토교통부(공개), 호가는 직방에서 매일 모은 원장(data/realestate/ls)을 쓴다.
 import {
-  reSummary, rentSummary, reApt, reRecent, shiftMonths, median,
+  reSummary, rentSummary, reApt, reRecent, reRentApt, shiftMonths, median,
   geoBounds, population, devProjects, imageIndex, metroStations, aptInfo, aptBldg,
 } from '../data.js';
 import { sec, star, empty, setImgIndex, logo, aptThumb, naverRow, naverLandUrl } from '../ui.js';
@@ -68,10 +68,11 @@ export async function render(root, route) {
   // 동 화면(#/hood/r/<code>/<umd>)이면 그 동까지, 단지 화면이면 ?u= 동까지 저장한다.
   syncHeaderHood(region, route.umd ? legalOf(route.umd) : (route.apt ? (route.u || null) : null));
 
-  const [aptData, recentData, lsIdx] = await Promise.all([
+  const [aptData, recentData, lsIdx, rentApt] = await Promise.all([
     reApt(code).catch(() => null),
     reRecent(code).catch(() => null),
     RT.listingIndex().catch(() => null),
+    route.apt ? reRentApt(code).catch(() => null) : null,
   ]);
   const rentR = rent?.regions.find((r) => r.code === code) || null;
   const trades = flatten(aptData, recentData);
@@ -80,7 +81,7 @@ export async function render(root, route) {
   const infoOf = (apt, umd) => info?.items?.[`${code}|${apt}|${umd}`] || null;
   const specOf = (apt, umd) => info?.spec?.items?.[`${code}|${apt}|${umd}`] || null;
 
-  if (route.apt) return renderApt(root, route, { bldgOf: (apt, umd) => bldg?.items?.[`${code}|${apt}|${umd}`] || null, region, rent: rentR, aptData, trades, ctx, infoOf, specOf });
+  if (route.apt) return renderApt(root, route, { bldgOf: (apt, umd) => bldg?.items?.[`${code}|${apt}|${umd}`] || null, region, rent: rentR, aptData, rentApt, trades, ctx, infoOf, specOf });
   if (route.umd) return renderScope(root, { region, rent: rentR, trades, scope: { type: 'dong', umd: route.umd }, regions, aptData, ctx, infoOf });
 
   const rows = complexRows(region, trades, lsIdx, infoOf, specOf);
@@ -815,9 +816,10 @@ function aptInfoSection(spec, info, rows, { aptQuery, lat, lon }, no = '01') {
 }
 
 // ---------- 단지 화면 ----------
-async function renderApt(root, route, { bldgOf, region, rent, aptData, trades, infoOf, specOf }) {
+async function renderApt(root, route, { bldgOf, region, rent, aptData, rentApt, trades, infoOf, specOf }) {
   const name = route.apt;
   const rows = trades.filter((t) => t.apt === name && !t.cancel);
+  const jrows = (rentApt?.[name] || []).map(([date, area, floor, price, umd]) => ({ date, area: +area, floor: +floor || null, price: +price, umd, cancel: 0 }));
   const umd = rows.length ? rows[0].umd : (route.u || '');
   const ask = await RT.askOf({ code: region.code, apt: name, umd, z: route.z }).catch(() => null);
   const detail = ask ? await RT.listingDetail(ask.z).catch(() => null) : null;
@@ -874,8 +876,9 @@ async function renderApt(root, route, { bldgOf, region, rent, aptData, trades, i
   ${tsec}
   ${infoSec}${bldgSec}
   ${rows.length ? sec(infoSec ? '03' : hasTrack ? '02' : '01', `${esc(name)} 시세변동`, `실거래 · ${dShort(rows[0].date)} – ${dShort(last.date)}`,
-    `<div class="chips" id="band-chips">${BANDS.map(([k, l]) => `<button type="button" data-band="${k}" class="${k === bandDefault ? 'on' : ''}">${l}</button>`).join('')}</div>
-     <div id="hood-chart"></div>
+    `<div class="chips" id="band-chips">${BANDS.map(([k, l]) => `<button type="button" data-band="${k}" class="${k === bandDefault ? 'on' : ''}">${l}</button>`).join('')}
+       ${jrows.length >= 3 ? `<span class="rt-sepv"></span><span id="mode-chips" style="display:contents"><button type="button" data-mode="sale" class="on">매매</button><button type="button" data-mode="both">매매·전세</button></span>` : ''}</div>
+     <div id="hood-chart"></div><div id="hood-dual-sum"></div>
      <div class="rt-fine" style="margin-top:10px">${tip('같은 단지·같은 면적대의 실거래만 씁니다. 거래가 드물어 최근 45일 거래의 중위가를 이어 그리고, 40일 이동평균선이 기본입니다. 지표 · 기간에서 보조지표를 켜고 기간을 바꿀 수 있습니다.', 'tip-d', '차트 읽는 법')}</div>`) : ''}
   ${rows.length ? sec(infoSec ? '04' : hasTrack ? '03' : '02', '최근 거래', `${recent.length}건`,
     `<div class="tw"><table class="tbl">
@@ -889,17 +892,32 @@ async function renderApt(root, route, { bldgOf, region, rent, aptData, trades, i
   wireTrack(root, detail);
   if (rows.length) {
     let band = bandDefault;
+    let mode = 'sale';
     const draw = () => {
       const box = root.querySelector('#hood-chart');
+      const sum = root.querySelector('#hood-dual-sum');
+      if (mode === 'both' && jrows.length) {
+        const pts = dualSeries(rows, jrows, band);
+        drawDual(box, sum, pts);
+        return;
+      }
+      sum.innerHTML = '';
       const series = dailySeries(trades.filter((t) => t.apt === name), band, 45);
       if (series.length < 3) { box.innerHTML = '<div class="empty">이 범위의 실거래가 아직 없습니다.</div>'; return; }
       chart(box, { key: 'hood:apt', series, height: 320, fmtV: (v) => eok(v, true), source: `${name} 실거래 · 국토교통부` });
     };
     root.querySelector('#band-chips').addEventListener('click', (e) => {
+      const m = e.target.closest('[data-mode]');
+      if (m) {
+        mode = m.dataset.mode;
+        root.querySelectorAll('#mode-chips button').forEach((x) => x.classList.toggle('on', x === m));
+        draw();
+        return;
+      }
       const b = e.target.closest('[data-band]');
       if (!b) return;
       band = b.dataset.band;
-      root.querySelectorAll('#band-chips button').forEach((x) => x.classList.toggle('on', x === b));
+      root.querySelectorAll('#band-chips [data-band]').forEach((x) => x.classList.toggle('on', x === b));
       draw();
     });
     draw();
@@ -1095,4 +1113,102 @@ function dongMetrics(trades) {
     out.vol[u] = (last3[u] || []).length || null;
   }
   return out;
+}
+
+// ---------- 단지 매매·전세 통합 차트 ----------
+const DUAL_WIN = 90; // 일 — 한 점은 그날까지 90일 거래의 중위가
+const DAY = 86400000;
+const toMs = (d) => Date.parse(`${d}T00:00:00Z`);
+const toYmd = (ms) => new Date(ms).toISOString().slice(0, 10);
+/** 매월 말(마지막 점은 마지막 거래일)마다 최근 90일 중위가. 90일 안에 거래가 2건 미만이면 비운다. */
+function dualSeries(sale, jeon, band) {
+  const prep = (rows) => rows.filter((t) => !t.cancel && t.price && inBand(t.area, band)).sort((a, b) => (a.date < b.date ? -1 : 1));
+  const S = prep(sale), J = prep(jeon);
+  const all = [...S, ...J];
+  if (!all.length) return [];
+  const first = all.reduce((m, t) => (t.date < m ? t.date : m), all[0].date);
+  const last = all.reduce((m, t) => (t.date > m ? t.date : m), all[0].date);
+  const at = (rows, key) => {
+    const lo = toYmd(toMs(key) - (DUAL_WIN - 1) * DAY);
+    const w = rows.filter((t) => t.date <= key && t.date >= lo);
+    return w.length >= 2 ? { v: Math.round(median(w.map((t) => t.price))), n: w.length } : null;
+  };
+  const keys = [];
+  let y = +first.slice(0, 4), m = +first.slice(5, 7);
+  for (;;) {
+    const end = toYmd(Date.UTC(y, m, 0)); // 그 달 마지막 날
+    if (end >= last) { keys.push(last); break; }
+    keys.push(end);
+    m += 1; if (m > 12) { m = 1; y += 1; }
+  }
+  return keys.map((d) => {
+    const s = at(S, d), j = at(J, d);
+    return { d, s: s?.v ?? null, ns: s?.n || 0, j: j?.v ?? null, nj: j?.n || 0 };
+  }).filter((p) => p.s !== null || p.j !== null);
+}
+
+function drawDual(box, sumBox, pts) {
+  const hasS = pts.filter((p) => p.s !== null).length >= 2;
+  const hasJ = pts.filter((p) => p.j !== null).length >= 2;
+  if (!hasS && !hasJ) {
+    box.innerHTML = '<div class="empty">이 면적대는 90일 안에 2건 이상 거래된 달이 적어 선을 그릴 수 없습니다. 다른 면적대를 골라 보세요.</div>';
+    sumBox.innerHTML = '';
+    return;
+  }
+  const W = Math.max(320, box.clientWidth || 800), H = 320, L = 8, R = 62, T = 14, B = 26;
+  const vals = pts.flatMap((p) => [p.s, p.j]).filter((v) => v !== null);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.1 || hi * 0.05; lo = Math.max(0, lo - pad); hi += pad;
+  const t0 = toMs(pts[0].d), t1 = toMs(pts[pts.length - 1].d) || t0 + 1;
+  const X = (d) => L + (toMs(d) - t0) / Math.max(1, t1 - t0) * (W - L - R);
+  const Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const line = (key) => {
+    let d = '', pen = false;
+    for (const p of pts) {
+      if (p[key] === null) { pen = false; continue; }
+      d += `${pen ? 'L' : 'M'}${X(p.d).toFixed(1)} ${Y(p[key]).toFixed(1)}`; pen = true;
+    }
+    return d;
+  };
+  // 두 선 사이(갭) 면 — 두 값이 모두 있는 구간만
+  const both = pts.filter((p) => p.s !== null && p.j !== null);
+  const gap = both.length >= 2
+    ? `<path d="M${both.map((p) => `${X(p.d).toFixed(1)} ${Y(p.s).toFixed(1)}`).join('L')}L${[...both].reverse().map((p) => `${X(p.d).toFixed(1)} ${Y(p.j).toFixed(1)}`).join('L')}Z" fill="var(--ink)" fill-opacity="0.06"/>` : '';
+  const ticks = Array.from({ length: 5 }, (_, i) => lo + (hi - lo) * i / 4);
+  const xl = [];
+  const step = Math.max(1, Math.round(pts.length / 6));
+  pts.forEach((p, i) => { if (i % step === 0 || i === pts.length - 1) xl.push(p); });
+  const lastS = [...pts].reverse().find((p) => p.s !== null), lastJ = [...pts].reverse().find((p) => p.j !== null);
+  box.style.position = 'relative';
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="매매가와 전세가 추이">
+    ${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--hair2)"/><text x="${W - R + 6}" y="${(Y(v) + 4).toFixed(1)}" font-size="11" fill="var(--sub)">${eok(Math.round(v), true)}</text>`).join('')}
+    ${xl.map((p) => `<text x="${X(p.d).toFixed(1)}" y="${H - 8}" font-size="11" fill="var(--sub)" text-anchor="${X(p.d) < 24 ? 'start' : 'middle'}">${p.d.slice(2, 4)}.${p.d.slice(5, 7)}</text>`).join('')}
+    ${gap}
+    ${hasJ ? `<path d="${line('j')}" fill="none" stroke="var(--sub)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>` : ''}
+    ${hasS ? `<path d="${line('s')}" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>` : ''}
+    ${lastS ? `<circle cx="${X(lastS.d).toFixed(1)}" cy="${Y(lastS.s).toFixed(1)}" r="3.5" fill="var(--ink)"/><text x="${(X(lastS.d) - 2).toFixed(1)}" y="${(Y(lastS.s) - 9).toFixed(1)}" font-size="12" font-weight="800" fill="var(--ink)" text-anchor="end">매매</text>` : ''}
+    ${lastJ ? `<circle cx="${X(lastJ.d).toFixed(1)}" cy="${Y(lastJ.j).toFixed(1)}" r="3.5" fill="var(--sub)"/><text x="${(X(lastJ.d) - 2).toFixed(1)}" y="${(Y(lastJ.j) + 18).toFixed(1)}" font-size="12" font-weight="800" fill="var(--sub)" text-anchor="end">전세</text>` : ''}
+    <line class="dc-v" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-opacity=".35" visibility="hidden"/>
+  </svg><div class="dc-tip" hidden></div>`;
+  const svg = box.querySelector('svg'), vl = svg.querySelector('.dc-v'), tipEl = box.querySelector('.dc-tip');
+  svg.addEventListener('pointermove', (e) => {
+    const r = svg.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width * W;
+    let best = pts[0];
+    for (const p of pts) if (Math.abs(X(p.d) - x) < Math.abs(X(best.d) - x)) best = p;
+    const bx = X(best.d);
+    vl.setAttribute('x1', bx); vl.setAttribute('x2', bx); vl.setAttribute('visibility', 'visible');
+    const ratio = best.s && best.j ? `<div>전세가율 ${pct(best.j / best.s * 100, 1, false)}</div>` : '';
+    tipEl.hidden = false;
+    tipEl.innerHTML = `<b>${dDot(best.d)}</b><div>매매 ${best.s ? `${eok(best.s)} <i>${best.ns}건</i>` : '—'}</div><div>전세 ${best.j ? `${eok(best.j)} <i>${best.nj}건</i>` : '—'}</div>${ratio}`;
+    tipEl.style.left = `${Math.min(r.width - 150, Math.max(0, bx / W * r.width + 10))}px`;
+  });
+  svg.addEventListener('pointerleave', () => { vl.setAttribute('visibility', 'hidden'); tipEl.hidden = true; });
+  const cur = [...pts].reverse().find((p) => p.s !== null && p.j !== null);
+  sumBox.innerHTML = cur ? `<div class="rt-sig" style="margin-top:14px">
+      <div><span class="k">매매 중위</span><span class="v">${eok(cur.s)}</span><span class="d">${dDot(cur.d)} 기준 90일 · ${cur.ns}건</span></div>
+      <div><span class="k">전세 중위</span><span class="v">${eok(cur.j)}</span><span class="d">90일 · ${cur.nj}건</span></div>
+      <div><span class="k">전세가율</span><span class="v">${pct(cur.j / cur.s * 100, 1, false)}</span><span class="d">전세 ÷ 매매</span></div>
+      <div><span class="k">매매−전세</span><span class="v">${eok(cur.s - cur.j)}</span><span class="d">단순 차이 · 갭</span></div></div>`
+    : '<p class="note" style="margin-top:10px">매매와 전세가 같은 시점에 모두 90일 2건 이상 거래된 달이 아직 없어 전세가율은 계산하지 않았습니다.</p>';
 }

@@ -177,6 +177,17 @@ jobs:
       - name: 관리 화면(/admin) 상태 계산 — 캐시로 복원한 시세·실거래까지 실제로 열어 센다
         continue-on-error: true
         run: python3 scripts/admin_status.py
+      # 단지 화면의 매매·전세 통합 차트용 — 전월세 원본 캐시(collect_rent.yml 이 저장)에서 단지별 전세 파일만 만든다. 커밋하지 않는다.
+      - name: 전월세 캐시 읽기
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: data/realestate/rent
+          key: rent-none
+          restore-keys: rent-
+      - name: 단지별 전세 파일 만들기
+        continue-on-error: true   # 전월세 캐시가 없으면 단지 화면은 매매 차트만 보여 준다
+        run: python3 scripts/realestate/collect_apt_rent.py --apt-only
       - name: 공개 파일 조립 및 검증
         run: |
           python3 scripts/package_site.py _site
