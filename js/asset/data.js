@@ -128,6 +128,7 @@ export function aptIndex() {
   return aptIndexP;
 }
 export const reApt = (code) => optional(`data/realestate/apt/${code}.json`);
+export const usEtfList = () => optional('data/market/us_etf_list.json');
 export const secFilings = () => optional('data/market/sec_filings.json');
 export const reRentApt = (code) => optional(`data/realestate/rent_apt/${code}.json`);
 export const reRecent = (code) => optional(`data/realestate/recent/${code}.json`);

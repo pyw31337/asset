@@ -1,7 +1,7 @@
 // 주식 — 국내·미국·ETF·원자재/환율/금리·전 종목. 수집한 전 종목(universe.json)을 검색·정렬·필터로 찾아본다.
 // 숫자는 모두 수집 파일에서 센 값이다(가짜 개수 금지). 시세만 있는 종목과 일봉 차트가 있는 종목을 구분해 알린다.
-import { snapshot, universe } from '../data.js';
-import { esc, n, pctS, MARKET_LABEL } from '../fmt.js';
+import { snapshot, universe, usEtfList, uniBase } from '../data.js';
+import { esc, n, pct, pctS, MARKET_LABEL } from '../fmt.js';
 import { sec, empty, logo } from '../ui.js';
 import { spark } from '../lists.js';
 
@@ -41,8 +41,18 @@ const issuerOf = (r) => (isKR(r) && r.t === 'etf' ? String(r.n).split(/[\s]/)[0]
 export async function render(root, { tab = 'kr' } = {}) {
   if (tab === 'macro') return renderMacro(root);
   const spec = SPEC[tab] || SPEC.kr;
-  const [uni, snap] = await Promise.all([universe(), snapshot()]);
+  const [uni, snap, etfList] = await Promise.all([universe(), snapshot(), tab === 'etf' ? usEtfList().catch(() => null) : null]);
   const base = uni._rows.filter(spec.pick);
+  // 미국 ETF·ETN 전체 목록(나스닥 스크리너) — 상세·일봉이 있는 선별 종목과 겹치면 선별 쪽을 쓴다. 시세만 있고 상세 화면은 없다.
+  let extra = 0;
+  if (etfList?.items?.length) {
+    const have = new Set(base.map((r) => uniBase(r.k).toUpperCase()));
+    for (const [sym, name, price, chg, y1] of etfList.items) {
+      if (have.has(sym.toUpperCase())) continue;
+      base.push({ k: sym, n: name, m: 'US_LIST', t: 'etf', p: price, c: chg, cap: null, tv: null, y1, extra: true });
+      extra += 1;
+    }
+  }
   const st = { q: '', mk: '', ty: '', is: '', sort: 'cap', dir: -1, shown: PAGE };
 
   // 수집 범위 — 거래소가 알려 준 상장 수(listed)와 실제로 받은 수(got)를 그대로 보인다.
@@ -50,9 +60,9 @@ export async function render(root, { tab = 'kr' } = {}) {
   const marketRows = (spec.cov || Object.keys(counts)).filter((m) => counts[m])
     .map((m) => `${esc(MARKET_LABEL[m] || m)} ${n(counts[m].got)}/${n(counts[m].listed)}`).join(' · ');
   const nChart = (snap.items || []).length;
-  const cover = `<p class="cov-note"><b>수집 범위</b> — ${esc(spec.label)} ${n(base.length)}개의 오늘 시세·등락·시총을 모두 조회할 수 있습니다. `
+  const cover = `<p class="cov-note"><b>수집 범위</b> — ${esc(spec.label)} ${n(base.length)}개의 오늘 시세와 등락을 모두 조회할 수 있습니다(시총·거래대금은 받은 종목만). `
     + `${marketRows ? `(받은 수/상장 수 — ${marketRows}) ` : ''}`
-    + `일봉 차트와 상세 지표는 선별한 ${n(nChart)}개 자산에만 있고, 나머지는 오늘 시세만 보입니다. 아직 수집하지 못한 시장(코넥스 등)은 목록에 없습니다.</p>`;
+    + `일봉 차트와 상세 지표는 선별한 ${n(nChart)}개 자산에만 있고, 나머지는 오늘 시세만 보입니다.${extra ? ` 미국 ETF·ETN 중 ${n(extra)}개는 나스닥 상장 목록(${esc(etfList.as_of || '')} 기준)에서 가져와 종가·등락률·1년 수익률만 있고 상세 화면이 없습니다.` : ''} 아직 수집하지 못한 시장(코넥스 등)은 목록에 없습니다.</p>`;
 
   const issuers = new Map();
   base.forEach((r) => { const i = issuerOf(r); if (i) issuers.set(i, (issuers.get(i) || 0) + 1); });
@@ -99,8 +109,8 @@ export async function render(root, { tab = 'kr' } = {}) {
         <th class="r hide-m"><button type="button" class="linklike thb" data-s="cap">시총${arrow('cap')}</button></th>
         <th class="r hide-m"><button type="button" class="linklike thb" data-s="tv">거래대금${arrow('tv')}</button></th></tr></thead>
       <tbody>${part.map((r) => `<tr class="arow">
-        <td><a href="#/s/${encodeURIComponent(r.k)}">${logo(r.k, r.n)} <span class="nm">${esc(r.n)}</span></a>
-          <div class="sub">${esc(r.k)} · ${esc(MARKET_LABEL[r.m] || r.m)} · ${esc(TYPE_LABEL[r.t] || r.t)}</div></td>
+        <td>${r.extra ? `<span class="nm">${esc(r.n)}</span>` : `<a href="#/s/${encodeURIComponent(r.k)}">${logo(r.k, r.n)} <span class="nm">${esc(r.n)}</span></a>`}
+          <div class="sub">${esc(r.k)} · ${esc(MARKET_LABEL[r.m] || r.m)} · ${esc(TYPE_LABEL[r.t] || r.t)}${r.extra && r.y1 !== null && r.y1 !== undefined ? ` · 1년 ${pct(r.y1, 1)}` : ''}</div></td>
         <td class="n r">${priceText(r)}</td><td class="n r">${pctS(r.c)}</td>
         <td class="n r hide-m">${capText(r)}</td><td class="n r hide-m">${tvText(r)}</td></tr>`).join('')}</tbody></table>
       <p class="note" style="margin-top:10px">${n(list.length)}개 중 ${n(part.length)}개${part.length < list.length ? ` · <button type="button" class="linklike" data-more>${n(Math.min(PAGE, list.length - part.length))}개 더 보기</button>` : ''}</p>`
