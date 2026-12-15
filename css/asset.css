@@ -1796,3 +1796,18 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
   .rt-track.has-thumb{grid-template-columns:minmax(0,1fr)}
   .rt-tt{width:100%;height:132px}
 }
+
+/* 리뉴얼 상세: 한 줄 요약 · 통합 차트 · 아코디언 */
+.dsummary{margin-top:var(--lds-sp-4,16px);font-size:clamp(17px,2.2vw,22px);font-weight:700;letter-spacing:-0.03em;line-height:1.35;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.dsummary::-webkit-scrollbar{display:none}
+.dsummary b{font-size:clamp(24px,3.4vw,36px);font-weight:800;letter-spacing:-0.05em}
+.dsummary .u{font-size:var(--lds-fs-body,15px);color:var(--sub);margin-left:2px}
+.sec.dchart{padding:var(--lds-sp-8,32px) 0}
+.dintra{display:flex;align-items:baseline;gap:var(--lds-sp-3,12px);flex-wrap:wrap;margin-bottom:var(--lds-sp-2,8px);font-variant-numeric:tabular-nums}
+.dacc{border-top:2px solid var(--rule)}
+.dacc>summary{display:flex;align-items:baseline;gap:var(--lds-sp-4,16px);min-height:var(--lds-hit,44px);padding:var(--lds-sp-5,20px) 0;cursor:pointer;list-style:none;font-size:clamp(20px,2.4vw,28px);font-weight:800;letter-spacing:-0.035em}
+.dacc>summary::-webkit-details-marker{display:none}
+.dacc>summary::after{content:"▾";margin-left:auto;font-size:var(--lds-fs-body,15px);color:var(--sub);transition:transform .15s}
+.dacc[open]>summary::after{transform:rotate(180deg)}
+.dacc>summary .meta{font-size:var(--lds-fs-caption,12px);font-weight:600;color:var(--sub);letter-spacing:0}
+.dacc-body{padding:0 0 var(--lds-sp-10,40px)}
