@@ -153,7 +153,7 @@ export async function render(root, route) {
       : mkt.any ? `<div class="like-strip">장중 시세 갱신 지연 — 지금은 전일 종가를 보여줍니다.</div>` : ''}
     <div class="hero-cta">
       <a class="cta-primary" href="#/hood">내 동네 부동산 보기 ${icon.arrow}</a>
-      <a class="cta-ghost" href="#/watch">관심 종목 보기 ${icon.arrow}</a>
+      <a class="cta-ghost" href="#/me?tab=watch">관심 종목 보기 ${icon.arrow}</a>
       
     </div>
   </section>
@@ -178,7 +178,7 @@ export async function render(root, route) {
           <b>${pctS(i.chg1d)}</b>
         </a>`).join('')}
     </div>
-    <p class="toollinks"><a href="#/watch">관심 목록 보기 ${icon.arrow}</a></p>
+    <p class="toollinks"><a href="#/me?tab=watch">관심 목록 보기 ${icon.arrow}</a></p>
   `) : ''}
 
   ${ks || usd ? sec(secNo(), '시장 스트립', `${dKr(lastD)} · ${intraOk ? '장중' : '전일 종가'} 기준`, `
