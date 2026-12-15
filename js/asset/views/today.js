@@ -186,7 +186,7 @@ export async function render(root, route) {
       ${mover ? `<div><span class="k">가장 많이 오른 자산</span><span class="v sm"><a href="#/s/${encodeURIComponent(mover.y)}">${esc(mover.name)}</a></span><span class="d">${pct(mover.chg1d)} · ${esc(moverLabel)}</span></div>` : ''}
       ${losers.length ? `<div><span class="k">가장 많이 내린 자산</span><span class="v sm"><a href="#/s/${encodeURIComponent(losers[0].y)}">${esc(losers[0].name)}</a></span><span class="d">${pct(losers[0].chg1d)} · ${esc(MARKET_LABEL[losers[0].group] || losers[0].group || '')}</span></div>` : ''}
     </div>
-    <p class="toollinks"><a href="#/stocks">전 종목 보기 ${icon.arrow}</a> · <a href="#/capital">공시 보기 ${icon.arrow}</a></p>
+    <p class="toollinks"><a href="#/stocks/all">전 종목 보기 ${icon.arrow}</a> · <a href="#/capital">공시 보기 ${icon.arrow}</a></p>
   `) : ''}
 
   ${sec('01', '오늘 달라진 것', storiesToday.length ? `${dKr(lastD)} · ${storiesToday.length}건` : '오늘 새 이야기 없음 · 최근 이야기', `
