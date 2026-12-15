@@ -92,7 +92,7 @@ export async function render(root, route) {
   const v = route.v === 'ask' ? 'complex' : (['map', 'complex', 'rent', 'dev'].includes(route.v) ? route.v : 'map');
   body.dataset.v = v;
   body.innerHTML = explorerBody(region, rows, dongsAll, trades, rentR, ctx);
-  mountExplorer(body, { region, rows, dongs: dongsAll, trades, ctx, regions, infoOf, preset: v === 'ask' ? { cond: ['ask'], sort: 'ask' } : null });
+  mountExplorer(body, { region, rows, dongs: dongsAll, trades, ctx, regions, infoOf, preset: route.v === 'ask' ? { cond: ['ask'], sort: 'ask' } : null });
 }
 
 // ---------- 지역 화면 ----------
