@@ -19,7 +19,9 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import os
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date
@@ -32,6 +34,85 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120 Safari/537.36")
 
 STAGES = ["구역지정", "추진위", "조합설립", "건축심의", "사업시행", "관리처분", "이주", "착공"]
+
+# 전국 재개발·재건축 정비사업 표준데이터 (공공데이터포털 15155703) — 서울 밖 구역을 채운다.
+# API는 활용신청(자동승인) 후 serviceKey 로 부른다. 키가 없거나 막히면 서울 자료만 남기고 정상 종료한다.
+NATIONAL_API = "https://api.data.go.kr/openapi/tn_pubr_public_redevelopment_reconstruction_project_api"
+NATIONAL_PAGE = "https://www.data.go.kr/data/15155703/standard.do"
+
+
+def national_rows(key: str, max_pages: int = 3) -> list[dict]:
+    """전국 정비사업 표준데이터 — 한 페이지 1000행, 최대 max_pages 쪽.
+
+    응답 형식: {"response":{"header":{...},"body":{"items":[{...}],"totalCount":N}}}
+    실패(키 미등록·한도·미승인)는 예외를 올리지 않고 빈 목록 — 서울 자료는 그대로 쓴다.
+    """
+    if not key:
+        return []
+    kp = key if "%" in key else urllib.parse.quote(key, safe="")
+    out: list[dict] = []
+    for page in range(1, max_pages + 1):
+        q = f"serviceKey={kp}&pageNo={page}&numOfRows=1000&type=json"
+        try:
+            req = urllib.request.Request(f"{NATIONAL_API}?{q}", headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                body = json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            print(f"전국 정비사업: HTTP {e.code} — 이 API 활용신청(자동승인)이 필요합니다")
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"전국 정비사업: {type(e).__name__} {str(e)[:160]}")
+            break
+        resp = body.get("response") or {}
+        code = str((resp.get("header") or {}).get("resultCode", ""))
+        items = ((resp.get("body") or {}).get("items")) or []
+        if isinstance(items, dict):
+            items = [items]
+        if code and code != "00":
+            print(f"전국 정비사업: resultCode {code} {(resp.get('header') or {}).get('resultMsg', '')} — 건너뜀")
+            break
+        out.extend(items)
+        total = int(((resp.get("body") or {}).get("totalCount")) or 0)
+        if len(out) >= total or not items:
+            break
+    return out
+
+
+def stage_of(text: str) -> tuple[str | None, int | None]:
+    """'조합설립인가'·'사업시행인가' 같은 표기를 우리 8단계로 맞춘다. 모르는 표기는 비운다."""
+    s = re.sub(r"\s+", "", str(text or ""))
+    if not s:
+        return None, None
+    for st in sorted(STAGES, key=len, reverse=True):
+        if st in s:
+            return st, STAGES.index(st)
+    for st, words in (("구역지정", ("지정", "고시")), ("추진위", ("추진위",)), ("조합설립", ("조합",)),
+                      ("사업시행", ("시행",)), ("관리처분", ("처분",)), ("이주", ("이주",)), ("착공", ("착공", "공사"))):
+        if any(w in s for w in words):
+            return st, STAGES.index(st)
+    return None, None
+
+
+def sido_short(name: str) -> str:
+    s = str(name or "").strip()
+    for suf in ("특별시", "광역시", "특별자치시", "특별자치도", "도"):
+        if s.endswith(suf):
+            return s[: -len(suf)]
+    return s
+
+
+def region_for(sido: str, sgg: str, exact: dict, split: dict) -> str | None:
+    """전국 자료의 '시도명·시군구명' → 우리 지역 코드.
+
+    표준데이터는 시군구까지만 적는다('부천시'). 우리 지역 목록은 구까지 나뉜 곳이 있어
+    ('부천 원미구'·'부천 소사구'·'부천 오정구') 이름이 하나로 정해지지 않으면 붙이지 않는다.
+    """
+    ek = (sido_short(sido), re.sub(r"\s+", "", sgg))
+    if ek in exact:
+        return exact[ek]
+    cands = split.get(ek, [])
+    return cands[0] if len(cands) == 1 else None
+
 
 
 def fetch_xlsx(seq: str) -> bytes:
@@ -109,7 +190,17 @@ def main() -> int:
     args = ap.parse_args()
 
     gu_center, dong_center = load_bounds()
-    legal = {r["code"]: r["name"] for r in json.loads((ROOT / "data/realestate/summary.json").read_text())["regions"]}
+    summary = json.loads((ROOT / "data/realestate/summary.json").read_text())["regions"]
+    legal = {r["code"]: r["name"] for r in summary}
+    region_by_name = {}
+    region_split = {}
+    for r in summary:
+        label = sido_short(r.get("group_label", ""))
+        key = (label, re.sub(r"\s+", "", r["name"]))
+        region_by_name[key] = r["code"]
+        parts = str(r["name"]).split()
+        if len(parts) == 2 and parts[0].endswith("시"):   # '부천 원미구' → 시 단위 이름 '부천시'
+            region_split.setdefault((label, parts[0]), []).append(r["code"])
 
     blob, title = None, ""
     for seq in ("2", "1"):
@@ -171,6 +262,48 @@ def main() -> int:
             "source": {"name": "서울시 정비사업 추진현황", "url": PAGE},
         })
 
+    # 전국 재개발·재건축 정비사업 표준데이터 — 서울 밖 단지의 ‘정비구역’ 참고 지표가 쓴다.
+    # 서울 자료와 같은 구역은 서울 쪽(동·날짜·세대수까지 있음)을 남기고 겹치면 버린다.
+    national, n_err = [], ""
+    try:
+        nrow = national_rows(os.environ.get("DATA_GO_KR_SERVICE_KEY", ""))
+    except Exception as e:  # noqa: BLE001
+        nrow, n_err = [], f"{type(e).__name__}"
+    seen = {(p["region"], re.sub(r"[^0-9A-Za-z가-힣]", "", p["name"]).replace("구역", "").replace("지구", "")) for p in projects if p["region"]}
+    n_matched = n_unlinked = 0
+    for r in nrow:
+        zone = str(r.get("구역명") or "").strip()
+        sgg = str(r.get("시군구명") or "").strip()
+        sido = str(r.get("시도명") or "").strip()
+        if not zone or not sgg:
+            continue
+        zkey = re.sub(r"[^0-9A-Za-z가-힣]", "", zone).replace("구역", "").replace("지구", "")
+        code = region_for(sido, sgg, region_by_name, region_split)
+        if not code:          # 우리 지역 목록에 없는 시군구 — 화면에 붙일 곳이 없어 세기만 한다
+            n_unlinked += 1
+            continue
+        if (code, zkey) in seen:
+            continue
+        seen.add((code, zkey))
+        n_matched += 1
+        stage, sidx = stage_of(r.get("진행단계내용"))
+        num = lambda v: int(re.sub(r"[^0-9]", "", str(v))) if re.sub(r"[^0-9]", "", str(v)) else None
+        national.append({
+            "id": f"nat-{code}-{re.sub(r'[^0-9A-Za-z가-힣]', '', zone)[:20]}",
+            "gu": sgg, "region": code, "dong": None, "name": zone,
+            "type": "정비사업", "kind": str(r.get("사업유형") or "재개발·재건축").strip(),
+            "public": None, "zone": str(r.get("용도지역") or "").strip() or None,
+            "stage": stage, "stage_index": sidx,
+            "old_households": None, "units": num(r.get("세대수")), "sale": None, "rent": None,
+            "bcr": float(str(r.get("건폐율")).replace("%", "")) if re.sub(r"[^0-9.]", "", str(r.get("건폐율") or "")) else None,
+            "area": num(r.get("총면적")),
+            "addr": None, "road": None,
+            "dates": {"구역지정": d(r.get("지정일자"))} if d(r.get("지정일자")) else {},
+            "lat": None, "lon": None, "loc_approx": "시군구",
+            "source": {"name": "전국재개발재건축정비사업표준데이터", "url": NATIONAL_PAGE},
+            "basis": d(r.get("데이터기준일자")),
+        })
+
     # 철도·교통 큐레이션 + 링크 생존 확인
     rail_cfg = json.loads((ROOT / "config/dev_rail.json").read_text())
     rail = []
@@ -196,17 +329,18 @@ def main() -> int:
                      "분기 갱신 파일을 그대로 옮기고, 좌표는 동 중심 근사."),
         },
         "stages": STAGES,
-        "stats": {"count": len(projects), "by_gu": by_gu, "by_stage": by_stage},
-        "projects": projects,
+        "stats": {"count": len(projects), "by_gu": by_gu, "by_stage": by_stage,
+                  "national": {"rows": len(nrow), "linked": n_matched, "unlinked": n_unlinked, "error": n_err or None}},
+        "projects": projects + national,
         "rail": rail,
     }
     if args.dry:
-        print(json.dumps({"as_of": as_of, "count": len(projects), "gu": by_gu}, ensure_ascii=False)[:500])
+        print(json.dumps({"as_of": as_of, "count": len(projects), "national": len(national), "gu": by_gu}, ensure_ascii=False)[:500])
         return 0
     path = ROOT / "data/dev/projects.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    print(f"dev: 정비사업 {len(projects)}곳({as_of}) · 철도 {len(rail)}건 · "
+    print(f"dev: 서울 정비사업 {len(projects)}곳({as_of}) · 전국 {(len(nrow))}행 중 {len(national)}곳 연결 · 철도 {len(rail)}건 · "
           f"{path.stat().st_size / 1024:.0f}KB")
     guro = [p for p in projects if p["region"] == "11530"]
     print("구로구:", len(guro), "·", ", ".join(f"{p['name']}({p['stage']})" for p in guro[:8]))

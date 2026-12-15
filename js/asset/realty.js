@@ -48,6 +48,20 @@ const won = (v) => (v == null ? '—' : eok(v));            // 만원 → '8억 
 const bandStat = (st, band) => (st && (st[band] || st.all)) || null;
 const basBand = (band) => (band && band !== 'all' ? band : '84');
 
+/** 면적대 판정 — 화면·지표·차트가 같은 기준을 쓴다(전용 ㎡).
+ *  숫자를 주면 '그 평형(반올림 ㎡)' 하나만 본다 — 단지에 84㎡가 없을 때 가장 많이 거래된 평형으로 비교하기 위해서다. */
+export function inBand(area, band) {
+  const a = Number(area) || 0;
+  if (!a) return false;
+  if (typeof band === 'number') return Math.round(a) === band;
+  if (band === '59') return a >= 55 && a <= 65;
+  if (band === '74') return a > 65 && a <= 80;
+  if (band === '84') return a >= 80 && a <= 95;
+  if (band === '100') return a > 95 && a <= 115;
+  if (band === 'big') return a > 115;
+  return true;
+}
+
 export function bandOfArea(area) {
   const a = Number(area) || 0;
   if (!a) return null;
@@ -124,8 +138,7 @@ export function priceChart({ days = [], trade = 'A1', band = '84', trades = [], 
     + `<div class="rt-leg">${leg}<span class="rt-legn">${TRADE[trade]} · ${BAND_LABEL[band] || band}</span></div>`;
 }
 
-/** 매물 하나의 호가 변화 — 작은 스파크라인 */
-export function spark(obs, w = 74, h = 20) {
+/** 매물 하나의 호가 변화 — 작은 스파크라인 */export function spark(obs, w = 74, h = 20) {
   if (!obs || obs.length < 2) return '';
   const vs = obs.map((o) => o[1]);
   const lo = Math.min(...vs), hi = Math.max(...vs);
@@ -278,3 +291,249 @@ export function changes(detail, limit = 8) {
   out.sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
   return out.slice(0, limit);
 }
+
+// ================================================================ 노후도 · 재건축 참고 지표
+// 부동산플래닛(노후도)·리치고(재건축) 같은 유료 지표를 우리 자료로 다시 만든다.
+// 값은 모두 실측(사용승인일·건축물대장 용적률·정비구역 목록)에서 나오고, 없는 값은 비운다.
+const YEAR_MS = 365.25 * 86400000;
+
+/** 준공 정보 — K-apt 사용승인일 → 건축물대장 → 직방 입주년월 순. 없으면 null(추정하지 않는다). */
+export function buildAge({ info, spec, bldg, zinfo, now = Date.now() }) {
+  const raw = [info?.use_date, bldg?.use_date, zinfo?.bd].find(Boolean) || null;
+  let date = null;
+  if (raw) {
+    const s = String(raw).replace(/[^0-9]/g, '');
+    if (s.length >= 6) date = `${s.slice(0, 4)}-${s.slice(4, 6)}${s.length >= 8 ? `-${s.slice(6, 8)}` : ''}`;
+  }
+  const year = date ? +date.slice(0, 4) : (info?.build || null);
+  const t0 = date ? Date.parse(date.length === 7 ? `${date}-01` : date) : (year ? Date.UTC(year, 0, 1) : null);
+  const years = t0 ? Math.max(0, Math.floor((now - t0) / YEAR_MS)) : null;
+  const far = bldg?.far ?? zinfo?.far ?? null;
+  const bcr = bldg?.bcr ?? zinfo?.bcr ?? null;
+  return {
+    date, year, years,
+    seq: years == null ? null : years + 1,        // 준공 1년차 = 사용승인한 해
+    over30: years != null && years >= 30,
+    over40: years != null && years >= 40,
+    far, bcr,
+    farSrc: bldg?.far != null ? '건축물대장' : (zinfo?.far != null ? '직방' : null),
+    bcrSrc: bldg?.bcr != null ? '건축물대장' : (zinfo?.bcr != null ? '직방' : null),
+    units: info?.units ?? spec?.units ?? zinfo?.hh ?? null,
+    dongs: spec?.dongs ?? zinfo?.dn ?? info?.dongs ?? null,
+    src: info?.use_date ? 'K-apt' : (bldg?.use_date ? '건축물대장' : (zinfo?.bd ? '직방' : null)),
+  };
+}
+
+const kmDist = (a, b, c, d) => {
+  if (!a || !b || !c || !d) return null;
+  const p = Math.PI / 180;
+  const x = Math.sin(((c - a) * p) / 2) ** 2 + Math.cos(a * p) * Math.cos(c * p) * Math.sin(((d - b) * p) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+};
+
+/** 이 단지가 걸친 정비사업 — 같은 법정동 1순위, 좌표가 있으면 최근접 거리도 함께.
+ *  정비구역 좌표는 동 중심 근사라 거리는 '참고'로만 쓴다(정확 필지 좌표가 공개되지 않는다). */
+export function devNear(projects, { region, umd, lat = null, lon = null }) {
+  const list = (projects || []).filter((p) => p.region && String(p.region) === String(region));
+  const sameDong = umd ? list.filter((p) => p.dong && p.dong === umd) : [];
+  const withKm = list
+    .map((p) => ({ p, km: kmDist(lat, lon, p.lat, p.lon) }))
+    .filter((x) => x.km != null)
+    .sort((a, b) => a.km - b.km);
+  const nearest = withKm.length ? { ...withKm[0].p, km: withKm[0].km } : null;
+  return { sameDong, nearest, total: list.length, list };
+}
+
+/** 재건축·정비 참고 판정 — 근거가 되는 항목만 세고, 근거가 없으면 '판단 보류'로 둔다.
+ *  (안전진단·정비구역 지정 여부는 공개 자료로 확정할 수 없다. 점수·확률을 만들어 내지 않는다.) */
+export function rebuildCues({ age, dev, units }) {
+  const cues = [];
+  if (age?.years != null) {
+    cues.push({
+      k: '준공 연차',
+      v: `${age.seq}년차`,
+      ok: age.over30,
+      note: age.over30 ? '30년 이상 — 재건축 논의 대상 연한' : '30년 미만',
+    });
+  }
+  if (dev?.sameDong?.length) {
+    const top = [...dev.sameDong].sort((a, b) => (b.stage_index ?? -1) - (a.stage_index ?? -1))[0];
+    cues.push({ k: '같은 동 정비구역', v: `${dev.sameDong.length}곳`, ok: true, note: `${top.name} · ${top.stage || '단계 미상'}` });
+  } else if (dev?.nearest?.km != null) {
+    cues.push({ k: '인근 정비구역', v: `${dev.nearest.km < 1 ? Math.round(dev.nearest.km * 1000) + 'm' : dev.nearest.km.toFixed(1) + 'km'}`, ok: dev.nearest.km <= 1, note: `${dev.nearest.name} · ${dev.nearest.stage || '단계 미상'} (구역 좌표는 동 중심 근사)` });
+  } else if (dev?.total != null) {
+    cues.push({ k: '같은 구 정비구역', v: `${dev.total}곳`, ok: null, note: '같은 동·좌표 자료 없음' });
+  }
+  if (age?.far != null) {
+    cues.push({ k: '용적률', v: `${n(age.far, 1)}%`, ok: null, note: `${age.farSrc} · 낮을수록 사업성 여지(용도지역 상한은 조례 확인 필요)` });
+  }
+  if (units) cues.push({ k: '세대수', v: `${n(units)}세대`, ok: units >= 500, note: units >= 500 ? '대단지 — 사업 추진 여건' : '소규모' });
+  const known = cues.filter((c) => c.ok !== null);
+  const hits = known.filter((c) => c.ok).length;
+  const label = !known.length ? '판단 보류' : hits >= 2 ? '정비 논의 여건 있음' : hits === 1 ? '일부 요건 충족' : '해당 없음';
+  return { cues, label, hits, known: known.length };
+}
+
+// ================================================================ 실거래 심층 지표 (아실형)
+/** 단지·면적대의 실거래 통계 — 최고가, 최고가 대비 현재, 6개월·전년 변동, 평당가 24개월, 직거래·해제.
+ *  rows: [{date, area, floor, price, cancel, direct}] (direct: 1/0/null — 최근 6개월만 알 수 있다) */
+export function tradeStats(rows, band = '84') {
+  const valid = (rows || []).filter((t) => t.price && !t.cancel && inBand(t.area, band));
+  if (!valid.length) return null;
+  const sorted = [...valid].sort((a, b) => (a.date < b.date ? -1 : 1));
+  const lastDate = sorted[sorted.length - 1].date;
+  const cut = (m) => shiftMonthsExcel(lastDate, -m);
+  const high = sorted.reduce((a, b) => (b.price > a.price ? b : a), sorted[0]);
+  const inWin = (from, to) => sorted.filter((t) => t.date > from && t.date <= to);
+  const med6 = inWin(cut(6), lastDate).map((t) => t.price);
+  const prev6 = inWin(cut(12), cut(6)).map((t) => t.price);
+  const cur = med6.length >= 2 ? Math.round(medianOf(med6)) : null;
+  const before = prev6.length >= 2 ? Math.round(medianOf(prev6)) : null;
+  // 평당가 — 달마다 그 달까지 3개월 거래의 평당가 중위(거래가 없으면 그 달은 비운다)
+  const monthly = [];
+  const months = [];
+  let [y, m] = lastDate.slice(0, 7).split('-').map(Number);
+  for (let i = 0; i < 24; i++) {
+    months.unshift(`${y}-${String(m).padStart(2, '0')}`);
+    m -= 1; if (m === 0) { m = 12; y -= 1; }
+  }
+  for (const ym of months) {
+    const end = `${ym}-31`;
+    const from = shiftMonthsExcel(`${ym}-01`, -3);
+    const vals = sorted.filter((t) => t.date <= end && t.date > from).map((t) => t.price / (t.area / 3.305785));
+    if (vals.length >= 2) monthly.push({ d: ym, v: Math.round(medianOf(vals)), n: vals.length });
+  }
+  const directKnown = sorted.filter((t) => t.direct === 0 || t.direct === 1);
+  const directN = directKnown.filter((t) => t.direct === 1).length;
+  const cancelN = (rows || []).filter((t) => t.cancel && inBand(t.area, band)).length;
+  return {
+    band, n: sorted.length, lastDate,
+    high: { price: high.price, date: high.date, area: high.area, floor: high.floor },
+    cur, fromHigh: cur && high.price ? (cur / high.price - 1) * 100 : null,
+    chg6: cur && before ? (cur / before - 1) * 100 : null,
+    ppy: monthly, ppyNow: monthly.length ? monthly[monthly.length - 1].v : null,
+    directN, directKnown: directKnown.length, cancelN,
+    med6n: med6.length, prev6n: prev6.length,
+  };
+}
+
+function medianOf(xs) {
+  const a = [...xs].sort((x, y) => x - y);
+  if (!a.length) return null;
+  const m = a.length >> 1;
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+
+function shiftMonthsExcel(dateStr, months) {
+  const t = new Date(`${dateStr}T00:00:00Z`);
+  const day = t.getUTCDate();
+  t.setUTCDate(1);
+  t.setUTCMonth(t.getUTCMonth() + months);
+  const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+  t.setUTCDate(Math.min(day, last));
+  return t.toISOString().slice(0, 10);
+}
+
+/** 평당가 추이 — 달마다의 평당 중위가(만원). 점 위에 마지막 값만 적는다. */
+export function ppyChart(series, { width = 720, height = 180 } = {}) {
+  if (!series || series.length < 2) return '';
+  const P = { l: 46, r: 12, t: 14, b: 22 };
+  const vs = series.map((p) => p.v);
+  let lo = Math.min(...vs), hi = Math.max(...vs);
+  const pad = (hi - lo) * 0.18 || hi * 0.03;
+  lo -= pad; hi += pad;
+  const X = (i) => P.l + (i / (series.length - 1)) * (width - P.l - P.r);
+  const Y = (v) => P.t + (1 - (v - lo) / (hi - lo)) * (height - P.t - P.b);
+  let g = '';
+  for (let i = 0; i <= 3; i++) {
+    const v = lo + ((hi - lo) * i) / 3;
+    g += `<line class="rt-gl" x1="${P.l}" x2="${width - P.r}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>`
+      + `<text class="rt-gt" x="${P.l - 8}" y="${(Y(v) + 3.5).toFixed(1)}" text-anchor="end">${n(Math.round(v))}</text>`;
+  }
+  const line = series.map((p, i) => `${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
+  const area = `${X(0).toFixed(1)},${height - P.b} ${line} ${X(series.length - 1).toFixed(1)},${height - P.b}`;
+  const last = series[series.length - 1];
+  const first = series[0];
+  const chg = first.v ? (last.v / first.v - 1) * 100 : null;
+  g += `<polygon class="rt-band" points="${area}"/><polyline class="rt-med" points="${line}"/>`
+    + `<circle class="rt-med-dot" cx="${X(series.length - 1).toFixed(1)}" cy="${Y(last.v).toFixed(1)}" r="3"/>`
+    + `<text class="rt-gt" x="${(X(series.length - 1) - 4).toFixed(1)}" y="${(Y(last.v) - 8).toFixed(1)}" text-anchor="end" style="font-weight:800;fill:var(--ink)">${n(last.v)}만</text>`;
+  const ticks = [0, Math.floor((series.length - 1) / 2), series.length - 1];
+  for (const i of ticks) {
+    const p = series[i];
+    g += `<text class="rt-gt" x="${X(i).toFixed(1)}" y="${height - 6}" text-anchor="${i === 0 ? 'start' : i === series.length - 1 ? 'end' : 'middle'}">${p.d.slice(2, 4)}.${p.d.slice(5, 7)}</text>`;
+  }
+  return `<svg class="rt-ch" viewBox="0 0 ${width} ${height}" role="img" aria-label="평당가 추이">${g}</svg>`
+    + `<div class="rt-leg"><span><i class="rt-l med"></i>평당 중위가</span>${chg == null ? '' : `<span class="rt-legn">${series.length}개월 ${chg > 0 ? '+' : ''}${chg.toFixed(1)}%</span>`}</div>`;
+}
+
+/** 어제 대비 매물 수 — 직방 호가 원장(days)의 매매(A1) 매물 수를 쓴다. */
+export function listingDelta(detail) {
+  const days = (detail && detail.days) || [];
+  const cnt = (d) => {
+    const a = d && d.A1;
+    if (!a) return null;
+    const st = a.all || a['84'];
+    return st && st.n != null ? st.n : null;
+  };
+  const last = days.length ? days[days.length - 1] : null;
+  const prev = days.length > 1 ? days[days.length - 2] : null;
+  const wk = days.length > 7 ? days[days.length - 8] : null;
+  const today = cnt(last), yesterday = cnt(prev), week = cnt(wk);
+  return {
+    today, d1: today != null && yesterday != null ? today - yesterday : null,
+    d7: today != null && week != null ? today - week : null,
+    days: days.length, since: days.length ? days[0].d : null,
+  };
+}
+
+// ================================================================ 외부 바로가기 (S-MAP · 호갱노노 · 네이버 · 직방)
+/* S-MAP 내부 좌표 = EPSG:5186(Korea 2000 중부원점) + y 100000.
+   근거: S-MAP 기본 화면 중심(198046, 551895)이 시청·광화문의 5186 좌표(198056, 451885)와
+   y만 정확히 100000 차이. 주소 해시는 `#{x},{y},{회전},{기울임},{거리}&encode=no&3D` 형식으로
+   사이트 스크립트(application.js)가 그대로 읽는다. */
+function tm5186(lat, lon) {
+  const a = 6378137.0;
+  const f = 1 / 298.257222101;
+  const e2 = f * (2 - f);
+  const ep2 = e2 / (1 - e2);
+  const rad = Math.PI / 180;
+  const p = lat * rad, l = (lon - 127) * rad, l0 = 38 * rad;
+  const N = a / Math.sqrt(1 - e2 * Math.sin(p) ** 2);
+  const T = Math.tan(p) ** 2, C = ep2 * Math.cos(p) ** 2, A = Math.cos(p) * l;
+  const M = (q) => a * ((1 - e2 / 4 - (3 * e2 ** 2) / 64 - (5 * e2 ** 3) / 256) * q
+    - ((3 * e2) / 8 + (3 * e2 ** 2) / 32 + (45 * e2 ** 3) / 1024) * Math.sin(2 * q)
+    + ((15 * e2 ** 2) / 256 + (45 * e2 ** 3) / 1024) * Math.sin(4 * q)
+    - ((35 * e2 ** 3) / 3072) * Math.sin(6 * q));
+  const x = 200000 + N * (A + ((1 - T + C) * A ** 3) / 6 + ((5 - 18 * T + T * T + 72 * C - 58 * ep2) * A ** 5) / 120);
+  const y = 500000 + M(p) - M(l0) + N * Math.tan(p) * ((A * A) / 2 + ((5 - T + 9 * C + 4 * C * C) * A ** 4) / 24
+    + ((61 - 58 * T + T * T + 600 * C - 330 * ep2) * A ** 6) / 720);
+  return [Math.round(x), Math.round(y)];
+}
+
+/** S-MAP 3D·일조권 지도 — 이 단지 위치로 열린다(서울 단지만). */
+export function smapUrl(lat, lon, range = 600) {
+  if (!lat || !lon) return 'https://smap.seoul.go.kr/';
+  const [x, y] = tm5186(+lat, +lon);
+  return `https://smap.seoul.go.kr/#${x},${y + 100000},0,55,${range}&encode=no&3D`;
+}
+
+/** 단지 상세의 외부 바로가기 — 실제로 동작하는 주소만 붙인다.
+ *  직방은 단지 번호(z)가 있을 때만: 직방에는 이름으로 찾는 공개 주소가 없다(2026-12-16 실측). */
+export function extLinks({ name, umd, regionName, group, lat = null, lon = null, z = null, addr = null }) {
+  const q = [regionName, umd, name].filter(Boolean).join(' ');
+  const a = (href, label, sub) => `<a class="rt-ext-b" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(sub)}">${esc(label)}${icon.ext}</a>`;
+  const naver = `https://fin.land.naver.com/search?q=${encodeURIComponent(q)}`;
+  const naverMap = `https://map.naver.com/p/search/${encodeURIComponent(q)}`;
+  const street = lat_lon_ok(lat, lon) ? `https://map.naver.com/p?lat=${lat}&lng=${lon}&zoom=18` : naverMap;
+  const out = [];
+  out.push(a(naver, '네이버부동산 매물', `${q} · 네이버부동산에서 매물·시세 더 보기`));
+  if (lat_lon_ok(lat, lon)) out.push(a(street, '네이버 거리뷰', '이 위치의 네이버 거리뷰'));
+  out.push(a(naverMap, '네이버 지도', `${q} · 네이버 지도`));
+  out.push(a(`https://hogangnono.com/search?q=${encodeURIComponent(name)}`, '호갱노노 후기', `${name} · 호갱노노에서 입주민 후기 보기`));
+  if (z) out.push(a(`https://www.zigbang.com/home/apt/danjis/${z}`, '직방 단지·3D', `${name} · 직방 단지 정보와 VR 홈투어`));
+  if (group === 'seoul') out.push(a(smapUrl(lat, lon), 'S-MAP 3D·일조', `${addr || q} · 서울시 S-MAP 3D 지도(일조권·바람길)`));
+  return `<div class="rt-ext"><span class="rt-ext-k">더 보기</span>${out.join('')}</div>`;
+}
+
+const lat_lon_ok = (lat, lon) => lat != null && lon != null && Math.abs(+lat) > 0 && Math.abs(+lon) > 0;
