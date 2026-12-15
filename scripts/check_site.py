@@ -12,7 +12,7 @@ REQUIRED_MARKET = ("^KS11", "^GSPC", "GC=F", "BTC-USD", "KRW=X")
 STATIC_PATHS = ("index.html", "admin/index.html", "admin/admin.js", "listings/index.html", "listings/listings.js", "listings/match.js", "history.html", "compare.html", "js/analysis.js", "js/market.js", "js/history.js",
                 "css/market.css", "css/asset.css", "js/asset/app.js", "js/asset/chart.js",
                 "js/asset/data.js", "js/asset/map.js", "js/asset/lists.js", "js/asset/icons.js",
-                "js/asset/views/today.js", "js/asset/views/hood.js", "js/asset/views/cross.js")
+                "js/asset/views/today.js", "js/asset/views/hood.js")
 OPTIONAL_DATA = ("data/admin/status.json", "data/market/universe.json", "data/realestate/summary.json",
                  "data/realestate/apt_index.json", "data/realestate/apt_info.json",
                  "data/intel/stories/index.json",

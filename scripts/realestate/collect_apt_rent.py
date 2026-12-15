@@ -10,6 +10,7 @@
 규칙 (RULE #76): 한 번에 rent_max_calls_per_run(기본 2000)까지, 최근 달부터, 최근 3개월은 매번 다시 받는다.
 결과
   data/realestate/rent/<코드>/<YYYYMM>.json  [일, 단지, 법정동, 전용㎡, 층, 보증금(만원), 월세(만원), 계약 구분(신규/갱신), 갱신요구권, 종전 보증금, 종전 월세, 건축년도]
+  data/realestate/rent_apt/<코드>.json       단지별 전세 거래 {단지: [[일, 전용㎡, 층, 보증금(만원), 법정동]]} (단지 화면의 매매·전세 통합 차트용, 커밋하지 않고 배포 때 만든다)
   data/intel/rent_summary.json               지역별 최근 6개월 전세 중위가·월세 비중·갱신 비중 + 매매 중위가와 맞춘 전세가율, 전세가율 높은 단지
   data/observability/rent.json               실제 호출·성공·실패
 교차검증: 같은 단지·같은 면적대의 매매 중위가 대비 전세 중위가(전세가율)가 100%를 넘으면 표시(입력 오류나 깡통전세 위험 신호).
@@ -134,11 +135,44 @@ def summarize(cfg) -> dict:
             "regions": regions, "high_ratio_complexes": complexes[:300], "over_100": [x for x in complexes if x["ratio"] > 100][:200]}
 
 
+def build_apt_rent(cfg) -> dict:
+    """월별 전월세 원본(rent/<코드>/<YYYYMM>.json)에서 지역별 '단지 → 전세 거래' 파일을 만든다.
+    월세(월세 > 0)는 보증금과 월세를 하나의 값으로 합칠 수 없어 뺀다. 최근 backfill 개월 전체를 담는다."""
+    out_dir = ROOT / "data" / "realestate" / "rent_apt"
+    stats = {"regions": 0, "apts": 0, "rows": 0}
+    for g in cfg["groups"]:
+        for code, _name in g["regions"]:
+            d = OUT / code
+            if not d.exists():
+                continue
+            by: dict[str, list] = {}
+            for p in sorted(d.glob("*.json")):
+                for r in json.loads(p.read_text(encoding="utf-8")):
+                    # [일, 단지, 법정동, 전용㎡, 층, 보증금, 월세, 계약 구분, ...]
+                    if len(r) < 7 or r[6] != 0 or not r[5] or not r[0] or not r[1]:
+                        continue
+                    by.setdefault(r[1], []).append([r[0], r[3], r[4], r[5], r[2]])
+            if not by:
+                continue
+            for rows in by.values():
+                rows.sort(key=lambda x: x[0])
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / f"{code}.json").write_text(json.dumps(by, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            stats["regions"] += 1
+            stats["apts"] += len(by)
+            stats["rows"] += sum(len(v) for v in by.values())
+    return stats
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--summarize-only", action="store_true")
+    ap.add_argument("--apt-only", action="store_true", help="수집·요약 없이 단지별 전세 파일(rent_apt)만 만든다 — 배포 단계용")
     a = ap.parse_args()
     cfg = json.loads(CFG.read_text(encoding="utf-8"))
+    if a.apt_only:
+        print("[rent_apt]", build_apt_rent(cfg))
+        return
     started = datetime.now(timezone.utc)
     stats = {"calls": 0, "ok": 0, "failed": 0, "rows": 0, "skipped_existing": 0}
     errors = []
@@ -180,6 +214,7 @@ def main():
                         stats["calls"] = cap
                 time.sleep(0.15)
     summ = summarize(cfg)
+    stats["rent_apt"] = build_apt_rent(cfg)
     (ROOT / "data" / "intel").mkdir(parents=True, exist_ok=True)
     (ROOT / "data" / "intel" / "rent_summary.json").write_text(json.dumps(summ, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ROOT / "data" / "observability").mkdir(parents=True, exist_ok=True)

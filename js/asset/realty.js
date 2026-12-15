@@ -211,7 +211,7 @@ function listingDetailHtml(l) {
 
 // ---------------------------------------------------------------- 단지 요약 카드(마이페이지)
 /** 관심 단지 한 곳의 추적 카드 — 실거래·호가·매물 변동을 한 장에. */
-export function trackCard({ code, apt, umd, z, book, trades, detail, ask }) {
+export function trackCard({ code, apt, umd, z, book, trades, detail, ask, thumb = '' }) {
   const band = '84';
   const days = (detail && detail.days) || [];
   const last = days.length ? days[days.length - 1] : null;
@@ -234,7 +234,8 @@ export function trackCard({ code, apt, umd, z, book, trades, detail, ask }) {
     if (st) chars.push([days[i].d, st.med]);
   }
   const href = `#/hood/a/${code}/${encodeURIComponent(apt)}?u=${encodeURIComponent(umd || '')}${z ? '&z=' + z : ''}`;
-  return `<a class="rt-track" href="${href}">
+  return `<a class="rt-track${thumb ? ' has-thumb' : ''}" href="${href}">
+    ${thumb}<div class="rt-tc">
     <div class="rt-th">
       <div class="rt-tn">${esc(apt)}<span>${esc(umd || '')}</span>${book ? '<i class="rt-book">내 집</i>' : ''}</div>
       <div class="rt-td">${detail ? `매물 ${act.length}건 · ${dDot(detail.updated)} 기록` : (snap ? `매물 ${a.n}건 · 오늘부터 기록` : '기록 준비 중')}</div>
@@ -249,7 +250,7 @@ export function trackCard({ code, apt, umd, z, book, trades, detail, ask }) {
       ${chars.length > 1 ? `<svg class="rt-tsp" viewBox="0 0 120 26" preserveAspectRatio="none">${sparkline(chars, 120, 26)}</svg>` : '<span class="dimt">추이는 내일부터</span>'}
       <span class="rt-gap">${gap == null ? '' : `호가가 실거래보다 ${gap > 0 ? '+' : ''}${gap.toFixed(1)}%`}</span>
       <span class="rt-more">${icon.arrow}</span>
-    </div>
+    </div></div>
   </a>`;
 }
 

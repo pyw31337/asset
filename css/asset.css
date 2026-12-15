@@ -1723,3 +1723,62 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 /* 렛츠에셋 개편 2단계 — 장중 흐름 미니 차트.
    적용 방법: 이 파일 내용을 css/asset.css 맨 뒤에 그대로 붙인다. */
 .intra-spk{width:100%;max-width:640px;height:auto;display:block}
+
+/* ---------- 2차 메뉴(주식·부동산 두 축 아래) · 전 종목 화면 ---------- */
+.subnav{border-bottom:1px solid var(--hair);background:var(--bg)}
+.subnav .subin{display:flex;align-items:center;gap:var(--lds-sp-6, 24px);height:42px;overflow-x:auto;scrollbar-width:none}
+.subnav .subin::-webkit-scrollbar{display:none}
+.subnav nav{display:flex;align-items:center;gap:var(--lds-sp-5, 20px);flex:0 0 auto}
+.subnav nav a{position:relative;height:42px;display:flex;align-items:center;font-size:var(--lds-fs-sm, 13px);font-weight:600;color:var(--sub);white-space:nowrap}
+.subnav nav a:hover{color:var(--ink)}
+.subnav nav a.on{color:var(--ink);font-weight:800}
+.subnav nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+.subnav .more{margin-left:auto;gap:var(--lds-sp-4, 16px)}
+.subnav .more span{font-size:var(--lds-fs-caption, 12px);color:var(--meta, var(--sub))}
+.subnav .more a{font-weight:500}
+.scr-bar{display:grid;gap:var(--lds-sp-2, 8px);margin-bottom:var(--lds-sp-4, 16px)}
+.scr-bar .search{max-width:360px}
+.tbl.scr .thb{font-size:inherit;color:var(--sub);text-decoration:none}
+.tbl.scr .thb:hover{color:var(--ink)}
+@media (max-width:640px){.subnav .more{display:none}}
+
+/* 부동산 2차 메뉴: 화면마다 보일 구역만 남긴다(data-vs = 그 구역이 나오는 메뉴) */
+#hood-body [data-vs]{display:none}
+#hood-body[data-v="map"] [data-vs~="map"],#hood-body[data-v="complex"] [data-vs~="complex"],#hood-body[data-v="rent"] [data-vs~="rent"],
+#hood-body[data-v="ask"] [data-vs~="ask"],#hood-body[data-v="dev"] [data-vs~="dev"]{display:block}
+/* 시세·지도: 지도를 크게, 목록·필터는 숨김 */
+#hood-body[data-v="map"] .rt-list,#hood-body[data-v="map"] .rt-filters,#hood-body[data-v="map"] .rt-tools,#hood-body[data-v="map"] .rt-dongs,#hood-body[data-v="map"] .rt-head{display:none}
+#hood-body[data-v="map"] .rt-split{grid-template-columns:minmax(0,1fr)}
+#hood-body[data-v="map"] .rt-mapside{position:static}
+#hood-body[data-v="map"] .rt-mapbox{height:min(78vh,720px)}
+.rt-rbar{height:6px;background:var(--hair2)}.rt-rbar i{display:block;height:6px;background:var(--ink)}
+.rt-rank tr.me td{font-weight:800;background:var(--surface)}
+.rt-stage{display:flex;gap:2px;width:96px}.rt-stage i{flex:1;height:6px;background:var(--hair2)}.rt-stage i.on{background:var(--ink)}
+
+/* 지도 색 레이어 선택 · 범례 */
+.rt-layers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.rt-layers button{font-size:var(--lds-fs-caption, 12px);font-weight:600;color:var(--sub);border:1px solid var(--hair);padding:4px 10px;white-space:nowrap}
+.rt-layers button:hover{color:var(--ink);border-color:var(--line-2)}
+.rt-layers button.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.rt-sepv{width:1px;height:16px;background:var(--hair)}
+.rt-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:var(--lds-fs-caption, 12px);color:var(--ink2, var(--ink));margin-bottom:8px;min-height:20px}
+.rt-legend .dim{color:var(--sub)}
+.rt-legend .lgd{display:inline-block;width:72px;height:8px}
+.rt-legend .lgd i{display:block;height:8px}
+.rt-legend .lgd.level i{background:linear-gradient(90deg,rgba(13,13,13,.06),rgba(13,13,13,.35))}
+.rt-legend .lgd.diverge i{background:linear-gradient(90deg,rgba(21,112,239,.4),rgba(237,237,231,.6),rgba(217,45,32,.4))}
+.dc-tip{position:absolute;top:8px;z-index:5;min-width:130px;padding:8px 10px;background:var(--paper);border:1px solid var(--hair);font-size:var(--lds-fs-caption, 12px);line-height:1.6;pointer-events:none}
+.dc-tip b{display:block;color:var(--ink)}.dc-tip i{font-style:normal;color:var(--sub)}
+.rt-near tr.me td{background:rgba(var(--ink-rgb),.04)}
+.rt-nbar{position:relative;min-width:140px;padding:2px 0 8px}
+.rt-nbar i{position:absolute;left:0;bottom:2px;height:5px;background:var(--ink)}
+.rt-nbar b{font-weight:700}
+/* 관심 아파트 카드의 썸네일 — 왼쪽 3:2 지도·사진, 좁은 화면에서는 위로 */
+.rt-track.has-thumb{display:grid;grid-template-columns:132px minmax(0,1fr);gap:var(--lds-sp-4, 16px);align-items:start}
+.rt-tt{display:block;width:132px;height:88px;overflow:hidden}
+.rt-tt .at,.rt-tt .at.trk{width:100%;height:100%}
+.rt-tc{min-width:0}
+@media(max-width:700px){
+  .rt-track.has-thumb{grid-template-columns:minmax(0,1fr)}
+  .rt-tt{width:100%;height:132px}
+}
