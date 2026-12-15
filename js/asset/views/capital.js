@@ -1,5 +1,5 @@
 // 자본·공시 — DART 기록을 원문 링크와 함께. 판단하지 않고 누가 사고팔았는지만 적는다.
-import { disclosures, insiders, richList, lawyers, snapshot, imageIndex } from '../data.js';
+import { disclosures, insiders, richList, lawyers, snapshot, imageIndex, secFilings } from '../data.js';
 import { sec, bar, srcLink, empty, tag, avatar, logo, setImgIndex } from '../ui.js';
 import { splitInsiders } from '../calc.js';
 import { n, pct, pctS, wonShort, dDot, dd, esc, icon, big, tip } from '../fmt.js';
@@ -9,6 +9,7 @@ export async function render(root) {
     disclosures().catch(() => null), insiders().catch(() => null),
     richList().catch(() => null), lawyers().catch(() => null),
   ]);
+  const sf = await secFilings().catch(() => null);
   const img = await imageIndex().catch(() => null);
   setImgIndex(img);
   if (!disc) { root.innerHTML = '<div class="err"><b>공시 자료를 불러오지 못했습니다.</b></div>'; return; }
@@ -109,6 +110,38 @@ export async function render(root) {
         <td><span class="nm">${esc(f.firm)}</span></td><td class="n r">${n(f.count)}명</td></tr>`).join('')}</table>
     <div style="margin-top:10px">${tip(`세는 기준: ${law.definition || ''} ${(law.caveats || []).join(' ')}`.trim(), 'tip-d', '세는 기준')}${tip(`출처: ${(law.sources || []).join(' · ')}`, 'tip-d', '출처')}</div>`
       : empty('법조 경력 자료가 아직 없습니다.'))}
-
+  ${secSection(sf)}
   `;
+  wireSec(root);
+}
+
+/* 미국 SEC 공시 — 시가총액 상위 일반주의 최근 주요 서식(10-K·10-Q·8-K 등). 자료가 없으면 구역 자체를 그리지 않는다. */
+const SEC_KIND = [['all', '전체'], ['annual', '연간·분기 보고서'], ['event', '수시 공시'], ['holder', '지분·주총']];
+const SEC_OF = { '10-K': 'annual', '10-Q': 'annual', '20-F': 'annual', '8-K': 'event', '6-K': 'event', 'S-1': 'event', 'DEF 14A': 'holder', 'SC 13D': 'holder', 'SC 13G': 'holder', 'SC 13D/A': 'holder', 'SC 13G/A': 'holder' };
+const SEC_NAME = { '10-K': '연간 보고서', '10-Q': '분기 보고서', '20-F': '연간 보고서(외국 기업)', '8-K': '수시 보고', '6-K': '수시 보고(외국 기업)', 'S-1': '증권 신고서', 'DEF 14A': '주주총회 안건', 'SC 13D': '5% 지분 보유', 'SC 13G': '5% 지분 보유', 'SC 13D/A': '5% 지분 변경', 'SC 13G/A': '5% 지분 변경' };
+function secUrl(cik, acc, doc) { return `https://www.sec.gov/Archives/edgar/data/${cik}/${String(acc).replace(/-/g, '')}/${doc}`; }
+function secRows(sf, kind) {
+  return (sf.feed || []).filter((f) => kind === 'all' || SEC_OF[f[3]] === kind).slice(0, 40).map(([date, tk, name, form, acc, doc, cik, , key]) => `<div class="disc">
+      <span class="dt">${dd(date)}</span>
+      <span class="tt">${tag(form)}<a href="#/s/${encodeURIComponent(key)}">${esc(name)}</a> <small>${esc(tk)} · ${esc(SEC_NAME[form] || form)}</small></span>
+      <span class="lnk">${srcLink(secUrl(cik, acc, doc), 'SEC 원문')}</span></div>`).join('');
+}
+function secSection(sf) {
+  if (!sf || !(sf.feed || []).length) return '';
+  return sec('06', '미국 SEC 공시', `${esc(sf.universe)} · 최근 ${sf.window_days}일 · 접수일 ${dDot((sf.updated_at || '').slice(0, 10))} 수집`,
+    `<div class="chips" id="sec-kind">${SEC_KIND.map(([k, l]) => `<button type="button" data-k="${k}" class="${k === 'all' ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div id="sec-rows">${secRows(sf, 'all')}</div>
+    <div class="rt-fine" style="margin-top:10px">${tip('SEC EDGAR가 접수한 서식입니다. 제목만 옮기고 해석은 붙이지 않습니다. 시가총액 상위 일반주만 다루며 ETF와 소형주는 빠져 있습니다.', 'tip-d', '범위')}</div>`);
+}
+function wireSec(root) {
+  const bar = root.querySelector('#sec-kind');
+  if (!bar) return;
+  secFilings().then((sf) => {
+    bar.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-k]');
+      if (!b) return;
+      bar.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+      root.querySelector('#sec-rows').innerHTML = secRows(sf, b.dataset.k) || '<p class="note">이 종류의 공시가 없습니다.</p>';
+    });
+  }).catch(() => {});
 }
