@@ -109,7 +109,20 @@ async function renderWatchTabs(root, tab) {
   else await watchView.render(pane);
 }
 
-/* 마이페이지(#/me)가 기준 — 내 자산 아래에 좋아요·취향(#/watch)을 합친다.    로그인 전에도 이 기기의 좋아요는 그대로 보인다. */ async function renderMe(root, tab) {   root.innerHTML = '<div id="mePane"></div><div id="meWatch"></div>';   const mePane = root.querySelector('#mePane');   const watchPane = root.querySelector('#meWatch');   await Promise.all([     me.render(mePane),     renderWatchTabs(watchPane, tab).catch((e) => { watchPane.innerHTML = errBox(e); }),   ]);   if (tab === 'watch' || tab === 'taste') watchPane.scrollIntoView(); }  function parseRoute() {
+/* 마이페이지(#/me)가 기준 — 내 자산 아래에 좋아요·취향(#/watch)을 합친다.
+   로그인 전에도 이 기기의 좋아요는 그대로 보인다. */
+async function renderMe(root, tab) {
+  root.innerHTML = '<div id="mePane"></div><div id="meWatch"></div>';
+  const mePane = root.querySelector('#mePane');
+  const watchPane = root.querySelector('#meWatch');
+  await Promise.all([
+    me.render(mePane),
+    renderWatchTabs(watchPane, tab).catch((e) => { watchPane.innerHTML = errBox(e); }),
+  ]);
+  if (tab === 'watch' || tab === 'taste') watchPane.scrollIntoView();
+}
+
+function parseRoute() {
   const raw = location.hash.replace(/^#/, '') || '/today';
   const [path, query] = raw.split('?');
   const seg = path.split('/').filter(Boolean).map((s) => { try { return decodeURIComponent(s); } catch { return s; } });
@@ -124,7 +137,8 @@ async function renderWatchTabs(root, tab) {
     return { name: 'hood', code: null, v: q.get('v') || 'map' };
   }
   if (seg[0] === 'stocks') return { name: 'stocks', tab: ['kr', 'us', 'etf', 'macro', 'all'].includes(seg[1]) ? seg[1] : 'kr' };
-  if (seg[0] === 'search') return { name: 'search', q: qs };   if (seg[0] === 'me') return { name: 'me', tab };
+  if (seg[0] === 'search') return { name: 'search', q: qs };
+  if (seg[0] === 'me') return { name: 'me', tab };
   const known = ['today', 'stocks', 'capital', 'watch', 'taste', 'me'];
   return { name: known.includes(seg[0]) ? seg[0] : 'today' };
 }
