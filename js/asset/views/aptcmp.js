@@ -170,6 +170,11 @@ export async function render(root, route) {
   const aptOpts = async (slot) => {
     if (!slot) return '<option value="">단지를 고르세요</option>';
     const list = await aptsOf(slot.code);
+    // 해시로 들어온 단지가 그 지역 목록에 없으면(자료 없는 단지·지역 코드 불일치) 맨 앞에 그대로 세운다 —
+    // 표 머리와 고른 값이 어긋나 보이지 않게.
+    if (!list.some((a) => a.apt === slot.apt && String(a.umd || '') === String(slot.umd || ''))) {
+      list.unshift({ apt: slot.apt, umd: slot.umd || '', n: 0 });
+    }
     return list.map((a) => {
       const k = `${slot.code}|${a.apt}|${a.umd}`;
       const on = String(slot.apt) === a.apt && String(slot.umd || '') === String(a.umd || '');
@@ -200,7 +205,7 @@ export async function render(root, route) {
     <div class="kick"><span>내 동네 · 단지 비교</span>${tip('국토교통부 아파트 매매·전월세 실거래, 직방 매물 호가, K-apt 기본정보, 건축물대장(용적률·건폐율), 정비사업 추진현황을 그대로 견줍니다. 두 단지의 면적대는 전용 84㎡(80~95㎡)를 기준으로 하고, 거래가 부족하면 값을 비웁니다.', 'tip-r', '비교 기준')}</div>
     <div class="dtitle" style="margin-top:12px"><h1>단지 비교</h1>
       <span class="tick">두 단지를 고르면 실거래·전세가율·노후도·호가를 나란히 봅니다</span></div>
-    <div class="rt-cmp-picks">${await slotHtml(A, 'A')}${await slotHtml(B, 'B')}</div>
+    <div class="rt-cmp-picks">${await slotHtml(A, 'a')}${await slotHtml(B, 'b')}</div>
   </section>
   ${sec('01', '나란히 비교', sa && sb ? `${esc(sa.apt)} · ${esc(sb.apt)}` : '두 단지를 고르세요',
     sa && sb ? `<div class="rt-tblwrap"><table class="tbl rt-cmp">
