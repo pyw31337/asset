@@ -140,6 +140,9 @@ export async function render(root, route) {
   const quoteTag = (i) => (i && i.quote_status === 'intraday' ? '장중' : '전일 종가');
 
 
+  /* 조건부 섹션이 숨겨져도 번호가 비지 않게, 그려지는 섹션부터 센다. */
+  let secN = 0;
+  const secNo = () => String(++secN).padStart(2, '0');
   root.innerHTML = `
   <section class="hero">
     <div class="kick"><span>오늘 내 자산에 무슨 일이 있었나</span><span class="now">${esc(dKr(lastD))} · ${esc(snapAt)} 갱신 ${tip(`데이터는 매일 아침 최신화됩니다. 시장 수치는 전일 종가 기준입니다. 스냅샷은 Yahoo Finance 일봉과 네이버 증권 시가총액 상위를 씁니다.`, 'tip-r', '기준일')}</span></div>
@@ -155,7 +158,7 @@ export async function render(root, route) {
     </div>
   </section>
 
-  ${storiesShown.length ? sec('01', '오늘의 3가지', storiesToday.length ? `${dKr(lastD)} · 오늘 이야기 ${storiesToday.length}건 중` : '최근 이야기', `
+  ${storiesShown.length ? sec(secNo(), '오늘의 3가지', storiesToday.length ? `${dKr(lastD)} · 오늘 이야기 ${storiesToday.length}건 중` : '최근 이야기', `
     <div class="today-cards">
       ${storiesShown.slice(0, 3).map((s) => `
         <article class="today-card">
@@ -166,7 +169,7 @@ export async function render(root, route) {
     </div>
   `) : ''}
 
-  ${liked.length ? sec('02', '내 관심 움직임', likedMoved.length ? `3% 이상 움직인 관심 종목 ${likedMoved.length}개` : '오늘은 큰 움직임이 없습니다', `
+  ${liked.length ? sec(secNo(), '내 관심 움직임', likedMoved.length ? `3% 이상 움직인 관심 종목 ${likedMoved.length}개` : '오늘은 큰 움직임이 없습니다', `
     <div class="move-list">
       ${liked.slice().sort((a, b) => Math.abs(b.chg1d || 0) - Math.abs(a.chg1d || 0)).slice(0, 5).map((i) => `
         <a class="move-row" href="#/s/${encodeURIComponent(i.y)}">
@@ -178,7 +181,7 @@ export async function render(root, route) {
     <p class="toollinks"><a href="#/watch">관심 목록 보기 ${icon.arrow}</a></p>
   `) : ''}
 
-  ${ks || usd ? sec('03', '시장 스트립', `${dKr(lastD)} · ${intraOk ? '장중' : '전일 종가'} 기준`, `
+  ${ks || usd ? sec(secNo(), '시장 스트립', `${dKr(lastD)} · ${intraOk ? '장중' : '전일 종가'} 기준`, `
     <div class="sig strip">
       ${ks ? `<div><span class="k">코스피</span><span class="v">${ksIntra ? n(ksIntra.last, 2) : n(ks.last, 2)}</span><span class="d">${ksIntra ? `${pct(ksIntra.chg)} · 장중 · 15분 지연 · ${intraAt} 수집` : `${pct(ks.chg1d)} · ${quoteTag(ks)}`}</span></div>` : ''}
       <div><span class="k">시장 온도</span><span class="v">${Math.round(temp)}°</span><span class="d">${temp >= 75 ? '대부분의 자산이 20일선 위' : temp <= 25 ? '대부분의 자산이 20일선 아래' : '중립'}</span></div>
@@ -190,7 +193,7 @@ export async function render(root, route) {
   `) : ''}
 
 
-  ${dongne && dongne.region.n3 ? sec('04', '오늘의 동네', `${esc(dongne.region.name)} · ${esc(dongne.region.group_label || '')}`, `
+  ${dongne && dongne.region.n3 ? sec(secNo(), '오늘의 동네', `${esc(dongne.region.name)} · ${esc(dongne.region.group_label || '')}`, `
     <div class="grid2">
       <div class="dn-thumb" data-dongne-thumb>${dongne.topHigh ? aptThumb(dongne.topHigh.code, dongne.topHigh.apt, 'lead', null) : ''}</div>
       <div>
