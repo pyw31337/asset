@@ -112,7 +112,12 @@ export const prefs = (() => {
   const p = read(P_KEY, {});
   return {
     mode: p.mode === 'USD' ? 'USD' : 'KRW',
-    hood: p.hood && p.hood.code ? p.hood : { code: '11530', name: '구로구', group: '서울', umd: '오류동' },
+    /* 지역 기본값 없음: 고른 동네가 없으면 set:false이고 헤더에는 '내 동네'만 보인다.
+       code는 동네 화면 내부 폴백용일 뿐 사용자 지역으로 표시하지 않는다.
+       예전 기본값이 그대로 저장된 경우도 고른 것으로 보지 않는다. */
+    hood: p.hood && p.hood.code && p.hood.set !== false && !(p.hood.code === '11530' && p.hood.umd === '오류동' && !p.hood.set)
+      ? { ...p.hood, set: true }
+      : { code: '11530', name: '구로구', group: '서울', umd: null, set: false },
     map: p.map && typeof p.map === 'object' ? p.map : {},
     cross: p.cross && typeof p.cross === 'object' ? p.cross : null,
   };
