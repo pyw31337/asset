@@ -293,7 +293,7 @@ export async function render(root) {
     <section class="sec"><div class="sh"><h2>오늘의 맞춤 단지</h2><span class="more">취향 지역·가격대 · 매일 0시 갱신</span></div>
       ${apts.length ? `<div class="t-acards">${apts.map((x) => `<div class="t-cardwrap">${aptCard(x, pool)}<div class="t-acts">${heart('a:' + x.a.c + ':' + x.a.a, x.a.a + ' 좋아요', '단지', 'https://pyw31337.github.io/asset/#/hood/a/' + x.a.c + '/' + encodeURIComponent(x.a.a))}${prefBar('a:' + x.a.c + ':' + x.a.a, x.a.a, facetsOfApt({ c: x.a.c, a: x.a.a }, regions))}</div></div>`).join('')}</div>` : '<p class="t-quiet">👍/👎 취향 표시를 남기면 비슷한 단지를 골라 드립니다.</p>'}
     </section>
-    ${likedRows.length ? `<section class="sec"><div class="sh"><h2>♥ 좋아요로 모은 것</h2><span class="more"><a href="#/watch">좋아요 목록 전체</a></span></div>
+    ${likedRows.length ? `<section class="sec"><div class="sh"><h2>♥ 좋아요로 모은 것</h2><span class="more"><a href="#/me?tab=watch">좋아요 목록 전체</a></span></div>
       <div class="t-liked">${likedRows.slice(0, 12).map((x) => `<a class="t-lrow" href="${esc(x.url)}"><span class="k">${esc(x.kind === 'symbol' ? '종목' : x.kind === 'apt' ? '단지' : '동네')}</span><b>${esc(x.title)}</b></a>`).join('')}</div>
     </section>` : ''}
     <p class="t-fine">♥ 좋아요는 마이페이지 목록에, 👍👎 취향 표시는 맞춤 추천에만 씁니다. 시세·실거래는 수집 시점 기준이며 투자 권유가 아닙니다.</p>`;
@@ -311,15 +311,15 @@ function bindHearts(root, pool) {
   if (!window.__assetTasteHooked) {
     window.__assetTasteHooked = true;
     document.addEventListener('lets:prefs', () => {
-      if (location.hash.indexOf('#/taste') === 0) {
-        const app = document.getElementById('app');
+      if (location.hash.indexOf('#/me?tab=taste') === 0) {
+        const app = document.getElementById('wxPane');
         if (app) render(app);
       }
     });
     document.addEventListener('lets:likes', () => {
       try { mergeAccountWatch(); } catch (e) { /* 무시 */ }
-      if (location.hash.indexOf('#/taste') === 0) {
-        const app = document.getElementById('app');
+      if (location.hash.indexOf('#/me?tab=taste') === 0) {
+        const app = document.getElementById('wxPane');
         if (app) render(app);
       }
     });
