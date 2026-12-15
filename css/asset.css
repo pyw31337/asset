@@ -1723,3 +1723,21 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 /* 렛츠에셋 개편 2단계 — 장중 흐름 미니 차트.
    적용 방법: 이 파일 내용을 css/asset.css 맨 뒤에 그대로 붙인다. */
 .intra-spk{width:100%;max-width:640px;height:auto;display:block}
+
+/* ---------- 2차 메뉴(주식·부동산 두 축 아래) · 전 종목 화면 ---------- */
+.subnav{border-bottom:1px solid var(--hair);background:var(--bg)}
+.subnav .subin{display:flex;align-items:center;gap:var(--lds-sp-6, 24px);height:42px;overflow-x:auto;scrollbar-width:none}
+.subnav .subin::-webkit-scrollbar{display:none}
+.subnav nav{display:flex;align-items:center;gap:var(--lds-sp-5, 20px);flex:0 0 auto}
+.subnav nav a{position:relative;height:42px;display:flex;align-items:center;font-size:var(--lds-fs-sm, 13px);font-weight:600;color:var(--sub);white-space:nowrap}
+.subnav nav a:hover{color:var(--ink)}
+.subnav nav a.on{color:var(--ink);font-weight:800}
+.subnav nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+.subnav .more{margin-left:auto;gap:var(--lds-sp-4, 16px)}
+.subnav .more span{font-size:var(--lds-fs-caption, 12px);color:var(--meta, var(--sub))}
+.subnav .more a{font-weight:500}
+.scr-bar{display:grid;gap:var(--lds-sp-2, 8px);margin-bottom:var(--lds-sp-4, 16px)}
+.scr-bar .search{max-width:360px}
+.tbl.scr .thb{font-size:inherit;color:var(--sub);text-decoration:none}
+.tbl.scr .thb:hover{color:var(--ink)}
+@media (max-width:640px){.subnav .more{display:none}}
