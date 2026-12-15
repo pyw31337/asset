@@ -62,6 +62,38 @@ function tint(v, cap = 3) {
   return v >= 0 ? `rgba(217,45,32,${(0.05 + a * 0.3).toFixed(3)})` : `rgba(21,112,239,${(0.05 + a * 0.3).toFixed(3)})`;
 }
 
+// ---------- 색 레이어 ----------
+// 수준(시세·평당가·거래량)은 잉크 농도로, 변화(1년 변동·인구 증감)는 상승 빨강/하락 파랑으로만 칠한다(디자인 규칙: 색은 오르내림에만).
+export const METRICS = [
+  ['price', '시세', 'level'], ['ppy', '평당가', 'level'], ['yoy', '1년 변동', 'diverge'],
+  ['vol', '거래량', 'level'], ['pop', '인구 증감', 'diverge'],
+];
+const METRIC_TEXT = {
+  price: (v) => eok(v, true), ppy: (v) => `${n(Math.round(v))}만`, yoy: (v) => pct(v, 1),
+  vol: (v) => `${n(v)}건`, pop: (v) => pct(v, 1),
+};
+const METRIC_NOTE = {
+  price: '84㎡ 최근 6개월 중위', ppy: '최근 6개월 평당가 중위', yoy: '84㎡ 최근 6개월 ÷ 1년 전 같은 기간',
+  vol: '최근 3개월 거래 건수', pop: '주민등록 인구 12개월',
+};
+/** 동별 값 → 칠하는 법. values: { 동이름: 숫자 } */
+function metricPainter(key, values) {
+  const kind = (METRICS.find((m) => m[0] === key) || [])[2];
+  const vs = Object.values(values).filter((v) => v !== null && v !== undefined && Number.isFinite(v));
+  if (!kind || !vs.length) return null;
+  const min = Math.min(...vs), max = Math.max(...vs);
+  const cap = Math.max(3, ...vs.map((v) => Math.abs(v)));
+  const at = (v) => {
+    if (v === null || v === undefined || !Number.isFinite(v)) return null;
+    if (kind === 'level') {
+      const t = max === min ? 0.5 : (v - min) / (max - min);
+      return { color: 'ink', opacity: 0.05 + t * 0.3, text: METRIC_TEXT[key](v) };
+    }
+    return { color: v >= 0 ? 'up' : 'down', opacity: 0.1 + Math.min(1, Math.abs(v) / cap) * 0.3, text: METRIC_TEXT[key](v) };
+  };
+  return { at, kind, min, max, note: METRIC_NOTE[key], fmt: METRIC_TEXT[key], n: vs.length };
+}
+
 // ---------- 진입점 ----------
 const nextFrame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
@@ -99,6 +131,20 @@ async function mountKakao(box, ctx) {
 
   let selected = umd && dongs.some((d) => d.name === umd) ? umd : null;
   let baseKey = 'roadmap';
+  const legalOfK = (nm) => (ctx.legalOf ? ctx.legalOf(nm) : nm);
+  let painter = null;
+  const buildPainter = () => {
+    const key = layers.metric;
+    if (!key) { painter = null; return; }
+    const vals = {};
+    for (const d of dongs) {
+      vals[d.name] = key === 'pop' ? rate(dongPop[d.name]?.pop) : (ctx.metrics?.[key]?.[legalOfK(d.name)] ?? ctx.metrics?.[key]?.[d.name] ?? null);
+    }
+    painter = metricPainter(key, vals);
+    painter && (painter.vals = vals);
+  };
+  const paintAt = (name) => (painter ? painter.at(painter.vals[name]) : null);
+  buildPainter();
 
   box.innerHTML = `<div class="mapwrap tilemap" data-base="roadmap">
       <div class="lmap" role="application" aria-label="${esc(regionLabel || '내 동네')} 지도"></div>
@@ -157,14 +203,14 @@ async function mountKakao(box, ctx) {
   const styleFor = (name) => {
     const on = selected === name;
     const dp = dongPop[name];
-    const r = layers.pop ? rate(dp?.pop) : null;
+    const m = paintAt(name);
     return {
       strokeColor: on ? cssv('--ink', '#111') : cssv('--sub', '#55554F'),
       strokeWeight: on ? 1.6 : 1,
       strokeOpacity: on ? 0.7 : 0.28,
       strokeStyle: on ? 'solid' : 'shortdash',
-      fillColor: r === null || r === undefined ? cssv('--ink', '#111') : (r >= 0 ? cssv('--up', '#D92D20') : cssv('--down', '#1570EF')),
-      fillOpacity: layers.pop ? (r === null ? 0 : 0.14 + Math.min(0.22, Math.abs(r) / 12)) : (on ? 0.05 : 0),
+      fillColor: m ? (m.color === 'up' ? cssv('--up', '#D92D20') : m.color === 'down' ? cssv('--down', '#1570EF') : cssv('--ink', '#111')) : cssv('--ink', '#111'),
+      fillOpacity: painter ? (m ? m.opacity : 0) : (on ? 0.05 : 0),
     };
   };
   // 동 이름 말풍선(폴리곤 호버) — 클릭을 가로채지 않게 clickable:false
@@ -236,8 +282,9 @@ async function mountKakao(box, ctx) {
     const p = dongPrice(d.name);
     const dp = dongPop[d.name];
     const r = rate(dp?.pop);
-    const sub = layers.pop
-      ? (r === null ? '' : pct(r, 1))
+    const pm = paintAt(d.name);
+    const sub = painter
+      ? (pm ? pm.text : '')
       : (p.med ? eok(p.med, true) : (p.cnt ? `${n(p.cnt)}건` : ''));
     const ov = overlayAt(d.center[1], d.center[0], 'dmark' + (selected === d.name ? ' on' : ''),
       `<i class="dot"></i><span class="lb"><b>${esc(d.name)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}</span>`,
@@ -478,8 +525,8 @@ async function mountKakao(box, ctx) {
   function repaintBadges() {
     dongs.forEach((d) => {
       const p = dongPrice(d.name);
-      const r = rate(dongPop[d.name]?.pop);
-      const sub = layers.pop ? (r === null ? '' : pct(r, 1)) : (p.med ? eok(p.med, true) : (p.cnt ? `${n(p.cnt)}건` : ''));
+      const pm = paintAt(d.name);
+      const sub = painter ? (pm ? pm.text : '') : (p.med ? eok(p.med, true) : (p.cnt ? `${n(p.cnt)}건` : ''));
       const ov = pillMarkers.find((m) => m.dongName === d.name);
       const lb = ov?._el?.querySelector('.lb');
       if (lb) lb.innerHTML = `<b>${esc(d.name)}</b>${sub ? `<em>${esc(sub)}</em>` : ''}`;
@@ -489,9 +536,11 @@ async function mountKakao(box, ctx) {
   return {
     draw() { declutter(); },
     setUmd(u) { if (u) select(u, { notify: false }); },
+    legend() { return painter ? { kind: painter.kind, min: painter.fmt(painter.min), max: painter.fmt(painter.max), note: painter.note, n: painter.n } : null; },
     setLayers(s) {
-      layers.pop = !!s.pop;
+      layers.metric = s.metric || null;
       layers.dev = !!s.dev;
+      buildPainter();
       dongPolys.forEach((d) => d.polygon.setOptions(styleFor(d.name)));
       repaintBadges();
       if (layers.dev) {
@@ -548,6 +597,21 @@ function mountFallback(box, ctx) {
   const regionPop = population?.regions || {};
   const popProjects = (regionCode && dev?.projects ? dev.projects.filter((p) => p.region === regionCode && p.lat && p.lon) : []);
   let selected = umd && dongs.some((d) => d.name === umd) ? umd : null;
+  let painter = null;
+  const buildPainter = () => {
+    const key = layers.metric;
+    if (!key) { painter = null; return; }
+    const vals = {};
+    for (const d of dongs) {
+      const lg = ctx.legalOf ? ctx.legalOf(d.name) : d.name;
+      vals[d.name] = key === 'pop' ? rate(dongPop[d.name]?.pop) : (ctx.metrics?.[key]?.[lg] ?? ctx.metrics?.[key]?.[d.name] ?? null);
+    }
+    painter = metricPainter(key, vals);
+    painter && (painter.vals = vals);
+  };
+  const paintAt = (name) => (painter ? painter.at(painter.vals[name]) : null);
+  const rgba = (m) => (m.color === 'up' ? `rgba(217,45,32,${m.opacity})` : m.color === 'down' ? `rgba(21,112,239,${m.opacity})` : `rgba(13,13,13,${m.opacity})`);
+  buildPainter();
 
   box.innerHTML = `<div class="mapwrap"><div class="mapcanvas"></div><div class="maplayers"></div>
     <p class="mapnote">지도를 불러오지 못했어요. 네트워크를 확인한 뒤 다시 시도해 주세요.</p></div>`;
@@ -577,9 +641,9 @@ function mountFallback(box, ctx) {
       parts.push(`<path d="${pathOf(region.rings, fx, fy)}" style="fill:var(--paper);stroke:var(--ink)" stroke-width="1.2"/>`);
       for (const d of dongs) {
         const on = selected === d.name;
-        const r = layers.pop ? rate(dongPop[d.name]?.pop) : null;
+        const m = paintAt(d.name);
         parts.push(`<path class="dpoly${on ? ' on' : ''}" data-umd="${esc(d.name)}" d="${pathOf(d.rings, fx, fy)}"
-          fill="${r === null || r === undefined ? 'transparent' : tint(r, 3)}" style="stroke:${on ? 'var(--ink)' : 'var(--line-2)'}" stroke-width="${on ? 1.4 : 0.8}"/>`);
+          fill="${m ? rgba(m) : 'transparent'}" style="stroke:${on ? 'var(--ink)' : 'var(--line-2)'}" stroke-width="${on ? 1.4 : 0.8}"/>`);
       }
     }
     canvas.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(regionLabel || '서울')} 지도">${parts.join('')}</svg>`;
@@ -587,10 +651,10 @@ function mountFallback(box, ctx) {
     if (region) {
       dongs.forEach((d) => {
         const p = dongPrice(d.name);
-        const r = rate(dongPop[d.name]?.pop);
+        const pm = paintAt(d.name);
         pins.push(`<button class="mpin${selected === d.name ? ' on' : ''}" type="button" data-umd="${esc(d.name)}"
           style="left:${(fx(d.center[0]) / W * 100).toFixed(2)}%;top:${(fy(d.center[1]) / H * 100).toFixed(2)}%">
-          <span class="dot"></span><span class="lb">${esc(d.name)}${layers.pop && r !== null ? `<i class="${r >= 0 ? 'up' : 'down'}">${pct(r, 1)}</i>` : p.med ? `<i>${eok(p.med, true)}</i>` : ''}</span></button>`);
+          <span class="dot"></span><span class="lb">${esc(d.name)}${painter ? (pm ? `<i>${esc(pm.text)}</i>` : '') : p.med ? `<i>${eok(p.med, true)}</i>` : ''}</span></button>`);
       });
       if (layers.dev) {
         for (const p of popProjects.slice(0, 20)) {
@@ -658,7 +722,11 @@ function mountFallback(box, ctx) {
   draw();
   const ro = new ResizeObserver(() => draw());
   ro.observe(wrap);
-  return { draw, setUmd(u) { selected = u; draw(); } };
+  return {
+    draw, setUmd(u) { selected = u; draw(); },
+    legend() { return painter ? { kind: painter.kind, min: painter.fmt(painter.min), max: painter.fmt(painter.max), note: painter.note, n: painter.n } : null; },
+    setLayers(st) { layers.metric = st.metric || null; layers.dev = !!st.dev; buildPainter(); draw(); },
+  };
 }
 
 // 인구 흐름 인포그래픽 — 12개월 막대(증감은 부호로만 색을 쓴다)

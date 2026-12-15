@@ -6,7 +6,7 @@ import {
 } from '../data.js';
 import { sec, star, empty, setImgIndex, logo, aptThumb, naverRow, naverLandUrl } from '../ui.js';
 import { chart } from '../chart.js';
-import { mountMap, flowBars } from '../map.js';
+import { mountMap, flowBars, METRICS } from '../map.js';
 import { ic } from '../icons.js';
 import { spark } from '../lists.js';
 import { n, pct, pctS, eok, dDot, esc, icon, cssv, tip } from '../fmt.js';
@@ -156,7 +156,12 @@ function explorerBody(region, rows, dongs, trades, rentR, ctx) {
     </div>
     <div class="rt-split">
       <div class="rt-list"><div id="rt-cards" class="rt-cards"></div><div id="rt-more" class="rt-more-wrap"></div></div>
-      <aside class="rt-mapside"><div id="hood-map" class="rt-mapbox"></div><div id="rt-mapsum" class="rt-mapsum"></div></aside>
+      <aside class="rt-mapside">
+        <div class="rt-layers" id="rt-layers" role="group" aria-label="지도 색 레이어"><span class="rt-fl">색</span>
+          ${METRICS.map(([k, l]) => `<button type="button" data-metric="${k}">${l}</button>`).join('')}<button type="button" data-metric="">끄기</button>
+          <span class="rt-sepv"></span><button type="button" data-dev>정비사업</button></div>
+        <div class="rt-legend" id="rt-legend"></div>
+        <div id="hood-map" class="rt-mapbox"></div><div id="rt-mapsum" class="rt-mapsum"></div></aside>
     </div>
     <div class="rt-fine">${tip('호가는 직방에 올라온 매물의 현재 값이고, 실거래는 국토교통부에 신고된 계약가입니다(신고는 계약 후 30일쯤). 같은 면적대끼리 비교하려고 평형 칸을 나눴습니다. 매물 사진은 복사하지 않고 직방 주소로 그대로 불러옵니다.', 'tip-d', '호가와 실거래 차이')}</div>
   </section>
@@ -390,7 +395,8 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
         mapApi = await mountMap(box, {
           bounds: ctx.bounds, population: ctx.pop, dev: ctx.dev, metro: ctx.metro,
           regionCode: region.code, regionLabel: region.name, umd: null, legalOf, initialView: 'region',
-          layers: { pop: !!prefs.map?.pop, dev: !!prefs.map?.dev },
+          layers: { metric: prefs.map?.metric === undefined ? 'price' : (prefs.map.metric || null), dev: !!prefs.map?.dev },
+          metrics: dongMetrics(trades),
           aptsByDong: byDong, aptPoints: pts,
           onPick: (p) => {
             if (p.type === 'gu') { location.hash = `#/hood/r/${p.code}`; return; }
@@ -409,9 +415,31 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
             }
           },
         });
+        paintLegend();
       } catch (e) { box.innerHTML = `<div class="rt-none">지도를 열지 못했습니다. 목록으로 봐 주세요.</div>`; }
     }, 120);
   }
+
+  // 색 레이어 — 동 경계를 시세·평당가·1년 변동·거래량·인구 증감으로 칠한다
+  function paintLegend() {
+    const lg = body.querySelector('#rt-legend');
+    const m = prefs.map?.metric === undefined ? 'price' : prefs.map.metric;
+    body.querySelectorAll('#rt-layers [data-metric]').forEach((b) => b.classList.toggle('on', (b.dataset.metric || '') === (m || '')));
+    body.querySelector('#rt-layers [data-dev]')?.classList.toggle('on', !!prefs.map?.dev);
+    const l = mapApi?.legend?.();
+    if (!lg) return;
+    lg.innerHTML = l ? `<span class="lgd ${l.kind}"><i></i></span><span>${l.kind === 'level' ? `낮음 ${esc(l.min)} → 높음 ${esc(l.max)}` : `하락 ${esc(l.min)} ↔ 상승 ${esc(l.max)}`}</span><span class="dim">${esc(l.note)} · ${l.n}개 동</span>` : `<span class="dim">${m ? '이 지역은 선택한 레이어의 자료가 아직 없습니다(표본 5건 미만이거나 미수집).' : '색 없이 동별 대표 시세만 표시합니다.'}</span>`;
+  }
+  body.querySelector('#rt-layers')?.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    prefs.map = { ...(prefs.map || {}) };
+    if (b.dataset.dev !== undefined) prefs.map.dev = !prefs.map.dev;
+    else prefs.map.metric = b.dataset.metric || null;
+    savePrefs();
+    mapApi?.setLayers?.({ metric: prefs.map.metric === undefined ? 'price' : prefs.map.metric, dev: !!prefs.map.dev });
+    paintLegend();
+  });
 
   // 필터 조작
   const on = (sel, attr, val, apply) => {
@@ -1042,4 +1070,29 @@ function devSection(region, ctx) {
         <td class="n r"><span class="${d.chg > 0 ? 'up' : d.chg < 0 ? 'down' : ''}">${pct(d.chg, 1)}</span></td></tr>`).join('')}</tbody></table></div>` : empty('이 지역의 동별 인구 자료가 아직 없습니다.');
   return `<div data-vs="dev">${sec('01', `${esc(region.name)} 정비사업`, `${list.length}건 · 서울시 정비사업 추진현황`, proj)}
     ${sec('02', `${esc(region.name)} 인구`, '행정안전부 주민등록', popFlow + dongTbl)}</div>`;
+}
+
+// ---------- 지도 색 레이어용 동별 값 ----------
+/** 법정동별: 시세(84㎡ 6개월 중위) · 평당가 · 1년 변동 · 거래량(3개월). 표본이 5건 미만이면 비운다. */
+function dongMetrics(trades) {
+  const today = todayStr();
+  const cut6 = shiftMonths(today, -6), cut12 = shiftMonths(today, -12), cut18 = shiftMonths(today, -18), cut3 = shiftMonths(today, -3);
+  const ok = trades.filter((t) => !t.cancel && t.umd && t.price > 0);
+  const is84 = (t) => t.area >= 80 && t.area <= 95;
+  const by = (list) => { const m = {}; list.forEach((t) => { (m[t.umd] ||= []).push(t); }); return m; };
+  const med = (list, f) => (list.length >= 5 ? Math.round(median(list.map(f))) : null);
+  const now84 = by(ok.filter((t) => is84(t) && t.date >= cut6));
+  const old84 = by(ok.filter((t) => is84(t) && t.date >= cut18 && t.date < cut12));
+  const all6 = by(ok.filter((t) => t.area >= 40 && t.area <= 150 && t.date >= cut6));
+  const last3 = by(ok.filter((t) => t.date >= cut3));
+  const out = { price: {}, ppy: {}, yoy: {}, vol: {} };
+  for (const u of Object.keys(by(ok))) {
+    const p = med(now84[u] || [], (t) => t.price);
+    const q = med(old84[u] || [], (t) => t.price);
+    out.price[u] = p;
+    out.ppy[u] = med(all6[u] || [], (t) => t.price / (t.area / 3.305785));
+    out.yoy[u] = p && q ? (p / q - 1) * 100 : null;
+    out.vol[u] = (last3[u] || []).length || null;
+  }
+  return out;
 }

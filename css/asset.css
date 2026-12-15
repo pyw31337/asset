@@ -1754,3 +1754,16 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .rt-rbar{height:6px;background:var(--hair2)}.rt-rbar i{display:block;height:6px;background:var(--ink)}
 .rt-rank tr.me td{font-weight:800;background:var(--surface)}
 .rt-stage{display:flex;gap:2px;width:96px}.rt-stage i{flex:1;height:6px;background:var(--hair2)}.rt-stage i.on{background:var(--ink)}
+
+/* 지도 색 레이어 선택 · 범례 */
+.rt-layers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.rt-layers button{font-size:var(--lds-fs-caption, 12px);font-weight:600;color:var(--sub);border:1px solid var(--hair);padding:4px 10px;white-space:nowrap}
+.rt-layers button:hover{color:var(--ink);border-color:var(--line-2)}
+.rt-layers button.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.rt-sepv{width:1px;height:16px;background:var(--hair)}
+.rt-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:var(--lds-fs-caption, 12px);color:var(--ink2, var(--ink));margin-bottom:8px;min-height:20px}
+.rt-legend .dim{color:var(--sub)}
+.rt-legend .lgd{display:inline-block;width:72px;height:8px}
+.rt-legend .lgd i{display:block;height:8px}
+.rt-legend .lgd.level i{background:linear-gradient(90deg,rgba(13,13,13,.06),rgba(13,13,13,.35))}
+.rt-legend .lgd.diverge i{background:linear-gradient(90deg,rgba(21,112,239,.4),rgba(237,237,231,.6),rgba(217,45,32,.4))}
