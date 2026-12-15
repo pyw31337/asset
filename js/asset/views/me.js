@@ -5,7 +5,7 @@ import { sec, errBox, logo } from '../ui.js';
 import { n, eok, pctS, esc, dDot, pct, tip, moneyKr, eokKr } from '../fmt.js';
 import * as P from '../portfolio.js';
 import * as RT from '../realty.js?v=20261211h';
-import { watch } from '../store.js';
+import { watch, toggleApt, sameApt } from '../store.js';
 
 const auth = () => window.LetsAuth;
 // 화면 상태(입력 중인 폼·추천) — 다시 그려도 유지한다. 개인 값은 여기 오래 두지 않는다.
@@ -283,8 +283,16 @@ async function loadTracks(home) {
   return res;
 }
 
+function seedBar() {
+  return `<div class="rt-cta" style="margin:0 0 16px"><b>관심 단지 ${watch.apts.length}곳을 담았습니다.</b>
+    <p>저장소의 관심 단지 목록(포천·동두천·양주·의정부·남양주 27곳 등)을 한 번에 ♥로 담습니다. 담으면 호가 수집 대상에도 자동으로 올라갑니다.</p>
+    <p style="margin-top:10px"><button type="button" class="me-bt" data-act="seed-apts">관심 단지 목록 담기</button>
+      <a href="listings/" class="me-lk" style="margin-left:12px">내 단지 호가 열기 →</a></p>
+    <p class="note" style="margin-top:8px">매물 호가의 “지금 수집”은 이 화면이 아니라 <b>크롬 확장 아이콘</b>(주소창 옆 퍼즐 조각 메뉴)에 있습니다. 웹페이지에서는 확장을 대신 눌러 줄 수 없습니다.</p></div>`;
+}
+
 function trackSection(tracks) {
-  if (!tracks.length) return '';
+  if (!tracks.length) return sec('04', '관심 아파트 · 매물 호가', '아직 담은 단지 없음', seedBar());
   const withRec = tracks.filter((t) => t.detail);
   const events = [];
   for (const t of withRec) {
@@ -293,7 +301,7 @@ function trackSection(tracks) {
   events.sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
   const lastDay = withRec.map((t) => t.detail.updated).sort().pop();
   return sec('04', '관심 아파트 · 매물 호가', `${tracks.length}곳 · ${lastDay ? dDot(lastDay) + ' 기록' : '기록 준비'}`,
-    `<div class="rt-tracks">${tracks.map((t) => RT.trackCard({
+    `${seedBar()}<div class="rt-tracks">${tracks.map((t) => RT.trackCard({
       code: t.code, apt: t.apt, umd: t.umd, z: t.ask && t.ask.z, book: t.book,
       trades: t.trades, detail: t.detail, ask: t.ask,
     })).join('')}</div>
@@ -606,6 +614,19 @@ async function onClick(e) {
     const id = go.dataset.id;
     const A2 = auth();
 
+    if (act === 'seed-apts') {
+      try {
+        const j = await (await fetch('config/watch_apts.json', { cache: 'no-cache' })).json();
+        let c = 0;
+        for (const a of j.apts || []) {
+          if (watch.apts.some((x) => sameApt(x, a))) continue;
+          toggleApt({ code: a.code, apt: a.apt, umd: a.umd || '', region: a.region || '', q: a.q || '' });
+          c++;
+        }
+        (window.LDSC ? LDSC.toast : alert)(c ? `관심 단지 ${c}곳을 담았습니다.` : '이미 모두 담겨 있습니다.');
+      } catch (ex) { (window.LDSC ? LDSC.toast : alert)('관심 단지 목록을 읽지 못했습니다.'); }
+      await refresh(); return;
+    }
     if (act === 'settings') { const A3 = auth(); if (A3 && A3.openPanel) A3.openPanel('settings'); return; }
     if (act === 'add') { S.mode = 'add'; S.editId = null; S.err = ''; S.f = { sym: '', name: '', category: 'etf', currency: 'KRW', qty: '', avg: '' }; S.sug = []; await refresh(); return; }
     if (act === 'close') { S.mode = null; S.editId = null; S.err = ''; S.sug = []; await refresh(); return; }
