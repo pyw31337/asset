@@ -62,7 +62,7 @@ ul{margin:0;padding:0;list-style:none}
 .tools{margin-left:auto;display:flex;align-items:center;gap:var(--lds-sp-3, 12px);font-size:var(--lds-fs-sm, 13px);color:var(--sub);white-space:nowrap}
 .tools .sep{width:1px;height:11px;background:#D8D8D1}
 .searchbox{position:relative}
-.search{display:flex;align-items:center;gap:var(--lds-sp-2, 8px);width:196px;padding:var(--lds-sp-1, 4px) 0;border-bottom:1px solid var(--rule);color:var(--ink)}
+.search{display:flex;align-items:center;gap:var(--lds-sp-2, 8px);width:150px;padding:var(--lds-sp-1, 4px) 0;border-bottom:1px solid var(--rule);color:var(--ink)}
 .search input{border:0;background:none;outline:none;font:inherit;font-size:var(--lds-input-fs,16px);color:var(--ink);width:100%;min-width:0;padding:0}
 .search input::placeholder{color:var(--sub2)}
 .temp b{color:var(--ink);font-weight:800}
@@ -1778,6 +1778,20 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .rt-tt{display:block;width:132px;height:88px;overflow:hidden}
 .rt-tt .at,.rt-tt .at.trk{width:100%;height:100%}
 .rt-tc{min-width:0}
+/* 리뉴얼 1단계 홈: 오늘의 3가지 카드 · 내 관심 움직임 · 시장 스트립 */
+.today-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lds-sp-4, 16px)}
+.today-card{border-top:2px solid var(--rule);padding-top:var(--lds-sp-4, 16px);min-width:0}
+.today-card .kind{font-size:var(--lds-fs-caption, 12px);font-weight:700;color:var(--sub)}
+.today-card p{font-size:var(--lds-fs-body, 15px);font-weight:700;letter-spacing:-0.025em;line-height:1.55;margin:var(--lds-sp-2, 8px) 0}
+.today-card small{font-size:var(--lds-fs-caption, 12px);color:var(--sub)}
+.move-list{border-top:1px solid var(--rule)}
+.move-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--lds-sp-4, 16px);align-items:baseline;padding:var(--lds-sp-3, 12px) 0;border-bottom:1px solid var(--hair2)}
+.move-row .nm{font-weight:700;letter-spacing:-0.025em}
+.move-row .sub{font-size:var(--lds-fs-caption, 12px);color:var(--sub)}
+.sig.strip{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
+.sig .v.sm{font-size:20px}
+@media(max-width:900px){.today-cards{grid-template-columns:minmax(0,1fr)}.sig.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lds-sp-4, 16px)}}
+@media(max-width:700px){.hm1 .locbtn span{display:none}.sig.strip{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
   .rt-track.has-thumb{grid-template-columns:minmax(0,1fr)}
   .rt-tt{width:100%;height:132px}
