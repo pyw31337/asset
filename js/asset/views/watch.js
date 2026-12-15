@@ -92,7 +92,7 @@ export async function render(root) {
     <a href="#/today" style="border-bottom:1px solid var(--line-2)">오늘</a>에서 종목을, <a href="#/hood" style="border-bottom:1px solid var(--line-2)">내 동네</a>에서 동네·단지를 골라 ♥를 누르면 여기에 모입니다.</div></section>` : ''}
 
   ${rows.length > 1 ? `<p class="toollinks"><a href="compare.html?assets=${rows.slice(0, 6).map((r) => encodeURIComponent(r.k || r.y || '')).join(',')}&period=1y">좋아요 종목 비교 · 원화/달러 · CSV 내려받기 ${icon.arrow}</a></p>` : ''}
-  <p class="toollinks"><button type="button" id="w-export" class="linkbtn">좋아요 내보내기(JSON)</button> · <label class="linkbtn">좋아요 가져오기<input type="file" id="w-import" accept="application/json" hidden></label></p>
+  <p class="toollinks"><button type="button" id="w-export" class="linkbtn">좋아요 내보내기(JSON)</button> · <button type="button" id="w-seed" class="linkbtn">관심 단지 목록 담기</button> · <label class="linkbtn">좋아요 가져오기<input type="file" id="w-import" accept="application/json" hidden></label></p>
   <p class="note" style="padding:20px 0 30px">♥ 좋아요는 이 브라우저에 저장되고, 로그인하면 렛츠 계정에도 남아 다른 기기와 이어집니다. 👍👎 취향 표시는 취향 분석에만 쓰입니다.</p>`;
 
   // 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업·복원할 수 있게
@@ -103,6 +103,20 @@ export async function render(root) {
     a.download = `lets-asset-watch-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
+  });
+  // 저장소의 관심 단지 목록(config/watch_apts.json)을 ♥로 한꺼번에 담는다. 이미 담은 단지는 건너뛴다.
+  root.querySelector('#w-seed')?.addEventListener('click', async () => {
+    try {
+      const j = await (await fetch('config/watch_apts.json', { cache: 'no-cache' })).json();
+      let n = 0;
+      for (const a of j.apts || []) {
+        if (watch.apts.some((x) => sameApt(x, a))) continue;
+        toggleApt({ code: a.code, apt: a.apt, umd: a.umd || '', region: a.region || '', q: a.q || '' });
+        n++;
+      }
+      (window.LDSC ? LDSC.toast : alert)(n ? `관심 단지 ${n}곳을 담았습니다.` : '이미 모두 담겨 있습니다.');
+      if (n) location.reload();
+    } catch { (window.LDSC ? LDSC.toast : alert)('관심 단지 목록을 읽지 못했습니다.'); }
   });
   root.querySelector('#w-import')?.addEventListener('change', async (e) => {
     const f = e.target.files?.[0];

@@ -128,8 +128,8 @@ async function crawlOne(c, cfg, day) {
 const normName = (x) => String(x || '').replace(/\s|아파트|\(.*?\)/g, '').toLowerCase();
 async function resolveOne(t) {
   cur = { resolve: true, found: [], urls: [], arts: new Map(), covered: new Set(), gotList: true, tabId: null };
-  const { c } = await openAndWait(CFG.searchTemplate.replace('{q}', encodeURIComponent(t.apt)), 22000);
-  const want = normName(t.apt);
+  const { c } = await openAndWait(CFG.searchTemplate.replace('{q}', encodeURIComponent(t.q || t.apt)), 22000);
+  const want = normName(t.q || t.apt);
   const found = (c?.found || []).filter((f, i, a) => a.findIndex((g) => g.no === f.no) === i);
   const score = (f) => (normName(f.name) === want ? 3 : normName(f.name).includes(want) || want.includes(normName(f.name)) ? 1 : 0);
   const best = found.map((f) => ({ f, s: score(f) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s)[0];

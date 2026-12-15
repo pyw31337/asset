@@ -183,7 +183,7 @@ async function putTargets(env, req) {
   let b; try { b = await req.json(); } catch { return json(env, req, { error: 'bad json' }, 400); }
   const items = (Array.isArray(b.items) ? b.items : []).slice(0, 200).map((x) => ({
     key: `${x.code}|${x.apt}|${x.umd || ''}`.slice(0, 120), code: String(x.code || '').slice(0, 10),
-    apt: String(x.apt || '').slice(0, 60), umd: String(x.umd || '').slice(0, 30), region: String(x.region || '').slice(0, 30),
+    apt: String(x.apt || '').slice(0, 60), umd: String(x.umd || '').slice(0, 30), region: String(x.region || '').slice(0, 30), q: String(x.q || '').slice(0, 60),
   })).filter((x) => /^\d{4,6}$/.test(x.code) && x.apt);
   await update(env, 'targets.json', () => ({ items: [] }), (t) => {
     const had = new Map(t.items.map((x) => [x.key, x.complex_no]));
