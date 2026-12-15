@@ -11,8 +11,8 @@ import * as capital from './views/capital.js';
 import * as hood from './views/hood.js?v=20261215f';
 import * as watchView from './views/watch.js';
 import * as detail from './views/detail.js';
-import * as taste from './views/taste.js?v=20261210a';
-import * as me from './views/me.js?v=20261215a';
+import * as taste from './views/taste.js?v=20261215a';
+import * as me from './views/me.js?v=20261215b';
 import * as stocks from './views/stocks.js';
 
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
@@ -103,10 +103,23 @@ async function renderWatchTabs(root, tab) {
   const pane = root.querySelector('#wxPane');
   root.querySelectorAll('[data-wxtab]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.wxtab === cur) return;
-    location.hash = b.dataset.wxtab === 'taste' ? '#/watch?tab=taste' : '#/watch';
+    location.hash = b.dataset.wxtab === 'taste' ? '#/me?tab=taste' : '#/me?tab=watch';
   }));
   if (cur === 'taste') await taste.render(pane);
   else await watchView.render(pane);
+}
+
+/* 마이페이지(#/me)가 기준 — 내 자산 아래에 좋아요·취향(#/watch)을 합친다.
+   로그인 전에도 이 기기의 좋아요는 그대로 보인다. */
+async function renderMe(root, tab) {
+  root.innerHTML = '<div id="mePane"></div><div id="meWatch"></div>';
+  const mePane = root.querySelector('#mePane');
+  const watchPane = root.querySelector('#meWatch');
+  await Promise.all([
+    me.render(mePane),
+    renderWatchTabs(watchPane, tab).catch((e) => { watchPane.innerHTML = errBox(e); }),
+  ]);
+  if (tab === 'watch' || tab === 'taste') watchPane.scrollIntoView();
 }
 
 function parseRoute() {
@@ -125,6 +138,7 @@ function parseRoute() {
   }
   if (seg[0] === 'stocks') return { name: 'stocks', tab: ['kr', 'us', 'etf', 'macro', 'all'].includes(seg[1]) ? seg[1] : 'kr' };
   if (seg[0] === 'search') return { name: 'search', q: qs };
+  if (seg[0] === 'me') return { name: 'me', tab };
   const known = ['today', 'stocks', 'capital', 'watch', 'taste', 'me'];
   return { name: known.includes(seg[0]) ? seg[0] : 'today' };
 }
@@ -141,9 +155,9 @@ async function route() {
     else if (r.name === 'stocks') await stocks.render(app, { tab: r.tab });
     else if (r.name === 'capital') await capital.render(app);
     else if (r.name === 'hood') await hood.render(app, { code: r.code, umd: r.umd, apt: r.apt, u: r.u, z: r.z, v: r.v });
-    else if (r.name === 'watch') await renderWatchTabs(app, r.tab);
-    else if (r.name === 'taste') { location.replace('#/watch?tab=taste'); return; }
-    else if (r.name === 'me') await me.render(app);
+    else if (r.name === 'watch') { location.replace(r.tab === 'taste' ? '#/me?tab=taste' : '#/me?tab=watch'); return; }
+    else if (r.name === 'taste') { location.replace('#/me?tab=taste'); return; }
+    else if (r.name === 'me') await renderMe(app, r.tab);
     else if (r.name === 'detail') await detail.render(app, { symbol: r.symbol });
     else if (r.name === 'search') await renderSearch(app, { q: r.q });
   } catch (e) {
@@ -157,7 +171,7 @@ async function route() {
   // 화면이 바뀌면 키보드·스크린리더 포커스를 본문 맨 앞으로
   app.setAttribute('tabindex', '-1');
   app.focus({ preventScroll: true });
-  const titles = { today: '오늘 내 자산', stocks: '주식', capital: '자본·공시', hood: '내 동네', watch: '좋아요·취향', taste: '좋아요·취향', me: '내 자산관리', detail: '종목', search: '검색' };
+  const titles = { today: '오늘 내 자산', stocks: '주식', capital: '자본·공시', hood: '내 동네', watch: '좋아요·취향', taste: '좋아요·취향', me: '마이페이지 · 좋아요·취향', detail: '종목', search: '검색' };
   document.title = `렛츠에셋 — ${titles[r.name] || '오늘'}`;
 }
 
@@ -210,7 +224,7 @@ async function header() {
     const ab = document.getElementById('alertbar');
     if (ab && moved.length) {
       ab.hidden = false;
-      ab.innerHTML = `좋아요 종목 ${moved.length}개가 하루에 크게 움직였습니다 — ${moved.slice(0, 3).map((i) => `<b>${esc(i.name)} ${pct(i.chg1d)}</b>`).join(' · ')}${moved.length > 3 ? ' 외' : ''} <a href="#/watch">좋아요 보기</a>`;
+      ab.innerHTML = `좋아요 종목 ${moved.length}개가 하루에 크게 움직였습니다 — ${moved.slice(0, 3).map((i) => `<b>${esc(i.name)} ${pct(i.chg1d)}</b>`).join(' · ')}${moved.length > 3 ? ' 외' : ''} <a href="#/me?tab=watch">좋아요 보기</a>`;
     }
     const ageH = (Date.now() - new Date(snap.updated_at).getTime()) / 36e5;
     // 시장 수집은 한 시간 간격으로 돈다 — 6시간이 넘게 묵었으면 수집이 멈춘 것이다.

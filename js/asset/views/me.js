@@ -38,7 +38,7 @@ function gate(root, note) {
     ${note ? `<p class="me-note">${esc(note)}</p>` : ''}
     <div class="me-gate">
       <button type="button" class="me-bt" data-lauth="login">로그인 · 회원가입</button>
-      <a class="me-bt ghost" href="#/watch">좋아요 종목 보기</a>
+      <a class="me-bt ghost" href="#/me?tab=watch">좋아요 종목 보기</a>
     </div>
     <div class="sig">
       <div><span class="k">순자산</span><span class="v">—</span><span class="d">자산 − 부채</span></div>
@@ -468,7 +468,7 @@ function planSection(s, rows, pen, mix, trades, loan) {
         <span class="me-check-k">${esc(c.k)}</span><b>${c.v}</b><p>${c.t}</p></div>`).join('')}</div>` : ''}
     ${signals.length ? `<ul class="me-signals">${signals.map((t) => `<li>${t}</li>`).join('')}</ul>` : ''}
     <div class="me-actions">
-      <a class="me-bt ghost" href="#/watch">좋아요에 담기</a>
+      <a class="me-bt ghost" href="#/me?tab=watch">좋아요에 담기</a>
       <span class="me-fhint">좋아요에 담으면 머리말 알림(하루 ±5%)과 내 좋아요 목록에 함께 걸립니다.</span>
     </div>`);
 }
@@ -498,7 +498,7 @@ function activitySection(act) {
       <tbody>${rows || '<tr><td colspan="3" class="dim">아직 렛츠에셋에서 좋아요·최근 본·메모가 없습니다.</td></tr>'}</tbody></table></div>
      <p class="note">여기는 렛츠에셋에서 한 활동만 보입니다. 다른 서비스의 활동은 그 서비스의 마이페이지에서 봅니다.</p>
      <div class="me-actions">
-       <a class="me-bt ghost" href="#/watch">좋아요 종목 보기</a>
+       <a class="me-bt ghost" href="#/me?tab=watch">좋아요 종목 보기</a>
        <button type="button" class="me-bt ghost" data-act="settings">알림·화면 설정</button>
      </div>`);
 }
@@ -533,7 +533,7 @@ function manageSection(assets, staleList) {
 
 /* ---------------------------------------------------------------- 동작 */
 async function refresh() {
-  const root = document.getElementById('app');
+  const root = document.getElementById('mePane') || document.getElementById('app');
   const y = window.scrollY;
   await render(root);
   window.scrollTo(0, y);
@@ -559,10 +559,10 @@ function wire(root) {
   const A = auth();
   if (!hooked && A) {
     hooked = true;
-    A.on('auth', () => { if (String(location.hash).indexOf('#/me') === 0) render(document.getElementById('app')); });
+    A.on('auth', () => { if (String(location.hash).indexOf('#/me') === 0) render(document.getElementById('mePane') || document.getElementById('app')); });
   }
   // 클릭 위임은 #app 에 한 번만 단다(다시 그릴 때마다 달면 같은 클릭이 여러 번 처리된다).
-  if (!wired) { wired = true; root.addEventListener('click', onClick); }
+  if (!wired) { wired = true; (document.getElementById('app') || root).addEventListener('click', onClick); }
 
   // 종목 검색 — 입력할 때만 유니버스를 받고, 결과만 다시 그린다(화면 전체를 다시 그리지 않는다).
   const sym = root.querySelector('[data-f="sym"]');
