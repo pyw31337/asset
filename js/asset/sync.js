@@ -13,7 +13,7 @@ async function run() {
   if (!api || !token) return;
   let apts = [];
   try { apts = JSON.parse(localStorage.getItem(W_KEY) || '{}').apts || []; } catch { return; }
-  const items = apts.map((a) => ({ code: a.code, apt: a.apt, umd: a.umd || '', region: a.region || '' }));
+  const items = apts.map((a) => ({ code: a.code, apt: a.apt, umd: a.umd || '', region: a.region || '', q: a.q || '' }));
   try {
     await fetch(api.replace(/\/+$/, '') + '/api/targets', {
       method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify({ items }),
