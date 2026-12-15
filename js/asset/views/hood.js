@@ -848,10 +848,12 @@ async function renderApt(root, route, { bldgOf, region, rent, aptData, rentApt, 
   const high = rows.length ? rows.reduce((a, b) => (b.price > a.price ? b : a), rows[0]) : null;
   const navQuery = `${region.name} ${umd} ${info?.kapt || name}`.trim();
   const hasTrack = !!detail;
-  const noInfo = hasTrack ? '02' : '01';
+  const noInfo = '02';
   const infoSec = aptInfoSection(spec, info, rows, { aptQuery: navQuery, lat: info?.lat || zinfo?.lat || null, lon: info?.lon || zinfo?.lon || null }, noInfo);
   const bl = bldgOf ? bldgOf(name, umd) : null;
   const bldgSec = bl ? `<p class="note" style="margin:10px 0 0">건축물대장 · ${[bl.far && `용적률 ${n(bl.far, 1)}%`, bl.bcr && `건폐율 ${n(bl.bcr, 1)}%`, bl.floor_up && `지상 ${bl.floor_up}층`, bl.floor_down && `지하 ${bl.floor_down}층`, bl.parking && `주차 ${n(bl.parking)}대`, bl.elevators && `승기 ${n(bl.elevators)}대`].filter(Boolean).join(' · ')} ${tip('출처: 국토교통부 건축HUB', 'tip-d', '출처')}</p>` : '';
+  const nn = (k) => String((tsec ? 1 : 0) + (infoSec ? 1 : 0) + 1 + k).padStart(2, '0');
+  const sizes = sizeSection(rows);
   const nearby = rows.length ? nearbySection(region, trades, name, umd, infoOf, specOf) : null;
   const tsec = trackSection({ detail, rows, name, code: region.code, umd, z: ask?.z, reg: zinfo?.reg, p84: p84.length >= 2 ? Math.round(median(p84)) : null, no: '01' });
 
@@ -876,19 +878,20 @@ async function renderApt(root, route, { bldgOf, region, rent, aptData, rentApt, 
   </section>
   ${tsec}
   ${infoSec}${bldgSec}
-  ${rows.length ? sec(infoSec ? '03' : hasTrack ? '02' : '01', `${esc(name)} 시세변동`, `실거래 · ${dShort(rows[0].date)} – ${dShort(last.date)}`,
+  ${rows.length ? sec(nn(0), `${esc(name)} 시세변동`, `실거래 · ${dShort(rows[0].date)} – ${dShort(last.date)}`,
     `<div class="chips" id="band-chips">${BANDS.map(([k, l]) => `<button type="button" data-band="${k}" class="${k === bandDefault ? 'on' : ''}">${l}</button>`).join('')}
        ${jrows.length >= 3 ? `<span class="rt-sepv"></span><span id="mode-chips" style="display:contents"><button type="button" data-mode="sale" class="on">매매</button><button type="button" data-mode="both">매매·전세</button></span>` : ''}</div>
      <div id="hood-chart"></div><div id="hood-dual-sum"></div>
      <div class="rt-fine" style="margin-top:10px">${tip('같은 단지·같은 면적대의 실거래만 씁니다. 거래가 드물어 최근 45일 거래의 중위가를 이어 그리고, 40일 이동평균선이 기본입니다. 지표 · 기간에서 보조지표를 켜고 기간을 바꿀 수 있습니다.', 'tip-d', '차트 읽는 법')}</div>`) : ''}
-  ${rows.length ? sec(infoSec ? '04' : hasTrack ? '03' : '02', '최근 거래', `${recent.length}건`,
+  ${sizes ? sec(nn(1), '평형별 시세', sizes.sub, sizes.html) : ''}
+  ${rows.length ? sec(nn(2), '최근 거래', `${recent.length}건`,
     `<div class="tw"><table class="tbl">
       <thead><tr><th>날짜</th><th class="r">전용</th><th class="r">층</th><th class="r">거래가</th><th class="r hide-m">평당</th></tr></thead>
       <tbody>${recent.map((t) => `<tr><td class="dim">${dDot(t.date)}</td><td class="dim r">${n(t.area, 1)}㎡</td>
         <td class="dim r">${t.floor || '—'}</td><td class="n r">${eok(t.price)}</td>
         <td class="dim r hide-m">${n(Math.round(t.price / (t.area / 3.305785)))}만</td></tr>`).join('')}</tbody></table></div>`) : ''}
-  ${nearby ? sec(infoSec ? '05' : hasTrack ? '04' : '03', '주변 단지 비교', nearby.sub, nearby.html) : ''}
-  ${umd ? sec(String(Number(infoSec ? '05' : hasTrack ? '04' : '03') + (nearby ? 1 : 0)).padStart(2, '0'), '같은 동의 다른 단지', esc(umd), aptListFor(trades.filter((t) => t.umd === umd && !t.cancel), region, umd, infoOf)) : ''}`;
+  ${nearby ? sec(nn(3), '주변 단지 비교', nearby.sub, nearby.html) : ''}
+  ${umd ? sec(nn(nearby ? 4 : 3), '같은 동의 다른 단지', esc(umd), aptListFor(trades.filter((t) => t.umd === umd && !t.cancel), region, umd, infoOf)) : ''}`;
 
   RT.wireListings(root, detail || { ls: [] });
   wireTrack(root, detail);
@@ -1246,4 +1249,32 @@ function nearbySection(region, trades, name, umd, infoOf, specOf) {
       <td class="dim r hide-s">${r.bandN[key]}건</td></tr>`).join('')}</tbody></table></div>
     <div class="rt-fine" style="margin-top:10px">${tip(`국토교통부 아파트 매매 실거래 기준입니다. 같은 법정동 단지를 먼저, 그다음 같은 ${esc(region.name)}에서 가격이 가까운 단지를 고릅니다(좌표가 없는 단지가 많아 거리 순은 쓰지 않습니다). 최근 6개월 ${label} 거래가 2건 이상인 단지만 올립니다.`, 'tip-d', '비교 기준')}</div>`;
   return { html, sub: `${esc(region.name)} · ${label} 최근 6개월` };
+}
+
+// ---------- 단지 평형별 시세 ----------
+/** 전용면적을 반올림한 평형(㎡)별로 거래 수·최근 6개월 중위가·직전 6개월 대비·최근 거래·최고가를 모은다. 거래 1건뿐인 평형은 중위가 대신 그 거래를 쓴다. */
+function sizeSection(rows) {
+  if (!rows.length) return null;
+  const lastD = rows[rows.length - 1].date;
+  const c6 = shiftMonths(lastD, -6), c12 = shiftMonths(lastD, -12);
+  const by = new Map();
+  for (const t of rows) { const k = Math.round(t.area); if (!by.has(k)) by.set(k, []); by.get(k).push(t); }
+  const list = [...by.entries()].map(([a, ts]) => {
+    const cur = ts.filter((t) => t.date > c6).map((t) => t.price);
+    const prev = ts.filter((t) => t.date > c12 && t.date <= c6).map((t) => t.price);
+    const lastT = ts[ts.length - 1];
+    const hi = ts.reduce((m, t) => (t.price > m.price ? t : m), ts[0]);
+    return { a, n: ts.length, m: cur.length >= 2 ? Math.round(median(cur)) : null, nc: cur.length,
+      chg: cur.length >= 2 && prev.length >= 2 ? (median(cur) / median(prev) - 1) * 100 : null, lastT, hi };
+  }).sort((x, y) => x.a - y.a);
+  const html = `<div class="tw"><table class="tbl">
+    <thead><tr><th>전용</th><th class="r">최근 6개월 중위</th><th class="r hide-s">직전 6개월 대비</th><th class="r">최근 거래</th><th class="r hide-m">최고가</th><th class="r hide-s">전체 거래</th></tr></thead>
+    <tbody>${list.map((r) => `<tr><td><span class="nm">${r.a}㎡</span><div class="sub">${n(r.a / 3.305785, 0)}평</div></td>
+      <td class="n r">${r.m ? eok(r.m) : '—'}${r.nc ? `<div class="sub">${r.nc}건</div>` : '<div class="sub">거래 적음</div>'}</td>
+      <td class="n r hide-s">${r.chg === null ? '—' : pctS(r.chg, 1)}</td>
+      <td class="n r">${eok(r.lastT.price)}<div class="sub">${dDot(r.lastT.date)} · ${r.lastT.floor || '—'}층</div></td>
+      <td class="dim r hide-m">${eok(r.hi.price)}<div class="sub">${dDot(r.hi.date)}</div></td>
+      <td class="dim r hide-s">${r.n}건</td></tr>`).join('')}</tbody></table></div>
+    <div class="rt-fine" style="margin-top:10px">${tip('국토교통부 아파트 매매 실거래 기준입니다. 전용면적을 반올림해 묶었고 해제된 거래는 뺐습니다. 최근 6개월 거래가 2건 미만이면 중위가를 계산하지 않고, 직전 6개월에도 2건 이상 있어야 변동률을 냅니다.', 'tip-d', '계산 기준')}</div>`;
+  return { html, sub: `${list.length}개 평형 · 기준 ${dDot(lastD)}` };
 }

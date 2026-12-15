@@ -43,7 +43,7 @@ function pickHeadline(c) {
   if (c.streakDays >= 2) cands.push({
     key: 'streak',
     h1: `코스피 ${c.streakDays}거래일 연속 ${c.ks.chg1d >= 0 ? '상승' : '하락'}.`,
-    sub: `최근 종가 ${money(c.ks.last, 'KRW')} · 전일 대비 ${pct(c.ks.chg1d)}`,
+    sub: `최근 종가 ${n(c.ks.last, 2)} · 전일 대비 ${pct(c.ks.chg1d)}`,
   });
   if (c.recordHighsToday > 0) cands.push({
     key: 'record',
@@ -67,8 +67,8 @@ function pickHeadline(c) {
   });
   cands.push({
     key: 'kospi',
-    h1: `코스피 ${money(c.ks.last, 'KRW')}으로 마감, 전일 대비 ${pct(c.ks.chg1d)}.`,
-    sub: `52주 고점과의 비교는 아래 "1년의 위치"에서`,
+    h1: `코스피 ${n(c.ks.last, 2)}, 전일 대비 ${pct(c.ks.chg1d)}.`,
+    sub: `${c.lastD ? `${dKr(c.lastD)} 종가 기준 · ` : ''}52주 고점과의 비교는 아래 "1년의 위치"에서`,
   });
   const pick = cands[dayIndex(c.lastD) % cands.length];
   return pick;
@@ -170,7 +170,7 @@ export async function render(root, route) {
     <p class="lede">오늘 163개 자산 가운데 <b>${upCount}개 상승</b>${mover ? ` · 가장 많이 오른 건 <b>${esc(mover.name)} ${pct(mover.chg1d)}</b>` : ''}${losers.length ? ` · 가장 많이 내린 건 <b>${esc(losers[0].name)} ${pct(losers[0].chg1d)}</b>` : ''}. ${esc(head.sub)}</p>
     ${likedMoved.length ? `<div class="like-strip">♥ 좋아요한 종목 중 <b>${likedMoved.length}개</b>가 오늘 3% 넘게 움직였습니다 — ${likedMoved.slice(0, 3).map((i) => `<a href="#/s/${encodeURIComponent(i.y)}">${esc(i.name)} ${pct(i.chg1d)}</a>`).join(' · ')} <a href="#/watch">관심 목록 보기 ${icon.arrow}</a></div>` : ''}
     <div class="sig">
-      <div><span class="k">코스피</span><span class="v">${ksIntra ? money(ksIntra.last, 'KRW') : ks ? money(ks.last, 'KRW') : '—'}</span><span class="d">${ksIntra ? `${pct(ksIntra.chg)} · 장중 · 15분 지연 · ${intraAt} 수집` : ks ? `${pct(ks.chg1d)} · ${quoteTag(ks)}` : ''}</span></div>
+      <div><span class="k">코스피</span><span class="v">${ksIntra ? n(ksIntra.last, 2) : ks ? n(ks.last, 2) : '—'}</span><span class="d">${ksIntra ? `${pct(ksIntra.chg)} · 장중 · 15분 지연 · ${intraAt} 수집` : ks ? `${pct(ks.chg1d)} · ${quoteTag(ks)}` : ''}</span></div>
       <div><span class="k">시장 온도</span><span class="v">${Math.round(temp)}°</span><span class="d">${temp >= 75 ? '대부분의 자산이 20일선 위' : temp <= 25 ? '대부분의 자산이 20일선 아래' : '중립'}</span></div>
       <div><span class="k">원/달러</span><span class="v">${usdIntra ? n(usdIntra.last, 2) : usd ? n(usd.last, 2) : '—'}</span><span class="d">${usdIntra ? `${pct(usdIntra.chg)} · 장중 · 15분 지연 · ${intraAt} 수집` : usd ? `${pct(usd.chg1d)} · ${quoteTag(usd)}` : ''}</span></div>
     </div>
@@ -216,7 +216,7 @@ export async function render(root, route) {
     <p class="note" style="margin-top:12px">163개 선별 자산(지수·ETF·주식·원자재·암호화폐·환율·금리) 가운데 전일 등락이 가장 큰 자산입니다. 전체 11,522개 종목은 아래 "ETF와 종목"에서 볼 수 있습니다.</p>
   `)}
 
-  ${sec('04', '1년의 위치', ks ? `코스피 ${money(ks.last, 'KRW')} · 고점 대비 ${offHi}` : '', `
+  ${sec('04', '1년의 위치', ks ? `코스피 ${n(ks.last, 2)} · 고점 대비 ${offHi}` : '', `
     <div class="grid2">
       <div>
         <div id="kospi-chart"></div>
