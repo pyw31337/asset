@@ -1769,3 +1769,7 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .rt-legend .lgd.diverge i{background:linear-gradient(90deg,rgba(21,112,239,.4),rgba(237,237,231,.6),rgba(217,45,32,.4))}
 .dc-tip{position:absolute;top:8px;z-index:5;min-width:130px;padding:8px 10px;background:var(--paper);border:1px solid var(--hair);font-size:var(--lds-fs-caption, 12px);line-height:1.6;pointer-events:none}
 .dc-tip b{display:block;color:var(--ink)}.dc-tip i{font-style:normal;color:var(--sub)}
+.rt-near tr.me td{background:rgba(var(--ink-rgb),.04)}
+.rt-nbar{position:relative;min-width:140px;padding:2px 0 8px}
+.rt-nbar i{position:absolute;left:0;bottom:2px;height:5px;background:var(--ink)}
+.rt-nbar b{font-weight:700}

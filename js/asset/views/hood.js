@@ -852,6 +852,7 @@ async function renderApt(root, route, { bldgOf, region, rent, aptData, rentApt, 
   const infoSec = aptInfoSection(spec, info, rows, { aptQuery: navQuery, lat: info?.lat || zinfo?.lat || null, lon: info?.lon || zinfo?.lon || null }, noInfo);
   const bl = bldgOf ? bldgOf(name, umd) : null;
   const bldgSec = bl ? `<p class="note" style="margin:10px 0 0">건축물대장 · ${[bl.far && `용적률 ${n(bl.far, 1)}%`, bl.bcr && `건폐율 ${n(bl.bcr, 1)}%`, bl.floor_up && `지상 ${bl.floor_up}층`, bl.floor_down && `지하 ${bl.floor_down}층`, bl.parking && `주차 ${n(bl.parking)}대`, bl.elevators && `승기 ${n(bl.elevators)}대`].filter(Boolean).join(' · ')} ${tip('출처: 국토교통부 건축HUB', 'tip-d', '출처')}</p>` : '';
+  const nearby = rows.length ? nearbySection(region, trades, name, umd, infoOf, specOf) : null;
   const tsec = trackSection({ detail, rows, name, code: region.code, umd, z: ask?.z, reg: zinfo?.reg, p84: p84.length >= 2 ? Math.round(median(p84)) : null, no: '01' });
 
   root.innerHTML = `
@@ -886,7 +887,8 @@ async function renderApt(root, route, { bldgOf, region, rent, aptData, rentApt, 
       <tbody>${recent.map((t) => `<tr><td class="dim">${dDot(t.date)}</td><td class="dim r">${n(t.area, 1)}㎡</td>
         <td class="dim r">${t.floor || '—'}</td><td class="n r">${eok(t.price)}</td>
         <td class="dim r hide-m">${n(Math.round(t.price / (t.area / 3.305785)))}만</td></tr>`).join('')}</tbody></table></div>`) : ''}
-  ${umd ? sec(infoSec ? '05' : hasTrack ? '04' : '03', '같은 동의 다른 단지', esc(umd), aptListFor(trades.filter((t) => t.umd === umd && !t.cancel), region, umd, infoOf)) : ''}`;
+  ${nearby ? sec(infoSec ? '05' : hasTrack ? '04' : '03', '주변 단지 비교', nearby.sub, nearby.html) : ''}
+  ${umd ? sec(String(Number(infoSec ? '05' : hasTrack ? '04' : '03') + (nearby ? 1 : 0)).padStart(2, '0'), '같은 동의 다른 단지', esc(umd), aptListFor(trades.filter((t) => t.umd === umd && !t.cancel), region, umd, infoOf)) : ''}`;
 
   RT.wireListings(root, detail || { ls: [] });
   wireTrack(root, detail);
@@ -1211,4 +1213,37 @@ function drawDual(box, sumBox, pts) {
       <div><span class="k">전세가율</span><span class="v">${pct(cur.j / cur.s * 100, 1, false)}</span><span class="d">전세 ÷ 매매</span></div>
       <div><span class="k">매매−전세</span><span class="v">${eok(cur.s - cur.j)}</span><span class="d">단순 차이 · 갭</span></div></div>`
     : '<p class="note" style="margin-top:10px">매매와 전세가 같은 시점에 모두 90일 2건 이상 거래된 달이 아직 없어 전세가율은 계산하지 않았습니다.</p>';
+}
+
+// ---------- 단지 주변 비교 ----------
+/** 같은 구의 단지를 이 단지의 84㎡(또는 가장 거래가 많은 면적대) 최근 6개월 중위가와 견준다.
+ *  좌표가 있는 단지가 적어(약 2%) 거리 대신 '같은 법정동 → 같은 구, 가격이 가까운 순'으로 고른다. */
+function nearbySection(region, trades, name, umd, infoOf, specOf) {
+  const all = complexRows(region, trades, null, infoOf, specOf);
+  const me = all.find((r) => r.apt === name && r.umd === umd) || all.find((r) => r.apt === name);
+  if (!me) return null;
+  const key = me.bands['84'] ? '84' : (me.bands.all ? 'all' : null);
+  if (!key || !me.bands[key]) return null;
+  const label = key === '84' ? '84㎡' : '전체 면적';
+  const base = me.bands[key];
+  const peers = all.filter((r) => r !== me && r.bands[key] && r.bandN[key] >= 2)
+    .map((r) => ({ ...r, same: r.umd === me.umd, gap: Math.abs(r.bands[key] / base - 1) }))
+    .sort((a, b) => (a.same === b.same ? a.gap - b.gap : a.same ? -1 : 1))
+    .slice(0, 8);
+  if (peers.length < 2) return null;
+  const list = [{ ...me, me: true }, ...peers].sort((a, b) => b.bands[key] - a.bands[key]);
+  const max = Math.max(...list.map((r) => r.bands[key]));
+  const href = (r) => `#/hood/a/${r.code}/${encodeURIComponent(r.apt)}?u=${encodeURIComponent(r.umd || '')}`;
+  const diff = (r) => (r.me ? '이 단지' : `${r.bands[key] >= base ? '+' : '−'}${n(Math.abs(r.bands[key] / base - 1) * 100, 0)}%`);
+  const html = `<div class="tw"><table class="tbl rt-near">
+    <thead><tr><th>단지</th><th>${label} 최근 6개월 중위</th><th class="r">이 단지 대비</th><th class="r hide-s">평당</th><th class="r hide-m">준공</th><th class="r hide-m">세대</th><th class="r hide-s">6개월 거래</th></tr></thead>
+    <tbody>${list.map((r) => `<tr class="${r.me ? 'me' : ''}">
+      <td>${r.me ? `<span class="nm">${esc(r.apt)}</span>` : `<a href="${href(r)}"><span class="nm">${esc(r.apt)}</span></a>`}<div class="sub">${esc(r.umd || '')}</div></td>
+      <td><div class="rt-nbar"><b class="n">${eok(r.bands[key])}</b><i style="width:${(r.bands[key] / max * 100).toFixed(1)}%;opacity:${r.me ? 1 : 0.28}"></i></div></td>
+      <td class="n r">${diff(r)}</td>
+      <td class="dim r hide-s">${key === '84' ? `${n(Math.round(r.bands[key] / (84 / 3.305785)))}만` : '—'}</td>
+      <td class="dim r hide-m">${r.year || '—'}</td><td class="dim r hide-m">${r.units ? n(r.units) : '—'}</td>
+      <td class="dim r hide-s">${r.bandN[key]}건</td></tr>`).join('')}</tbody></table></div>
+    <div class="rt-fine" style="margin-top:10px">${tip(`국토교통부 아파트 매매 실거래 기준입니다. 같은 법정동 단지를 먼저, 그다음 같은 ${esc(region.name)}에서 가격이 가까운 단지를 고릅니다(좌표가 없는 단지가 많아 거리 순은 쓰지 않습니다). 최근 6개월 ${label} 거래가 2건 이상인 단지만 올립니다.`, 'tip-d', '비교 기준')}</div>`;
+  return { html, sub: `${esc(region.name)} · ${label} 최근 6개월` };
 }
