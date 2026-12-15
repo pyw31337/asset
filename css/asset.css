@@ -1741,3 +1741,16 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .tbl.scr .thb{font-size:inherit;color:var(--sub);text-decoration:none}
 .tbl.scr .thb:hover{color:var(--ink)}
 @media (max-width:640px){.subnav .more{display:none}}
+
+/* 부동산 2차 메뉴: 화면마다 보일 구역만 남긴다(data-vs = 그 구역이 나오는 메뉴) */
+#hood-body [data-vs]{display:none}
+#hood-body[data-v="map"] [data-vs~="map"],#hood-body[data-v="complex"] [data-vs~="complex"],#hood-body[data-v="rent"] [data-vs~="rent"],
+#hood-body[data-v="ask"] [data-vs~="ask"],#hood-body[data-v="dev"] [data-vs~="dev"]{display:block}
+/* 시세·지도: 지도를 크게, 목록·필터는 숨김 */
+#hood-body[data-v="map"] .rt-list,#hood-body[data-v="map"] .rt-filters,#hood-body[data-v="map"] .rt-tools,#hood-body[data-v="map"] .rt-dongs,#hood-body[data-v="map"] .rt-head{display:none}
+#hood-body[data-v="map"] .rt-split{grid-template-columns:minmax(0,1fr)}
+#hood-body[data-v="map"] .rt-mapside{position:static}
+#hood-body[data-v="map"] .rt-mapbox{height:min(78vh,720px)}
+.rt-rbar{height:6px;background:var(--hair2)}.rt-rbar i{display:block;height:6px;background:var(--ink)}
+.rt-rank tr.me td{font-weight:800;background:var(--surface)}
+.rt-stage{display:flex;gap:2px;width:96px}.rt-stage i{flex:1;height:6px;background:var(--hair2)}.rt-stage i.on{background:var(--ink)}

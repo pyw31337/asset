@@ -22,7 +22,7 @@ const NAV = [['today', '주식'], ['hood', '부동산']];
 const SUB = {
   stock: [['today', '시장', '#/today'], ['kr', '국내', '#/stocks/kr'], ['us', '미국', '#/stocks/us'], ['etf', 'ETF·ETN', '#/stocks/etf'],
     ['macro', '원자재·환율·금리', '#/stocks/macro'], ['capital', '공시', '#/capital'], ['all', '전 종목', '#/stocks/all']],
-  estate: [['hood', '시세·지도', '#/hood']],
+  estate: [['map', '시세·지도', 'map'], ['complex', '단지', 'complex'], ['rent', '전월세', 'rent'], ['ask', '호가', 'ask'], ['dev', '개발·인구', 'dev']],
 };
 function axisOf(name) { return name === 'hood' ? 'estate' : (['watch', 'taste', 'me', 'search'].includes(name) ? null : 'stock'); }
 const app = document.getElementById('app');
@@ -84,8 +84,9 @@ function paintSub(active, tab = '') {
   if (!el) return;
   const ax = axisOf(active);
   const list = ax ? SUB[ax] : [];
-  const cur = active === 'stocks' ? tab : (active === 'detail' ? '' : active);
-  const a = list.map(([k, label, href]) => `<a href="${href}" class="${k === cur ? 'on' : ''}">${label}</a>`).join('');
+  const cur = active === 'stocks' || active === 'hood' ? tab : (active === 'detail' ? '' : active);
+  const hc = prefs.hood.code;
+  const a = list.map(([k, label, href0]) => { const href = ax === 'estate' ? `#/hood/r/${hc}?v=${href0}` : href0; return `<a href="${href}" class="${k === cur ? 'on' : ''}">${label}</a>`; }).join('');
   el.innerHTML = `<div class="wrap"><div class="subin"><nav aria-label="2차 메뉴">${a}</nav></div></div>`;
 }
 
@@ -118,9 +119,9 @@ function parseRoute() {
   if (seg[0] === 's' && seg[1]) return { name: 'detail', symbol: seg.slice(1).join('/') };
   if (seg[0] === 'watch') return { name: 'watch', tab };
   if (seg[0] === 'hood') {
-    if (seg[1] === 'r') return { name: 'hood', code: seg[2], umd: seg[3] ? seg.slice(3).join('/') : null };
+    if (seg[1] === 'r') return { name: 'hood', code: seg[2], umd: seg[3] ? seg.slice(3).join('/') : null, v: seg[3] ? '' : (q.get('v') || 'map') };
     if (seg[1] === 'a') return { name: 'hood', code: seg[2], apt: seg.slice(3).join('/') || null, u: q.get('u'), z: q.get('z') };
-    return { name: 'hood', code: null };
+    return { name: 'hood', code: null, v: q.get('v') || 'map' };
   }
   if (seg[0] === 'stocks') return { name: 'stocks', tab: ['kr', 'us', 'etf', 'macro', 'all'].includes(seg[1]) ? seg[1] : 'kr' };
   if (seg[0] === 'search') return { name: 'search', q: qs };
@@ -132,14 +133,14 @@ async function route() {
   const my = ++gen;
   const r = parseRoute();
   paintNav(r.name === 'search' ? 'search' : r.name);
-  paintSub(r.name, r.tab);
+  paintSub(r.name, r.name === 'hood' ? r.v : r.tab);
   app.innerHTML = '<div class="loading">불러오는 중…</div>';
   window.scrollTo(0, 0);
   try {
     if (r.name === 'today') await today.render(app);
     else if (r.name === 'stocks') await stocks.render(app, { tab: r.tab });
     else if (r.name === 'capital') await capital.render(app);
-    else if (r.name === 'hood') await hood.render(app, { code: r.code, umd: r.umd, apt: r.apt, u: r.u, z: r.z });
+    else if (r.name === 'hood') await hood.render(app, { code: r.code, umd: r.umd, apt: r.apt, u: r.u, z: r.z, v: r.v });
     else if (r.name === 'watch') await renderWatchTabs(app, r.tab);
     else if (r.name === 'taste') { location.replace('#/watch?tab=taste'); return; }
     else if (r.name === 'me') await me.render(app);
