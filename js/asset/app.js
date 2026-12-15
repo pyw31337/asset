@@ -6,7 +6,7 @@ import { setFx, cur as curState, n, dDot, esc, icon, pct } from './fmt.js';
 import { errBox, setImgIndex } from './ui.js';
 import { bigMovers } from './calc.js';
 import { mountHeaderSearch, renderSearch } from './views/search.js';
-import * as today from './views/today.js?v=20261215d';
+import * as today from './views/today.js?v=20261215e';
 import * as capital from './views/capital.js';
 import * as hood from './views/hood.js?v=20261215d';
 import * as watchView from './views/watch.js';
@@ -157,7 +157,7 @@ async function route() {
   // 화면이 바뀌면 키보드·스크린리더 포커스를 본문 맨 앞으로
   app.setAttribute('tabindex', '-1');
   app.focus({ preventScroll: true });
-  const titles = { today: '오늘', stocks: '주식', capital: '자본·공시', hood: '내 동네', watch: '좋아요·취향', taste: '좋아요·취향', me: '내 자산관리', detail: '종목', search: '검색' };
+  const titles = { today: '오늘 내 자산', stocks: '주식', capital: '자본·공시', hood: '내 동네', watch: '좋아요·취향', taste: '좋아요·취향', me: '내 자산관리', detail: '종목', search: '검색' };
   document.title = `렛츠에셋 — ${titles[r.name] || '오늘'}`;
 }
 
