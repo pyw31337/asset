@@ -539,7 +539,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--lds-sp-8, 32px);align-items:start}
 .mapcol{min-width:0}
 #hood-map{width:100%}
-.mapwrap{position:relative;width:100%;border:1px solid var(--hair);background:
+/* z-index:0 으로 쌓임 맥락을 만들어 지도/위성 버튼(.mapstyle 500) 등 지도 내부 컨트롤이 지역 바꾸기 팝업(.cfgpop 300) 위로 새지 않게 한다. */ .mapwrap{position:relative;z-index:0;width:100%;border:1px solid var(--hair);background:
   repeating-linear-gradient(0deg,transparent 0 23px,rgba(0,0,0,.018) 23px 24px),
   repeating-linear-gradient(90deg,transparent 0 23px,rgba(0,0,0,.018) 23px 24px),#FBFBF7}
 .mapcanvas svg{display:block;width:100%;height:auto}

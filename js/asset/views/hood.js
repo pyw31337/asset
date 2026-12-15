@@ -505,7 +505,7 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
       <input id="region-q" placeholder="시·군·구 찾기" aria-label="지역 찾기"></label></div>
     <div id="region-list"></div>`;
   const optHtml = (r) => `<button class="opt${r.code === region.code ? ' on' : ''}" type="button" data-code="${r.code}">
-      <span>${esc(r.name)}</span><small>${esc(r.group_label)}</small></button>`;
+      <span>${esc(r.name)}</span></button>`;
   const paintRegions = (v = '') => {
     const norm = v.trim();
     const listEl = pop.querySelector('#region-list');
