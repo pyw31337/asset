@@ -8,7 +8,7 @@ import { bigMovers } from './calc.js';
 import { mountHeaderSearch, renderSearch } from './views/search.js';
 import * as today from './views/today.js?v=20261215e';
 import * as capital from './views/capital.js';
-import * as hood from './views/hood.js?v=20261215d';
+import * as hood from './views/hood.js?v=20261215f';
 import * as watchView from './views/watch.js';
 import * as detail from './views/detail.js';
 import * as taste from './views/taste.js?v=20261210a';
@@ -297,7 +297,7 @@ function locPanel(anchor) {
     if (!regions) return;
     const norm = v.trim();
     const optHtml = (r) => `<button class="opt${prefs.hood.set && r.code === prefs.hood.code ? ' on' : ''}" type="button" data-code="${r.code}">
-      <span>${esc(r.name)}</span><small>${esc(r.group_label)}</small></button>`;
+      <span>${esc(r.name)}</span></button>`;
     if (!norm) {
       const groups = [];
       for (const r of regions) {
