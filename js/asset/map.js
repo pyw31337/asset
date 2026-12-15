@@ -18,7 +18,7 @@ function loadKakao() {
     const key = document.querySelector('meta[name="kakao-js-key"]')?.content?.trim();
     if (!key) { reject(new Error('kakao key missing')); return; }
     const s = document.createElement('script');
-    s.src = SDK_BASE + encodeURIComponent(key) + '&autoload=false';
+    s.src = SDK_BASE + encodeURIComponent(key) + '&libraries=services&autoload=false';
     s.async = true;
     s.onload = () => {
       try {
@@ -96,6 +96,41 @@ function metricPainter(key, values) {
 
 // ---------- 진입점 ----------
 const nextFrame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+/* 단지 썸네일 — 미리 만든 지도 이미지가 없는 단지를 위해, 브라우저에서 카카오 키워드 검색으로 위치를 찾아
+ * 작은 정적 지도를 그린다. 위치는 이 브라우저에만 저장하고(localStorage), 못 찾으면 false 를 돌려 호출자가 도식으로 둔다.
+ * 단지명이 겹쳐 엉뚱한 곳이 잡히지 않도록 '동 이름이 주소에 들어 있는 첫 결과'만 쓴다. */
+const GEO_KEY = 'lets.aptgeo.v1';
+const readGeo = () => { try { return JSON.parse(localStorage.getItem(GEO_KEY) || '{}'); } catch (e) { return {}; } };
+let geoQueue = Promise.resolve();
+export function liveThumb(box, { query, umd = '', level = 4 }) {
+  const run = async () => {
+    const maps = await loadKakao();
+    const cache = readGeo();
+    let pos = cache[query];
+    if (pos === undefined) {
+      pos = await new Promise((resolve) => {
+        try {
+          new maps.services.Places().keywordSearch(query, (res, status) => {
+            if (status !== maps.services.Status.OK || !res?.length) { resolve(null); return; }
+            const hit = res.find((r) => !umd || String(r.address_name || '').includes(umd) || String(r.road_address_name || '').includes(umd));
+            resolve(hit ? [Number(hit.y), Number(hit.x)] : null);
+          });
+        } catch (e) { resolve(undefined); }
+      });
+      if (pos === undefined) return false; // 검색 도구를 못 썼으면 기록하지 않고 다음에 다시 시도
+      try { localStorage.setItem(GEO_KEY, JSON.stringify({ ...readGeo(), [query]: pos })); } catch (e) { /* 저장 불가는 무시 */ }
+    }
+    if (!pos) return false;
+    box.innerHTML = '';
+    new maps.StaticMap(box, { center: new maps.LatLng(pos[0], pos[1]), level, marker: true });
+    return true;
+  };
+  // 한 번에 하나씩 — 목록이 길어도 검색 요청이 몰리지 않게 한다.
+  const p = geoQueue.then(() => run().catch(() => false));
+  geoQueue = p.then(() => new Promise((r) => setTimeout(r, 150)));
+  return p;
+}
 
 export async function mountMap(box, ctx) {
   // SDK를 받는 동안(최대 9초) 빈 박스 대신 높이가 맞는 스켈레톤을 먼저 보여준다.

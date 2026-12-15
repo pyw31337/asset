@@ -1773,3 +1773,12 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .rt-nbar{position:relative;min-width:140px;padding:2px 0 8px}
 .rt-nbar i{position:absolute;left:0;bottom:2px;height:5px;background:var(--ink)}
 .rt-nbar b{font-weight:700}
+/* 관심 아파트 카드의 썸네일 — 왼쪽 3:2 지도·사진, 좁은 화면에서는 위로 */
+.rt-track.has-thumb{display:grid;grid-template-columns:132px minmax(0,1fr);gap:var(--lds-sp-4, 16px);align-items:start}
+.rt-tt{display:block;width:132px;height:88px;overflow:hidden}
+.rt-tt .at,.rt-tt .at.trk{width:100%;height:100%}
+.rt-tc{min-width:0}
+@media(max-width:700px){
+  .rt-track.has-thumb{grid-template-columns:minmax(0,1fr)}
+  .rt-tt{width:100%;height:132px}
+}

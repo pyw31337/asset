@@ -1,10 +1,11 @@
 // 내 자산관리 — 통합 로그인(lets-account) 본인만 여는 화면(#/me).
 // 개인 값은 서버(D1 user_assets)에서만 받는다. 이 파일에는 어떤 개인 값도 적지 않는다.
-import { snapshot, universe, reApt, disclosures, recordEvents, devProjects } from '../data.js';
-import { sec, errBox, logo } from '../ui.js';
+import { snapshot, universe, reApt, disclosures, recordEvents, devProjects, imageIndex } from '../data.js';
+import { sec, errBox, logo, aptThumb, setImgIndex } from '../ui.js';
+import { liveThumb } from '../map.js';
 import { n, eok, pctS, esc, dDot, pct, tip, moneyKr, eokKr } from '../fmt.js';
 import * as P from '../portfolio.js';
-import * as RT from '../realty.js?v=20261211h';
+import * as RT from '../realty.js?v=20261215c';
 import { watch, toggleApt, sameApt } from '../store.js';
 
 const auth = () => window.LetsAuth;
@@ -124,6 +125,7 @@ export async function render(root) {
   let tracks = [];
   try { tracks = await loadTracks(home); } catch (e) { tracks = []; }
   CTX.tracks = tracks;
+  try { setImgIndex(await imageIndex()); } catch (e) { /* 이미지 색인이 없으면 도식으로 둔다 */ }
 
   root.innerHTML = `
   ${heroSection(s, loanBal, homeValue, assets)}
@@ -137,6 +139,7 @@ export async function render(root) {
   <div class="me-fine3">${tip('값은 렛츠 계정(lets-account) 비공개 표에만 저장됩니다. 시세·실거래는 렛츠에셋이 모은 자료이며 기준일을 함께 적습니다. 이 화면은 계산을 도울 뿐 투자 권유가 아니고, 세금·수수료는 반영하지 않았습니다.', 'tip-d', '저장 위치와 계산 기준')}</div>`;
 
   wire(root);
+  mountThumbs(root);
 }
 
 function todayStr() {
@@ -265,7 +268,7 @@ async function loadTracks(home) {
     seen.add(k); out.push(t);
   };
   if (meta.apt_name) push({ code: meta.apt_code || '11530', apt: meta.apt_name, umd: meta.umd || '', book: Number(home.manual_value_krw) || 0, home: true });
-  for (const w of watch.apts) push({ code: w.code, apt: w.apt, umd: w.umd || '', book: 0, home: false });
+  for (const w of watch.apts) push({ code: w.code, apt: w.apt, umd: w.umd || '', region: w.region || '', book: 0, home: false });
   if (!out.length) return [];
   const codes = [...new Set(out.map((t) => t.code))];
   const cache = {};
@@ -304,6 +307,7 @@ function trackSection(tracks) {
     `${seedBar()}<div class="rt-tracks">${tracks.map((t) => RT.trackCard({
       code: t.code, apt: t.apt, umd: t.umd, z: t.ask && t.ask.z, book: t.book,
       trades: t.trades, detail: t.detail, ask: t.ask,
+      thumb: `<span class="rt-tt" data-live="${esc(`${t.region || ''} ${t.umd || ''} ${t.apt}`.replace(/\s+/g, ' ').trim())}" data-umd="${esc(t.umd || '')}">${aptThumb(t.code, t.apt, 'trk', null)}</span>`,
     })).join('')}</div>
     ${!withRec.length ? `<div class="rt-cta" style="margin-top:16px"><b>아직 호가 기록이 없습니다.</b><p>내일 아침 첫 수집이 끝나면 이 자리에 단지별 매물 호가와 변동이 쌓입니다. 관심 단지는 <a href="#/hood" style="border-bottom:1px solid var(--line-2)">부동산 화면</a>에서 ♥를 눌러 담습니다.</p></div>` : ''}
     ${events.length ? `<h3 class="rt-h3">최근 매물 변동</h3><ul class="rt-ev">${events.slice(0, 8).map((e) => `<li class="${e.kind}"><span>${dDot(e.d)}</span><b>${esc(e.apt)} · ${esc(e.text)}</b></li>`).join('')}</ul>` : ''}
@@ -533,6 +537,21 @@ async function refresh() {
   const y = window.scrollY;
   await render(root);
   window.scrollTo(0, y);
+}
+
+/** 미리 만든 지도·사진이 없는 단지 썸네일은 화면에 들어올 때 카카오 지도로 채운다(못 찾으면 도식 그대로). */
+export function mountThumbs(root) {
+  const boxes = [...root.querySelectorAll('.rt-tt[data-live]')].filter((b) => !b.querySelector('img'));
+  if (!boxes.length) return;
+  const fill = (b) => {
+    const q = b.dataset.live;
+    const holder = document.createElement('span');
+    holder.className = 'at map trk';
+    liveThumb(holder, { query: q, umd: b.dataset.umd }).then((ok) => { if (ok && b.isConnected) b.replaceChildren(holder); });
+  };
+  if (!('IntersectionObserver' in window)) { boxes.forEach(fill); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); fill(e.target); } }), { rootMargin: '200px' });
+  boxes.forEach((b) => io.observe(b));
 }
 
 let wired = false;
