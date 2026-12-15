@@ -189,16 +189,6 @@ export async function render(root, route) {
     <p class="toollinks"><a href="#/stocks/all">전 종목 보기 ${icon.arrow}</a> · <a href="#/capital">공시 보기 ${icon.arrow}</a></p>
   `) : ''}
 
-  ${sec('01', '오늘 달라진 것', storiesToday.length ? `${dKr(lastD)} · ${storiesToday.length}건` : '오늘 새 이야기 없음 · 최근 이야기', `
-    <div class="list">
-      ${storiesShown.length ? storiesShown.map((s) => `
-        <div class="row">
-          <span class="dt">${esc(dShort(s.date))}</span>
-          <span class="tt"><span class="kind">${esc(STORY_KIND[s.kind] || '이야기')}</span>${esc(s.title)}<small>${esc(s.date === lastD ? '오늘' : dKr(s.date))} </small></span>
-        </div>`).join('') : empty('오늘 이야기가 아직 없습니다.')}
-    </div>
-    <p class="note" style="margin-top:12px">이야기는 공시·실거래가·시장·부자·내부자 데이터를 매일 모아서 만든 것입니다.</p>
-  `)}
 
   ${dongne && dongne.region.n3 ? sec('04', '오늘의 동네', `${esc(dongne.region.name)} · ${esc(dongne.region.group_label || '')}`, `
     <div class="grid2">
@@ -214,100 +204,6 @@ export async function render(root, route) {
     <p class="note" style="margin-top:12px">그날의 동네는 신고가·거래·가격 움직임을 점수화해 상위 5곳 중 날짜로 고릅니다. ${tip('신고가는 같은 단지·같은 면적의 과거 모든 거래보다 비싸게 팔린 경우입니다.', 'tip-r', '신고가란')}</p>
   `) : ''}
 
-  ${sec('03', '오늘의 움직임', `${dKr(lastD)} · 전일 종가 기준`, `
-    <div class="grid2 even">
-      <div><div class="h3">가장 많이 오른 자산</div>${mv.up.length ? assetTable(mv.up.slice(0, 5)) : empty('오늘 오른 자산이 없습니다.')}</div>
-      <div><div class="h3">가장 많이 내린 자산</div>${mv.down.length ? assetTable(mv.down.slice(0, 5)) : empty('오늘 내린 자산이 없습니다.')}</div>
-    </div>
-    <p class="note" style="margin-top:12px">163개 선별 자산(지수·ETF·주식·원자재·암호화폐·환율·금리) 가운데 전일 등락이 가장 큰 자산입니다. 전체 11,522개 종목은 아래 "ETF와 종목"에서 볼 수 있습니다.</p>
-  `)}
-
-  ${sec('04', '1년의 위치', ks ? `코스피 ${n(ks.last, 2)} · 고점 대비 ${offHi}` : '', `
-    <div class="grid2">
-      <div>
-        <div id="kospi-chart"></div>
-        <p class="note">고점은 2026년 6월 22일 9,114.55입니다. 차트는 일봉 기준입니다.</p>
-      </div>
-      <div>
-        <table class="tbl mini">
-          <tbody>
-            <tr><td>52주 고점</td><td class="n r">${ks ? money(ks.hi52, 'KRW') : '—'}</td><td class="dim r">${ks ? dDot(ks.asof) : ''}</td></tr>
-            <tr><td>52주 저점</td><td class="n r">${ks ? money(ks.lo52, 'KRW') : '—'}</td><td class="dim r"></td></tr>
-            <tr><td>20일선</td><td class="n r">${ks ? money(ks.ma20, 'KRW') : '—'}</td><td class="dim r">${ks ? pct(ks.dma20) : ''}</td></tr>
-            <tr><td>60일선</td><td class="n r">${ks ? money(ks.ma60, 'KRW') : '—'}</td><td class="dim r">${ks ? pct(ks.dma60) : ''}</td></tr>
-            <tr><td>200일선</td><td class="n r">${ks ? money(ks.ma200, 'KRW') : '—'}</td><td class="dim r">${ks ? pct(ks.dma200) : ''}</td></tr>
-            <tr><td>RSI(14일)</td><td class="n r">${ks ? n(ks.rsi14, 1) : '—'}</td><td class="dim r">${ks && ks.rsi14 >= 70 ? '과열' : ks && ks.rsi14 <= 30 ? '침체' : '중립'}</td></tr>
-            <tr><td>1년 최대낙폭</td><td class="n r">${mdd === null || mdd === undefined ? '—' : pct(mdd)}</td><td class="dim r"></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `, 'kospi-sec')}
-
-  ${sec('05', '달러로 번 돈, 원화로 남은 돈', usd ? `원/달러 ${n(usd.last, 2)}원` : '', `
-    <div class="grid2">
-      <div>
-        <table class="tbl mini">
-          <tbody>
-            ${CHG_ROWS.map(([m, label, field]) => {
-              const fxThen = fx && fx.rows ? valueAt(fx.rows, shiftMonths(lastD, m)) : null;
-              const usdChg = (usd && fxThen) ? chgPct(usd.last, fxThen) : null;
-              return `<tr><td>${label}</td><td class="n r">${ks ? pctS(ks[field]) : '—'}</td><td class="dim r">원/달러 ${usdChg === null ? '—' : pctS(usdChg)}</td></tr>`;
-            }).join('')}
-          </tbody>
-        </table>
-        <p class="note">코스피 수익률은 원화 기준, 원/달러는 같은 기간의 환율 움직임입니다.</p>
-      </div>
-      <div>
-        <div class="h3">1,000만원의 1년</div>
-        <p class="note">코스피에 1,000만원을 넣었다면, 1년 뒤 <b>${ks ? money(10000000 * (1 + (ks.chg1y || 0) / 100), 'KRW') : '—'}</b>입니다. 원/달러가 ${usd ? pctS(usd.chg1y) : '—'} 움직인 것을 감안하면, 달러로 환산한 수익률은 다릅니다.</p>
-      </div>
-    </div>
-  `)}
-
-  ${sec('06', '오늘의 시그널', `${sig.length}개`, `
-    <div class="list">
-      ${sig.length ? sig.map((s) => `
-        <a class="row" href="${esc(s.href)}">
-          <span class="dt">${esc(s.meta || '')}</span>
-          <span class="tt"><span class="kind">${esc(s.kind)}</span>${esc(s.label)}</span>
-          <span class="vv">${icon.arrow}</span>
-        </a>`).join('') : empty('오늘 시그널이 없습니다.')}
-    </div>
-  `)}
-
-  ${sec('07', 'ETF와 종목', '선별 163개 · 전체 11,522개', `
-    <div class="boardhead"><div class="chips" data-tabs>
-      <button type="button" data-tab="kr_etf" class="on">국내 ETF</button>
-      <button type="button" data-tab="etf">미국 ETF</button>
-      <button type="button" data-tab="kr_stock">국내 주식</button>
-      <button type="button" data-tab="us_stock">미국 주식</button>
-    </div></div>
-    <div data-board></div>
-    <p class="cov-note">여기에 보이는 것은 시가총액 상위 선별 목록입니다. 전체 상장 종목 11,522개(KOSPI 2,491 · KOSDAQ 1,836 · NASDAQ 3,999 · NYSE 2,755 · AMEX 441)는 각 탭 아래의 "전체 보기"에서 볼 수 있습니다. 일봉 차트는 선별 종목만 수집합니다. ${tip('전 종목 목록은 매일 아침 네이버 증권에서 받아옵니다. 가격은 전일 종가 기준입니다.', 'tip-r', '전체 종목이란')}</p>
-  `, 'assets-sec')}
-
-  ${sec('08', '주요 자산 온도표', '52주 위치', `
-    <div class="tw"><table class="tbl assets">
-      <thead><tr><th class="rankcell"></th><th>자산</th><th class="r">52주 위치</th><th class="r">1일</th><th class="r">1년</th><th class="r">스파크</th></tr></thead>
-      <tbody>
-        ${CURATED.map((c) => {
-          const it = (snap.items || []).find((i) => i.y === c.y);
-          if (!it) return '';
-          const pos = it.offhi52 === null || it.offhi52 === undefined ? null : 100 + it.offhi52;
-          return `<tr class="arow">
-            <td class="rankcell">${logo(it.y, it.name)}</td>
-            <td><a href="#/s/${encodeURIComponent(it.y)}"><span class="nm">${esc(it.name)}</span></a><div class="sub">${esc(c.label)}</div></td>
-            <td class="r">${pos === null ? '—' : posBar(pos)}</td>
-            <td class="n r">${pctS(it.chg1d)}</td>
-            <td class="n r">${pctS(it.chg1y, 1)}</td>
-            <td class="r">${it.spark ? spark(it.spark, { w: 90, h: 26 }) : '—'}</td>
-          </tr>`;
-        }).join('')}
-      </tbody>
-    </table></div>
-    <p class="note" style="margin-top:12px">52주 위치는 52주 저점을 0, 고점을 100으로 본 자리입니다.</p>
-  `)}
   `;
   /* 동네 썸네일 이미지 색인이 아직 안 왔으면, 도착하는 대로 썸네일만 다시 그린다. */
   if (dongne && dongne.topHigh) {
