@@ -186,13 +186,12 @@ export async function render(root, route) {
   ${sec('01', '오늘 달라진 것', storiesToday.length ? `${dKr(lastD)} · ${storiesToday.length}건` : '오늘 새 이야기 없음 · 최근 이야기', `
     <div class="list">
       ${storiesShown.length ? storiesShown.map((s) => `
-        <a class="row" href="#/record">
+        <div class="row">
           <span class="dt">${esc(dShort(s.date))}</span>
-          <span class="tt"><span class="kind">${esc(STORY_KIND[s.kind] || '이야기')}</span>${esc(s.title)}<small>${esc(s.date === lastD ? '오늘' : dKr(s.date))} · 자세히는 기록에서</small></span>
-          <span class="vv">${icon.arrow}</span>
-        </a>`).join('') : empty('오늘 이야기가 아직 없습니다.')}
+          <span class="tt"><span class="kind">${esc(STORY_KIND[s.kind] || '이야기')}</span>${esc(s.title)}<small>${esc(s.date === lastD ? '오늘' : dKr(s.date))} </small></span>
+        </div>`).join('') : empty('오늘 이야기가 아직 없습니다.')}
     </div>
-    <p class="note" style="margin-top:12px">이야기는 공시·실거래가·시장·부자·내부자 데이터를 매일 모아서 만든 것입니다. ${srcLink('#/record', '기록 전체 보기')}</p>
+    <p class="note" style="margin-top:12px">이야기는 공시·실거래가·시장·부자·내부자 데이터를 매일 모아서 만든 것입니다.</p>
   `)}
 
   ${dongne ? sec('02', '오늘의 동네', `${esc(dongne.region.name)} · ${esc(dongne.region.group_label || '')}`, `
@@ -301,7 +300,7 @@ export async function render(root, route) {
         }).join('')}
       </tbody>
     </table></div>
-    <p class="note" style="margin-top:12px">52주 위치는 52주 저점을 0, 고점을 100으로 본 자리입니다. ${srcLink('#/cross', '자산 비교 보기')}</p>
+    <p class="note" style="margin-top:12px">52주 위치는 52주 저점을 0, 고점을 100으로 본 자리입니다.</p>
   `)}
   `;
   mountToday(root, snap, fx, ks, usd);

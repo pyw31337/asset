@@ -465,7 +465,6 @@ function planSection(s, rows, pen, mix, trades, loan) {
     ${signals.length ? `<ul class="me-signals">${signals.map((t) => `<li>${t}</li>`).join('')}</ul>` : ''}
     <div class="me-actions">
       <a class="me-bt ghost" href="#/watch">좋아요에 담기</a>
-      <a class="me-bt ghost" href="#/record">공시·실거래 기록</a>
       <span class="me-fhint">좋아요에 담으면 머리말 알림(하루 ±5%)과 내 좋아요 목록에 함께 걸립니다.</span>
     </div>`);
 }

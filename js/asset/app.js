@@ -7,11 +7,8 @@ import { errBox, setImgIndex } from './ui.js';
 import { bigMovers } from './calc.js';
 import { mountHeaderSearch, renderSearch } from './views/search.js';
 import * as today from './views/today.js';
-import * as cross from './views/cross.js?v=20261211i';
 import * as capital from './views/capital.js';
 import * as hood from './views/hood.js?v=20261211i';
-import * as record from './views/record.js';
-import * as interests from './views/interests.js';
 import * as watchView from './views/watch.js';
 import * as detail from './views/detail.js';
 import * as taste from './views/taste.js?v=20261210a';
@@ -21,14 +18,13 @@ import * as stocks from './views/stocks.js';
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
 /* 상단 내비게이션은 공용 메뉴만(LDS v5.3 §14). 좋아요·내 자산은 우측 [마이페이지] 안으로. */
 const NAV = [['today', '주식'], ['hood', '부동산']];
-/* 두 축(주식·부동산) 아래 2차 메뉴. 환산·인물·기록은 메뉴를 단순하게 하려고 2차 메뉴 끝 '더 보기'로 모았다. */
+/* 두 축(주식·부동산) 아래 2차 메뉴. 자산과 무관한 환산·인물·기록 화면은 제거했다. */
 const SUB = {
   stock: [['today', '시장', '#/today'], ['kr', '국내', '#/stocks/kr'], ['us', '미국', '#/stocks/us'], ['etf', 'ETF·ETN', '#/stocks/etf'],
     ['macro', '원자재·환율·금리', '#/stocks/macro'], ['capital', '공시', '#/capital'], ['all', '전 종목', '#/stocks/all']],
   estate: [['hood', '시세·지도', '#/hood']],
 };
-const MORE = [['cross', '환산', '#/cross'], ['interests', '인물', '#/interests'], ['record', '기록', '#/record']];
-function axisOf(name) { return name === 'hood' ? 'estate' : (['cross', 'interests', 'record', 'watch', 'taste', 'me', 'search'].includes(name) ? null : 'stock'); }
+function axisOf(name) { return name === 'hood' ? 'estate' : (['watch', 'taste', 'me', 'search'].includes(name) ? null : 'stock'); }
 const app = document.getElementById('app');
 let gen = 0;
 
@@ -57,7 +53,7 @@ curState.mode = prefs.mode;
 // ---------- 모바일에서 긴 화면 접기 ----------
 function foldLong(root, name) {
   if (!window.matchMedia || !window.matchMedia('(max-width: 640px)').matches) return;
-  if (!['today', 'record', 'capital'].includes(name)) return;
+  if (!['today', 'capital'].includes(name)) return;
   const secs = [...root.querySelectorAll('.sec')];
   secs.slice(name === 'today' ? 3 : 2).forEach((s) => {
     s.classList.add('fold');
@@ -90,8 +86,7 @@ function paintSub(active, tab = '') {
   const list = ax ? SUB[ax] : [];
   const cur = active === 'stocks' ? tab : (active === 'detail' ? '' : active);
   const a = list.map(([k, label, href]) => `<a href="${href}" class="${k === cur ? 'on' : ''}">${label}</a>`).join('');
-  const more = MORE.map(([k, label, href]) => `<a href="${href}" class="${k === active ? 'on' : ''}">${label}</a>`).join('');
-  el.innerHTML = `<div class="wrap"><div class="subin"><nav aria-label="2차 메뉴">${a}</nav><nav class="more" aria-label="더 보기"><span>더 보기</span>${more}</nav></div></div>`;
+  el.innerHTML = `<div class="wrap"><div class="subin"><nav aria-label="2차 메뉴">${a}</nav></div></div>`;
 }
 
 /* 좋아요(♥)와 취향 분석은 쓰임이 다르다 — 한 화면에서 탭으로 나란히 본다.
@@ -128,9 +123,8 @@ function parseRoute() {
     return { name: 'hood', code: null };
   }
   if (seg[0] === 'stocks') return { name: 'stocks', tab: ['kr', 'us', 'etf', 'macro', 'all'].includes(seg[1]) ? seg[1] : 'kr' };
-  if (seg[0] === 'interests') return { name: 'interests', date: seg[1] || null };
   if (seg[0] === 'search') return { name: 'search', q: qs };
-  const known = ['today', 'stocks', 'cross', 'capital', 'interests', 'record', 'watch', 'taste', 'me'];
+  const known = ['today', 'stocks', 'capital', 'watch', 'taste', 'me'];
   return { name: known.includes(seg[0]) ? seg[0] : 'today' };
 }
 
@@ -144,11 +138,8 @@ async function route() {
   try {
     if (r.name === 'today') await today.render(app);
     else if (r.name === 'stocks') await stocks.render(app, { tab: r.tab });
-    else if (r.name === 'cross') await cross.render(app);
     else if (r.name === 'capital') await capital.render(app);
     else if (r.name === 'hood') await hood.render(app, { code: r.code, umd: r.umd, apt: r.apt, u: r.u, z: r.z });
-    else if (r.name === 'interests') await interests.render(app, { date: r.date });
-    else if (r.name === 'record') await record.render(app);
     else if (r.name === 'watch') await renderWatchTabs(app, r.tab);
     else if (r.name === 'taste') { location.replace('#/watch?tab=taste'); return; }
     else if (r.name === 'me') await me.render(app);
@@ -165,7 +156,7 @@ async function route() {
   // 화면이 바뀌면 키보드·스크린리더 포커스를 본문 맨 앞으로
   app.setAttribute('tabindex', '-1');
   app.focus({ preventScroll: true });
-  const titles = { today: '오늘', stocks: '주식', cross: '교차 환산', capital: '자본·공시', interests: '인물·관계', hood: '내 동네', record: '기록', watch: '좋아요·취향', taste: '좋아요·취향', me: '내 자산관리', detail: '종목', search: '검색' };
+  const titles = { today: '오늘', stocks: '주식', capital: '자본·공시', hood: '내 동네', watch: '좋아요·취향', taste: '좋아요·취향', me: '내 자산관리', detail: '종목', search: '검색' };
   document.title = `렛츠에셋 — ${titles[r.name] || '오늘'}`;
 }
 

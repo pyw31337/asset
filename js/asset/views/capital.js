@@ -1,5 +1,5 @@
 // 자본·공시 — DART 기록을 원문 링크와 함께. 판단하지 않고 누가 사고팔았는지만 적는다.
-import { disclosures, insiders, richList, lawyers, snapshot, interestsIndex, interestBrief, imageIndex } from '../data.js';
+import { disclosures, insiders, richList, lawyers, snapshot, imageIndex } from '../data.js';
 import { sec, bar, srcLink, empty, tag, avatar, logo, setImgIndex } from '../ui.js';
 import { splitInsiders } from '../calc.js';
 import { n, pct, pctS, wonShort, dDot, dd, esc, icon, big, tip } from '../fmt.js';
@@ -9,9 +9,8 @@ export async function render(root) {
     disclosures().catch(() => null), insiders().catch(() => null),
     richList().catch(() => null), lawyers().catch(() => null),
   ]);
-  const [ii, img] = await Promise.all([interestsIndex().catch(() => null), imageIndex().catch(() => null)]);
+  const img = await imageIndex().catch(() => null);
   setImgIndex(img);
-  const ib = ii?.days?.length ? await interestBrief(ii.days[0].date).catch(() => null) : null;
   if (!disc) { root.innerHTML = '<div class="err"><b>공시 자료를 불러오지 못했습니다.</b></div>'; return; }
 
   const m5 = ins?.major_5pct || [];
@@ -48,20 +47,6 @@ export async function render(root) {
     </div>
   </section>
 
-  ${ib ? `${sec('00', '이해관계 × 경제 흐름', `${dDot(ib.date)} 편 · 렛츠피플 관계 × DART`,
-    `<div class="iteaser-wrap">
-      <a class="iteaser" href="#/interests/${ib.date}">
-        <span class="k">${esc(ib.theme.type_label)} · ${esc(ib.theme.label)}</span>
-        <b>${esc(ib.title)}</b>
-        <span class="d">${esc(ib.lede.replace(/<\/?b>/g, ''))}</span>
-        <span class="go">관계망 보기 →</span>
-      </a>
-      <div class="iminibox">
-        ${ib.graph.nodes.filter((x) => x.kind === 'person').slice(0, 4).map((p) => `<a class="iminichip" href="#/interests/${ib.date}">
-          ${avatar(p.name, 'xs')}<b>${esc(p.name)}</b><i>${p.cap_krw ? wonShort(p.cap_krw) : esc(p.role || '관계')}</i></a>`).join('')}
-        <p class="note">관계 ${ib.stats.edges}개 · 인물 ${ib.stats.people}명 · 매일 1편 자동 생성</p>
-      </div>
-    </div>`)}` : ''}
 
   ${sec('01', '5%를 새로 넘은 자리', `최근 ${dDot(m5[m5.length - 1]?.date || '')} – ${dDot(m5[0]?.date || '')} · 변동 큰 순`,
     m5.length ? `<div class="tw"><table class="tbl flow">
