@@ -1811,3 +1811,21 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .dacc[open]>summary::after{transform:rotate(180deg)}
 .dacc>summary .meta{font-size:var(--lds-fs-caption,12px);font-weight:600;color:var(--sub);letter-spacing:0}
 .dacc-body{padding:0 0 var(--lds-sp-10,40px)}
+/* 리뉴얼 동네: 지도·요약 먼저, 필터 접힘 */
+#hood-body[data-v="map"] .rt-sec,#hood-body[data-v="complex"] .rt-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--lds-sp-8,32px);grid-template-areas:"map head" "map dongs" "map filters" "map list";align-items:start}
+.rt-sec .rt-split{display:contents}
+.rt-sec .rt-mapside{grid-area:map;align-self:start;min-width:0}
+.rt-sec .rt-head{grid-area:head;min-width:0}
+.rt-sec .rt-dongs{grid-area:dongs;min-width:0}
+.rt-filterbox{grid-area:filters;min-width:0;border-bottom:1px solid var(--hair);margin-bottom:var(--lds-sp-4,16px)}
+.rt-filterbox>summary{cursor:pointer;font-size:var(--lds-fs-caption,12px);font-weight:800;letter-spacing:.06em;color:var(--sub);padding:var(--lds-sp-2,8px) 0;list-style:none}
+.rt-filterbox>summary::-webkit-details-marker{display:none}
+.rt-filterbox>summary::after{content:" +";color:var(--sub2)}
+.rt-filterbox[open]>summary::after{content:" \2212"}
+.rt-filterbox .rt-filters{margin:4px 0 var(--lds-sp-3,12px)}
+.rt-sec .rt-list{grid-area:list;min-width:0}
+.rt-reset{font-weight:800;border-bottom:1px solid var(--line-2);margin-left:var(--lds-sp-2,8px)}
+#hood-body[data-v="map"] .rt-sec{grid-template-columns:minmax(0,1fr);grid-template-areas:"map"}
+#hood-body[data-v="map"] .rt-filterbox{display:none}
+@media(max-width:1080px){#hood-body[data-v="complex"] .rt-sec{grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "head" "dongs" "filters" "list"}.rt-sec .rt-mapside{position:static;margin-bottom:var(--lds-sp-5,20px)}}
+

@@ -8,7 +8,7 @@ import { bigMovers } from './calc.js';
 import { mountHeaderSearch, renderSearch } from './views/search.js';
 import * as today from './views/today.js?v=20261215e';
 import * as capital from './views/capital.js';
-import * as hood from './views/hood.js?v=20261215f';
+import * as hood from './views/hood.js?v=20261216a';
 import * as watchView from './views/watch.js';
 import * as detail from './views/detail.js';
 import * as taste from './views/taste.js?v=20261215a';
@@ -22,7 +22,7 @@ const NAV = [['today', '주식'], ['hood', '부동산']];
 const SUB = {
   stock: [['today', '시장', '#/today'], ['kr', '국내', '#/stocks/kr'], ['us', '미국', '#/stocks/us'], ['etf', 'ETF·ETN', '#/stocks/etf'],
     ['macro', '원자재·환율·금리', '#/stocks/macro'], ['capital', '공시', '#/capital'], ['all', '전 종목', '#/stocks/all']],
-  estate: [['map', '시세·지도', 'map'], ['complex', '단지', 'complex'], ['rent', '전월세', 'rent'], ['ask', '호가', 'ask'], ['dev', '개발·인구', 'dev']],
+  estate: [['map', '시세·지도', 'map'], ['complex', '단지', 'complex'], ['rent', '전월세', 'rent'], ['dev', '개발·인구', 'dev']],
 };
 function axisOf(name) { return name === 'hood' ? 'estate' : (['watch', 'taste', 'me', 'search'].includes(name) ? null : 'stock'); }
 const app = document.getElementById('app');
@@ -147,7 +147,7 @@ async function route() {
   const my = ++gen;
   const r = parseRoute();
   paintNav(r.name === 'search' ? 'search' : r.name);
-  paintSub(r.name, r.name === 'hood' ? r.v : r.tab);
+  paintSub(r.name, r.name === 'hood' ? (r.v === 'ask' ? 'complex' : r.v) : r.tab);
   app.innerHTML = '<div class="loading">불러오는 중…</div>';
   window.scrollTo(0, 0);
   try {

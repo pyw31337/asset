@@ -89,7 +89,7 @@ export async function render(root, route) {
   const dongsAll = [...new Set([...dongs, ...rows.map((r) => r.umd).filter(Boolean)])].sort();
   root.innerHTML = regionShell(region, rentR, regions, trades, rows);
   const body = root.querySelector('#hood-body');
-  const v = ['map', 'complex', 'rent', 'ask', 'dev'].includes(route.v) ? route.v : 'map';
+  const v = route.v === 'ask' ? 'complex' : (['map', 'complex', 'rent', 'dev'].includes(route.v) ? route.v : 'map');
   body.dataset.v = v;
   body.innerHTML = explorerBody(region, rows, dongsAll, trades, rentR, ctx);
   mountExplorer(body, { region, rows, dongs: dongsAll, trades, ctx, regions, infoOf, preset: v === 'ask' ? { cond: ['ask'], sort: 'ask' } : null });
@@ -110,7 +110,7 @@ function regionShell(region, rentR, regions, trades, rows) {
     </div>
     <div class="rt-sig">
       <div><span class="k">84㎡ 실거래</span><span class="v">${eok(region.p84_3)}</span><span class="d">최근 3개월 ${n(region.n3)}건</span></div>
-      <div><span class="k">84㎡ 호가</span><span class="v">${askMed ? eok(Math.round(askMed)) : '—'}</span><span class="d">${asks.length}개 단지 · 매물 ${n(asks.reduce((s, r) => s + ((r.ask.t84 || r.ask.tAll).n || 0), 0))}건</span></div>
+      ${askMed ? `<div><span class="k">84㎡ 호가</span><span class="v">${eok(Math.round(askMed))}</span><span class="d">${asks.length}개 단지 · 매물 ${n(asks.reduce((s, r) => s + ((r.ask.t84 || r.ask.tAll).n || 0), 0))}건</span></div>` : `<div><span class="k">단지</span><span class="v">${n(rows.length)}곳</span><span class="d">최근 3개월 ${n(region.n3)}건</span></div>`}
       <div><span class="k">전세 84㎡</span><span class="v">${rentR ? eok(rentR.jeonse84) : '—'}</span><span class="d">전세가율 ${ratio === null || ratio === undefined ? '—' : pct(ratio, 1, false)}</span></div>
       <div><span class="k">평당가 1년</span><span class="v">${pctS(region.ppy3_yoy, 1)}</span><span class="d">평당 ${n(region.ppy3)}만</span></div>
     </div>
@@ -120,7 +120,7 @@ function regionShell(region, rentR, regions, trades, rows) {
 
 function explorerBody(region, rows, dongs, trades, rentR, ctx) {
   return `
-  <section class="sec rt-sec" data-vs="map complex ask">
+  <section class="sec rt-sec" data-vs="map complex">
     <div class="rt-head">
       <div class="rt-hl"><span class="no">01</span><h2>단지 찾기</h2><span class="rt-cnt" id="rt-cnt"></span></div>
       <div class="rt-tools">
@@ -136,7 +136,7 @@ function explorerBody(region, rows, dongs, trades, rentR, ctx) {
         return `<button type="button" data-umd="${esc(d)}">${esc(d)}<i>${c}</i></button>`;
       }).join('')}
     </div>
-    <div class="rt-filters">
+    <details class="rt-filterbox"><summary id="rt-filter-sum">필터</summary><div class="rt-filters">
       <div class="rt-fg" id="rt-band"><span class="rt-fl">평형</span>${BANDS.map(([k, l], i) => `<button type="button" class="${i === 0 ? 'on' : ''}" data-band="${k}">${l}</button>`).join('')}</div>
       <div class="rt-fg" id="rt-price"><span class="rt-fl">가격</span>${PRICE.map(([k, l], i) => `<button type="button" class="${i === 0 ? 'on' : ''}" data-price="${k}">${l}</button>`).join('')}</div>
       <div class="rt-fg" id="rt-cond"><span class="rt-fl">조건</span>
@@ -155,7 +155,7 @@ function explorerBody(region, rows, dongs, trades, rentR, ctx) {
           <option value="name">이름순</option>
         </select></label>
     </div>
-    <div class="rt-split">
+    </details><div class="rt-split">
       <div class="rt-list"><div id="rt-cards" class="rt-cards"></div><div id="rt-more" class="rt-more-wrap"></div></div>
       <aside class="rt-mapside">
         <div class="rt-layers" id="rt-layers" role="group" aria-label="지도 색 레이어"><span class="rt-fl">색</span>
@@ -164,14 +164,14 @@ function explorerBody(region, rows, dongs, trades, rentR, ctx) {
         <div class="rt-legend" id="rt-legend"></div>
         <div id="hood-map" class="rt-mapbox"></div><div id="rt-mapsum" class="rt-mapsum"></div></aside>
     </div>
-    <div class="rt-fine">${tip('호가는 직방에 올라온 매물의 현재 값이고, 실거래는 국토교통부에 신고된 계약가입니다(신고는 계약 후 30일쯤). 같은 면적대끼리 비교하려고 평형 칸을 나눴습니다. 매물 사진은 복사하지 않고 직방 주소로 그대로 불러옵니다.', 'tip-d', '호가와 실거래 차이')}</div>
+    
   </section>
   <div data-vs="map">${sec('02', '동네 시세변동', `${esc(region.name)} · 실거래`,
     `<div class="chips" id="band-chips">${BANDS.map(([k, l], i) => `<button type="button" data-band="${k}" class="${i === 0 ? 'on' : ''}">${l}</button>`).join('')}</div>
      <div id="hood-chart"></div>
-     <div class="rt-fine" style="margin-top:10px">${tip('하루 거래가 적어 최근 30일 거래의 중위가를 이어 그리고, 막대는 그날 거래 건수입니다. 40일 이동평균선이 기본이고 지표 · 기간에서 다른 평균선과 보조지표를 켤 수 있습니다.', 'tip-d', '차트 읽는 법')}</div>`)}</div>
+     `)}</div>
   <div data-vs="map">${sec('03', `${esc(region.name)}의 동`, `${dongs.length}개 동 · 84㎡ 최근 6개월 중위`, `<div id="rt-dongs-table"></div>`)}</div>
-  <section class="sec rt-watchsec" data-vs="complex">
+  <section class="sec rt-watchsec" data-vs="complex" hidden>
     <div class="sh"><span class="no">04</span><h2>♥ 내 좋아요</h2><span class="meta"><a href="#/me" style="border-bottom:1px solid var(--line-2)">마이페이지에서 매물 추적</a></span></div>
     <div id="rt-watch"></div>
   </section>
@@ -344,12 +344,12 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
       <div class="rt-info">
         <div class="rt-t"><b>${esc(r.apt)}</b><span>${esc(r.umd || '')}</span>
           <button class="rt-star${starred ? ' on' : ''}" type="button" data-star="apt" data-code="${r.code}" data-region="${esc(region.name)}" data-apt="${esc(r.apt)}" data-umd="${esc(r.umd || '')}" aria-pressed="${starred}" aria-label="${esc(r.apt)} ${starred ? '좋아요 해제' : '좋아요'}">${starred ? icon.heartFill : icon.heart}</button></div>
-        <div class="rt-sub">${facts || '정보 수집 중'}</div>
+        <div class="rt-sub">${facts}</div>
         <div class="rt-nums">
           <div><span>실거래 ${ts.label}</span><b>${v ? eok(v) : '—'}</b><i class="${r.chg > 0 ? 'up' : r.chg < 0 ? 'down' : ''}">${ts.st && ts.st.n ? (ts.st.n >= 2 && state.band !== 'all' ? pctS(r.chg, 1) : ts.st.n + '건') : ''}</i></div>
           <div><span>호가 ${as.label || (state.band === 'all' ? '전체' : state.band + '㎡')}</span><b>${a ? eok(a.med) : '—'}</b><i>${a ? a.n + '건' : ''}</i></div>
         </div>
-        <div class="rt-gap">${a && v ? `<span class="${gap > 0 ? 'up' : 'down'}">${gap > 0 ? '호가가 실거래보다 ' + gap.toFixed(1) + '% 높음' : '호가가 실거래보다 ' + Math.abs(gap).toFixed(1) + '% 낮음'}</span>` : (a ? '실거래 없음 · 호가만' : '호가 기록 없음')}
+        <div class="rt-gap">${a && v ? `<span class="${gap > 0 ? 'up' : 'down'}">${gap > 0 ? '호가가 실거래보다 ' + gap.toFixed(1) + '% 높음' : '호가가 실거래보다 ' + Math.abs(gap).toFixed(1) + '% 낮음'}</span>` : ''}
           ${a && a.min ? `<span class="dim">최저 ${eok(a.min)}</span>` : ''}</div>
       </div>
     </div>`;
@@ -359,12 +359,16 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
     const list = filtered();
     if (reset) state.limit = 24;
     const shown = list.slice(0, state.limit);
-    cards.innerHTML = shown.map(cardHtml).join('') || `<div class="rt-none">조건에 맞는 단지가 없습니다. 필터를 풀어 보세요.</div>`;
+    cards.innerHTML = shown.map(cardHtml).join('') || '<div class="rt-none">없음<button type="button" class="rt-reset" id="rt-reset">필터 초기화</button></div>';
     cnt.innerHTML = `단지 <b>${n(list.length)}</b>곳 · 매물 <b>${n(list.reduce((s, r) => s + ((askVal(r) || {}).n || 0), 0))}</b>건`;
     more.innerHTML = list.length > shown.length
       ? `<button type="button" class="rt-morebtn" id="rt-morebtn">${list.length - shown.length}곳 더 보기</button>` : '';
     const mb = more.querySelector('#rt-morebtn');
     if (mb) mb.onclick = () => { state.limit += 24; paint(); };
+    const rb = cards.querySelector('#rt-reset');
+    if (rb) rb.onclick = () => { state.umd = ''; state.q = ''; state.band = '84'; state.price = 'all'; state.cond.clear(); state.sort = 'count'; body.querySelector('#rt-q').value = ''; body.querySelector('#rt-sort').value = 'count'; body.querySelectorAll('#rt-dongs button').forEach((x) => x.classList.toggle('on', !x.dataset.umd)); body.querySelectorAll('#rt-band button').forEach((x) => x.classList.toggle('on', x.dataset.band === '84')); body.querySelectorAll('#rt-price button').forEach((x) => x.classList.toggle('on', x.dataset.price === 'all')); body.querySelectorAll('#rt-cond button').forEach((x) => x.classList.remove('on')); paint(true); };
+    const fa = (state.band !== '84') + (state.price !== 'all') + state.cond.size + (state.sort !== 'count');
+    const fs = body.querySelector('#rt-filter-sum'); if (fs) fs.textContent = fa ? `필터 ${fa}` : '필터';
     paintMap(list);
   }
 
@@ -391,7 +395,7 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
         const umd = legalOf(r.umd);
         (byDong[umd] ||= []).push({ apt: r.apt, code: r.code, umd: r.umd, n: r.n, p84: r.bands['84'] || r.bands.all, lat: r.lat, lon: r.lon, units: r.units, year: r.year });
       }
-      sum.innerHTML = `지도에 <b>${pts.length}</b>곳 · 좌표가 없는 단지는 목록에만 있습니다`;
+      sum.innerHTML = `지도 <b>${pts.length}</b>곳`;
       try {
         mapApi = await mountMap(box, {
           bounds: ctx.bounds, population: ctx.pop, dev: ctx.dev, metro: ctx.metro,
@@ -417,7 +421,7 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
           },
         });
         paintLegend();
-      } catch (e) { box.innerHTML = `<div class="rt-none">지도를 열지 못했습니다. 목록으로 봐 주세요.</div>`; }
+      } catch (e) { box.innerHTML = `<div class="rt-none">지도를 열지 못했습니다.</div>`; }
     }, 120);
   }
 
@@ -429,7 +433,7 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
     body.querySelector('#rt-layers [data-dev]')?.classList.toggle('on', !!prefs.map?.dev);
     const l = mapApi?.legend?.();
     if (!lg) return;
-    lg.innerHTML = l ? `<span class="lgd ${l.kind}"><i></i></span><span>${l.kind === 'level' ? `낮음 ${esc(l.min)} → 높음 ${esc(l.max)}` : `하락 ${esc(l.min)} ↔ 상승 ${esc(l.max)}`}</span><span class="dim">${esc(l.note)} · ${l.n}개 동</span>` : `<span class="dim">${m ? '이 지역은 선택한 레이어의 자료가 아직 없습니다(표본 5건 미만이거나 미수집).' : '색 없이 동별 대표 시세만 표시합니다.'}</span>`;
+    lg.innerHTML = l ? `<span class="lgd ${l.kind}"><i></i></span><span>${l.kind === 'level' ? `낮음 ${esc(l.min)} → 높음 ${esc(l.max)}` : `하락 ${esc(l.min)} ↔ 상승 ${esc(l.max)}`}</span><span class="dim">${esc(l.note)} · ${l.n}개 동</span>` : '';
   }
   body.querySelector('#rt-layers')?.addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -473,7 +477,7 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
 
   // 카드 열기 · ♥는 그 자리에서
   body.addEventListener('click', (e) => {
-    if (e.target.closest('[data-star]')) { setTimeout(() => paint(), 0); return; }
+    if (e.target.closest('[data-star]')) { setTimeout(() => { paint(); paintWatch(body); }, 0); return; }
     const c = e.target.closest('.rt-card');
     if (c) location.hash = c.dataset.href;
   });
@@ -553,10 +557,11 @@ function paintWatch(body) {
   const el = body.querySelector('#rt-watch');
   if (!el) return;
   const a = watch.apts.length;
+  el.closest('.rt-watchsec').hidden = !a;
   el.innerHTML = a
-    ? `<p class="lead">♥ 단지 <b>${a}곳</b>을 담았습니다. <a href="#/me" style="border-bottom:1px solid var(--line-2)">마이페이지에서 매물별 호가 추이 보기</a></p>
+    ? `
        <div class="rt-wchips">${watch.apts.slice(0, 8).map((x) => `<a href="#/hood/a/${x.code}/${encodeURIComponent(x.apt)}?u=${encodeURIComponent(x.umd || '')}">${esc(x.apt)}</a>`).join('')}</div>`
-    : `<p class="lead">아직 담은 단지가 없습니다. 카드의 ♥를 누르면 <b>마이페이지</b>에서 그 단지의 매물 호가를 매일 추적합니다.</p>`;
+    : '';
 }
 
 function paintDongTable(body, region, trades, dongs, ctx) {
@@ -572,7 +577,7 @@ function paintDongTable(body, region, trades, dongs, ctx) {
         <td class="dim r hide-s">${n(d.n)}</td>
         <td class="dim r hide-m">${popCell(ctx.pop, region.code, d.umd)}</td>
         <td class="spkcell hide-m">${spark(d.spark, { w: 84, h: 24 })}</td></tr>`).join('')}</tbody>
-    </table></div>` : empty('이 지역의 동별 실거래가 아직 없습니다.');
+    </table></div>` : empty('동별 실거래 없음');
 }
 
 function drawRegionChart(body, region, trades) {
@@ -1049,14 +1054,14 @@ function dShort(d) { return d ? d.slice(2).replace(/-/g, '.') : '—'; }
 
 // ---------- 전월세 · 개발·인구 (2차 메뉴 화면) ----------
 function rentSection(region, rentR, rent) {
-  if (!rentR) return `<div data-vs="rent">${sec('01', '전월세', '', empty('이 지역의 전월세 자료가 아직 없습니다.'))}</div>`;
+  if (!rentR) return `<div data-vs="rent">${sec('01', '전월세', '', empty('전월세 없음'))}</div>`;
   const peers = (rent?.regions || []).filter((r) => r.group === rentR.group && r.ratio84 != null).sort((a, b) => b.ratio84 - a.ratio84);
   const max = Math.max(...peers.map((r) => r.ratio84), 1);
   const gap = rentR.sale84 && rentR.jeonse84 ? rentR.sale84 - rentR.jeonse84 : null;
   const kpi = `<div class="rt-sig">
       <div><span class="k">전세 84㎡</span><span class="v">${eok(rentR.jeonse84)}</span><span class="d">매매 ${eok(rentR.sale84)}</span></div>
       <div><span class="k">전세가율 84㎡</span><span class="v">${pct(rentR.ratio84, 1, false)}</span><span class="d">59㎡ ${rentR.ratio59 == null ? '—' : pct(rentR.ratio59, 1, false)}</span></div>
-      <div><span class="k">매매–전세 차이</span><span class="v">${gap == null ? '—' : eok(gap)}</span><span class="d">매매 − 전세 단순 차이</span></div>
+      <div><span class="k">매매–전세 차이</span><span class="v">${gap == null ? '—' : eok(gap)}</span><span class="d"></span></div>
       <div><span class="k">월세 비중</span><span class="v">${pct(rentR.wolse_share, 1, false)}</span><span class="d">갱신 ${pct(rentR.renewal_share, 1, false)} · 계약 ${n(rentR.n)}건</span></div>
     </div>`;
   const rank = peers.map((r, i) => `<tr class="${r.code === region.code ? 'me' : ''}"><td class="dim">${i + 1}</td>
@@ -1065,7 +1070,7 @@ function rentSection(region, rentR, rent) {
       <td class="r n">${pct(r.ratio84, 1, false)}</td>
       <td class="hide-m"><div class="rt-rbar"><i style="width:${(r.ratio84 / max * 100).toFixed(1)}%"></i></div></td></tr>`).join('');
   return `<div data-vs="rent">${sec('01', `${esc(region.name)} 전월세`, '국토교통부 전월세 실거래', `${kpi}
-    <p class="note" style="margin:12px 0">전세가율은 같은 지역 84㎡ 전세 중위가 ÷ 매매 중위가입니다. 갱신 계약은 신고된 계약 중 갱신권 사용 비중입니다.</p>`)}
+    `)}
     ${sec('02', `${esc(rentR.group_label)} 전세가율 순위`, `${peers.length}곳 · 84㎡`, `<div class="tw"><table class="tbl rt-rank">
       <thead><tr><th></th><th>지역</th><th class="r">전세</th><th class="r">매매</th><th class="r">전세가율</th><th class="hide-m"></th></tr></thead>
       <tbody>${rank}</tbody></table></div>`)}</div>`;
@@ -1081,7 +1086,7 @@ function devSection(region, ctx) {
         <td class="dim">${esc(p.dong || '')}</td><td class="dim">${esc(p.type || '')}</td>
         <td><div class="rt-stage" title="${esc(p.stage)}">${stages.map((_, i) => `<i class="${i <= (p.stage_index ?? -1) ? 'on' : ''}"></i>`).join('')}</div><div class="sub">${esc(p.stage)}</div></td>
         <td class="n r hide-m">${p.old_households ? n(p.old_households) : '—'}</td><td class="n r hide-m">${p.units ? n(p.units) : '—'}</td></tr>`).join('')}</tbody></table></div>`
-    : empty(`${esc(region.name)}에는 수집한 정비사업이 없습니다. 현재 서울시 정비사업 추진현황만 수집합니다.`);
+    : empty('정비사업 없음');
   const popR = ctx.pop?.regions?.[region.code];
   const dongRows = Object.values(ctx.pop?.dongs?.[region.code]?.dongs || {}).filter((d) => d.pop?.length > 1 && d.pop[0])
     .map((d) => ({ name: d.name, last: d.pop[d.pop.length - 1], hh: d.hh?.[d.hh.length - 1], chg: (d.pop[d.pop.length - 1] / d.pop[0] - 1) * 100 }))
@@ -1090,7 +1095,7 @@ function devSection(region, ctx) {
   const dongTbl = dongRows.length ? `<div class="tw"><table class="tbl">
       <thead><tr><th>동</th><th class="r">인구</th><th class="r hide-m">세대</th><th class="r">12개월</th></tr></thead>
       <tbody>${dongRows.map((d) => `<tr><td><span class="nm">${esc(d.name)}</span></td><td class="n r">${n(d.last)}</td><td class="n r hide-m">${d.hh ? n(d.hh) : '—'}</td>
-        <td class="n r"><span class="${d.chg > 0 ? 'up' : d.chg < 0 ? 'down' : ''}">${pct(d.chg, 1)}</span></td></tr>`).join('')}</tbody></table></div>` : empty('이 지역의 동별 인구 자료가 아직 없습니다.');
+        <td class="n r"><span class="${d.chg > 0 ? 'up' : d.chg < 0 ? 'down' : ''}">${pct(d.chg, 1)}</span></td></tr>`).join('')}</tbody></table></div>` : empty('인구 없음');
   return `<div data-vs="dev">${sec('01', `${esc(region.name)} 정비사업`, `${list.length}건 · 서울시 정비사업 추진현황`, proj)}
     ${sec('02', `${esc(region.name)} 인구`, '행정안전부 주민등록', popFlow + dongTbl)}</div>`;
 }
