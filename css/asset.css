@@ -437,7 +437,7 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
   .kick .now{text-align:left}
 }
 @media(max-width:380px){
-  .wrap{padding:0 var(--lds-sp-4, 16px)}
+  .wrap{padding:0 var(--lds-sp-5, 20px)}
   .hm1 .curbtn{display:inline-flex;font-size:var(--lds-fs-caption, 12px)}
   .hm1 .brand{font-size:var(--lds-fs-body, 15px)}
   .hm2 .temp{display:none}
