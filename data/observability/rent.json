@@ -2,40 +2,23 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-16T04:42:38+00:00",
- "duration_s": 2704.3,
+ "observed_at": "2026-12-16T16:22:39+00:00",
+ "duration_s": 2587.7,
  "key_present": true,
  "counts": {
   "calls": 700,
-  "ok": 633,
-  "failed": 3,
-  "rows": 161011,
+  "ok": 700,
+  "failed": 0,
+  "rows": 171222,
   "skipped_existing": 1220,
-  "stopped_by_deadline": true,
   "rent_apt": {
    "regions": 219,
-   "apts": 20848,
-   "rows": 250779
+   "apts": 20850,
+   "rows": 250817
   },
   "regions_with_data": 226,
   "month_files": 2012,
   "complexes_ratio": 300
  },
- "errors": [
-  {
-   "code": "47113",
-   "ym": "202612",
-   "error": "요청 실패: <urlopen error _ssl.c:1001: The handshake operation timed out>"
-  },
-  {
-   "code": "48125",
-   "ym": "202612",
-   "error": "요청 실패: Remote end closed connection without response"
-  },
-  {
-   "code": "47930",
-   "ym": "202611",
-   "error": "요청 실패: Remote end closed connection without response"
-  }
- ]
+ "errors": []
 }
