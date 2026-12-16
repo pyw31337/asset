@@ -146,7 +146,7 @@
     if (parent.classList.contains('kick')) {
       var label = parent.firstElementChild;
       if (label && label !== tip && !label.classList.contains('lds-i')) label.appendChild(tip);
-    } else if (onlyTips(parent)) {
+    } else if (!parent.id && onlyTips(parent)) {
       var host = parent.closest ? parent.closest('h1, h2, h3, h4, .sh-h') : null;
       if (host && host !== parent && host.classList.contains('sh-h')) {
         var sheetTitle = host.querySelector('.t');
