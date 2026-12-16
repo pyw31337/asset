@@ -54,13 +54,18 @@ export function wonShort(v, dec = 2) {
 }
 
 export function dShort(d) { return d ? d.slice(5).replace('-', '.') : '—'; }
-export function dDot(d) { return d ? d.replace(/-/g, '.') : '—'; }
-export function dd(s) {
-  if (!s) return '—';
-  const v = String(s);
-  if (/^\d{8}$/.test(v)) return `${v.slice(0, 4)}.${v.slice(4, 6)}.${v.slice(6, 8)}`;
-  return v.replace(/-/g, '.');
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+/** LDS §27 — 2026.12.16 (수). 요일은 실제 날짜로 계산한다. 시각이 들어 있으면 뒤에 붙인다(2026.12.16 (수) 17:02:21). */
+function ldsDate(v, short) {
+  const m = String(v).match(/^(\d{4})[-.]?(\d{2})[-.]?(\d{2})(?:[T ](\d{2}:\d{2}(?::\d{2})?))?/);
+  if (!m) return String(v);
+  const w = DOW[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+  const t = m[4] ? ` ${m[4].length === 5 ? m[4] + ':00' : m[4]}` : '';
+  return `${short ? m[1].slice(2) : m[1]}.${m[2]}.${m[3]} (${w})${t}`;
 }
+export function dDot(d) { return d ? ldsDate(d) : '—'; }
+export function dd(s) { return s ? ldsDate(s) : '—'; }
+export function ddShort(s) { return s ? ldsDate(s, true) : '—'; }
 
 export function dKr(d) { return d ? `${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일` : '—'; }
 export function ymKr(ym) { return `${ym.slice(0, 4)}.${ym.slice(4, 6)}`; }
