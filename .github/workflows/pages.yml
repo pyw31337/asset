@@ -192,7 +192,7 @@ jobs:
         run: |
           python3 scripts/package_site.py _site
           python3 scripts/validate_data_quality.py --directory _site --report _site/data/observability/quality.json
-          python3 scripts/check_collection_contract.py --shadow --root _site --report _site/data/observability/contract.json || true
+          python3 scripts/check_collection_contract.py --shadow --root . --report _site/data/observability/contract.json || true
           python3 scripts/check_site.py --directory _site
       # 카카오 지도 키 주입 (빌드 시점) — <meta name="kakao-js-key"> 를 _site/index.html 에 넣는다.
       # 키는 JavaScript 키(공개 키, 도메인 제한)이며, REST 키와는 별개다. 코드·저장소에는 키 값을 두지 않는다.
