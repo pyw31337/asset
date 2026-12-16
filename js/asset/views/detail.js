@@ -1,5 +1,5 @@
 // 종목·ETF 상세 — 한 줄 요약, 통합 차트, 데이터 있는 항목만 아코디언.
-import { snapshot, universe, hist, fxSeries, disclosures, insiders, richList, fundamentals, returns, findSymbol, itemCur, intraday, intraFresh } from '../data.js';
+import { snapshot, universe, hist, fxSeries, disclosures, insiders, richList, fundamentals, secProfiles, returns, findSymbol, itemCur, intraday, intraFresh } from '../data.js';
 import { star, srcLink, tag, logo, avatar } from '../ui.js';
 import { spark } from '../lists.js';
 import { chart } from '../chart.js';
@@ -74,6 +74,9 @@ export async function render(root, route) {
       fundamentals().catch(() => null), richList().catch(() => null),
     ]);
   }
+
+  let sec = null;
+  if (!isKR && !isEtf) { const all = await secProfiles(); sec = all?.[String(code).toUpperCase()] || all?.[String(key).toUpperCase()] || null; }
 
   const pRev = priceParts(price, cur);
   const priceTxt = pRev.num + (pRev.unit ? `<span class="u">${pRev.unit}</span>` : '');
@@ -183,6 +186,15 @@ export async function render(root, route) {
         <td class="dim r">${n(hd.pct, 2)}%</td><td class="n r">${wonShort(hd.value_krw)}</td></tr>`;
     }).join('')}</tbody></table>` : ''}` : '';
 
+  const FY = (v) => (/^\d{4}$/.test(v || '') ? `${+v.slice(0, 2)}월 ${+v.slice(2)}일` : '');
+  const secBody = sec ? `<table class="tbl mini">
+      ${sec.sd ? `<tr><td>업종 (SEC SIC ${esc(sec.s || '')})</td><td class="r">${esc(sec.sd)}</td></tr>` : ''}
+      ${sec.x ? `<tr><td>거래소</td><td class="r">${esc(sec.x)}</td></tr>` : ''}
+      ${sec.fy ? `<tr><td>결산 월일</td><td class="r">${FY(sec.fy)}</td></tr>` : ''}
+      ${sec.ci || sec.st ? `<tr><td>본사</td><td class="r">${esc([sec.ci, sec.st].filter(Boolean).join(', '))}</td></tr>` : ''}
+      ${/^https?:\/\//.test(sec.w || '') ? `<tr><td>홈페이지</td><td class="r">${srcLink(sec.w, sec.w.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</td></tr>` : ''}
+    </table><p class="dim" style="margin-top:10px">${srcLink('https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=' + encodeURIComponent(sec.c) + '&type=10-K', 'SEC 공시 목록')} · 출처 SEC EDGAR</p>` : '';
+
   root.innerHTML = `
   <div class="crumb" style="margin-top:12px"><a href="#/today">오늘</a><span class="csep">›</span><span>${esc(market)}</span><span class="csep">›</span><span>${esc(name)}</span></div>
   <section class="dhead">
@@ -202,6 +214,7 @@ export async function render(root, route) {
   ${acc('5% 대량보유', myM5.length ? `${myM5.length}건` : '', m5Body)}
   ${acc('임원·주요주주 매매', myIns.length ? `${myIns.length}건` : '', insBody)}
   ${acc('재무·지분', f ? `${f.annual || ''} ${f.quarter || ''}`.trim() : '', finBody)}
+  ${acc('회사 개요', sec ? esc(sec.n || '') : '', secBody)}
   ${acc('운용사', '', issuer ? `<p class="lead"><b>${esc(issuer.n)}</b></p><p style="margin-top:10px">${srcLink(issuer.u, issuer.n + ' ETF')}</p>` : '')}`;
 
   if (h) {

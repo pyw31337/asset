@@ -1,0 +1,39 @@
+name: 미국 상장사 개요 수집 (SEC)
+
+# 해외 종목 상세의 '회사 개요'(업종·거래소·결산월·본사)용. 하루 150곳씩 이어 받는다(전체 약 1만 곳).
+# 렛츠뉴스 저장소에서 하던 SEC 수집을 2026-12-16 이쪽(렛츠에셋)으로 옮겼다.
+on:
+  schedule:
+    - cron: '40 21 * * *'   # 06:40 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sec-profiles
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: SEC 회사 개요 이어 받기
+        run: python3 scripts/intel/collect_sec_profiles.py
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          SEC_BATCH: '150'
+        continue-on-error: true
+      - name: 결과 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/intel/sec_profiles.json
+          git diff --staged --quiet && exit 0
+          git commit -m "data(intel): $(TZ=Asia/Seoul date +'%Y-%m-%d') SEC 회사 개요 갱신"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
