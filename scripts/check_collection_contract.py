@@ -63,14 +63,16 @@ def check_datasets(root: Path, violations: list) -> list:
             _violation(violations, "dataset_spec_invalid", "admin/service.json", repr(spec)[:120])
             continue
         dataset_id = spec.get("id")
-        pattern = spec.get("path")
-        if not dataset_id or not pattern:
-            _violation(violations, "dataset_spec_invalid", dataset_id or "?", "id 또는 path 가 없다")
+        patterns = spec.get("paths") or spec.get("path") or spec.get("glob")
+        if isinstance(patterns, str):
+            patterns = [patterns]
+        if not dataset_id or not patterns:
+            _violation(violations, "dataset_spec_invalid", dataset_id or "?", "id 또는 paths 가 없다")
             continue
         if dataset_id in seen:
             _violation(violations, "dataset_id_duplicate", dataset_id, "같은 id 가 두 번 선언됐다")
         seen.add(dataset_id)
-        files = sorted(p for p in root.glob(str(pattern)) if p.is_file())
+        files = sorted({p for pattern in patterns for p in root.glob(str(pattern)) if p.is_file()})
         total_bytes = 0
         newest = None
         for path in files:
@@ -83,18 +85,18 @@ def check_datasets(root: Path, violations: list) -> list:
         age_hours = round((now - newest) / 3600, 2) if newest is not None else None
         row = {
             "id": dataset_id,
-            "path": pattern,
+            "paths": patterns,
             "files": len(files),
             "bytes": total_bytes,
             "age_hours": age_hours,
-            "stale_hours": spec.get("stale_hours"),
+            "stale_hours": spec.get("cadence_hours", spec.get("stale_hours")),
         }
         rows.append(row)
         if not files:
-            _violation(violations, "dataset_missing", dataset_id, pattern)
+            _violation(violations, "dataset_missing", dataset_id, ", ".join(map(str, patterns)))
         elif total_bytes == 0:
-            _violation(violations, "dataset_empty", dataset_id, pattern)
-        stale_hours = spec.get("stale_hours")
+            _violation(violations, "dataset_empty", dataset_id, ", ".join(map(str, patterns)))
+        stale_hours = spec.get("cadence_hours", spec.get("stale_hours"))
         if _is_number(stale_hours) and age_hours is not None and age_hours > stale_hours:
             _violation(violations, "dataset_stale", dataset_id, f"{age_hours}h > {stale_hours}h")
     return rows
