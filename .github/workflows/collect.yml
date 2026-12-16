@@ -183,12 +183,15 @@ jobs:
       - name: 실행 관측 원장 기록 (LetsHub latest.json)
         run: python3 scripts/record_observability.py
         continue-on-error: true
+      - name: 수집 계약 검사 (shadow — 위반을 기록만 하고 수집을 막지 않는다)
+        run: python3 scripts/check_collection_contract.py --shadow
+        continue-on-error: true
       - name: 가공 자료 커밋 (data/intel · 매일 쌓이는 기록)
         continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/intel data/geo data/dev data/img data/observability/intel.json data/observability/dart.json data/observability/backfill.json data/observability/latest.json data/raw/world_bank_kr_gdp.json data/raw/apt_basis.json data/raw/apt_osm.json 2>/dev/null || true
+          git add data/intel data/geo data/dev data/img data/observability/intel.json data/observability/dart.json data/observability/backfill.json data/observability/latest.json data/observability/contract.json data/raw/world_bank_kr_gdp.json data/raw/apt_basis.json data/raw/apt_osm.json 2>/dev/null || true
           git add -f data/realestate/apt_info.json data/realestate/apt_bldg.json 2>/dev/null || true
           git diff --staged --quiet && exit 0
           git commit -m "data(intel): $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') 부자 순위·부동산 원장·공시·이야기 갱신 [skip ci]"
