@@ -1111,5 +1111,12 @@
   "photo": null,
   "desc": null,
   "match": null
+ },
+ "김진동": {
+  "checked_at": "2026-12-17T05:32:43+09:00",
+  "qid": null,
+  "photo": null,
+  "desc": null,
+  "match": null
  }
 }

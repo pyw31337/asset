@@ -1,14 +1,78 @@
 {
- "updated_at": "2026-12-16T17:14:52+09:00",
+ "updated_at": "2026-12-17T05:32:43+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 117,
-  "mismatch": [],
+  "ok": 110,
+  "mismatch": [
+   {
+    "symbol": "028260.KS",
+    "name": "삼성물산",
+    "yahoo": 281500.0,
+    "yahoo_date": "2026-12-16",
+    "naver": 285000.0,
+    "diff_pct": -1.23,
+    "ok": false
+   },
+   {
+    "symbol": "042660.KS",
+    "name": "한화오션",
+    "yahoo": 51800.0,
+    "yahoo_date": "2026-12-16",
+    "naver": 52600.0,
+    "diff_pct": -1.52,
+    "ok": false
+   },
+   {
+    "symbol": "222800.KQ",
+    "name": "심텍",
+    "yahoo": 104700.0,
+    "yahoo_date": "2026-12-16",
+    "naver": 105800.0,
+    "diff_pct": -1.04,
+    "ok": false
+   },
+   {
+    "symbol": "310210.KQ",
+    "name": "보로노이",
+    "yahoo": 185800.0,
+    "yahoo_date": "2026-12-16",
+    "naver": 188400.0,
+    "diff_pct": -1.38,
+    "ok": false
+   },
+   {
+    "symbol": "031980.KQ",
+    "name": "피에스케이홀딩스",
+    "yahoo": 131500.0,
+    "yahoo_date": "2026-12-16",
+    "naver": 132900.0,
+    "diff_pct": -1.05,
+    "ok": false
+   },
+   {
+    "symbol": "437730.KQ",
+    "name": "삼현",
+    "yahoo": 80600.0,
+    "yahoo_date": "2026-12-16",
+    "naver": 79700.0,
+    "diff_pct": 1.13,
+    "ok": false
+   },
+   {
+    "symbol": "214450.KQ",
+    "name": "파마리서치",
+    "yahoo": 249500.0,
+    "yahoo_date": "2026-12-15",
+    "naver": 244000.0,
+    "diff_pct": 2.25,
+    "ok": false
+   }
+  ],
   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"
  },
  "holdings_report_vs_insider": {
-  "checked": 135,
-  "same": 99,
+  "checked": 134,
+  "same": 98,
   "changed": [
    {
     "name": "이재용",
@@ -112,22 +176,8 @@
     "name": "조원태",
     "corp": "한진칼",
     "report_shares": 3866745,
-    "insider_shares": 3869612,
-    "insider_date": "2026-08-11"
-   },
-   {
-    "name": "김동관",
-    "corp": "한화",
-    "report_shares": 5538035,
-    "insider_shares": 6188993,
-    "insider_date": "2026-08-03"
-   },
-   {
-    "name": "김동관",
-    "corp": "한화머시너리앤서비스홀딩스",
-    "report_shares": 8919932,
-    "insider_shares": 3206409,
-    "insider_date": "2026-11-05"
+    "insider_shares": 4194612,
+    "insider_date": "2026-12-11"
    },
    {
     "name": "박지원",
@@ -142,6 +192,20 @@
     "report_shares": 10109,
     "insider_shares": 928066,
     "insider_date": "2026-03-05"
+   },
+   {
+    "name": "김동관",
+    "corp": "한화",
+    "report_shares": 5538035,
+    "insider_shares": 6188993,
+    "insider_date": "2026-08-03"
+   },
+   {
+    "name": "김동관",
+    "corp": "한화머시너리앤서비스홀딩스",
+    "report_shares": 8919932,
+    "insider_shares": 3206409,
+    "insider_date": "2026-11-05"
    },
    {
     "name": "김동선",
@@ -231,8 +295,8 @@
     "name": "김한준",
     "corp": "롯데관광개발",
     "report_shares": 10500000,
-    "insider_shares": 10453393,
-    "insider_date": "2026-12-04"
+    "insider_shares": 10323965,
+    "insider_date": "2026-12-16"
    },
    {
     "name": "송영숙",
@@ -266,16 +330,40 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 6935,
-  "over_5x_region_ppy": 8,
+  "duplicate_rows": 7085,
+  "over_5x_region_ppy": 11,
   "samples": [
+   {
+    "region": "11650",
+    "apt": "래미안원베일리",
+    "date": "2026-02-06",
+    "area": 59.96,
+    "price_man": 495000,
+    "region_ppy3": 5422
+   },
+   {
+    "region": "11650",
+    "apt": "래미안원베일리",
+    "date": "2026-05-29",
+    "area": 84.98,
+    "price_man": 715000,
+    "region_ppy3": 5422
+   },
+   {
+    "region": "11650",
+    "apt": "래미안원베일리",
+    "date": "2026-09-22",
+    "area": 133.95,
+    "price_man": 1200000,
+    "region_ppy3": 5422
+   },
    {
     "region": "51230",
     "apt": "시크릿캐슬",
     "date": "2026-05-01",
     "area": 18.8,
     "price_man": 16976,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -283,7 +371,7 @@
     "date": "2026-05-01",
     "area": 18.95,
     "price_man": 16976,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -291,7 +379,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -299,7 +387,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -307,7 +395,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -315,7 +403,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -323,7 +411,7 @@
     "date": "2026-05-01",
     "area": 22.02,
     "price_man": 18207,
-    "region_ppy3": 512
+    "region_ppy3": 511
    },
    {
     "region": "51230",
@@ -331,13 +419,13 @@
     "date": "2026-05-01",
     "area": 22.25,
     "price_man": 18207,
-    "region_ppy3": 512
+    "region_ppy3": 511
    }
   ],
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."
  },
  "photos": {
-  "checked": 159,
+  "checked": 160,
   "with_photo": 16,
   "match_corp": 19,
   "match_biz_only": 22
