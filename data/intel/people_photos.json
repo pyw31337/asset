@@ -1104,5 +1104,12 @@
   "photo": null,
   "desc": null,
   "match": null
+ },
+ "이상현": {
+  "checked_at": "2026-12-16T12:28:47+09:00",
+  "qid": null,
+  "photo": null,
+  "desc": null,
+  "match": null
  }
 }

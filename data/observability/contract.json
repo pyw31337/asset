@@ -1,0 +1,150 @@
+{
+ "schema": "lets_collection_contract_v1",
+ "service_id": "asset",
+ "mode": "shadow",
+ "blocking": false,
+ "status": "warn",
+ "checked_at": "2026-12-16T04:05:54.343069+00:00",
+ "violation_count": 16,
+ "violations": [
+  {
+   "code": "dataset_spec_invalid",
+   "target": "disclosures",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "dataset_spec_invalid",
+   "target": "fundamentals",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "dataset_spec_invalid",
+   "target": "insider",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "dataset_spec_invalid",
+   "target": "rich",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "dataset_spec_invalid",
+   "target": "prime-land",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "dataset_spec_invalid",
+   "target": "rent",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "dataset_spec_invalid",
+   "target": "apt-info",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "dataset_spec_invalid",
+   "target": "market",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "dataset_spec_invalid",
+   "target": "trades",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "dataset_spec_invalid",
+   "target": "lawyers",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "dataset_spec_invalid",
+   "target": "ethics",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "dataset_spec_invalid",
+   "target": "stories",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "dataset_spec_invalid",
+   "target": "krx",
+   "detail": "id 또는 path 가 없다"
+  },
+  {
+   "code": "observability_count_invalid",
+   "target": "data/observability/backfill.json",
+   "detail": "items"
+  },
+  {
+   "code": "observability_count_invalid",
+   "target": "data/observability/market.json",
+   "detail": "failed"
+  },
+  {
+   "code": "observability_counts_invalid",
+   "target": "data/observability/rent.json",
+   "detail": "stopped_by_deadline"
+  }
+ ],
+ "datasets": [],
+ "observability": [
+  {
+   "file": "backfill.json",
+   "ok": false,
+   "schema": null
+  },
+  {
+   "file": "dart.json",
+   "ok": true,
+   "schema": "lets_observability_v1"
+  },
+  {
+   "file": "ethics_review.json",
+   "ok": true,
+   "schema": "lets_observability_v1"
+  },
+  {
+   "file": "intel.json",
+   "ok": true,
+   "schema": "lets_observability_v1"
+  },
+  {
+   "file": "latest.json",
+   "ok": true,
+   "schema": "lets_observability_v1"
+  },
+  {
+   "file": "lawyers.json",
+   "ok": true,
+   "schema": "lets_observability_v1"
+  },
+  {
+   "file": "market.json",
+   "ok": false,
+   "schema": "lets_observability_v1"
+  },
+  {
+   "file": "realestate.json",
+   "ok": true,
+   "schema": "lets_observability_v1"
+  },
+  {
+   "file": "rent.json",
+   "ok": false,
+   "schema": "lets_observability_v1"
+  },
+  {
+   "file": "universe.json",
+   "ok": true,
+   "schema": "lets_observability_v1"
+  },
+  {
+   "file": "us_etf_list.json",
+   "ok": true,
+   "schema": null
+  }
+ ],
+ "note": "shadow 모드에서는 위반을 기록만 하고 수집·배포를 막지 않는다."
+}

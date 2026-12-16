@@ -1,8 +1,18 @@
 {
- "updated_at": "2026-12-15T23:27:45+09:00",
- "count": 14,
+ "updated_at": "2026-12-16T13:05:44+09:00",
+ "count": 15,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
+  {
+   "date": "2026-12-16",
+   "title": "삼성에스디에스 — 지분이 겹치는 2명, 35.5조",
+   "theme_type": "corp",
+   "theme_label": "삼성에스디에스",
+   "theme_key": "corp:삼성에스디에스",
+   "people": 2,
+   "cap_krw": 35452554995300,
+   "flows": 7
+  },
   {
    "date": "2026-12-15",
    "title": "이서현 · 이재용 · 홍라희 — 한 집안이 든 상장주식 37.7조",
