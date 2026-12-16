@@ -3,8 +3,10 @@
   "short_name": "렛츠에셋",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#070a12",
-  "theme_color": "#070a12",
+  "scope": "./",
+  "id": "./",
+  "background_color": "#fafaf8",
+  "theme_color": "#fafaf8",
   "icons": [
     {
       "src": "icon-192.png",

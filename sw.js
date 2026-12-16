@@ -6,7 +6,7 @@ const MAX_ENTRIES = 160;
 const SKIP = /\/data\/(market\/hist|realestate\/(trades|rent)|img|raw)\//;
 self.addEventListener('install', () => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+  for (const k of await caches.keys()) if (k.startsWith('lets-asset-') && k !== CACHE) await caches.delete(k);
   await self.clients.claim();
 })()));
 async function put(req, res) {
