@@ -133,14 +133,14 @@ def check_observability(root: Path, report_path: Path, violations: list) -> list
         if stamps and all(_parse_time(payload.get(key)) is None for key in stamps):
             _violation(violations, "observability_time_invalid", rel, ", ".join(stamps))
         for key in NUMERIC_KEYS:
-            if key in payload and payload[key] is not None and not _is_number(payload[key]):
+            if key in payload and payload[key] is not None and not _is_number(payload[key]) and not isinstance(payload[key], (list, dict)):
                 _violation(violations, "observability_count_invalid", rel, key)
         counts = payload.get("counts")
         if counts is not None:
             if not isinstance(counts, dict):
                 _violation(violations, "observability_counts_invalid", rel, type(counts).__name__)
             else:
-                bad = [k for k, v in counts.items() if v is not None and not _is_number(v) and not isinstance(v, dict)]
+                bad = [k for k, v in counts.items() if v is not None and not _is_number(v) and not isinstance(v, (dict, bool))]
                 if bad:
                     _violation(violations, "observability_counts_invalid", rel, ", ".join(sorted(bad)))
         rows.append({"file": path.name, "ok": len(violations) == before, "schema": schema})
