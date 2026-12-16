@@ -113,7 +113,7 @@
         if (h === wrap || h.contains(wrap) || wrap.contains(h)) continue;
         if (!(h.compareDocumentPosition(wrap) & 4)) continue;
         var box = h.closest ? h.closest('section, .sec, .card, article, fieldset, details') : null;
-        if (box && box !== root && !box.contains(wrap)) continue;
+        if (box && box !== root && !box.contains(wrap) && !/^(H1|H2)$/.test(h.tagName)) continue;
         if (h.closest && h.closest('a, button')) continue;
         found = h;
       }
