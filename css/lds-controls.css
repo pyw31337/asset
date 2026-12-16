@@ -337,3 +337,11 @@ input[type="number"].lds-num::-webkit-inner-spin-button { -webkit-appearance: no
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity .12s ease, visibility .12s ease; }
 .lds-tip-bubble.on { opacity: 1; visibility: visible; }
+
+/* ⓘ 크기·색·간격 통일 — 제목·라벨 옆 인라인 배치(lds-tip.js 정규화)와 한 쌍.
+   보이는 크기는 18px로 같게 두고, 터치 영역만 ::before로 넓힌다. */
+.lds-i { margin-left: 6px; margin-right: 0; color: var(--sub2); touch-action: manipulation; }
+.lds-i--lead { margin-left: 0; margin-right: 6px; }
+.lds-i::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.lds-i:focus-visible { outline: 2px solid var(--lds-accent, currentColor); outline-offset: 2px; }
+h1 .lds-i, h2 .lds-i, h3 .lds-i, h4 .lds-i, .kick .lds-i, .sec-head .lds-i { vertical-align: -3px; }
