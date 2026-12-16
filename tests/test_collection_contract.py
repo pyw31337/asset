@@ -20,7 +20,7 @@ class CollectionContractTest(unittest.TestCase):
         root = Path(tmp)
         write_json(root / "admin" / "service.json", {
             "service_id": "asset",
-            "datasets": [{"id": "sample", "path": "data/sample.json", "stale_hours": 24}],
+            "datasets": [{"id": "sample", "paths": ["data/sample.json"], "cadence_hours": 24}],
         })
         if with_dataset:
             write_json(root / "data" / "sample.json", {"records": 1})
