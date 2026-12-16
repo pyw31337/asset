@@ -1,25 +1,25 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-16",
- "generated_at": "2026-12-16T13:05:44+09:00",
- "title": "삼성에스디에스 — 지분이 겹치는 2명, 35.5조",
+ "generated_at": "2026-12-16T17:38:19+09:00",
+ "title": "삼성생명 — 지분이 겹치는 2명, 24.6조",
  "kicker": "한 회사 · 자본",
- "lede": "렛츠에셋 DART 자료에 <b>삼성에스디에스</b> 지분·매매가 함께 나오는 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>35.5조</b>입니다. 이 가운데 <b>5쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
+ "lede": "렛츠에셋 DART 자료에 <b>삼성생명</b> 지분·매매가 함께 나오는 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>24.6조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
  "theme": {
   "type": "corp",
   "type_label": "한 회사",
-  "key": "삼성에스디에스",
-  "label": "삼성에스디에스",
+  "key": "삼성생명",
+  "label": "삼성생명",
   "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
   "shared_corp": []
  },
  "stats": {
   "people": 2,
-  "cap_krw": 35452554995300,
-  "flows": 7,
+  "cap_krw": 24625709363200,
+  "flows": 6,
   "dated_flows": 2,
-  "edges": 8,
-  "family_pairs": 5,
+  "edges": 7,
+  "family_pairs": 4,
   "corp_pairs": 1
  },
  "facts": [
@@ -29,11 +29,11 @@
   },
   {
    "label": "신고된 상장주식",
-   "value": "35.5조"
+   "value": "24.6조"
   },
   {
    "label": "가족 연결",
-   "value": "5쌍"
+   "value": "4쌍"
   },
   {
    "label": "공동 지분",
@@ -43,13 +43,48 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:삼성에스디에스",
+    "id": "h:삼성생명",
     "kind": "hub",
     "type": "한 회사",
-    "name": "삼성에스디에스",
+    "name": "삼성생명",
     "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
     "count": 2,
     "total": null
+   },
+   {
+    "id": "p:이서현",
+    "kind": "person",
+    "name": "이서현",
+    "role": "지분",
+    "desc": "기업인",
+    "cap_krw": 566104096500,
+    "rank": 66,
+    "top_corp": "삼성생명",
+    "pct": 1.15,
+    "photo": null,
+    "qid": "Q12611701",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%84%9C%ED%98%84",
+    "source": "https://www.wikidata.org/wiki/Q12611701",
+    "educations": [
+     "경기초등학교",
+     "서울예술고등학교",
+     "파슨스 디자인 스쿨 학사",
+     "예원학교"
+    ],
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {
+     "father": [
+      "이건희"
+     ],
+     "mother": [
+      "홍라희"
+     ],
+     "spouse": [
+      "김재열"
+     ]
+    }
    },
    {
     "id": "p:이재용",
@@ -57,7 +92,7 @@
     "name": "이재용",
     "role": "지분 · 임원 · 5%",
     "desc": "대한민국의 기업인",
-    "cap_krw": 23242316478300,
+    "cap_krw": 24059605266700,
     "rank": 1,
     "top_corp": "삼성전자",
     "pct": 1.67,
@@ -88,45 +123,24 @@
     }
    },
    {
-    "id": "p:홍라희",
-    "kind": "person",
-    "name": "홍라희",
-    "role": "지분",
-    "desc": "기업인, 전 삼성미술관 리움 관장",
-    "cap_krw": 12210238517000,
-    "rank": 2,
-    "top_corp": "삼성전자",
-    "pct": 1.25,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hong_Ra-hee%2C_Edaily_TV%2C_2021-09-27.png?width=320",
-    "qid": "Q12625359",
-    "people": "https://pyw31337.github.io/people/?q=%ED%99%8D%EB%9D%BC%ED%9D%AC",
-    "source": "https://www.wikidata.org/wiki/Q12625359",
-    "educations": [
-     "서울덕수초등학교",
-     "덕수초등학교",
-     "경기여자중학교",
-     "경기여자고등학교"
-    ],
-    "birth": [
-     "전북특별자치도"
-    ],
-    "family": {
-     "father": [
-      "홍진기"
-     ],
-     "mother": [
-      "김윤남"
-     ],
-     "spouse": [
-      "이건희"
-     ]
-    }
-   },
-   {
     "id": "c:이건희",
     "kind": "context",
     "name": "이건희",
     "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:홍라희",
+    "kind": "context",
+    "name": "홍라희",
+    "rel": "모",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:김재열",
+    "kind": "context",
+    "name": "김재열",
+    "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
@@ -135,60 +149,54 @@
     "name": "임세령",
     "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
-   },
-   {
-    "id": "c:홍진기",
-    "kind": "context",
-    "name": "홍진기",
-    "rel": "부",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
-   },
-   {
-    "id": "c:김윤남",
-    "kind": "context",
-    "name": "김윤남",
-    "rel": "모",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:삼성에스디에스",
+    "a": "h:삼성생명",
+    "b": "p:이서현",
+    "type": "한 회사",
+    "label": "삼성생명",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:삼성생명",
     "b": "p:이재용",
     "type": "한 회사",
-    "label": "삼성에스디에스",
+    "label": "삼성생명",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:삼성에스디에스",
-    "b": "p:홍라희",
-    "type": "한 회사",
-    "label": "삼성에스디에스",
-    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:이재용",
-    "b": "p:홍라희",
-    "type": "가족",
-    "label": "모",
-    "evidence": "위키데이터 가족 기록",
-    "conf": "사실"
-   },
-   {
-    "a": "p:이재용",
-    "b": "p:홍라희",
+    "a": "p:이서현",
+    "b": "p:이재용",
     "type": "공동 지분",
-    "label": "삼성에스디에스",
-    "evidence": "DART 공시에 두 사람의 삼성에스디에스 지분·매매가 함께 있다",
+    "label": "삼성생명",
+    "evidence": "DART 공시에 두 사람의 삼성생명 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:이재용",
+    "a": "p:이서현",
     "b": "c:이건희",
     "type": "가족",
     "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이서현",
+    "b": "c:홍라희",
+    "type": "가족",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이서현",
+    "b": "c:김재열",
+    "type": "가족",
+    "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
@@ -197,22 +205,6 @@
     "b": "c:임세령",
     "type": "가족",
     "label": "배우자",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   },
-   {
-    "a": "p:홍라희",
-    "b": "c:홍진기",
-    "type": "가족",
-    "label": "부",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   },
-   {
-    "a": "p:홍라희",
-    "b": "c:김윤남",
-    "type": "가족",
-    "label": "모",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    }
@@ -227,7 +219,7 @@
    "shares": 11158000,
    "pct": 1.75,
    "pct_change": 0.17,
-   "value_krw": 1866733400000,
+   "value_krw": 1941492000000,
    "date": "2026-11-13",
    "basis": "회장",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001527",
@@ -254,20 +246,7 @@
    "code": "005930",
    "shares": 97414196,
    "pct": 1.67,
-   "value_krw": 16297394990800,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
-   "naver": "https://m.stock.naver.com/domestic/stock/005930"
-  },
-  {
-   "person": "홍라희",
-   "kind": "지분",
-   "corp": "삼성전자",
-   "code": "005930",
-   "shares": 72978700,
-   "pct": 1.25,
-   "value_krw": 12209336510000,
+   "value_krw": 16950070104000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
    "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
@@ -280,7 +259,7 @@
    "code": "032830",
    "shares": 20879591,
    "pct": 10.44,
-   "value_krw": 4917143680500,
+   "value_krw": 5125939590500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
    "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
@@ -293,24 +272,24 @@
    "code": "018260",
    "shares": 7118713,
    "pct": 9.2,
-   "value_krw": 1986120927000,
+   "value_krw": 1939849292500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
    "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
    "naver": "https://m.stock.naver.com/domestic/stock/018260"
   },
   {
-   "person": "홍라희",
+   "person": "이서현",
    "kind": "지분",
-   "corp": "삼성에스디에스",
-   "code": "018260",
-   "shares": 3233,
-   "pct": 0.0,
-   "value_krw": 902007000,
+   "corp": "삼성생명",
+   "code": "032830",
+   "shares": 2305923,
+   "pct": 1.15,
+   "value_krw": 566104096500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/018260"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
+   "naver": "https://m.stock.naver.com/domestic/stock/032830"
   }
  ],
  "sources": [
@@ -335,6 +314,6 @@
   "major5_rows": 248,
   "disclosures": 500
  },
- "theme_key": "corp:삼성에스디에스",
+ "theme_key": "corp:삼성생명",
  "backfill": false
 }

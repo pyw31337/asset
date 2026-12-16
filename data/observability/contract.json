@@ -3,96 +3,146 @@
  "service_id": "asset",
  "mode": "shadow",
  "blocking": false,
- "status": "warn",
- "checked_at": "2026-12-16T04:05:54.343069+00:00",
- "violation_count": 16,
- "violations": [
+ "status": "ok",
+ "checked_at": "2026-12-16T08:38:36.032839+00:00",
+ "violation_count": 0,
+ "violations": [],
+ "datasets": [
   {
-   "code": "dataset_spec_invalid",
-   "target": "disclosures",
-   "detail": "id 또는 path 가 없다"
+   "id": "disclosures",
+   "paths": [
+    "data/intel/disclosures.json"
+   ],
+   "files": 1,
+   "bytes": 185260,
+   "age_hours": 0.39,
+   "stale_hours": 36
   },
   {
-   "code": "dataset_spec_invalid",
-   "target": "fundamentals",
-   "detail": "id 또는 path 가 없다"
+   "id": "fundamentals",
+   "paths": [
+    "data/intel/fundamentals.json"
+   ],
+   "files": 1,
+   "bytes": 1085220,
+   "age_hours": 0.39,
+   "stale_hours": 36
   },
   {
-   "code": "dataset_spec_invalid",
-   "target": "insider",
-   "detail": "id 또는 path 가 없다"
+   "id": "insider",
+   "paths": [
+    "data/intel/insider_trades.json"
+   ],
+   "files": 1,
+   "bytes": 301043,
+   "age_hours": 0.39,
+   "stale_hours": 36
   },
   {
-   "code": "dataset_spec_invalid",
-   "target": "rich",
-   "detail": "id 또는 path 가 없다"
+   "id": "rich",
+   "paths": [
+    "data/intel/rich_list.json"
+   ],
+   "files": 1,
+   "bytes": 329345,
+   "age_hours": 0.4,
+   "stale_hours": 36
   },
   {
-   "code": "dataset_spec_invalid",
-   "target": "prime-land",
-   "detail": "id 또는 path 가 없다"
+   "id": "prime-land",
+   "paths": [
+    "data/intel/prime_land.json"
+   ],
+   "files": 1,
+   "bytes": 132815,
+   "age_hours": 0.39,
+   "stale_hours": 36
   },
   {
-   "code": "dataset_spec_invalid",
-   "target": "rent",
-   "detail": "id 또는 path 가 없다"
+   "id": "rent",
+   "paths": [
+    "data/intel/rent_summary.json"
+   ],
+   "files": 1,
+   "bytes": 114187,
+   "age_hours": 0.61,
+   "stale_hours": 48
   },
   {
-   "code": "dataset_spec_invalid",
-   "target": "apt-info",
-   "detail": "id 또는 path 가 없다"
+   "id": "apt-info",
+   "paths": [
+    "data/realestate/apt_info.json"
+   ],
+   "files": 1,
+   "bytes": 6878966,
+   "age_hours": 0.0,
+   "stale_hours": null
   },
   {
-   "code": "dataset_spec_invalid",
-   "target": "market",
-   "detail": "id 또는 path 가 없다"
+   "id": "market",
+   "paths": [
+    "data/market/**/*.json"
+   ],
+   "files": 177,
+   "bytes": 23335888,
+   "age_hours": 1.55,
+   "stale_hours": 12
   },
   {
-   "code": "dataset_spec_invalid",
-   "target": "trades",
-   "detail": "id 또는 path 가 없다"
+   "id": "trades",
+   "paths": [
+    "data/realestate/trades/**/*.json"
+   ],
+   "files": 4175,
+   "bytes": 52565388,
+   "age_hours": 5.19,
+   "stale_hours": null
   },
   {
-   "code": "dataset_spec_invalid",
-   "target": "lawyers",
-   "detail": "id 또는 path 가 없다"
+   "id": "lawyers",
+   "paths": [
+    "data/intel/lawyers.json"
+   ],
+   "files": 1,
+   "bytes": 793984,
+   "age_hours": 0.61,
+   "stale_hours": 72
   },
   {
-   "code": "dataset_spec_invalid",
-   "target": "ethics",
-   "detail": "id 또는 path 가 없다"
+   "id": "ethics",
+   "paths": [
+    "data/intel/ethics_review/rows.json"
+   ],
+   "files": 1,
+   "bytes": 3026127,
+   "age_hours": 0.61,
+   "stale_hours": 72
   },
   {
-   "code": "dataset_spec_invalid",
-   "target": "stories",
-   "detail": "id 또는 path 가 없다"
+   "id": "stories",
+   "paths": [
+    "data/intel/stories/index.json"
+   ],
+   "files": 1,
+   "bytes": 28906,
+   "age_hours": 0.39,
+   "stale_hours": 36
   },
   {
-   "code": "dataset_spec_invalid",
-   "target": "krx",
-   "detail": "id 또는 path 가 없다"
-  },
-  {
-   "code": "observability_count_invalid",
-   "target": "data/observability/backfill.json",
-   "detail": "items"
-  },
-  {
-   "code": "observability_count_invalid",
-   "target": "data/observability/market.json",
-   "detail": "failed"
-  },
-  {
-   "code": "observability_counts_invalid",
-   "target": "data/observability/rent.json",
-   "detail": "stopped_by_deadline"
+   "id": "krx",
+   "paths": [
+    "data/krx_universe.db"
+   ],
+   "files": 1,
+   "bytes": 49152,
+   "age_hours": 0.61,
+   "stale_hours": null
   }
  ],
- "datasets": [],
  "observability": [
   {
    "file": "backfill.json",
-   "ok": false,
+   "ok": true,
    "schema": null
   },
   {
@@ -122,7 +172,7 @@
   },
   {
    "file": "market.json",
-   "ok": false,
+   "ok": true,
    "schema": "lets_observability_v1"
   },
   {
@@ -132,7 +182,7 @@
   },
   {
    "file": "rent.json",
-   "ok": false,
+   "ok": true,
    "schema": "lets_observability_v1"
   },
   {
