@@ -22,6 +22,11 @@ export async function optional(path) {
   try { return await json(path); } catch (e) { if (e.status === 404) return null; throw e; }
 }
 
+// 미국 상장사 개요(SEC 공식 자료: 업종·거래소·결산월·본사·홈페이지). 아직 받지 못한 회사는 없다.
+export async function secProfiles() {
+  try { return (await optional('data/intel/sec_profiles.json'))?.items || null; } catch (_) { return null; }
+}
+
 // ---------- 시세 ----------
 export async function snapshot() {
   const s = await json('data/market/snapshot.json');
