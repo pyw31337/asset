@@ -320,10 +320,12 @@ input[type="number"].lds-num::-webkit-inner-spin-button { -webkit-appearance: no
 /* ---------- ⓘ — 상시 문구 대신 눌러서 보는 정보(롤오버·포커스·탭) ----------
    말풍선은 body 에 붙는 position:fixed(.lds-tip-bubble)이고, 위치는 js/lds-tip.js가
    잡는다. 고정 헤더·하단 메뉴보다 위(z 2147483000)에 뜨고, 아래 공간이 모자라면
-   위로 뒤집히며, 좌우 끝에서도 화면 밖으로 잘리지 않는다. */
+   위로 뒤집히며, 좌우 끝에서도 화면 밖으로 잘리지 않는다.
+   세로 정렬(LDS §21.4, 2026-12-18): vertical-align: middle + top: -2px.
+   -4px/-3px 고정 보정은 글자가 커질수록 아래로 처졌다(제목별 보정 규칙도 함께 제거). */
 .lds-i { position: relative; display: inline-flex; align-items: center; justify-content: center;
   width: 18px; height: 18px; flex: 0 0 auto; padding: 0; border: 0; background: none;
-  color: var(--sub2); cursor: help; vertical-align: -4px; border-radius: 50%;
+  color: var(--sub2); cursor: help; vertical-align: middle; top: -2px; border-radius: 50%;
   -webkit-tap-highlight-color: transparent; }
 .lds-i:hover, .lds-i.open { color: var(--ink); }
 .lds-i svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.7;
@@ -344,4 +346,4 @@ input[type="number"].lds-num::-webkit-inner-spin-button { -webkit-appearance: no
 .lds-i--lead { margin-left: 0; margin-right: 6px; }
 .lds-i::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 .lds-i:focus-visible { outline: 2px solid var(--lds-accent, currentColor); outline-offset: 2px; }
-h1 .lds-i, h2 .lds-i, h3 .lds-i, h4 .lds-i, .kick .lds-i, .sec-head .lds-i { vertical-align: -3px; }
+/* 제목 전용 -3px 보정은 §21.4 로 흡수했다 — 글자 크기와 무관하게 같은 자리를 잡는다. */
