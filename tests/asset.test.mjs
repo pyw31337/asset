@@ -44,3 +44,15 @@ test('표기 형식', () => {
   assert.equal(n(null), '—');
   assert.ok(wonShort(3.4e11).includes('억'));
 });
+
+import * as PH from '../js/asset/portfolio.js';
+import test2 from 'node:test';
+import assert2 from 'node:assert/strict';
+test2('이전 거주지·이사 후보지는 부동산 합계에서 빠진다', () => {
+  const s = PH.summarize([
+    { category: 'realestate', manual_value_krw: 100, meta: { role: 'current' } },
+    { category: 'realestate', manual_value_krw: 50, meta: { role: 'past' } },
+    { category: 'realestate', manual_value_krw: 70, meta: { role: 'candidate' } },
+  ], []);
+  assert2.equal(s.realestate, 100);
+});

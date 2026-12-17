@@ -42,6 +42,7 @@ export async function render(root, route = {}) {
       <div class="rt-sig lw-sig">
         <div><span class="k">역대 법안</span><span class="v">${n(idx.count)}</span><span class="d">국회 의안정보 · 법령정보센터</span></div>
         <div><span class="k">공포·시행</span><span class="v">${n(stats.live)}</span><span class="d">법이 된 법안</span></div>
+        <div><span class="k">계류 중</span><span class="v">${n(stats.hold)}</span><span class="d">국회 심사 중</span></div>
         <div><span class="k">가결 대기</span><span class="v">${n(stats.passed)}</span><span class="d">본회의 통과 · 공포 전</span></div>
         <div><span class="k">최근 30일 발의</span><span class="v">${n(stats.recent)}</span><span class="d">아직 심사 중</span></div>
       </div>
@@ -49,8 +50,12 @@ export async function render(root, route = {}) {
     <div id="lw-body"></div>`;
   const body = root.querySelector('#lw-body');
   body.innerHTML = `
+    <section class="sec lw-sec lw-gov">
+      <div class="sh"><span class="no">01</span><h2>정부별 부동산 입법 연혁</h2><span class="meta">특별법 중 공포·시행된 법안 · 정부를 누르면 아래 목록이 좁혀집니다</span></div>
+      <div class="v4-govwrap"><div class="v4-govline" data-govline>${govLine(idx)}</div></div>
+    </section>
     <section class="sec lw-sec">
-      <div class="sh"><span class="no">01</span><h2>법안 찾기</h2><span class="meta">${n(idx.count)}건 · 분야 ${idx.cats.length}개</span></div>
+      <div class="sh"><span class="no">02</span><h2>법안 찾기</h2><span class="meta">${n(idx.count)}건 · 분야 ${idx.cats.length}개</span></div>
       <div class="lw-f">
         <label class="search lw-q"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
           <input type="search" data-f="q" placeholder="법안 이름·부처·장관으로 찾기 (예: 임대차, 종부세, 원희룡)" aria-label="법안 검색" value="${esc(S.q)}" autocomplete="off"></label>
@@ -67,6 +72,7 @@ export async function render(root, route = {}) {
           <label class="lw-sel"><span>정렬</span><select data-f="sort">${opts(SORT_F, S.sort)}</select></label>
         </div>
         <div class="lw-sum" data-sum></div>
+        <button type="button" class="v4-csv" data-csv>현재 목록 CSV 내려받기</button>
       </div>
       <div class="lw-focus" data-focus hidden></div>
       <div class="lw-list" data-list aria-live="polite"><div class="loading">법안을 고르는 중…</div></div>
@@ -80,10 +86,18 @@ export async function render(root, route = {}) {
     sumEl.innerHTML = rows.length
       ? `<b>${n(rows.length)}건</b>${S.q ? ` · ‘${esc(S.q)}’ 검색` : ''}${S.cat ? ` · ${esc(S.cat)}` : ''}${S.minister ? ` · ${esc(S.minister)} 장관` : ''}${S.status ? ` · ${esc(statusLabelOf(S.status))}` : ''}${S.special === '1' ? ' · 특별법만' : S.special === '0' ? ' · 일반법만' : ''}`
       : '조건에 맞는 법안이 없습니다';
+    body.querySelectorAll('[data-gov]').forEach((b) => b.classList.toggle('on', !!S.gov && b.dataset.gov === S.gov));
     drawRows(list, rows);
   };
 
   body.addEventListener('click', (e) => {
+    const gv = e.target.closest('[data-gov]');
+    if (gv) {
+      S.gov = S.gov === gv.dataset.gov ? '' : gv.dataset.gov;
+      const sel = body.querySelector('select[data-f="gov"]'); if (sel) sel.value = idx.govs.some(([g]) => g === S.gov) ? S.gov : '';
+      S.shown = PAGE; S.openNo = ''; apply(); return;
+    }
+    if (e.target.closest('[data-csv]')) { downloadCsv(filter(idx)); return; }
     const chip = e.target.closest('[data-cat]');
     if (chip) {
       S.cat = chip.dataset.cat;
@@ -157,19 +171,61 @@ function statusLabelOf(key) {
   return { live: '공포·시행', passed: '가결·공포 대기', hold: '계류', end: '종료' }[key] || key;
 }
 
+const GOV_ORDER = ['전두환', '노태우', '김영삼', '김대중', '노무현', '이명박', '박근혜', '문재인', '윤석열', '이재명'];
+const govBase = (g) => String(g || '').replace(/\(.*$/, '').trim();
+
+// 정부별 연혁 — 그 정부 때 발의된 법안 가운데 '공포·시행된 특별법'을 최근 공포순으로 둘만 보여 준다(이름은 원장 그대로).
+function govLine(idx) {
+  const by = new Map();
+  for (const r of idx.rows) {
+    const b = govBase(r.gov);
+    if (!b) continue;
+    if (!by.has(b)) by.set(b, { n: 0, live: 0, sp: [] });
+    const o = by.get(b);
+    o.n += 1;
+    if (r.status === '공포·시행') { o.live += 1; if (r.special) o.sp.push(r); }
+  }
+  const order = [...by.keys()].sort((a, b) => {
+    const ia = GOV_ORDER.findIndex((g) => a.startsWith(g)); const ib = GOV_ORDER.findIndex((g) => b.startsWith(g));
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  return order.map((b) => {
+    const o = by.get(b);
+    const top = o.sp.sort((x, y) => String(y.prom || y.propose).localeCompare(String(x.prom || x.propose))).slice(0, 2);
+    const full = idx.govs.map(([g]) => g).find((g) => g === b) || b;
+    return `<button type="button" class="v4-gov" data-gov="${esc(full)}">
+      <b>${esc(b)}</b>
+      ${top.map((r) => `<span>${esc(r.short || r.name)}</span>`).join('') || '<span class="none">시행된 특별법 없음</span>'}
+      <small>법안 ${n(o.n)} · 시행 ${n(o.live)}</small></button>`;
+  }).join('');
+}
+
+const csvCell = (v) => { const t = String(v ?? ''); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+function downloadCsv(rows) {
+  const head = ['의안번호', '법안명', '분야', '정부', '소관부처', '장관', '상태', '발의일', '본회의', '공포일', '시행일', '특별법', '원문'];
+  const lines = [head.join(',')].concat(rows.map((r) => [r.no, r.name, r.cat, r.gov, r.ministry, r.minister, r.status, r.propose, r.proc, r.prom, r.eff, r.special ? 'Y' : '', lawUrl(r.no)].map(csvCell).join(',')));
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `부동산법안_${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
 function statsOf(idx) {
   const live = idx.rows.filter((r) => r.status === '공포·시행').length;
   const passed = idx.rows.filter((r) => r.status === '가결·공포 대기').length;
   const from = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
   const recent = idx.rows.filter((r) => r.propose >= from).length;
-  return { live, passed, recent };
+  const hold = idx.rows.filter((r) => r.status === '계류').length;
+  return { live, passed, recent, hold };
 }
 
 function filter(idx) {
   const q = S.q.toLowerCase().split(/\s+/).filter(Boolean);
   const rows = idx.rows.filter((r) => {
     if (S.cat && r.cat !== S.cat) return false;
-    if (S.gov && r.gov !== S.gov) return false;
+    if (S.gov && r.gov !== S.gov && !r.gov.startsWith(S.gov + '(')) return false;
     if (S.ministry && r.ministry !== S.ministry) return false;
     if (S.minister && r.minister !== S.minister) return false;
     if (S.status && statusKey(r.status) !== S.status) return false;

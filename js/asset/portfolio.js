@@ -64,6 +64,8 @@ export function holdingRows(assets, snap, uni, fx) {
  * 전체 요약. 퇴직연금은 '퇴직할 때 받는 돈'이라 순자산 주 수치에서 빼고 따로 센다
  * (2026-11-21 영우님 확정 — 라임리와 같은 기준).
  */
+export const isHistoryHome = (a) => a && a.category === 'realestate' && !!a.meta && (a.meta.role === 'past' || a.meta.role === 'candidate');
+
 export function summarize(assets, rows) {
   const s = {
     realestate: 0, cash: 0, other: 0, pension: 0, debt: 0, mortgage: 0, card: 0,
@@ -71,7 +73,8 @@ export function summarize(assets, rows) {
   };
   for (const a of assets || []) {
     const v = num(a.manual_value_krw) || 0;
-    if (a.category === 'realestate') s.realestate += v;
+    // 이전 거주지·이사 후보지는 주거 이력용이다 — 지금 가진 자산이 아니므로 합계에서 뺀다.
+    if (a.category === 'realestate') { if (!isHistoryHome(a)) s.realestate += v; }
     else if (a.category === 'cash') s.cash += v;
     else if (a.category === 'other') s.other += v;
     else if (a.category === 'pension') s.pension += v;
