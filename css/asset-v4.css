@@ -223,3 +223,20 @@ body.v4{
 }
 .v4 .today-card{border-top-color:var(--v4-line)}
 .v4 .rt-sig,.v4 .rt-sig.lw-sig{border-top:1px solid var(--v4-line)}
+
+/* 국회 본회의 표결 */
+.v4 .lw-vote{margin:14px 0;padding:14px 16px;border:1px solid var(--v4-line);border-radius:10px;background:#fff}
+.v4 .lw-vote h3{margin:0 0 8px}
+.v4 .lw-vote-sum{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:8px}
+.v4 .lw-vote-sum b{font-size:1.15rem;color:var(--v4-blue)}
+.v4 .lw-vote-sum span{color:var(--lds-mute,#64748B);font-size:.85rem}
+.v4 .lw-vbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--v4-line)}
+.v4 .lw-vbar i{display:block;height:100%}
+.v4 .lw-vbar .y{background:var(--v4-blue)}
+.v4 .lw-vbar .n{background:var(--v4-red)}
+.v4 .lw-vbar .a{background:#94A3B8}
+.v4 .lw-vbar .x{background:#CBD5E1}
+.v4 .lw-vparty{width:100%;margin-top:10px;border-collapse:collapse;font-size:.85rem}
+.v4 .lw-vparty th,.v4 .lw-vparty td{padding:5px 6px;border-top:1px solid var(--v4-line);text-align:right}
+.v4 .lw-vparty thead th{color:#64748B;font-weight:600;border-top:0}
+.v4 .lw-vparty th:first-child{text-align:left}

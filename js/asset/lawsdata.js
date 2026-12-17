@@ -5,6 +5,7 @@ const ROOT = new URL('../../', import.meta.url).href;
 const INDEX_PATH = 'data/law/re_laws.json';
 const ALERT_PATH = 'data/law/re_laws_alerts.json';
 const SHARD_DIR = 'data/law/re_laws/';
+const VOTE_PATH = 'data/law/re_votes.json';
 
 const cache = new Map();
 
@@ -106,6 +107,14 @@ export function lawDetail(no) {
     cols.forEach((k, i) => { out[k] = rec[i]; });
     return out;
   });
+}
+
+// 본회의 표결(의원별 표결을 의안별로 집계) — scripts/law/collect_votes.py 가 국내 기기에서 만든다.
+// 파일이 아직 없거나 못 읽으면 null(표결 칸만 빠진다).
+let votePending = null;
+export function lawVotes() {
+  if (!votePending) votePending = grab(VOTE_PATH, 15000).then((j) => (j && j.votes) || null).catch(() => null);
+  return votePending;
 }
 
 let alertPending = null;
