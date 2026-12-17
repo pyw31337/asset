@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""열린국회정보 표결 API 응답 모양 확인용(키는 출력하지 않는다)."""
+"""열린국회정보 표결 API 응답 모양 확인용(키는 출력하지 않는다).
+
+사용: ASSEMBLY_API_KEY=키 python3 scripts/law/probe_assembly.py [엔드포인트코드 ...]
+주의: GitHub Actions(해외 IP)에서는 open.assembly.go.kr 이 시간 초과로 막힌다 → 국내 기기(맥미니)에서 실행.
+"""
 import json, os, sys, urllib.request, urllib.parse
 
 KEY = os.environ.get("ASSEMBLY_API_KEY", "")
