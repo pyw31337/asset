@@ -6,7 +6,7 @@ import { setFx, cur as curState, n, dDot, esc, icon, pct } from './fmt.js';
 import { errBox, setImgIndex } from './ui.js';
 import { bigMovers } from './calc.js';
 import { mountHeaderSearch, renderSearch } from './views/search.js';
-import * as today from './views/today.js?v=20261216a';
+import * as today from './views/today.js?v=20261217a';
 import * as capital from './views/capital.js';
 import * as hood from './views/hood.js?v=20261216b';
 import * as watchView from './views/watch.js';

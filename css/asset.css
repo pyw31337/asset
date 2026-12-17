@@ -734,7 +734,8 @@ table.tbl{width:100%;border-collapse:collapse;min-width:0}
 }
 
 /* ---------- 스파크라인 · 자산 목록 ---------- */
-.spk{display:inline-block;vertical-align:middle;overflow:visible}
+.spk{display:inline-block;vertical-align:middle;overflow:visible;max-width:100%}
+.spk.spark-wide{display:block;width:100%;max-width:320px;height:auto}
 .spkcell{width:104px;text-align:right;padding-left:var(--lds-sp-2, 8px) !important}
 .spkcell .spk{width:100%;max-width:96px;height:26px}
 table.tbl.assets .rankcell{width:30px;padding-right:var(--lds-sp-2, 8px)}
