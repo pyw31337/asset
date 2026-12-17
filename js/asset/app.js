@@ -14,8 +14,8 @@ import * as detail from './views/detail.js';
 import * as taste from './views/taste.js?v=20261215a';
 import * as me from './views/me.js?v=20261215b';
 import * as stocks from './views/stocks.js';
-import * as laws from './views/laws.js?v=20261217a';
-import { mountLawBar } from './lawbar.js?v=20261217a';
+import * as laws from './views/laws.js?v=20261217c';
+import { mountLawBar } from './lawbar.js?v=20261217c';
 
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
 /* 상단 내비게이션은 공용 메뉴만(LDS v5.3 §14). 좋아요·내 자산은 우측 [마이페이지] 안으로. */

@@ -1,6 +1,6 @@
 // 부동산 법안 — 역대 부동산 관련 법안을 분야·정부·부처·상태로 걸러 보고, 법안별 타임라인과
 // 개정이유·처벌 조항·계도기간·관련 판례를 한 화면에서 확인한다. 원장은 렛츠로(law)의 부동산 법안 원장.
-import { lawIndex, lawDetail, krDate, lawUrl, newsUrl, CAT_HINT, STATUS_TONE } from '../lawsdata.js';
+import { lawIndex, lawDetail, krDate, lawUrl, newsUrl, CAT_HINT, STATUS_TONE } from '../lawsdata.js?v=20261217c';
 import { empty, errBox } from '../ui.js';
 import { esc, icon, tip, n } from '../fmt.js';
 
@@ -10,7 +10,7 @@ const SPECIAL_F = [['', '특별법 전체'], ['1', '특별법만'], ['0', '일�
 const SORT_F = [['recent', '최근 활동순'], ['propose', '발의일순'], ['eff', '시행일순'], ['name', '이름순']];
 
 const S = {
-  q: '', cat: '', gov: '', ministry: '', status: '', special: '', sort: 'recent',
+  q: '', cat: '', gov: '', ministry: '', minister: '', status: '', special: '', sort: 'recent',
   shown: PAGE, openNo: '', pendingNo: '',
 };
 
@@ -53,7 +53,7 @@ export async function render(root, route = {}) {
       <div class="sh"><span class="no">01</span><h2>법안 찾기</h2><span class="meta">${n(idx.count)}건 · 분야 ${idx.cats.length}개</span></div>
       <div class="lw-f">
         <label class="search lw-q"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-          <input type="search" data-f="q" placeholder="법안 이름·부처로 찾기 (예: 임대차, 종부세, 국토교통부)" aria-label="법안 검색" value="${esc(S.q)}" autocomplete="off"></label>
+          <input type="search" data-f="q" placeholder="법안 이름·부처·장관으로 찾기 (예: 임대차, 종부세, 원희룡)" aria-label="법안 검색" value="${esc(S.q)}" autocomplete="off"></label>
         <div class="chips lw-cats" data-cats>
           <button type="button" data-cat="" class="${S.cat ? '' : 'on'}">분야 전체<span class="count">${n(idx.count)}</span></button>
           ${idx.cats.map(([c, k]) => `<button type="button" data-cat="${esc(c)}" class="${S.cat === c ? 'on' : ''}">${esc(c)}<span class="count">${n(k)}</span></button>`).join('')}
@@ -61,6 +61,7 @@ export async function render(root, route = {}) {
         <div class="lw-frow">
           <label class="lw-sel"><span>정부</span><select data-f="gov">${opts([['', '전체 정부'], ...idx.govs], S.gov)}</select></label>
           <label class="lw-sel"><span>소관부처</span><select data-f="ministry">${opts([['', '전체 부처'], ...idx.ministries], S.ministry)}</select></label>
+          <label class="lw-sel"><span>장관</span><select data-f="minister">${opts([['', '전체 장관'], ...idx.ministers], S.minister)}</select></label>
           <label class="lw-sel"><span>상태</span><select data-f="status">${opts(STATUS_F, S.status)}</select></label>
           <label class="lw-sel"><span>특별법</span><select data-f="special">${opts(SPECIAL_F, S.special)}</select></label>
           <label class="lw-sel"><span>정렬</span><select data-f="sort">${opts(SORT_F, S.sort)}</select></label>
@@ -77,7 +78,7 @@ export async function render(root, route = {}) {
   const apply = () => {
     const rows = filter(idx);
     sumEl.innerHTML = rows.length
-      ? `<b>${n(rows.length)}건</b>${S.q ? ` · ‘${esc(S.q)}’ 검색` : ''}${S.cat ? ` · ${esc(S.cat)}` : ''}${S.status ? ` · ${esc(statusLabelOf(S.status))}` : ''}${S.special === '1' ? ' · 특별법만' : S.special === '0' ? ' · 일반법만' : ''}`
+      ? `<b>${n(rows.length)}건</b>${S.q ? ` · ‘${esc(S.q)}’ 검색` : ''}${S.cat ? ` · ${esc(S.cat)}` : ''}${S.minister ? ` · ${esc(S.minister)} 장관` : ''}${S.status ? ` · ${esc(statusLabelOf(S.status))}` : ''}${S.special === '1' ? ' · 특별법만' : S.special === '0' ? ' · 일반법만' : ''}`
       : '조건에 맞는 법안이 없습니다';
     drawRows(list, rows);
   };
@@ -170,6 +171,7 @@ function filter(idx) {
     if (S.cat && r.cat !== S.cat) return false;
     if (S.gov && r.gov !== S.gov) return false;
     if (S.ministry && r.ministry !== S.ministry) return false;
+    if (S.minister && r.minister !== S.minister) return false;
     if (S.status && statusKey(r.status) !== S.status) return false;
     if (S.special === '1' && !r.special) return false;
     if (S.special === '0' && r.special) return false;

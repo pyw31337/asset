@@ -63,7 +63,7 @@ export function lawIndex() {
       // 최근 활동 = 발의·본회의·공포 중 가장 늦은 날짜. 시행일은 법이 된 뒤의 날짜라 따로 둔다
       // (20년 전 법이 내년 시행이라는 이유로 목록 맨 위에 오지 않게).
       r.recent = [r.proc, r.prom, r.propose].filter(Boolean).sort().pop() || '';
-      r.hay = [r.name, r.short, r.cat, r.gov, r.ministry, r.result].join(' ').toLowerCase();
+      r.hay = [r.name, r.short, r.cat, r.gov, r.ministry, r.minister, r.result].join(' ').toLowerCase();
       return r;
     });
     const byNo = new Map(rows.map((r) => [r.no, r]));
@@ -77,7 +77,7 @@ export function lawIndex() {
     return {
       schema: raw.schema, generatedAt: raw.generated_at, source: raw.source,
       count: rows.length, rows, byNo, shards,
-      cats: countBy('cat'), govs: countBy('gov'), ministries: countBy('ministry'),
+      cats: countBy('cat'), govs: countBy('gov'), ministries: countBy('ministry'), ministers: countBy('minister'),
     };
   }).catch((e) => { pending = null; throw e; });
   return pending;
