@@ -1,0 +1,875 @@
+{
+ "schema": "lets_asset_interests_v1",
+ "date": "2026-12-18",
+ "generated_at": "2026-12-18T04:06:12+09:00",
+ "title": "고려대학교 동문 13명의 상장주식 13.3조",
+ "kicker": "학연 · 자본",
+ "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>고려대학교</b>이 있는 사람 중 <b>13명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>13.3조</b>입니다. 이 가운데 <b>1쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>11건</b>입니다.",
+ "theme": {
+  "type": "school",
+  "type_label": "학연",
+  "key": "고려대학교",
+  "label": "고려대학교",
+  "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
+  "shared_corp": []
+ },
+ "stats": {
+  "people": 13,
+  "cap_krw": 13289615206575,
+  "flows": 24,
+  "dated_flows": 11,
+  "edges": 18,
+  "family_pairs": 1,
+  "corp_pairs": 4
+ },
+ "facts": [
+  {
+   "label": "관계로 묶인 사람",
+   "value": "13명"
+  },
+  {
+   "label": "신고된 상장주식",
+   "value": "13.3조"
+  },
+  {
+   "label": "가족 연결",
+   "value": "1쌍"
+  },
+  {
+   "label": "공동 지분",
+   "value": "4쌍"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "h:고려대학교",
+    "kind": "hub",
+    "type": "학연",
+    "name": "고려대학교",
+    "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
+    "count": 13,
+    "total": 1001
+   },
+   {
+    "id": "p:구본능",
+    "kind": "person",
+    "name": "구본능",
+    "role": "지분",
+    "desc": "대한민국의 기업가, 희성 그룹 회장",
+    "cap_krw": 492934526700,
+    "rank": 78,
+    "top_corp": "LG",
+    "pct": 3.17,
+    "photo": null,
+    "qid": "Q16177963",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EB%B3%B8%EB%8A%A5",
+    "source": "https://www.wikidata.org/wiki/Q16177963",
+    "educations": [
+     "경남중학교",
+     "경남고등학교",
+     "고려대학교 경영학 학사"
+    ],
+    "birth": [
+     "부산광역시"
+    ],
+    "family": {
+     "father": [
+      "구자경 (기업인)"
+     ]
+    }
+   },
+   {
+    "id": "p:구자균",
+    "kind": "person",
+    "name": "구자균",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 171409338000,
+    "rank": 214,
+    "top_corp": "LS",
+    "pct": 1.9,
+    "photo": null,
+    "qid": "Q16080095",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EC%9E%90%EA%B7%A0",
+    "source": "https://www.wikidata.org/wiki/Q16080095",
+    "educations": [
+     "고려대학교"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:구자열",
+    "kind": "person",
+    "name": "구자열",
+    "role": "지분 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 189663053420,
+    "rank": 194,
+    "top_corp": "LS",
+    "pct": 1.94,
+    "photo": null,
+    "qid": "Q12585525",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EC%9E%90%EC%97%B4",
+    "source": "https://www.wikidata.org/wiki/Q12585525",
+    "educations": [
+     "고려대학교"
+    ],
+    "birth": [
+     "경상남도 진주시"
+    ],
+    "family": {}
+   },
+   {
+    "id": "p:구자용",
+    "kind": "person",
+    "name": "구자용",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 214520168000,
+    "rank": 174,
+    "top_corp": "LS",
+    "pct": 2.47,
+    "photo": null,
+    "qid": "Q16080097",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EC%9E%90%EC%9A%A9",
+    "source": "https://www.wikidata.org/wiki/Q16080097",
+    "educations": [
+     "고려대학교"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:김준기",
+    "kind": "person",
+    "name": "김준기",
+    "role": "지분 · 임원 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 939673198250,
+    "rank": 38,
+    "top_corp": "DB손해보험",
+    "pct": 6.43,
+    "photo": null,
+    "qid": "Q16080438",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EC%A4%80%EA%B8%B0",
+    "source": "https://www.wikidata.org/wiki/Q16080438",
+    "educations": [
+     "고려대학교"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:김현욱",
+    "kind": "person",
+    "name": "김현욱",
+    "role": "임원",
+    "desc": "대한민국의 정치인, 군소정당 대표 (1963년생)",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "하이트진로",
+    "pct": null,
+    "photo": null,
+    "qid": "Q85010314",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%ED%98%84%EC%9A%B1",
+    "source": "https://www.wikidata.org/wiki/Q85010314",
+    "educations": [
+     "영남대학교",
+     "고려대학교",
+     "경기대학교"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:박정원",
+    "kind": "person",
+    "name": "박정원",
+    "role": "지분 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 857476909050,
+    "rank": 44,
+    "top_corp": "두산",
+    "pct": 7.97,
+    "photo": null,
+    "qid": "Q20947315",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%EC%A0%95%EC%9B%90",
+    "source": "https://www.wikidata.org/wiki/Q20947315",
+    "educations": [
+     "고려대학교"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:신동원",
+    "kind": "person",
+    "name": "신동원",
+    "role": "지분 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 180128213500,
+    "rank": 210,
+    "top_corp": "농심홀딩스",
+    "pct": 42.92,
+    "photo": null,
+    "qid": "Q12604199",
+    "people": "https://pyw31337.github.io/people/?q=%EC%8B%A0%EB%8F%99%EC%9B%90",
+    "source": "https://www.wikidata.org/wiki/Q12604199",
+    "educations": [
+     "신일고등학교",
+     "고려대학교 대학원 무역학 석사"
+    ],
+    "birth": [
+     "부산광역시"
+    ],
+    "family": {}
+   },
+   {
+    "id": "p:이재현",
+    "kind": "person",
+    "name": "이재현",
+    "role": "지분",
+    "desc": "CJ 그룹 회장",
+    "cap_krw": 1537446213005,
+    "rank": 23,
+    "top_corp": "CJ",
+    "pct": 42.07,
+    "photo": null,
+    "qid": "Q16091081",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%9E%AC%ED%98%84",
+    "source": "https://www.wikidata.org/wiki/Q16091081",
+    "educations": [
+     "경복고등학교",
+     "고려대학교 법과대학 법학 학사"
+    ],
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {
+     "father": [
+      "이맹희"
+     ],
+     "spouse": [
+      "김희재"
+     ]
+    }
+   },
+   {
+    "id": "p:정몽규",
+    "kind": "person",
+    "name": "정몽규",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 481578872250,
+    "rank": 79,
+    "top_corp": "HDC",
+    "pct": 33.68,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung.m.g.JPG?width=320",
+    "qid": "Q12615584",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EA%B7%9C",
+    "source": "https://www.wikidata.org/wiki/Q12615584",
+    "educations": [
+     "용산고등학교",
+     "고려대학교 경영학 학사",
+     "옥스퍼드 대학교 PPE(철학∙정치∙경제) 학사∙석사"
+    ],
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {
+     "father": [
+      "정세영"
+     ]
+    }
+   },
+   {
+    "id": "p:최태원",
+    "kind": "person",
+    "name": "최태원",
+    "role": "지분 · 임원 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 7373311075600,
+    "rank": 4,
+    "top_corp": "SK",
+    "pct": 17.9,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Korea_Portuguese_Business_Forum_01_%28cropped%29.jpg?width=320",
+    "qid": "Q84040",
+    "people": "https://pyw31337.github.io/people/?q=%EC%B5%9C%ED%83%9C%EC%9B%90",
+    "source": "https://www.wikidata.org/wiki/Q84040",
+    "educations": [
+     "~ 1979년: 신일고등학교",
+     "고려대학교",
+     "~ 1983년: 고려대학교 물리학 학사",
+     "~ 1989년: 시카고 대학교 대학원 경제학 박사"
+    ],
+    "birth": [
+     "수원시",
+     "경기도"
+    ],
+    "family": {
+     "father": [
+      "최종현"
+     ],
+     "mother": [
+      "박계희"
+     ],
+     "spouse": [
+      "노소영"
+     ]
+    }
+   },
+   {
+    "id": "p:허준홍",
+    "kind": "person",
+    "name": "허준홍",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 381902901000,
+    "rank": 106,
+    "top_corp": "GS",
+    "pct": 4.67,
+    "photo": null,
+    "qid": "Q69696417",
+    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%A4%80%ED%99%8D",
+    "source": "https://www.wikidata.org/wiki/Q69696417",
+    "educations": [
+     "고려대학교"
+    ],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:허창수",
+    "kind": "person",
+    "name": "허창수",
+    "role": "지분 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 469570737800,
+    "rank": 81,
+    "top_corp": "GS",
+    "pct": 4.68,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Huh_Chang-Soo_%28cropped%29.jpg?width=320",
+    "qid": "Q11286023",
+    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%B0%BD%EC%88%98",
+    "source": "https://www.wikidata.org/wiki/Q11286023",
+    "educations": [
+     "경남고등학교",
+     "고려대학교 경영학 학사",
+     "세인트루이스 대학교 경영대학원 경영학 석사"
+    ],
+    "birth": [
+     "진주시"
+    ],
+    "family": {
+     "spouse": [
+      "이주영"
+     ]
+    }
+   },
+   {
+    "id": "c:구자경 (기업인)",
+    "kind": "context",
+    "name": "구자경 (기업인)",
+    "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   }
+  ],
+  "edges": [
+   {
+    "a": "h:고려대학교",
+    "b": "p:구본능",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:고려대학교",
+    "b": "p:구자균",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:고려대학교",
+    "b": "p:구자열",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:고려대학교",
+    "b": "p:구자용",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:고려대학교",
+    "b": "p:김준기",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:고려대학교",
+    "b": "p:김현욱",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:고려대학교",
+    "b": "p:박정원",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:고려대학교",
+    "b": "p:신동원",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:고려대학교",
+    "b": "p:이재현",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:고려대학교",
+    "b": "p:정몽규",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:고려대학교",
+    "b": "p:최태원",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:고려대학교",
+    "b": "p:허준홍",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:고려대학교",
+    "b": "p:허창수",
+    "type": "학연",
+    "label": "고려대학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구자균",
+    "b": "p:구자열",
+    "type": "공동 지분",
+    "label": "E1",
+    "evidence": "DART 공시에 두 사람의 E1 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구자균",
+    "b": "p:구자용",
+    "type": "공동 지분",
+    "label": "E1",
+    "evidence": "DART 공시에 두 사람의 E1 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구자열",
+    "b": "p:구자용",
+    "type": "공동 지분",
+    "label": "E1",
+    "evidence": "DART 공시에 두 사람의 E1 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:허준홍",
+    "b": "p:허창수",
+    "type": "공동 지분",
+    "label": "GS",
+    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구본능",
+    "b": "c:구자경 (기업인)",
+    "type": "가족",
+    "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "person": "최태원",
+   "kind": "임원·주요주주",
+   "corp": "SK",
+   "code": "034730",
+   "shares": -1653924,
+   "pct": 15.49,
+   "pct_change": -2.8,
+   "value_krw": -939428832000,
+   "date": "2026-11-05",
+   "basis": "대표이사(회장)",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000332",
+   "naver": "https://m.stock.naver.com/domestic/stock/034730"
+  },
+  {
+   "person": "김현욱",
+   "kind": "임원·주요주주",
+   "corp": "하이트진로",
+   "code": "000080",
+   "shares": 1999,
+   "pct": 0.0,
+   "pct_change": 0.0,
+   "value_krw": 32643670,
+   "date": "2026-11-24",
+   "basis": "상무보",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000418",
+   "naver": "https://m.stock.naver.com/domestic/stock/000080"
+  },
+  {
+   "person": "구자열",
+   "kind": "5% 대량보유",
+   "corp": "LS",
+   "code": "006260",
+   "shares": 0,
+   "pct": 33.11,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-12-11",
+   "basis": "5% 대량보유 · 특별관계자 보유주식수 변동\n특별관계자 보유주식에 관한 계약 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000618",
+   "naver": "https://m.stock.naver.com/domestic/stock/006260"
+  },
+  {
+   "person": "김준기",
+   "kind": "5% 대량보유",
+   "corp": "DB손해보험",
+   "code": "005830",
+   "shares": 390,
+   "pct": 27.84,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-12-04",
+   "basis": "5% 대량보유 · - 특별관계자 추가 및 특별관계자의 보유 주식 수의 변동\n- 특별관계자 보유 주식 중 일부 주식 계약 사항 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000140",
+   "naver": "https://m.stock.naver.com/domestic/stock/005830"
+  },
+  {
+   "person": "김준기",
+   "kind": "5% 대량보유",
+   "corp": "DB손해보험",
+   "code": "005830",
+   "shares": 400,
+   "pct": 27.84,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-11-18",
+   "basis": "5% 대량보유 · - 특별관계자의 보유 주식 수의 변동\n- 특별관계자 보유 주식 중 일부 주식 계약 사항 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261118000230",
+   "naver": "https://m.stock.naver.com/domestic/stock/005830"
+  },
+  {
+   "person": "김준기",
+   "kind": "5% 대량보유",
+   "corp": "DB손해보험",
+   "code": "005830",
+   "shares": 100,
+   "pct": 27.84,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-11-09",
+   "basis": "5% 대량보유 · - 특별관계자 추가로 인한 특별관계자 수 및 보유 주식\n 수의 변동",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000374",
+   "naver": "https://m.stock.naver.com/domestic/stock/005830"
+  },
+  {
+   "person": "박정원",
+   "kind": "5% 대량보유",
+   "corp": "두산",
+   "code": "000150",
+   "shares": 0,
+   "pct": 46.68,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-11-27",
+   "basis": "5% 대량보유 · 계약 내용의 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001607",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "신동원",
+   "kind": "5% 대량보유",
+   "corp": "농심",
+   "code": "004370",
+   "shares": 0,
+   "pct": 44.24,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-11-20",
+   "basis": "5% 대량보유 · 보유주식등에 관한 계약내용 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120000207",
+   "naver": "https://m.stock.naver.com/domestic/stock/004370"
+  },
+  {
+   "person": "최태원",
+   "kind": "5% 대량보유",
+   "corp": "SK",
+   "code": "034730",
+   "shares": 0,
+   "pct": 23.2,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-12-08",
+   "basis": "5% 대량보유 · 보유주식등에 관한 계약의 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000249",
+   "naver": "https://m.stock.naver.com/domestic/stock/034730"
+  },
+  {
+   "person": "최태원",
+   "kind": "5% 대량보유",
+   "corp": "SK",
+   "code": "034730",
+   "shares": -1775521,
+   "pct": 23.2,
+   "pct_change": -2.45,
+   "value_krw": null,
+   "date": "2026-11-05",
+   "basis": "5% 대량보유 · 보유주식등의 수 변동, 특별관계자 변동,\n보유주식등에 관한 계약의 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000317",
+   "naver": "https://m.stock.naver.com/domestic/stock/034730"
+  },
+  {
+   "person": "허창수",
+   "kind": "5% 대량보유",
+   "corp": "GS건설",
+   "code": "006360",
+   "shares": -249365,
+   "pct": 22.73,
+   "pct_change": -0.29,
+   "value_krw": null,
+   "date": "2026-12-07",
+   "basis": "5% 대량보유 · 특별관계자의 보유주식 일부 처분에 따른 보유주식 수 \n및 보유비율 변동",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000325",
+   "naver": "https://m.stock.naver.com/domestic/stock/006360"
+  },
+  {
+   "person": "최태원",
+   "kind": "지분",
+   "corp": "SK",
+   "code": "034730",
+   "shares": 12975472,
+   "pct": 17.9,
+   "value_krw": 7370068096000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SK",
+   "naver": "https://m.stock.naver.com/domestic/stock/034730"
+  },
+  {
+   "person": "이재현",
+   "kind": "지분",
+   "corp": "CJ",
+   "code": "001040",
+   "shares": 12275574,
+   "pct": 42.07,
+   "value_krw": 1500075142800,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=CJ",
+   "naver": "https://m.stock.naver.com/domestic/stock/001040"
+  },
+  {
+   "person": "박정원",
+   "kind": "지분",
+   "corp": "두산",
+   "code": "000150",
+   "shares": 1291003,
+   "pct": 7.97,
+   "value_krw": 823659914000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "김준기",
+   "kind": "지분",
+   "corp": "DB손해보험",
+   "code": "005830",
+   "shares": 4208500,
+   "pct": 6.43,
+   "value_krw": 701556950000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=DB%EC%86%90%ED%95%B4%EB%B3%B4%ED%97%98",
+   "naver": "https://m.stock.naver.com/domestic/stock/005830"
+  },
+  {
+   "person": "구본능",
+   "kind": "지분",
+   "corp": "LG",
+   "code": "003550",
+   "shares": 4790423,
+   "pct": 3.17,
+   "value_krw": 492934526700,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG",
+   "naver": "https://m.stock.naver.com/domestic/stock/003550"
+  },
+  {
+   "person": "정몽규",
+   "kind": "지분",
+   "corp": "HDC",
+   "code": "012630",
+   "shares": 20120129,
+   "pct": 33.68,
+   "value_krw": 447672870250,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HDC",
+   "naver": "https://m.stock.naver.com/domestic/stock/012630"
+  },
+  {
+   "person": "허창수",
+   "kind": "지분",
+   "corp": "GS",
+   "code": "078930",
+   "shares": 4344995,
+   "pct": 4.68,
+   "value_krw": 318922633000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+   "naver": "https://m.stock.naver.com/domestic/stock/078930"
+  },
+  {
+   "person": "허준홍",
+   "kind": "지분",
+   "corp": "GS",
+   "code": "078930",
+   "shares": 4339515,
+   "pct": 4.67,
+   "value_krw": 318520401000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+   "naver": "https://m.stock.naver.com/domestic/stock/078930"
+  },
+  {
+   "person": "신동원",
+   "kind": "지분",
+   "corp": "농심홀딩스",
+   "code": "072710",
+   "shares": 1990367,
+   "pct": 42.92,
+   "value_krw": 180128213500,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%86%8D%EC%8B%AC%ED%99%80%EB%94%A9%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/072710"
+  },
+  {
+   "person": "구자용",
+   "kind": "지분",
+   "corp": "LS",
+   "code": "006260",
+   "shares": 771440,
+   "pct": 2.47,
+   "value_krw": 174731160000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS",
+   "naver": "https://m.stock.naver.com/domestic/stock/006260"
+  },
+  {
+   "person": "허창수",
+   "kind": "지분",
+   "corp": "GS건설",
+   "code": "006360",
+   "shares": 5089463,
+   "pct": 5.95,
+   "value_krw": 150648104800,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS%EA%B1%B4%EC%84%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/006360"
+  },
+  {
+   "person": "구자열",
+   "kind": "지분",
+   "corp": "LS",
+   "code": "006260",
+   "shares": 603739,
+   "pct": 1.94,
+   "value_krw": 136746883500,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS",
+   "naver": "https://m.stock.naver.com/domestic/stock/006260"
+  },
+  {
+   "person": "구자균",
+   "kind": "지분",
+   "corp": "LS",
+   "code": "006260",
+   "shares": 594340,
+   "pct": 1.9,
+   "value_krw": 134618010000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS",
+   "naver": "https://m.stock.naver.com/domestic/stock/006260"
+  }
+ ],
+ "sources": [
+  {
+   "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
+   "url": "https://pyw31337.github.io/people/"
+  },
+  {
+   "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
+   "url": "https://dart.fss.or.kr"
+  }
+ ],
+ "caveats": [
+  "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
+  "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
+  "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
+  "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
+ ],
+ "inputs": {
+  "rich_people": 300,
+  "insider_rows": 644,
+  "major5_rows": 284,
+  "disclosures": 500
+ },
+ "theme_key": "school:고려대학교",
+ "backfill": false
+}
