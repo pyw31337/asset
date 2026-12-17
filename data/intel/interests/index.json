@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-17T05:58:55+09:00",
+ "updated_at": "2026-12-17T12:01:02+09:00",
  "count": 16,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
   {
    "date": "2026-12-17",
-   "title": "경기초등학교 동문, 같은 삼성생명 주식을 들고 있다",
-   "theme_type": "school",
-   "theme_label": "경기초등학교",
-   "theme_key": "school:경기초등학교",
-   "people": 3,
-   "cap_krw": 25290613557600,
-   "flows": 7
+   "title": "파두 — 지분이 겹치는 4명, 1,814억",
+   "theme_type": "corp",
+   "theme_label": "파두",
+   "theme_key": "corp:파두",
+   "people": 4,
+   "cap_krw": 181376448000,
+   "flows": 4
   },
   {
    "date": "2026-12-16",

@@ -1,353 +1,267 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-17",
- "generated_at": "2026-12-17T05:58:55+09:00",
- "title": "경기초등학교 동문, 같은 삼성생명 주식을 들고 있다",
- "kicker": "학연 · 자본",
- "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>경기초등학교</b>이 있는 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>25.3조</b>입니다. 삼성생명 주식은 이 중 두 사람 이상이 함께 들고 있습니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
+ "generated_at": "2026-12-17T12:01:02+09:00",
+ "title": "파두 — 지분이 겹치는 4명, 1,814억",
+ "kicker": "한 회사 · 자본",
+ "lede": "렛츠에셋 DART 자료에 <b>파두</b> 지분·매매가 함께 나오는 사람 중 <b>4명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>1,814억</b>입니다. 최근 45일 안에 남긴 공시 기록은 <b>3건</b>입니다.",
  "theme": {
-  "type": "school",
-  "type_label": "학연",
-  "key": "경기초등학교",
-  "label": "경기초등학교",
-  "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
-  "shared_corp": [
-   "삼성생명"
-  ]
+  "type": "corp",
+  "type_label": "한 회사",
+  "key": "파두",
+  "label": "파두",
+  "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
+  "shared_corp": []
  },
  "stats": {
-  "people": 3,
-  "cap_krw": 25290613557600,
-  "flows": 7,
-  "dated_flows": 2,
-  "edges": 8,
-  "family_pairs": 4,
-  "corp_pairs": 1
+  "people": 4,
+  "cap_krw": 181376448000,
+  "flows": 4,
+  "dated_flows": 3,
+  "edges": 10,
+  "family_pairs": 0,
+  "corp_pairs": 6
  },
  "facts": [
   {
    "label": "관계로 묶인 사람",
-   "value": "3명"
+   "value": "4명"
   },
   {
    "label": "신고된 상장주식",
-   "value": "25.3조"
+   "value": "1,814억"
   },
   {
    "label": "가족 연결",
-   "value": "4쌍"
+   "value": "—"
   },
   {
    "label": "공동 지분",
-   "value": "1쌍"
+   "value": "6쌍"
   }
  ],
  "graph": {
   "nodes": [
    {
-    "id": "h:경기초등학교",
+    "id": "h:파두",
     "kind": "hub",
-    "type": "학연",
-    "name": "경기초등학교",
-    "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
-    "count": 3,
+    "type": "한 회사",
+    "name": "파두",
+    "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
+    "count": 4,
     "total": null
    },
    {
-    "id": "p:이서현",
+    "id": "p:남이현",
     "kind": "person",
-    "name": "이서현",
+    "name": "남이현",
     "role": "지분",
-    "desc": "기업인",
-    "cap_krw": 570715942500,
-    "rank": 66,
-    "top_corp": "삼성생명",
-    "pct": 1.15,
+    "desc": "파두 파두 대표이사",
+    "cap_krw": 181376448000,
+    "rank": 202,
+    "top_corp": "파두",
+    "pct": 11.53,
     "photo": null,
-    "qid": "Q12611701",
-    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%84%9C%ED%98%84",
-    "source": "https://www.wikidata.org/wiki/Q12611701",
-    "educations": [
-     "경기초등학교",
-     "서울예술고등학교",
-     "파슨스 디자인 스쿨 학사",
-     "예원학교"
-    ],
-    "birth": [
-     "서울특별시"
-    ],
-    "family": {
-     "father": [
-      "이건희"
-     ],
-     "mother": [
-      "홍라희"
-     ],
-     "spouse": [
-      "김재열"
-     ]
-    }
+    "qid": "p-aea94fc449ef",
+    "people": "https://pyw31337.github.io/people/?q=%EB%82%A8%EC%9D%B4%ED%98%84",
+    "source": "https://www.wikidata.org/wiki/p-aea94fc449ef",
+    "educations": [],
+    "birth": [],
+    "family": {}
    },
    {
-    "id": "p:이재용",
+    "id": "p:박종현",
     "kind": "person",
-    "name": "이재용",
-    "role": "지분 · 임원 · 5%",
-    "desc": "대한민국의 기업인",
-    "cap_krw": 24172215696700,
-    "rank": 1,
-    "top_corp": "삼성전자",
-    "pct": 1.67,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Jae-yong_in_2016.jpg?width=320",
-    "qid": "Q624109",
-    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%9E%AC%EC%9A%A9",
-    "source": "https://www.wikidata.org/wiki/Q624109",
-    "educations": [
-     "경기초등학교",
-     "청운중학교",
-     "경복고등학교",
-     "서울대학교 동양사학 학사"
-    ],
-    "birth": [
-     "워싱턴 D.C.",
-     "서울특별시"
-    ],
-    "family": {
-     "father": [
-      "이건희"
-     ],
-     "mother": [
-      "홍라희"
-     ],
-     "spouse": [
-      "임세령"
-     ]
-    }
+    "name": "박종현",
+    "role": "임원",
+    "desc": "파두 파두 상무",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "파두",
+    "pct": null,
+    "photo": null,
+    "qid": "elite-6d8a34df2536",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%EC%A2%85%ED%98%84",
+    "source": "https://www.wikidata.org/wiki/elite-6d8a34df2536",
+    "educations": [],
+    "birth": [],
+    "family": {}
    },
    {
-    "id": "p:정용진",
+    "id": "p:조재근",
     "kind": "person",
-    "name": "정용진",
-    "role": "지분",
-    "desc": "대한민국의 기업가, 신세계 부회장",
-    "cap_krw": 547681918400,
-    "rank": 70,
-    "top_corp": "이마트",
-    "pct": 28.85,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A0%95%EC%9A%A9%EC%A7%84-%EC%8B%A0%EC%84%B8%EA%B3%84%EA%B7%B8%EB%A3%B9-%EB%B6%80%ED%9A%8C%EC%9E%A5_Chung_Yong-jin.jpg?width=320",
-    "qid": "Q16091679",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%9A%A9%EC%A7%84",
-    "source": "https://www.wikidata.org/wiki/Q16091679",
-    "educations": [
-     "경기초등학교",
-     "청운중학교",
-     "경복고등학교",
-     "브라운 대학교 경제학 학사"
-    ],
-    "birth": [
-     "서울특별시"
-    ],
-    "family": {
-     "father": [
-      "정재은"
-     ],
-     "mother": [
-      "이명희"
-     ],
-     "spouse": [
-      "고현정"
-     ]
-    }
+    "name": "조재근",
+    "role": "임원",
+    "desc": "파두 파두 상무",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "파두",
+    "pct": null,
+    "photo": null,
+    "qid": "elite-441477814121",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A1%B0%EC%9E%AC%EA%B7%BC",
+    "source": "https://www.wikidata.org/wiki/elite-441477814121",
+    "educations": [],
+    "birth": [],
+    "family": {}
    },
    {
-    "id": "c:이건희",
-    "kind": "context",
-    "name": "이건희",
-    "rel": "부",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
-   },
-   {
-    "id": "c:홍라희",
-    "kind": "context",
-    "name": "홍라희",
-    "rel": "모",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
-   },
-   {
-    "id": "c:김재열",
-    "kind": "context",
-    "name": "김재열",
-    "rel": "배우자",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
-   },
-   {
-    "id": "c:임세령",
-    "kind": "context",
-    "name": "임세령",
-    "rel": "배우자",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+    "id": "p:최석진",
+    "kind": "person",
+    "name": "최석진",
+    "role": "임원",
+    "desc": "파두 파두 상무",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "파두",
+    "pct": null,
+    "photo": null,
+    "qid": "p-1294f08518f1",
+    "people": "https://pyw31337.github.io/people/?q=%EC%B5%9C%EC%84%9D%EC%A7%84",
+    "source": "https://www.wikidata.org/wiki/p-1294f08518f1",
+    "educations": [],
+    "birth": [],
+    "family": {}
    }
   ],
   "edges": [
    {
-    "a": "h:경기초등학교",
-    "b": "p:이서현",
-    "type": "학연",
-    "label": "경기초등학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:파두",
+    "b": "p:남이현",
+    "type": "한 회사",
+    "label": "파두",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:경기초등학교",
-    "b": "p:이재용",
-    "type": "학연",
-    "label": "경기초등학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:파두",
+    "b": "p:박종현",
+    "type": "한 회사",
+    "label": "파두",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:경기초등학교",
-    "b": "p:정용진",
-    "type": "학연",
-    "label": "경기초등학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:파두",
+    "b": "p:조재근",
+    "type": "한 회사",
+    "label": "파두",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "p:이서현",
-    "b": "p:이재용",
+    "a": "h:파두",
+    "b": "p:최석진",
+    "type": "한 회사",
+    "label": "파두",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:남이현",
+    "b": "p:박종현",
     "type": "공동 지분",
-    "label": "삼성생명",
-    "evidence": "DART 공시에 두 사람의 삼성생명 지분·매매가 함께 있다",
+    "label": "파두",
+    "evidence": "DART 공시에 두 사람의 파두 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:이서현",
-    "b": "c:이건희",
-    "type": "가족",
-    "label": "부",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "a": "p:남이현",
+    "b": "p:조재근",
+    "type": "공동 지분",
+    "label": "파두",
+    "evidence": "DART 공시에 두 사람의 파두 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:이서현",
-    "b": "c:홍라희",
-    "type": "가족",
-    "label": "모",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "a": "p:남이현",
+    "b": "p:최석진",
+    "type": "공동 지분",
+    "label": "파두",
+    "evidence": "DART 공시에 두 사람의 파두 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:이서현",
-    "b": "c:김재열",
-    "type": "가족",
-    "label": "배우자",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "a": "p:박종현",
+    "b": "p:조재근",
+    "type": "공동 지분",
+    "label": "파두",
+    "evidence": "DART 공시에 두 사람의 파두 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:이재용",
-    "b": "c:임세령",
-    "type": "가족",
-    "label": "배우자",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "a": "p:박종현",
+    "b": "p:최석진",
+    "type": "공동 지분",
+    "label": "파두",
+    "evidence": "DART 공시에 두 사람의 파두 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:조재근",
+    "b": "p:최석진",
+    "type": "공동 지분",
+    "label": "파두",
+    "evidence": "DART 공시에 두 사람의 파두 지분·매매가 함께 있다",
     "conf": "사실"
    }
   ]
  },
  "flows": [
   {
-   "person": "이재용",
+   "person": "박종현",
    "kind": "임원·주요주주",
-   "corp": "삼성전자",
-   "code": "005930",
-   "shares": 11158000,
-   "pct": 1.75,
-   "pct_change": 0.17,
-   "value_krw": 1950418400000,
-   "date": "2026-11-13",
-   "basis": "회장",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001527",
-   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+   "corp": "파두",
+   "code": "440110",
+   "shares": 21450,
+   "pct": 0.07,
+   "pct_change": 0.04,
+   "value_krw": 673530000,
+   "date": "2026-11-25",
+   "basis": "상무",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000692",
+   "naver": "https://m.stock.naver.com/domestic/stock/440110"
   },
   {
-   "person": "이재용",
-   "kind": "5% 대량보유",
-   "corp": "삼성물산",
-   "code": "028260",
-   "shares": -16129,
-   "pct": 38.06,
-   "pct_change": -0.01,
-   "value_krw": null,
-   "date": "2026-12-04",
-   "basis": "5% 대량보유 · 보유주식수 변동 및\n보유주식등에 관한 계약의 변경",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000627",
-   "naver": "https://m.stock.naver.com/domestic/stock/028260"
+   "person": "최석진",
+   "kind": "임원·주요주주",
+   "corp": "파두",
+   "code": "440110",
+   "shares": 4000,
+   "pct": 0.01,
+   "pct_change": 0.01,
+   "value_krw": 125600000,
+   "date": "2026-11-25",
+   "basis": "상무",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000717",
+   "naver": "https://m.stock.naver.com/domestic/stock/440110"
   },
   {
-   "person": "이재용",
+   "person": "조재근",
+   "kind": "임원·주요주주",
+   "corp": "파두",
+   "code": "440110",
+   "shares": 1000,
+   "pct": 0.02,
+   "pct_change": 0.0,
+   "value_krw": 31400000,
+   "date": "2026-11-25",
+   "basis": "상무",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261125000707",
+   "naver": "https://m.stock.naver.com/domestic/stock/440110"
+  },
+  {
+   "person": "남이현",
    "kind": "지분",
-   "corp": "삼성전자",
-   "code": "005930",
-   "shares": 97414196,
-   "pct": 1.67,
-   "value_krw": 17028001460800,
+   "corp": "파두",
+   "code": "440110",
+   "shares": 5776320,
+   "pct": 11.53,
+   "value_krw": 181376448000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
-   "naver": "https://m.stock.naver.com/domestic/stock/005930"
-  },
-  {
-   "person": "이재용",
-   "kind": "지분",
-   "corp": "삼성생명",
-   "code": "032830",
-   "shares": 20879591,
-   "pct": 10.44,
-   "value_krw": 5167698772500,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
-   "naver": "https://m.stock.naver.com/domestic/stock/032830"
-  },
-  {
-   "person": "이재용",
-   "kind": "지분",
-   "corp": "삼성에스디에스",
-   "code": "018260",
-   "shares": 7118713,
-   "pct": 9.2,
-   "value_krw": 1932730579500,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/018260"
-  },
-  {
-   "person": "이서현",
-   "kind": "지분",
-   "corp": "삼성생명",
-   "code": "032830",
-   "shares": 2305923,
-   "pct": 1.15,
-   "value_krw": 570715942500,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
-   "naver": "https://m.stock.naver.com/domestic/stock/032830"
-  },
-  {
-   "person": "정용진",
-   "kind": "지분",
-   "corp": "이마트",
-   "code": "139480",
-   "shares": 7960493,
-   "pct": 28.85,
-   "value_krw": 547681918400,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%9D%B4%EB%A7%88%ED%8A%B8",
-   "naver": "https://m.stock.naver.com/domestic/stock/139480"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%8C%8C%EB%91%90",
+   "naver": "https://m.stock.naver.com/domestic/stock/440110"
   }
  ],
  "sources": [
@@ -369,9 +283,9 @@
  "inputs": {
   "rich_people": 300,
   "insider_rows": 652,
-  "major5_rows": 293,
+  "major5_rows": 294,
   "disclosures": 500
  },
- "theme_key": "school:경기초등학교",
+ "theme_key": "corp:파두",
  "backfill": false
 }
