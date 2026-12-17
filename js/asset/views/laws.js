@@ -1,6 +1,6 @@
 // 부동산 법안 — 역대 부동산 관련 법안을 분야·정부·부처·상태로 걸러 보고, 법안별 타임라인과
 // 개정이유·처벌 조항·계도기간·관련 판례를 한 화면에서 확인한다. 원장은 렛츠로(law)의 부동산 법안 원장.
-import { lawIndex, lawDetail, krDate, lawUrl, newsUrl, CAT_HINT, STATUS_TONE } from '../lawsdata.js?v=20261217c';
+import { lawIndex, lawDetail, lawVotes, krDate, lawUrl, newsUrl, CAT_HINT, STATUS_TONE } from '../lawsdata.js?v=20261218a';
 import { empty, errBox } from '../ui.js';
 import { esc, icon, tip, n } from '../fmt.js';
 
@@ -314,16 +314,34 @@ function fillDetail(list, no, row) {
   box.dataset.det = no;
   box.innerHTML = '<div class="loading">법안 상세를 불러오는 중…</div>';
   row.after(box);
-  lawDetail(no).then((d) => {
+  Promise.all([lawDetail(no), lawVotes()]).then(([d, votes]) => {
     if (S.openNo !== no) return;
     const fact = shownRows.get(no);
-    box.innerHTML = d && fact ? detailHTML(fact, d) : `<p class="note">이 법안의 상세 자료가 아직 원장에 없습니다. <a href="${lawUrl(no)}" target="_blank" rel="noopener">렛츠로에서 원문 보기 ↗</a></p>`;
+    box.innerHTML = d && fact ? detailHTML(fact, d, votes && votes[no]) : `<p class="note">이 법안의 상세 자료가 아직 원장에 없습니다. <a href="${lawUrl(no)}" target="_blank" rel="noopener">렛츠로에서 원문 보기 ↗</a></p>`;
   }).catch((e) => {
     box.innerHTML = `<p class="note">상세를 불러오지 못했습니다. <button type="button" class="lw-retry" data-shard-retry="${esc(no)}">다시 시도</button>${e && e.timeout ? ' (응답이 늦어 멈췄습니다)' : ''}</p>`;
   });
 }
 
-function detailHTML(fact, d) {
+// 국회 본회의 표결 — 찬성률은 표결에 참여한 의원(찬성+반대+기권) 중 찬성 비율, 불참은 따로 센다.
+function voteHTML(v) {
+  if (!v || v.none || v.y == null) return '';
+  const vote = v.y + v.n + v.a;
+  if (!vote) return '';
+  const pct = (x) => (x / (vote + v.x)) * 100;
+  const rate = Math.round((v.y / vote) * 1000) / 10;
+  const parties = Object.entries(v.p || {}).sort((a, b) => b[1].reduce((s, x) => s + x, 0) - a[1].reduce((s, x) => s + x, 0));
+  return `<div class="lw-vote">
+    <h3>국회 본회의 표결 <span class="lw-src">${v.d ? `${krDate(v.d)} · ` : ''}열린국회정보 의원별 표결 집계</span></h3>
+    <div class="lw-vote-sum"><b>찬성 ${rate}%</b><span>찬성 ${n(v.y)} · 반대 ${n(v.n)} · 기권 ${n(v.a)} · 불참 ${n(v.x)}</span></div>
+    <div class="lw-vbar" role="img" aria-label="찬성 ${v.y}명, 반대 ${v.n}명, 기권 ${v.a}명, 불참 ${v.x}명">
+      <i class="y" style="width:${pct(v.y)}%"></i><i class="n" style="width:${pct(v.n)}%"></i><i class="a" style="width:${pct(v.a)}%"></i><i class="x" style="width:${pct(v.x)}%"></i>
+    </div>
+    ${parties.length ? `<table class="lw-vparty"><thead><tr><th>정당</th><th>찬성</th><th>반대</th><th>기권</th><th>불참</th></tr></thead><tbody>${parties.map(([nm, c]) => `<tr><th>${esc(nm)}</th><td>${n(c[0])}</td><td>${n(c[1])}</td><td>${n(c[2])}</td><td>${n(c[3])}</td></tr>`).join('')}</tbody></table>` : ''}
+  </div>`;
+}
+
+function detailHTML(fact, d, vote) {
   const steps = [['발의', fact.propose], ['본회의', fact.proc], ['공포', fact.prom], ['시행', fact.eff]];
   const doneTill = fact.eff ? 4 : fact.prom ? 3 : fact.proc ? 2 : fact.propose ? 1 : 0;
   const summary = (d.summary || '').trim();
@@ -348,6 +366,7 @@ function detailHTML(fact, d) {
         ${steps.map(([k, v], i) => `<li class="${i < doneTill ? 'done' : ''}${i === doneTill - 1 ? ' now' : ''}"><span class="k">${k}</span><b>${v ? krDate(v) : '—'}</b></li>`).join('')}
       </ol>
       <p class="lead lw-where">${whereSentence(fact, d)}</p>
+      ${voteHTML(vote)}
       <div class="lw-blocks">
         <div>
           <h3>내 생활에 어떻게 닿나</h3>

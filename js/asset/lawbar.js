@@ -1,6 +1,6 @@
 // 상단 신규 입법·시행 알림 — 부동산·자산 법안이 시행·가결·공포·발의된 것을 첫 화면 위에 알린다.
 // 접고 펼친 상태는 이 브라우저에 기억한다. 자료: data/law/re_laws_alerts.json (build_law_digest.py)
-import { lawAlerts, krDate } from './lawsdata.js?v=20261217c';
+import { lawAlerts, krDate } from './lawsdata.js?v=20261218a';
 import { esc, icon, n } from './fmt.js';
 
 const KEY = 'asset.lawbar.open';

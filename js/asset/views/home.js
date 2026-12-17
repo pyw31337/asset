@@ -9,7 +9,7 @@ import { n, pct, pctS, esc, icon, wonShort, eokKr, dKr, tip, cls } from '../fmt.
 import { spark } from '../lists.js';
 import { watch, prefs } from '../store.js';
 import * as P from '../portfolio.js';
-import { lawIndex, lawAlerts, krDate } from '../lawsdata.js?v=20261217c';
+import { lawIndex, lawAlerts, krDate } from '../lawsdata.js?v=20261218a';
 
 const auth = () => window.LetsAuth;
 const won = (v) => (v === null || v === undefined || Number.isNaN(Number(v)) ? '—' : eokKr(Math.round(Number(v) / 1e4)));
