@@ -40,7 +40,7 @@ test('표기 형식', () => {
   assert.equal(n(-3), MINUS + '3');
   assert.equal(pct(2.5), '+2.50%');
   assert.equal(pct(-0.4), MINUS + '0.40%');
-  assert.equal(dDot('2026-12-04'), '2026.12.04');
+  assert.equal(dDot('2026-12-04'), '2026.12.04 (금)');   // LDS §27 — 요일까지 붙인다
   assert.equal(n(null), '—');
   assert.ok(wonShort(3.4e11).includes('억'));
 });

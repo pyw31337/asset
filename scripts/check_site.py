@@ -12,9 +12,11 @@ REQUIRED_MARKET = ("^KS11", "^GSPC", "GC=F", "BTC-USD", "KRW=X")
 STATIC_PATHS = ("index.html", "admin/index.html", "admin/admin.js", "listings/index.html", "listings/listings.js", "listings/match.js", "history.html", "compare.html", "js/analysis.js", "js/market.js", "js/history.js",
                 "css/market.css", "css/asset.css", "js/asset/app.js", "js/asset/chart.js",
                 "js/asset/data.js", "js/asset/map.js", "js/asset/lists.js", "js/asset/icons.js",
+                "js/asset/lawsdata.js", "js/asset/lawbar.js", "js/asset/views/laws.js",
                 "js/asset/views/today.js", "js/asset/views/hood.js")
 OPTIONAL_DATA = ("data/admin/status.json", "data/market/universe.json", "data/realestate/summary.json",
                  "data/realestate/apt_index.json", "data/realestate/apt_info.json",
+                 "data/law/re_laws_alerts.json",
                  "data/intel/stories/index.json",
                  "data/intel/disclosures.json", "data/intel/rich_list.json", "data/intel/lawyers.json",
                  "data/intel/insider_trades.json", "data/intel/sec_profiles.json", "data/intel/prime_land.json", "data/intel/rent_summary.json",
@@ -58,6 +60,13 @@ def check(directory):
     summary = directory / "data/realestate/summary.json"
     if summary.exists() and any(row.get("months") for row in json.loads(summary.read_bytes())["regions"]):
         assert (directory / "data/realestate/apt_index.json").is_file(), "missing apartment index"
+    # 부동산 법안 원장(렛츠로 요약본) — 색인과 상세 조각이 함께 있어야 화면이 열린다.
+    # 1.4MB 색인은 배포 대조(바이트 비교)에서 빼고 여기서만 형식을 본다.
+    law_index = directory / "data/law/re_laws.json"
+    if law_index.exists():
+        laws = json.loads(law_index.read_bytes())
+        assert len(laws.get("bills") or []) > 1000, "real-estate law index is empty"
+        assert (directory / "data/law/re_laws" / "d0.json").is_file(), "missing law detail shards"
     stories = directory / "data/intel/stories/index.json"
     if stories.exists():
         for day in {entry["date"] for entry in json.loads(stories.read_bytes())["stories"]}:

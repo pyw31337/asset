@@ -14,6 +14,8 @@ import * as detail from './views/detail.js';
 import * as taste from './views/taste.js?v=20261215a';
 import * as me from './views/me.js?v=20261215b';
 import * as stocks from './views/stocks.js';
+import * as laws from './views/laws.js?v=20261217a';
+import { mountLawBar } from './lawbar.js?v=20261217a';
 
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
 /* 상단 내비게이션은 공용 메뉴만(LDS v5.3 §14). 좋아요·내 자산은 우측 [마이페이지] 안으로. */
@@ -22,7 +24,7 @@ const NAV = [['today', '주식'], ['hood', '부동산']];
 const SUB = {
   stock: [['today', '시장', '#/today'], ['kr', '국내', '#/stocks/kr'], ['us', '미국', '#/stocks/us'], ['etf', 'ETF·ETN', '#/stocks/etf'],
     ['macro', '원자재·환율·금리', '#/stocks/macro'], ['capital', '공시', '#/capital'], ['all', '전 종목', '#/stocks/all']],
-  estate: [['map', '시세·지도', 'map'], ['complex', '단지', 'complex'], ['rent', '전월세', 'rent'], ['dev', '개발·인구', 'dev'], ['cmp', '단지 비교', '#/hood/cmp']],
+  estate: [['map', '시세·지도', 'map'], ['complex', '단지', 'complex'], ['rent', '전월세', 'rent'], ['dev', '개발·인구', 'dev'], ['laws', '법안', '#/hood/laws'], ['cmp', '단지 비교', '#/hood/cmp']],
 };
 function axisOf(name) { return name === 'hood' ? 'estate' : (['watch', 'taste', 'me', 'search'].includes(name) ? null : 'stock'); }
 const app = document.getElementById('app');
@@ -133,6 +135,8 @@ function parseRoute() {
   if (seg[0] === 'watch') return { name: 'watch', tab };
   if (seg[0] === 'hood') {
     if (seg[1] === 'cmp') return { name: 'hood', cmp: true, a: q.get('a') || '', b: q.get('b') || '' };
+    // 부동산 법안 원장 — 지역 선택 없이 열리는 화면(법은 동네와 무관하다)
+    if (seg[1] === 'laws') return { name: 'hood', laws: true, no: q.get('no') || '', cat: q.get('cat') || '', q: qs };
     if (seg[1] === 'r') return { name: 'hood', code: seg[2], umd: seg[3] ? seg.slice(3).join('/') : null, v: seg[3] ? '' : (q.get('v') || 'map') };
     if (seg[1] === 'a') return { name: 'hood', code: seg[2], apt: seg.slice(3).join('/') || null, u: q.get('u'), z: q.get('z') };
     return { name: 'hood', code: null, v: q.get('v') || 'map' };
@@ -148,13 +152,14 @@ async function route() {
   const my = ++gen;
   const r = parseRoute();
   paintNav(r.name === 'search' ? 'search' : r.name);
-  paintSub(r.name, r.name === 'hood' ? (r.cmp ? 'cmp' : (r.v === 'ask' ? 'complex' : r.v)) : r.tab);
+  paintSub(r.name, r.name === 'hood' ? (r.cmp ? 'cmp' : r.laws ? 'laws' : (r.v === 'ask' ? 'complex' : r.v)) : r.tab);
   app.innerHTML = '<div class="loading">불러오는 중…</div>';
   window.scrollTo(0, 0);
   try {
     if (r.name === 'today') await today.render(app);
     else if (r.name === 'stocks') await stocks.render(app, { tab: r.tab });
     else if (r.name === 'capital') await capital.render(app);
+    else if (r.name === 'hood' && r.laws) await laws.render(app, { no: r.no, cat: r.cat, q: r.q });
     else if (r.name === 'hood') await hood.render(app, { code: r.code, umd: r.umd, apt: r.apt, u: r.u, z: r.z, v: r.v, cmp: r.cmp, a: r.a, b: r.b });
     else if (r.name === 'watch') { location.replace(r.tab === 'taste' ? '#/me?tab=taste' : '#/me?tab=watch'); return; }
     else if (r.name === 'taste') { location.replace('#/me?tab=taste'); return; }
@@ -167,12 +172,15 @@ async function route() {
     app.innerHTML = errBox(e);
   }
   if (my !== gen) return;
+  // 상단 법안 알림 — 첫 화면(주식)과 부동산 화면 위에만 붙는다.
+  if (r.name === 'today' || r.name === 'hood') { try { mountLawBar(); } catch (e) { /* 알림은 화면을 막지 않는다 */ } }
+  else { const lb = document.getElementById('lawbar'); if (lb) lb.hidden = true; }
   animate(app);
   foldLong(app, r.name);
   // 화면이 바뀌면 키보드·스크린리더 포커스를 본문 맨 앞으로
   app.setAttribute('tabindex', '-1');
   app.focus({ preventScroll: true });
-  const titles = { today: '오늘 내 자산', stocks: '주식', capital: '자본·공시', hood: '내 동네', watch: '좋아요·취향', taste: '좋아요·취향', me: '마이페이지 · 좋아요·취향', detail: '종목', search: '검색' };
+  const titles = { today: '오늘 내 자산', stocks: '주식', capital: '자본·공시', hood: r.laws ? '부동산 법안' : '내 동네', watch: '좋아요·취향', taste: '좋아요·취향', me: '마이페이지 · 좋아요·취향', detail: '종목', search: '검색' };
   document.title = `렛츠에셋 — ${titles[r.name] || '오늘'}`;
 }
 
