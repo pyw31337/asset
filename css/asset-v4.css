@@ -189,3 +189,37 @@ body.v4{
 .v4-gov{min-height:168px;display:flex;flex-direction:column;justify-content:flex-start}
 .v4-gov span{font-size:11px}
 .v4-life-img>div,.v4-apt-img>div{width:100%!important;height:100%!important}
+
+/* ======================================================================
+   전 화면 v4 적용 (2026-12-17 지시) — 기존 화면 구조는 그대로 두고 껍데기만 카드로.
+   ====================================================================== */
+.v4 main#app{padding-top:20px;padding-bottom:48px}
+.v4 .hero{background:#fff;border:1px solid var(--v4-line);border-radius:var(--v4-r);box-shadow:var(--v4-shadow);padding:28px 28px 26px;margin-bottom:20px}
+.v4 .hero .kick{letter-spacing:0;text-transform:none;font-size:12.5px;color:var(--v4-mute);font-weight:600}
+.v4 h1.big{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.045em;color:var(--v4-navy);margin-top:10px}
+.v4 h1.big em{border-bottom:0;color:var(--v4-blue)}
+.v4 .lede{color:#334155;font-size:15.5px;margin-top:14px}
+.v4 .sig{margin-top:22px;border-top:1px solid var(--v4-line);padding-top:18px}
+.v4 .sig .v{color:var(--v4-navy);font-size:clamp(22px,2.8vw,28px)}
+.v4 .sec{background:#fff;border:1px solid var(--v4-line);border-radius:var(--v4-r);box-shadow:var(--v4-shadow);padding:24px 26px 26px;margin-bottom:20px}
+.v4 .sec.reveal{transform:none}
+.v4 .sh{margin-bottom:16px;align-items:center}
+.v4 .sh .no{border:0;background:var(--v4-blue-soft);color:var(--v4-blue);border-radius:6px;padding:2px 8px;min-width:0;font-size:12px}
+.v4 .sh h2{font-size:clamp(18px,1.9vw,22px);color:var(--v4-navy)}
+.v4 .tbl th{border-bottom:1px solid var(--v4-line);color:var(--v4-mute)}
+.v4 .tbl td{border-bottom:1px solid #F1F5F9}
+.v4 .tbl tr:last-child td{border-bottom:0}
+.v4 .tbl tbody tr:hover td{background:#F8FAFC}
+.v4 .today-card,.v4 .move-row{border-radius:10px}
+.v4 .chips button{border-radius:999px}
+.v4 .chips button.on{background:var(--v4-blue);border-color:var(--v4-blue);color:#fff}
+.v4 .hero-cta .cta-primary{background:var(--v4-blue);border-radius:10px}
+.v4 .hero-cta .cta-ghost{border-radius:10px;border-color:var(--v4-line)}
+.v4 .foot{background:transparent}
+.v4 .lawbar{border-radius:0}
+@media (max-width:640px){
+  .v4 .hero,.v4 .sec{padding:18px 16px;border-radius:10px}
+  .v4 main#app{padding-left:12px;padding-right:12px}
+}
+.v4 .today-card{border-top-color:var(--v4-line)}
+.v4 .rt-sig,.v4 .rt-sig.lw-sig{border-top:1px solid var(--v4-line)}

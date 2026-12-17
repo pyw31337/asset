@@ -1,6 +1,6 @@
 // 내 자산관리 — 통합 로그인(lets-account) 본인만 여는 화면(#/me).
 // 개인 값은 서버(D1 user_assets)에서만 받는다. 이 파일에는 어떤 개인 값도 적지 않는다.
-import { snapshot, universe, reApt, disclosures, recordEvents, devProjects, imageIndex } from '../data.js';
+import { snapshot, universe, reApt, disclosures, recordEvents, devProjects, imageIndex, reSummary } from '../data.js';
 import { sec, errBox, logo, aptThumb, setImgIndex } from '../ui.js';
 import { liveThumb } from '../map.js';
 import { n, eok, pctS, esc, dDot, pct, tip, moneyKr, eokKr } from '../fmt.js';
@@ -88,12 +88,13 @@ export async function render(root) {
   const assets = (res && res.items) || [];
   SCEN = (st && st.settings && st.settings.asset_scenario) || SCEN || {};
 
-  const [snap, apt, discl, events, dev] = await Promise.all([
+  const [snap, apt, discl, events, dev, sumRe] = await Promise.all([
     snapshot().catch(() => null),
     reApt('11530').catch(() => null),
     disclosures().catch(() => null),
     recordEvents().catch(() => null),
     devProjects().catch(() => null),
+    reSummary().catch(() => null),
   ]);
   // 내 활동 — 이 서비스(에셋) 범위만. all을 넘기지 않으면 SDK가 scope=app&app=asset으로 가져온다.
   let act = { likes: [], views: [], memos: [] };
@@ -112,14 +113,14 @@ export async function render(root) {
   const pen = P.pensionRisk(assets.filter((a) => a.category === 'pension'));
   const mix = P.fxMix(rows);
   const loan = assets.find((a) => a.category === 'debt' && (a.meta || {}).kind === 'mortgage') || null;
-  const home = assets.find((a) => a.category === 'realestate') || null;
+  const home = assets.find((a) => a.category === 'realestate' && !P.isHistoryHome(a)) || null;
   const homeValue = home ? Number(home.manual_value_krw) || 0 : 0;
   const loanBal = loan ? Number(loan.manual_value_krw) || 0 : 0;
   const aptName = home ? (home.meta || {}).apt_name || '' : '';
   const trades = P.aptTrades(apt && aptName ? apt[aptName] : [], 80, 95);
   const staleList = P.stale(assets.filter((a) => ['cash', 'debt', 'pension', 'other'].includes(a.category)), todayStr(), 20);
 
-  CTX = { A, assets, rows, s, snap, pen, mix, loan, home, homeValue, loanBal, trades, discl, events, dev, staleList };
+  CTX = { regions: (sumRe && sumRe.regions) || [], A, assets, rows, s, snap, pen, mix, loan, home, homeValue, loanBal, trades, discl, events, dev, staleList };
 
   // 관심 아파트(내 집 + ♥)의 매물 호가 — 직방 원장과 실거래를 붙여서 본다.
   let tracks = [];
@@ -135,6 +136,7 @@ export async function render(root) {
   ${trackSection(tracks)}
   ${planSection(s, rows, pen, mix, trades, loan)}
   ${manageSection(assets, staleList)}
+  ${residenceSection()}
   ${activitySection(act)}
   <div class="me-fine3">${tip('값은 렛츠 계정(lets-account) 비공개 표에만 저장됩니다. 시세·실거래는 렛츠에셋이 모은 자료이며 기준일을 함께 적습니다. 이 화면은 계산을 도울 뿐 투자 권유가 아니고, 세금·수수료는 반영하지 않았습니다.', 'tip-d', '저장 위치와 계산 기준')}</div>`;
 
@@ -531,6 +533,27 @@ function manageSection(assets, staleList) {
      ${staleHtml}`);
 }
 
+/* ---------------------------------------------------------------- 거주 이력 입력(v4 홈 타임라인) */
+const ROLE_OPT = [['past', '이전 거주'], ['current', '현재 우리집'], ['candidate', '이사 후보지']];
+function residenceSection() {
+  const regs = CTX.regions.filter((r) => r.months);
+  return sec('07', '주거 이력 추가', '이전 거주 · 현재 · 이사 후보지',
+    `<div class="me-form" id="resForm">
+      <div class="me-fgrid">
+        <label class="me-fl"><span>구분</span><select class="me-in" data-r="role">${ROLE_OPT.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
+        <label class="me-fl"><span>지역(시·군·구)</span><select class="me-in" data-r="code"><option value="">직접 입력 안 함</option>${regs.map((r) => `<option value="${esc(r.code)}">${esc(r.name)}</option>`).join('')}</select></label>
+        <label class="me-fl"><span>단지 이름(실거래 표기와 같게)</span><input class="me-in" data-r="apt" type="text" placeholder="예: 개봉한마을" autocomplete="off"></label>
+        <label class="me-fl"><span>법정동</span><input class="me-in" data-r="umd" type="text" placeholder="예: 개봉동" autocomplete="off"></label>
+        <label class="me-fl"><span>입주일</span><input class="me-in" data-r="from" type="date"></label>
+        <label class="me-fl"><span>퇴거일(거주 중이면 비움)</span><input class="me-in" data-r="to" type="date"></label>
+        <label class="me-fl"><span>장부가(원, 선택)</span><input class="me-in" data-r="val" type="number" inputmode="numeric" min="0" step="1"></label>
+      </div>
+      <p class="me-note">단지 이름이 실거래 자료와 같으면 홈 타임라인에 최근 실거래가가 붙습니다. 값은 렛츠 계정 비공개 표에만 저장됩니다.</p>
+      ${S.err ? `<p class="me-err">${esc(S.err)}</p>` : ''}
+      <button type="button" class="me-bt" data-act="res-save">거주지 저장</button>
+    </div>`);
+}
+
 /* ---------------------------------------------------------------- 동작 */
 async function refresh() {
   const root = document.getElementById('mePane') || document.getElementById('app');
@@ -679,6 +702,17 @@ async function onClick(e) {
         else await A2.api('/me/assets', { method: 'POST', body: payload });
         S.mode = null; S.editId = null; S.busy = false; S.err = '';
       } catch (ex) { S.busy = false; S.err = ex.message; }
+      await refresh(); return;
+    }
+    if (act === 'res-save') {
+      const g = (k) => { const el = root.querySelector(`[data-r="${k}"]`); return el ? el.value.trim() : ''; };
+      const apt = g('apt');
+      if (!apt) { S.err = '단지 이름을 입력해 주세요.'; await refresh(); return; }
+      const val = g('val') === '' ? 0 : Number(g('val'));
+      if (!Number.isFinite(val) || val < 0) { S.err = '장부가를 확인해 주세요.'; await refresh(); return; }
+      const meta = { role: g('role'), apt_name: apt, apt_code: g('code'), umd: g('umd'), moved_in: g('from'), moved_out: g('to') };
+      Object.keys(meta).forEach((k) => { if (!meta[k]) delete meta[k]; });
+      try { await A2.api('/me/assets', { method: 'POST', body: { category: 'realestate', name: apt, manual_value_krw: val, currency: 'KRW', meta } }); S.err = ''; } catch (ex) { S.err = ex.message; }
       await refresh(); return;
     }
     if (act === 'num') { S.numEdit = id; await refresh(); return; }
