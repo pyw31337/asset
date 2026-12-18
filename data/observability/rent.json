@@ -2,20 +2,20 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-17T21:33:25+00:00",
- "duration_s": 2703.0,
+ "observed_at": "2026-12-18T00:41:09+00:00",
+ "duration_s": 2704.8,
  "key_present": true,
  "counts": {
   "calls": 700,
-  "ok": 481,
-  "failed": 6,
-  "rows": 98984,
+  "ok": 635,
+  "failed": 1,
+  "rows": 168150,
   "skipped_existing": 1220,
   "stopped_by_deadline": true,
   "rent_apt": {
    "regions": 219,
-   "apts": 20926,
-   "rows": 253722
+   "apts": 20934,
+   "rows": 253859
   },
   "regions_with_data": 226,
   "month_files": 2012,
@@ -23,33 +23,8 @@
  },
  "errors": [
   {
-   "code": "44133",
+   "code": "36110",
    "ym": "202612",
-   "error": "요청 실패: <urlopen error _ssl.c:1001: The handshake operation timed out>"
-  },
-  {
-   "code": "46110",
-   "ym": "202612",
-   "error": "요청 실패: Remote end closed connection without response"
-  },
-  {
-   "code": "46800",
-   "ym": "202612",
-   "error": "요청 실패: Remote end closed connection without response"
-  },
-  {
-   "code": "47840",
-   "ym": "202612",
-   "error": "요청 실패: Remote end closed connection without response"
-  },
-  {
-   "code": "46910",
-   "ym": "202611",
-   "error": "요청 실패: Remote end closed connection without response"
-  },
-  {
-   "code": "47770",
-   "ym": "202611",
    "error": "요청 실패: Remote end closed connection without response"
   }
  ]
