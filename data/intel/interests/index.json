@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-18T10:46:20+09:00",
+ "updated_at": "2026-12-18T16:46:22+09:00",
  "count": 17,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
   {
    "date": "2026-12-18",
-   "title": "서울대학교 동문, 같은 HD현대 주식을 들고 있다",
+   "title": "고려대학교 동문 13명의 상장주식 12.9조",
    "theme_type": "school",
-   "theme_label": "서울대학교",
-   "theme_key": "school:서울대학교",
-   "people": 11,
-   "cap_krw": 45576075173700,
-   "flows": 19
+   "theme_label": "고려대학교",
+   "theme_key": "school:고려대학교",
+   "people": 13,
+   "cap_krw": 12941122850590,
+   "flows": 24
   },
   {
    "date": "2026-12-17",

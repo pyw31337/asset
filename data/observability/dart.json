@@ -2,18 +2,20 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "opendart",
- "observed_at": "2026-12-18T01:17:49+00:00",
- "duration_s": 40.6,
+ "observed_at": "2026-12-18T07:19:33+00:00",
+ "duration_s": 108.4,
  "counts": {
-  "calls": 41,
-  "ok": 41,
+  "calls": 47,
+  "ok": 47,
   "no_data": 0,
   "failed": 0,
   "holders_updated": 0,
-  "disclosures": 3897,
+  "disclosures": 4247,
+  "insider_updated": 1,
+  "major_updated": 1,
   "holders_files": 4028,
-  "insider_files": 411,
-  "major_files": 411
+  "insider_files": 412,
+  "major_files": 412
  },
  "stopped": "",
  "errors": []
