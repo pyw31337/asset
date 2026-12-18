@@ -9,6 +9,7 @@ import { n, pct, pctS, esc, icon, wonShort, eokKr, dKr, tip, cls } from '../fmt.
 import { spark } from '../lists.js';
 import { watch, prefs } from '../store.js';
 import * as P from '../portfolio.js';
+import { mountMarkedMap } from './hood.js?v=20261218a';
 import { lawIndex, lawAlerts, krDate } from '../lawsdata.js?v=20261218a';
 
 const auth = () => window.LetsAuth;
@@ -195,6 +196,29 @@ function hoodSection(summ, life, trades) {
   </section>`;
 }
 
+/* ---------------------------------------------------------------- 시세 지도(내 집·후보지 핀) */
+const TAG = { past: ['past', '이전'], current: ['home', '우리집'], candidate: ['candidate', '후보'] };
+function mapSection(summ, life) {
+  const regs = (summ && summ.regions) || [];
+  const nameOf = (c) => (regs.find((r) => String(r.code) === String(c)) || {}).name || c;
+  const marks = (life || []).filter((h) => h.code && h.apt).map((h) => ({ code: String(h.code), apt: h.apt, umd: h.umd, tag: TAG[h.role][0], tagLabel: TAG[h.role][1] }));
+  const codes = [...new Set(marks.map((m) => m.code))];
+  const first = marks.find((m) => m.tag === 'home') || marks[0];
+  const code = first ? first.code : (prefs.hood && prefs.hood.set ? String(prefs.hood.code) : '11530');
+  const chips = codes.length > 1 ? `<div class="v4-chips" id="v4-mapregs">${codes.map((c) => `<button type="button" data-code="${esc(c)}" class="${c === code ? 'on' : ''}">${esc(nameOf(c))}</button>`).join('')}</div>` : '';
+  return { html: `<section class="v4-sec"><div class="v4-sh"><h2>시세 지도 <small>${marks.length ? '우리집 · 이사 후보지 위치' : '내 동네 단지 실거래'}</small></h2>${chips}</div>
+    <div class="v4-mapbox" id="v4-homemap"></div>
+    <div class="v4-maplg"><span><i style="background:var(--v4-red)"></i>우리집</span><span><i style="background:var(--v4-blue)"></i>이사 후보지</span><span><i style="background:#94A3B8"></i>이전 거주</span><span>동 색 = 84㎡ 6개월 중위 시세 · 확대하면 단지별 가격</span></div>
+  </section>`, marks, code };
+}
+function paintHomeMap(root, ms, code) {
+  const box = root.querySelector('#v4-homemap');
+  if (!box) return;
+  mountMarkedMap(box, { code, marks: ms.marks.filter((m) => m.code === code) })
+    .catch((e) => { console.warn('[home-map]', e); box.innerHTML = '<div class="v4-card v4-empty">지도를 열지 못했습니다. <a href="#/hood">부동산 화면에서 열기</a></div>'; });
+  root.querySelectorAll('#v4-mapregs button').forEach((b) => b.classList.toggle('on', b.dataset.code === code));
+}
+
 /* ---------------------------------------------------------------- 렛츠로 연동 법안 */
 async function lawSection() {
   let idx, al;
@@ -247,12 +271,17 @@ export async function render(root) {
   const life = hero.life || lifecycle([]);
   const trades = hero.trades || (await loadTrades(life));
   const asof = snap && snap.updated_at ? `${snap.updated_at.slice(0, 10).replace(/-/g, '.')} ${snap.updated_at.slice(11, 16)}` : '';
+  const ms = mapSection(summ, life);
   root.innerHTML = `
   <div class="v4-top"><h1>내 통합 자산 &amp; 생애 주기 이력</h1>
     <span class="v4-asof">${asof ? `시세 기준 ${esc(asof)}` : ''} ${tip('시세는 Yahoo Finance 일봉·네이버 증권, 부동산은 국토교통부 실거래가, 법안은 국회 의안정보·법령정보센터에서 모은 자료입니다. 내 자산 값은 렛츠 계정에만 저장됩니다.', 'tip-r', '기준일과 출처')}</span></div>
   <div class="v4-grid">${hero.html}${marketCard(snap, summ)}</div>
   ${hoodSection(summ, life, trades)}
+  ${ms.html}
   <div id="v4-law"></div>
   ${financeSection(hero.assets)}`;
+  paintHomeMap(root, ms, ms.code);
+  const regsEl = root.querySelector('#v4-mapregs');
+  if (regsEl) regsEl.addEventListener('click', (e) => { const b = e.target.closest('button[data-code]'); if (b) paintHomeMap(root, ms, b.dataset.code); });
   lawSection().then((h) => { const el = root.querySelector('#v4-law'); if (el) el.outerHTML = h; }).catch(() => {});
 }

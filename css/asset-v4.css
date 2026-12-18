@@ -240,3 +240,25 @@ body.v4{
 .v4 .lw-vparty th,.v4 .lw-vparty td{padding:5px 6px;border-top:1px solid var(--v4-line);text-align:right}
 .v4 .lw-vparty thead th{color:#64748B;font-weight:600;border-top:0}
 .v4 .lw-vparty th:first-child{text-align:left}
+
+/* 홈 시세 지도 — 내 집·후보지 핀 */
+.v4 .amark.mine i{width:13px;height:13px;left:-6.5px;top:-6.5px;border-radius:50%;transform:none;border:2.5px solid #fff;box-shadow:0 0 0 1.5px rgba(15,23,42,.35),0 2px 6px rgba(15,23,42,.3)}
+.v4 .amark.mine.home i{background:var(--v4-red)}
+.v4 .amark.mine.candidate i{background:var(--v4-blue)}
+.v4 .amark.mine.past i{background:#94A3B8}
+.v4 .amark.mine .lb{border-color:currentColor}
+.v4 .amark.mine.home .lb b{color:var(--v4-red)}
+.v4 .amark.mine.candidate .lb b{color:var(--v4-blue)}
+.v4 .v4-mapbox{height:460px;border:1px solid var(--v4-line);border-radius:12px;overflow:hidden;background:#F1F5F9}
+.v4 .v4-mapbox .mapwrap{height:100%}
+.v4 .v4-maplg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:.85rem;color:#64748B}
+.v4 .v4-maplg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+@media (max-width:640px){.v4 .v4-mapbox{height:360px}}
+
+.v4 .mpin.mine .dot{width:13px;height:13px;border:2.5px solid #fff;box-shadow:0 0 0 1.5px rgba(15,23,42,.35),0 2px 6px rgba(15,23,42,.3)}
+.v4 .mpin.mine.home .dot{background:var(--v4-red)}
+.v4 .mpin.mine.candidate .dot{background:var(--v4-blue)}
+.v4 .mpin.mine.past .dot{background:#94A3B8}
+.v4 .mpin.mine .lb i{color:inherit}
+.v4 .mpin.mine.home .lb b{color:var(--v4-red)}
+.v4 .mpin.mine.candidate .lb b{color:var(--v4-blue)}

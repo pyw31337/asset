@@ -337,9 +337,10 @@ async function mountKakao(box, ctx) {
   // ---------- 단지 핀 (좌표가 확보된 단지) ----------
   // 줌 15 이상에서만 보인다 — 동 배지가 읽히는 배율을 해치지 않게. 가격은 84㎡ 중위(최근 전체 거래).
   const aptOvs = aptPoints.map((a) => {
-    const label = a.p84 ? eok(a.p84, true) : (a.n ? `${n(a.n)}건` : '');
+    const price = a.p84 ? eok(a.p84, true) : (a.n ? `${n(a.n)}건` : '');
+    const label = a.tagLabel ? [a.tagLabel, price].filter(Boolean).join(' · ') : price;
     const meta = [a.units ? `${n(a.units)}세대` : '', a.year ? `${a.year}년` : ''].filter(Boolean).join(' · ');
-    const ov = overlayAt(a.lat, a.lon, 'amark',
+    const ov = overlayAt(a.lat, a.lon, a.tag ? `amark mine ${a.tag}` : 'amark',
       `<i></i><span class="lb"><b>${esc(a.apt)}</b>${label ? `<em>${esc(label)}</em>` : ''}${meta ? `<small>${esc(meta)}</small>` : ''}</span>`,
       { z: 300 });
     ov._el.addEventListener('click', () => onPick?.({ type: 'apt', apt: a.apt, umd: a.umd }));
@@ -348,12 +349,13 @@ async function mountKakao(box, ctx) {
     ov._el.setAttribute('title', `${a.apt}${label ? ' · ' + label : ''}`);
     ov._el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick?.({ type: 'apt', apt: a.apt, umd: a.umd }); } });
     ov.aptName = a.apt;
-    ov.priority = 300 + Math.min(200, (a.n || 0) / 2);
+    ov.marked = !!a.tag; // 내 집·후보지 핀은 줌과 상관없이 늘 보인다
+    ov.priority = a.tag ? 2000 : 300 + Math.min(200, (a.n || 0) / 2);
     return ov;
   });
   const syncApt = () => {
     const show = zoom() >= 15;
-    aptOvs.forEach((o) => o._el.classList.toggle('hide', !show));
+    aptOvs.forEach((o) => o._el.classList.toggle('hide', !show && !o.marked));
     // 세대수·준공은 줌 17 이상에서만 — 좁은 화면에서 이름·가격이 먼저 읽히게
     wrap.classList.toggle('apt-spec', zoom() >= 17);
   };
@@ -427,12 +429,12 @@ async function mountKakao(box, ctx) {
       const z = zoom();
       const proj = map.getProjection();
       const items = [];
-      for (const o of [...pillMarkers, ...stationOvs, ...(z >= 15 ? aptOvs : [])]) {
+      for (const o of [...pillMarkers, ...stationOvs, ...(z >= 15 ? aptOvs : aptOvs.filter((x) => x.marked))]) {
         const lb = o._el.querySelector('.lb');
         if (!lb) continue;
         lb.classList.remove('off'); // 다시 재기 전에 전부 펴 둔다
         const pt = proj.containerPointFromCoords(o.getPosition());
-        items.push({ o, lb, x: pt.x, y: pt.y, pr: o.priority || 0, station: o.stationName != null, apt: o.aptName != null });
+        items.push({ o, lb, x: pt.x, y: pt.y, pr: o.priority || 0, station: o.stationName != null, apt: o.aptName != null, marked: !!o.marked });
       }
       items.sort((a, b) => b.pr - a.pr);
       const boxes = [];
@@ -448,7 +450,7 @@ async function mountKakao(box, ctx) {
         const used = o.apt ? shownApt : o.station ? shownSt : shownDong;
         const w = o.lb.offsetWidth || 54, h = o.lb.offsetHeight || 15;
         const box = { x1: o.x + 3, y1: o.y - 18, x2: o.x + 3 + w + 6, y2: o.y - 18 + h + 4 };
-        const forced = !o.station && !o.apt && o.o.dongName === selected; // 고른 동은 항상 보이게
+        const forced = o.marked || (!o.station && !o.apt && o.o.dongName === selected); // 고른 동은 항상 보이게
         let show = forced || (used < cap && o.x > -50 && o.x < W + 50 && o.y > -30 && o.y < H + 30);
         if (show && !forced && boxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2))) show = false;
         if (show) { boxes.push(box); if (o.apt) shownApt += 1; else if (o.station) shownSt += 1; else shownDong += 1; }
@@ -623,7 +625,7 @@ function pathOf(rings, fx, fy) {
 }
 
 function mountFallback(box, ctx) {
-  const { bounds, population, dev, regionCode, regionLabel, umd, layers, aptsByDong = {}, onPick } = ctx;
+  const { bounds, population, dev, regionCode, regionLabel, umd, layers, aptsByDong = {}, aptPoints = [], onPick } = ctx;
   const sgg = (bounds?.sgg || []).filter((s) => s.legal);
   const byLegal = new Map(sgg.map((s) => [s.legal, s]));
   const region = byLegal.get(regionCode) || null;
@@ -691,6 +693,11 @@ function mountFallback(box, ctx) {
           style="left:${(fx(d.center[0]) / W * 100).toFixed(2)}%;top:${(fy(d.center[1]) / H * 100).toFixed(2)}%">
           <span class="dot"></span><span class="lb">${esc(d.name)}${painter ? (pm ? `<i>${esc(pm.text)}</i>` : '') : p.med ? `<i>${eok(p.med, true)}</i>` : ''}</span></button>`);
       });
+      // 내 집·후보지 핀(홈 지도) — 좌표가 있는 표시 단지만
+      for (const a of aptPoints.filter((x) => x.tag && x.lat && x.lon)) {
+        pins.push(`<button class="mpin mine ${esc(a.tag)}" type="button" data-apt="${esc(a.apt)}" style="left:${(fx(a.lon) / W * 100).toFixed(2)}%;top:${(fy(a.lat) / H * 100).toFixed(2)}%;z-index:6" title="${esc(a.apt)}">
+          <span class="dot"></span><span class="lb"><b>${esc(a.apt)}</b>${a.tagLabel ? `<i>${esc(a.tagLabel)}</i>` : ''}</span></button>`);
+      }
       if (layers.dev) {
         for (const p of popProjects.slice(0, 20)) {
           pins.push(`<button class="dvin" type="button" data-dev="${esc(p.id)}" style="left:${(fx(p.lon) / W * 100).toFixed(2)}%;top:${(fy(p.lat) / H * 100).toFixed(2)}%" title="${esc(p.name)} · ${esc(p.stage)}"></button>`);
@@ -709,7 +716,7 @@ function mountFallback(box, ctx) {
   // 선택된 동은 항상 표시하고, 겹치는 라벨은 접고 점(.dot)만 남긴다.
   // draw()가 다시 그릴 때마다(선택 변경·리사이즈) 처음부터 다시 정리한다.
   function declutterFallback() {
-    const pins = [...layerBox.querySelectorAll('.mpin')];
+    const pins = [...layerBox.querySelectorAll('.mpin:not(.mine)')];
     if (!pins.length) return;
     const W = wrap.clientWidth || 0;
     const cap = W < 380 ? 6 : W < 560 ? 12 : 999;
@@ -746,6 +753,8 @@ function mountFallback(box, ctx) {
   }
 
   layerBox.addEventListener('click', (e) => {
+    const ap = e.target.closest('[data-apt]');
+    if (ap) { onPick?.({ type: 'apt', apt: ap.dataset.apt, umd: '' }); return; }
     const pin = e.target.closest('[data-umd]');
     if (pin) { selected = pin.dataset.umd; draw(); onPick?.({ type: 'dong', umd: selected }); }
   });
