@@ -221,7 +221,7 @@ table.mk td.star { width: 34px; padding-right: 0; }
 .quote-status { display: flex; flex-wrap: wrap; gap: 0 var(--lds-sp-2, 8px); margin-top: 3px; font-size: var(--lds-fs-caption, 12px); font-weight: 600; color: var(--sub); }
 .quote-status > span { white-space: nowrap; }  /* 날짜·상태는 각각 통째로 — 자리가 없으면 상태가 아랫줄로 */
 .v .quote-status, td .quote-status { justify-content: flex-end; }
-.pc { text-align: left; min-width: 0; }
+.pc { display: block; text-align: left; min-width: 0; width: 100%; }
 .pc .n, .pc .v, .pc .c { display: block; }
 .pc .n { white-space: normal; }
 .quote-note { margin: var(--lds-sp-2, 8px) 0; }
