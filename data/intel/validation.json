@@ -1,25 +1,16 @@
 {
- "updated_at": "2026-12-19T00:57:43+09:00",
+ "updated_at": "2026-12-19T06:54:13+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 109,
+  "ok": 113,
   "mismatch": [
-   {
-    "symbol": "402340.KS",
-    "name": "SK스퀘어",
-    "yahoo": 712000.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 720000.0,
-    "diff_pct": -1.11,
-    "ok": false
-   },
    {
     "symbol": "034020.KS",
     "name": "두산에너빌리티",
     "yahoo": 50400.0,
     "yahoo_date": "2026-12-18",
-    "naver": 51100.0,
-    "diff_pct": -1.37,
+    "naver": 51200.0,
+    "diff_pct": -1.56,
     "ok": false
    },
    {
@@ -27,17 +18,8 @@
     "name": "HD현대중공업",
     "yahoo": 275000.0,
     "yahoo_date": "2026-12-18",
-    "naver": 278000.0,
-    "diff_pct": -1.08,
-    "ok": false
-   },
-   {
-    "symbol": "267260.KS",
-    "name": "HD현대일렉트릭",
-    "yahoo": 549000.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 555000.0,
-    "diff_pct": -1.08,
+    "naver": 279000.0,
+    "diff_pct": -1.43,
     "ok": false
    },
    {
@@ -45,26 +27,8 @@
     "name": "한화오션",
     "yahoo": 53000.0,
     "yahoo_date": "2026-12-18",
-    "naver": 53900.0,
-    "diff_pct": -1.67,
-    "ok": false
-   },
-   {
-    "symbol": "003550.KS",
-    "name": "LG",
-    "yahoo": 102100.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 103200.0,
-    "diff_pct": -1.07,
-    "ok": false
-   },
-   {
-    "symbol": "310210.KQ",
-    "name": "보로노이",
-    "yahoo": 208500.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 211000.0,
-    "diff_pct": -1.18,
+    "naver": 54500.0,
+    "diff_pct": -2.75,
     "ok": false
    },
    {
@@ -322,13 +286,6 @@
     "insider_date": "2026-10-30"
    },
    {
-    "name": "박동현",
-    "corp": "메지온",
-    "report_shares": 1854723,
-    "insider_shares": 1860263,
-    "insider_date": "2026-10-29"
-   },
-   {
     "name": "양홍석",
     "corp": "대신증권",
     "report_shares": 5547326,
@@ -343,6 +300,13 @@
     "insider_date": "2026-11-30"
    },
    {
+    "name": "박동현",
+    "corp": "메지온",
+    "report_shares": 1854723,
+    "insider_shares": 1860263,
+    "insider_date": "2026-10-29"
+   },
+   {
     "name": "김남용",
     "corp": "큐리옥스바이오시스템즈",
     "report_shares": 2810368,
@@ -353,7 +317,7 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 7066,
+  "duplicate_rows": 7083,
   "over_5x_region_ppy": 11,
   "samples": [
    {
@@ -386,7 +350,7 @@
     "date": "2026-05-01",
     "area": 18.8,
     "price_man": 16976,
-    "region_ppy3": 510
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -394,7 +358,7 @@
     "date": "2026-05-01",
     "area": 18.95,
     "price_man": 16976,
-    "region_ppy3": 510
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -402,7 +366,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 510
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -410,7 +374,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 510
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -418,7 +382,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 510
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -426,7 +390,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 510
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -434,7 +398,7 @@
     "date": "2026-05-01",
     "area": 22.02,
     "price_man": 18207,
-    "region_ppy3": 510
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -442,7 +406,7 @@
     "date": "2026-05-01",
     "area": 22.25,
     "price_man": 18207,
-    "region_ppy3": 510
+    "region_ppy3": 512
    }
   ],
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."
