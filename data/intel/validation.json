@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T03:38:31+09:00",
+ "updated_at": "2026-12-18T10:17:49+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
   "ok": 98,
@@ -445,7 +445,7 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 7056,
+  "duplicate_rows": 7066,
   "over_5x_region_ppy": 11,
   "samples": [
    {
@@ -478,7 +478,7 @@
     "date": "2026-05-01",
     "area": 18.8,
     "price_man": 16976,
-    "region_ppy3": 511
+    "region_ppy3": 510
    },
    {
     "region": "51230",
@@ -486,7 +486,7 @@
     "date": "2026-05-01",
     "area": 18.95,
     "price_man": 16976,
-    "region_ppy3": 511
+    "region_ppy3": 510
    },
    {
     "region": "51230",
@@ -494,7 +494,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 511
+    "region_ppy3": 510
    },
    {
     "region": "51230",
@@ -502,7 +502,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 511
+    "region_ppy3": 510
    },
    {
     "region": "51230",
@@ -510,7 +510,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 511
+    "region_ppy3": 510
    },
    {
     "region": "51230",
@@ -518,7 +518,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 511
+    "region_ppy3": 510
    },
    {
     "region": "51230",
@@ -526,7 +526,7 @@
     "date": "2026-05-01",
     "area": 22.02,
     "price_man": 18207,
-    "region_ppy3": 511
+    "region_ppy3": 510
    },
    {
     "region": "51230",
@@ -534,7 +534,7 @@
     "date": "2026-05-01",
     "area": 22.25,
     "price_man": 18207,
-    "region_ppy3": 511
+    "region_ppy3": 510
    }
   ],
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."
