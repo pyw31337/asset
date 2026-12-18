@@ -97,6 +97,47 @@ export async function render(root, route) {
   mountExplorer(body, { region, rows, dongs: dongsAll, trades, ctx, regions, infoOf, preset: route.v === 'ask' ? { cond: ['ask'], sort: 'ask' } : null });
 }
 
+// ---------- 홈 지도 — 한 지역 지도에 내 집·후보지 핀을 얹어 그린다 ----------
+/** marks: [{apt, umd, tag:'home'|'past'|'candidate', tagLabel}] — 지도 핀에 강조 표시. 같은 지역(code)의 단지만 얹힌다. */
+export async function mountMarkedMap(box, { code, marks = [], onPick } = {}) {
+  const [sum, bounds, pop, dev, metro, info] = await Promise.all([
+    reSummary(), geoBounds().catch(() => null), population().catch(() => null), devProjects().catch(() => null),
+    metroStations().catch(() => null), aptInfo().catch(() => null),
+  ]);
+  const regions = sum.regions.filter((r) => r.months && r.n3);
+  const region = regions.find((r) => String(r.code) === String(code)) || regions.find((r) => r.code === '11530') || regions[0];
+  const rc = String(region.code);
+  const [aptData, recentData, lsIdx] = await Promise.all([reApt(rc).catch(() => null), reRecent(rc).catch(() => null), RT.listingIndex().catch(() => null)]);
+  const trades = flatten(aptData, recentData);
+  const infoOf = (apt, umd) => info?.items?.[`${rc}|${apt}|${umd}`] || null;
+  const specOf = (apt, umd) => info?.spec?.items?.[`${rc}|${apt}|${umd}`] || null;
+  const rows = complexRows(region, trades, lsIdx, infoOf, specOf);
+  const toPt = (r) => ({ apt: r.apt, umd: r.umd, code: r.code, lat: r.lat, lon: r.lon, n: r.n, units: r.units, year: r.year, p84: r.bands['84'] || r.bands.all || null, ask: ((r.ask && (r.ask.t84 || r.ask.tAll)) || {}).med || null });
+  const pts = rows.filter((r) => r.lat && r.lon).map(toPt);
+  const byDong = {};
+  for (const r of rows) (byDong[legalOf(r.umd)] ||= []).push({ apt: r.apt, code: r.code, umd: r.umd, n: r.n, p84: r.bands['84'] || r.bands.all, lat: r.lat, lon: r.lon, units: r.units, year: r.year });
+  const placed = [];
+  for (const m of marks) {
+    let pt = pts.find((p) => p.apt === m.apt && (!m.umd || p.umd === m.umd)) || pts.find((p) => p.apt === m.apt);
+    if (!pt) {
+      const r = rows.find((x) => x.apt === m.apt && (!m.umd || x.umd === m.umd));
+      const inf = infoOf(m.apt, m.umd || r?.umd || '');
+      if (inf?.lat && inf?.lon) { pt = r ? toPt(r) : { apt: m.apt, umd: m.umd || '', code: rc, n: 0 }; pt.lat = inf.lat; pt.lon = inf.lon; pts.push(pt); }
+    }
+    if (pt) { pt.tag = m.tag; pt.tagLabel = m.tagLabel; placed.push(pt); }
+  }
+  const mapApi = await mountMap(box, {
+    bounds, population: pop, dev, metro, regionCode: rc, regionLabel: region.name, umd: null, legalOf, initialView: 'region',
+    layers: { metric: 'price', dev: false }, metrics: dongMetrics(trades), aptsByDong: byDong, aptPoints: pts,
+    onPick: (p) => {
+      if (onPick) return onPick(p, rc);
+      if (p.type === 'gu') { location.hash = `#/hood/r/${p.code}`; return; }
+      if (p.type === 'apt') location.hash = `#/hood/a/${rc}/${encodeURIComponent(p.apt)}?u=${encodeURIComponent(p.umd || '')}`;
+    },
+  });
+  return { mapApi, region, placed: placed.length, total: pts.length };
+}
+
 // ---------- 지역 화면 ----------
 function regionShell(region, rentR, regions, trades, rows) {
   const ratio = rentR?.ratio84;
