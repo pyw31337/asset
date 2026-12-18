@@ -262,3 +262,112 @@ body.v4{
 .v4 .mpin.mine .lb i{color:inherit}
 .v4 .mpin.mine.home .lb b{color:var(--v4-red)}
 .v4 .mpin.mine.candidate .lb b{color:var(--v4-blue)}
+
+/* ======================================================================
+   다크 모드 — 통합 로그인 SDK 는 html[data-lets-theme="dark"] 를 세운다(레거시 data-theme 도 함께).
+   v4 카드 레이어는 색을 --v4-* 토큰과 흰색 리터럴로 쓰므로, 토큰을 어둡게 바꾸고
+   흰 배경·어두운 글자 리터럴을 다크 토큰으로 덮는다(2026-12-19).
+   ====================================================================== */
+html[data-theme="dark"] body.v4,
+html[data-lets-theme="dark"] body.v4{
+  --v4-navy:#F4F4F5; --v4-blue:#93B4FF; --v4-blue-soft:#1B2740; --v4-red:#FF6B5E;
+  --v4-line:#2E2E31; --v4-card:#1C1C1E; --v4-bg:#121212; --v4-mute:#A6A6AD;
+  --v4-shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.32);
+  background:var(--v4-bg); color:var(--ink);
+}
+html[data-theme="dark"] .v4 .hdr,
+html[data-lets-theme="dark"] .v4 .hdr{background:rgba(var(--bg-rgb),.94);border-bottom-color:var(--v4-line)}
+html[data-theme="dark"] .v4 .menu a:hover,
+html[data-lets-theme="dark"] .v4 .menu a:hover{background:#26262A;color:var(--v4-navy)}
+html[data-theme="dark"] .v4 .menu a.on,
+html[data-lets-theme="dark"] .v4 .menu a.on{background:var(--v4-blue);color:#0B132B}
+html[data-theme="dark"] .v4 .menu a.on small,
+html[data-lets-theme="dark"] .v4 .menu a.on small{color:rgba(11,19,43,.72)}
+html[data-theme="dark"] .v4 .search,
+html[data-lets-theme="dark"] .v4 .search,
+html[data-theme="dark"] .v4 .subnav,
+html[data-lets-theme="dark"] .v4 .subnav,
+html[data-theme="dark"] .v4 .v4-btn,
+html[data-lets-theme="dark"] .v4 .v4-btn,
+html[data-theme="dark"] .v4 .v4-chips a,
+html[data-lets-theme="dark"] .v4 .v4-chips a,
+html[data-theme="dark"] .v4 .v4-life,
+html[data-lets-theme="dark"] .v4 .v4-life,
+html[data-theme="dark"] .v4 .v4-ind,
+html[data-lets-theme="dark"] .v4 .v4-ind,
+html[data-theme="dark"] .v4 .v4-law,
+html[data-lets-theme="dark"] .v4 .v4-law,
+html[data-theme="dark"] .v4 .v4-govwrap,
+html[data-lets-theme="dark"] .v4 .v4-govwrap,
+html[data-theme="dark"] .v4 .v4-csv,
+html[data-lets-theme="dark"] .v4 .v4-csv,
+html[data-theme="dark"] .v4 .hero,
+html[data-lets-theme="dark"] .v4 .hero,
+html[data-theme="dark"] .v4 .sec,
+html[data-lets-theme="dark"] .v4 .sec,
+html[data-theme="dark"] .v4 .lw-vote,
+html[data-lets-theme="dark"] .v4 .lw-vote,
+html[data-theme="dark"] .v4 .v4-gov::after,
+html[data-lets-theme="dark"] .v4 .v4-gov::after{background:var(--v4-card)}
+html[data-theme="dark"] .v4 .lw-hero .rt-sig.lw-sig>div,
+html[data-lets-theme="dark"] .v4 .lw-hero .rt-sig.lw-sig>div{background:var(--v4-card)}
+html[data-theme="dark"] .v4 .v4-gov.on::after,
+html[data-lets-theme="dark"] .v4 .v4-gov.on::after{background:var(--v4-blue);border-color:var(--v4-blue)}
+html[data-theme="dark"] .v4 .v4-life.current,
+html[data-lets-theme="dark"] .v4 .v4-life.current{background:var(--v4-blue-soft);border-color:var(--v4-blue)}
+html[data-theme="dark"] .v4 .v4-btn.primary,
+html[data-lets-theme="dark"] .v4 .v4-btn.primary{background:var(--v4-blue);border-color:var(--v4-blue);color:#0B132B}
+html[data-theme="dark"] .v4 .v4-btn.primary:hover,
+html[data-lets-theme="dark"] .v4 .v4-btn.primary:hover{background:#A8C2FF;color:#0B132B}
+html[data-theme="dark"] .v4 .v4-life-img,
+html[data-lets-theme="dark"] .v4 .v4-life-img,
+html[data-theme="dark"] .v4 .v4-apt-img,
+html[data-lets-theme="dark"] .v4 .v4-apt-img{background:#242426}
+html[data-theme="dark"] .v4 .v4-gate .v4-skel i,
+html[data-lets-theme="dark"] .v4 .v4-gate .v4-skel i{background:linear-gradient(90deg,#242426,#2A2A2E,#242426)}
+html[data-theme="dark"] .v4 .v4-alloc,
+html[data-lets-theme="dark"] .v4 .v4-alloc{background:#28282C}
+html[data-theme="dark"] .v4 .v4-mapbox,
+html[data-lets-theme="dark"] .v4 .v4-mapbox{background:#1C1C1E}
+html[data-theme="dark"] .v4 .v4-sub,
+html[data-lets-theme="dark"] .v4 .v4-sub,
+html[data-theme="dark"] .v4 .v4-legend,
+html[data-lets-theme="dark"] .v4 .v4-legend,
+html[data-theme="dark"] .v4 .v4-life-v,
+html[data-lets-theme="dark"] .v4 .v4-life-v,
+html[data-theme="dark"] .v4 .lede,
+html[data-lets-theme="dark"] .v4 .lede,
+html[data-theme="dark"] .v4 .v4-lawside p,
+html[data-lets-theme="dark"] .v4 .v4-lawside p{color:#C8C8CF}
+html[data-theme="dark"] .v4 .v4-apt-p,
+html[data-lets-theme="dark"] .v4 .v4-apt-p{color:var(--ink)}
+html[data-theme="dark"] .v4 .v4-law dd,
+html[data-lets-theme="dark"] .v4 .v4-law dd{color:var(--ink2)}
+html[data-theme="dark"] .v4 .v4-law p,
+html[data-lets-theme="dark"] .v4 .v4-law p{color:#B4B4BC}
+html[data-theme="dark"] .v4 .v4-gov span,
+html[data-lets-theme="dark"] .v4 .v4-gov span{color:#C8C8CF;background:#2A2A2E}
+html[data-theme="dark"] .v4 .v4-stage,
+html[data-lets-theme="dark"] .v4 .v4-stage{background:#2A2A2E;color:#C4C4CC}
+html[data-theme="dark"] .v4 .v4-stage.live,
+html[data-lets-theme="dark"] .v4 .v4-stage.live{background:rgba(34,197,94,.16);color:#86EFAC}
+html[data-theme="dark"] .v4 .v4-stage.pass,
+html[data-lets-theme="dark"] .v4 .v4-stage.pass{background:rgba(59,130,246,.18);color:#93C5FD}
+html[data-theme="dark"] .v4 .v4-stage.hold,
+html[data-lets-theme="dark"] .v4 .v4-stage.hold{background:rgba(245,158,11,.18);color:#FCD34D}
+html[data-theme="dark"] .v4 .v4-role.candidate,
+html[data-lets-theme="dark"] .v4 .v4-role.candidate{color:#FBBF70}
+html[data-theme="dark"] .v4 .v4-lawside,
+html[data-lets-theme="dark"] .v4 .v4-lawside{border-color:#2C3F63}
+html[data-theme="dark"] .v4 .lw-vote-sum span,
+html[data-lets-theme="dark"] .v4 .lw-vote-sum span,
+html[data-theme="dark"] .v4 .lw-vparty thead th,
+html[data-lets-theme="dark"] .v4 .lw-vparty thead th,
+html[data-theme="dark"] .v4 .v4-maplg,
+html[data-lets-theme="dark"] .v4 .v4-maplg{color:var(--v4-mute)}
+html[data-theme="dark"] .v4 .lw-vbar .x,
+html[data-lets-theme="dark"] .v4 .lw-vbar .x{background:#3A3A3F}
+html[data-theme="dark"] .v4 .tbl td,
+html[data-lets-theme="dark"] .v4 .tbl td{border-bottom-color:#242428}
+html[data-theme="dark"] .v4 .tbl tbody tr:hover td,
+html[data-lets-theme="dark"] .v4 .tbl tbody tr:hover td{background:#222226}
