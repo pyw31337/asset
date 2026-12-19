@@ -141,7 +141,7 @@
         if (id !== request) return;
         const days = [...new Set(index.stories.map((s) => s.date).filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day)))].sort().reverse();
         if (!days.length) { status.textContent = '공개된 시장 기록이 없습니다.'; return; }
-        controls.innerHTML = `<label class="field">기록 날짜 <select class="btn">${days.map((d) => `<option value="${d}">${esc(dateOnly(d))}</option>`).join('')}</select></label>`;
+        controls.innerHTML = `<label class="field">기록 날짜 <select class="btn">${days.map((d) => `<option value="${d}" data-short="${esc(dateOnly(d))}">${esc(dateOnly(d))}</option>`).join('')}</select></label>`;
         let dayRequest = 0;
         const showDay = async (day) => {
           const current = ++dayRequest;
