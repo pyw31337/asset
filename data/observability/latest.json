@@ -1,7 +1,7 @@
 {
  "schema": "lets_observability_v1",
- "run_id": "asset-20261219T014410Z",
- "observed_at": "2026-12-19T01:44:10.674515+00:00",
+ "run_id": "asset-20261219T072516Z",
+ "observed_at": "2026-12-19T07:25:16.878135+00:00",
  "service_id": "asset",
  "source": "ledgers+analysis",
  "stages": {
@@ -12,7 +12,7 @@
    "empty": [],
    "unreadable": [],
    "detail": "원장 11개 · 43,220건 (캐시로 복원한 시세·실거래는 건수 미측정)",
-   "seconds": 0.8
+   "seconds": 0.6
   },
   "analyze": {
    "status": "success",
@@ -20,7 +20,7 @@
    "sections": 8,
    "quality_issue_count": 3,
    "detail": "disclosures:ok · fundamentals:ok · insider:ok · rich:ok · prime_land:ok · rent:ok · apt_info:ok · people_ledgers:ok",
-   "seconds": 0.8
+   "seconds": 0.6
   },
   "quality": {
    "status": "attention",
@@ -36,7 +36,7 @@
    "status": "success",
    "ok": 66,
    "detail": "World Bank 한국 GDP",
-   "seconds": 0.1
+   "seconds": 0.2
   }
  },
  "counts": {
@@ -81,7 +81,7 @@
    "records": 500,
    "files": 1,
    "bytes": 186975,
-   "last_at": "2026-12-19T10:14:23+09:00",
+   "last_at": "2026-12-19T15:56:34+09:00",
    "age_hours": 0.5,
    "stale": null,
    "error": null
@@ -92,7 +92,7 @@
    "records": 2600,
    "files": 1,
    "bytes": 1085216,
-   "last_at": "2026-12-19T10:14:23+09:00",
+   "last_at": "2026-12-19T15:56:34+09:00",
    "age_hours": 0.5,
    "stale": null,
    "error": null
@@ -103,7 +103,7 @@
    "records": 910,
    "files": 1,
    "bytes": 339020,
-   "last_at": "2026-12-19T10:14:23+09:00",
+   "last_at": "2026-12-19T15:56:34+09:00",
    "age_hours": 0.5,
    "stale": null,
    "error": null
@@ -114,7 +114,7 @@
    "records": 300,
    "files": 1,
    "bytes": 329003,
-   "last_at": "2026-12-19T10:14:23+09:00",
+   "last_at": "2026-12-19T15:56:34+09:00",
    "age_hours": 0.5,
    "stale": null,
    "error": null
@@ -125,7 +125,7 @@
    "records": 300,
    "files": 1,
    "bytes": 134090,
-   "last_at": "2026-12-19T10:14:23+09:00",
+   "last_at": "2026-12-19T15:56:34+09:00",
    "age_hours": 0.5,
    "stale": null,
    "error": null
@@ -135,9 +135,9 @@
    "label": "전월세·전세가율 요약",
    "records": 226,
    "files": 1,
-   "bytes": 114219,
-   "last_at": "2026-12-19T06:15:44+09:00",
-   "age_hours": 4.5,
+   "bytes": 114167,
+   "last_at": "2026-12-19T09:41:30+09:00",
+   "age_hours": 6.7,
    "stale": null,
    "error": null
   },
@@ -146,9 +146,9 @@
    "label": "아파트 단지 정보",
    "records": 32035,
    "files": 1,
-   "bytes": 8362377,
+   "bytes": 8593351,
    "last_at": "2026-12-19T00:00:00+09:00",
-   "age_hours": 10.7,
+   "age_hours": 16.4,
    "stale": null,
    "error": null
   },
@@ -157,9 +157,9 @@
    "label": "시세 스냅샷(캐시 복원)",
    "records": null,
    "files": 179,
-   "bytes": 23960273,
-   "last_at": "2026-12-19T09:01:01+09:00",
-   "age_hours": 1.7,
+   "bytes": 23960421,
+   "last_at": "2026-12-19T11:01:08+09:00",
+   "age_hours": 5.4,
    "stale": null,
    "error": null
   },
@@ -181,7 +181,7 @@
    "files": 1,
    "bytes": 793984,
    "last_at": "2026-12-14T17:01:06+09:00",
-   "age_hours": 113.7,
+   "age_hours": 119.4,
    "stale": "medium",
    "error": null
   },
@@ -192,7 +192,7 @@
    "files": 1,
    "bytes": 3026127,
    "last_at": "2026-12-09T12:55:58+09:00",
-   "age_hours": 237.8,
+   "age_hours": 243.5,
    "stale": "medium",
    "error": null
   },
@@ -202,7 +202,7 @@
    "records": 189,
    "files": 1,
    "bytes": 34611,
-   "last_at": "2026-12-19T10:14:23+09:00",
+   "last_at": "2026-12-19T15:56:34+09:00",
    "age_hours": 0.5,
    "stale": null,
    "error": null
@@ -214,13 +214,13 @@
    "files": 1,
    "bytes": 49152,
    "last_at": "2026-11-27T08:57:38+09:00",
-   "age_hours": 529.8,
+   "age_hours": 535.5,
    "stale": null,
    "error": null
   }
  ],
  "analysis": {
-  "generated_at": "2026-12-19T01:44:11.334360+00:00",
+  "generated_at": "2026-12-19T07:25:17.403821+00:00",
   "quality": {
    "issue_count": 3,
    "issues": [
@@ -247,7 +247,7 @@
   "sections": {
    "disclosures": {
     "source": "금융감독원 전자공시 DART",
-    "updated_at": "2026-12-19T10:14:23+09:00",
+    "updated_at": "2026-12-19T15:56:34+09:00",
     "records": 500,
     "today": 0,
     "unique_corps": 318,
@@ -292,7 +292,7 @@
    },
    "fundamentals": {
     "source": "금융감독원 DART 다중회사 주요계정 + 네이버 증권 시가총액",
-    "updated_at": "2026-12-19T10:14:23+09:00",
+    "updated_at": "2026-12-19T15:56:34+09:00",
     "annual": "2025_11011",
     "quarter": "2026_11014",
     "records": 2600,
@@ -347,7 +347,7 @@
    },
    "insider": {
     "source": "금융감독원 DART 임원·주요주주 특정증권 소유 보고 · 주식 등의 대량보유 상황 보고",
-    "updated_at": "2026-12-19T10:14:23+09:00",
+    "updated_at": "2026-12-19T15:56:34+09:00",
     "records": 910,
     "insider": 638,
     "major_5pct": 272,
@@ -391,7 +391,7 @@
     ]
    },
    "rich": {
-    "updated_at": "2026-12-19T10:14:23+09:00",
+    "updated_at": "2026-12-19T15:56:34+09:00",
     "records": 300,
     "companies_covered": 4028,
     "homonym_risk": 6,
@@ -402,7 +402,7 @@
    },
    "prime_land": {
     "source": "국토교통부 아파트 매매 실거래가 (공공데이터포털)",
-    "updated_at": "2026-12-19T10:14:23+09:00",
+    "updated_at": "2026-12-19T15:56:34+09:00",
     "top_trades_90d": 100,
     "record_highs_30d": 200,
     "regions_with_data": 256,
@@ -413,13 +413,18 @@
    },
    "rent": {
     "source": "국토교통부 아파트 전월세·매매 실거래가 (공공데이터포털)",
-    "updated_at": "2026-12-19T06:15:44+09:00",
+    "updated_at": "2026-12-19T09:41:30+09:00",
     "regions": 226,
-    "trades_sum": 434894,
-    "median_ratio84": 73.8,
-    "regions_above_80_ratio84": 71,
+    "trades_sum": 432539,
+    "median_ratio84": 73.9,
+    "regions_above_80_ratio84": 73,
     "over_100_count": 52,
     "over_100_top": [
+     {
+      "region": "경기 남양주시",
+      "apt": "극동",
+      "ratio": 140.0
+     },
      {
       "region": "전북 군산시",
       "apt": "현대1차",
@@ -439,11 +444,6 @@
       "region": "전북 익산시",
       "apt": "우남샘물타운",
       "ratio": 116.1
-     },
-     {
-      "region": "경남 김해시",
-      "apt": "갑오마을11단지e그린타운",
-      "ratio": 112.7
      }
     ],
     "high_ratio_complexes": 300
@@ -462,7 +462,7 @@
     "lawyers": 1004,
     "lawyers_updated_at": "2026-12-14T17:01:06+09:00",
     "stories": 189,
-    "stories_updated_at": "2026-12-19T10:14:23+09:00"
+    "stories_updated_at": "2026-12-19T15:56:34+09:00"
    }
   }
  },
