@@ -4,7 +4,7 @@
  "mode": "shadow",
  "blocking": false,
  "status": "ok",
- "checked_at": "2026-12-18T22:27:08.077611+00:00",
+ "checked_at": "2026-12-19T01:44:11.656913+00:00",
  "violation_count": 0,
  "violations": [],
  "datasets": [
@@ -15,7 +15,7 @@
    ],
    "files": 1,
    "bytes": 186975,
-   "age_hours": 0.55,
+   "age_hours": 0.5,
    "stale_hours": 36
   },
   {
@@ -25,7 +25,7 @@
    ],
    "files": 1,
    "bytes": 1085216,
-   "age_hours": 0.55,
+   "age_hours": 0.5,
    "stale_hours": 36
   },
   {
@@ -35,7 +35,7 @@
    ],
    "files": 1,
    "bytes": 339020,
-   "age_hours": 0.55,
+   "age_hours": 0.5,
    "stale_hours": 36
   },
   {
@@ -45,7 +45,7 @@
    ],
    "files": 1,
    "bytes": 329003,
-   "age_hours": 0.55,
+   "age_hours": 0.5,
    "stale_hours": 36
   },
   {
@@ -54,8 +54,8 @@
     "data/intel/prime_land.json"
    ],
    "files": 1,
-   "bytes": 133733,
-   "age_hours": 0.55,
+   "bytes": 134090,
+   "age_hours": 0.5,
    "stale_hours": 36
   },
   {
@@ -64,8 +64,8 @@
     "data/intel/rent_summary.json"
    ],
    "files": 1,
-   "bytes": 114049,
-   "age_hours": 1.31,
+   "bytes": 114219,
+   "age_hours": 1.27,
    "stale_hours": 48
   },
   {
@@ -74,8 +74,8 @@
     "data/realestate/apt_info.json"
    ],
    "files": 1,
-   "bytes": 8088932,
-   "age_hours": 0.0,
+   "bytes": 8362377,
+   "age_hours": 0.01,
    "stale_hours": null
   },
   {
@@ -84,8 +84,8 @@
     "data/market/**/*.json"
    ],
    "files": 179,
-   "bytes": 23959727,
-   "age_hours": 1.73,
+   "bytes": 23960273,
+   "age_hours": 1.63,
    "stale_hours": 12
   },
   {
@@ -94,8 +94,8 @@
     "data/realestate/trades/**/*.json"
    ],
    "files": 4175,
-   "bytes": 52843263,
-   "age_hours": 0.56,
+   "bytes": 52846420,
+   "age_hours": 0.52,
    "stale_hours": null
   },
   {
@@ -105,7 +105,7 @@
    ],
    "files": 1,
    "bytes": 793984,
-   "age_hours": 1.31,
+   "age_hours": 1.27,
    "stale_hours": 72
   },
   {
@@ -115,7 +115,7 @@
    ],
    "files": 1,
    "bytes": 3026127,
-   "age_hours": 1.31,
+   "age_hours": 1.27,
    "stale_hours": 72
   },
   {
@@ -125,7 +125,7 @@
    ],
    "files": 1,
    "bytes": 34611,
-   "age_hours": 0.55,
+   "age_hours": 0.5,
    "stale_hours": 36
   },
   {
@@ -135,7 +135,7 @@
    ],
    "files": 1,
    "bytes": 49152,
-   "age_hours": 1.31,
+   "age_hours": 1.27,
    "stale_hours": null
   }
  ],

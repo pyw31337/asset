@@ -82,7 +82,7 @@
    }
   ],
   "score": 7.5,
-  "generated_at": "2026-12-19T06:54:13+09:00"
+  "generated_at": "2026-12-19T10:14:23+09:00"
  },
  {
   "id": "2026-12-19-disclosure-6",
@@ -167,7 +167,7 @@
    }
   ],
   "score": 3.3,
-  "generated_at": "2026-12-19T06:54:13+09:00"
+  "generated_at": "2026-12-19T10:14:23+09:00"
  },
  {
   "id": "2026-12-19-market-1",
@@ -210,7 +210,7 @@
    }
   ],
   "score": 3.06,
-  "generated_at": "2026-12-19T06:54:13+09:00"
+  "generated_at": "2026-12-19T10:14:23+09:00"
  },
  {
   "id": "2026-12-19-land-4",
@@ -271,15 +271,15 @@
    },
    {
     "type": "apt",
-    "name": "선경",
-    "region": "경기 수원 권선구",
-    "naver_land": "https://m.land.naver.com/search/result/%EC%84%A0%EA%B2%BD"
+    "name": "화명플리체비스타동원",
+    "region": "부산 북구",
+    "naver_land": "https://m.land.naver.com/search/result/%ED%99%94%EB%AA%85%ED%94%8C%EB%A6%AC%EC%B2%B4%EB%B9%84%EC%8A%A4%ED%83%80%EB%8F%99%EC%9B%90"
    },
    {
     "type": "apt",
-    "name": "도램마을3단지(웅진스타클래스)",
-    "region": "세종 세종시",
-    "naver_land": "https://m.land.naver.com/search/result/%EB%8F%84%EB%9E%A8%EB%A7%88%EC%9D%843%EB%8B%A8%EC%A7%80%28%EC%9B%85%EC%A7%84%EC%8A%A4%ED%83%80%ED%81%B4%EB%9E%98%EC%8A%A4%29"
+    "name": "선경",
+    "region": "경기 수원 권선구",
+    "naver_land": "https://m.land.naver.com/search/result/%EC%84%A0%EA%B2%BD"
    }
   ],
   "sources": [
@@ -289,7 +289,7 @@
    }
   ],
   "score": 3.0,
-  "generated_at": "2026-12-19T06:54:13+09:00"
+  "generated_at": "2026-12-19T10:14:23+09:00"
  },
  {
   "id": "2026-12-19-wealth-3",
@@ -352,7 +352,7 @@
    }
   ],
   "score": 2.06,
-  "generated_at": "2026-12-19T06:54:13+09:00"
+  "generated_at": "2026-12-19T10:14:23+09:00"
  },
  {
   "id": "2026-12-19-insider-9",
@@ -441,7 +441,7 @@
    }
   ],
   "score": 1.83,
-  "generated_at": "2026-12-19T06:54:13+09:00"
+  "generated_at": "2026-12-19T10:14:23+09:00"
  },
  {
   "id": "2026-12-19-disclosure-7",
@@ -526,7 +526,7 @@
    }
   ],
   "score": 1.65,
-  "generated_at": "2026-12-19T06:54:13+09:00"
+  "generated_at": "2026-12-19T10:14:23+09:00"
  },
  {
   "id": "2026-12-19-insider-10",
@@ -611,7 +611,7 @@
    }
   ],
   "score": 1.5,
-  "generated_at": "2026-12-19T06:54:13+09:00"
+  "generated_at": "2026-12-19T10:14:23+09:00"
  },
  {
   "id": "2026-12-19-market-2",
@@ -652,7 +652,7 @@
    }
   ],
   "score": 1.3,
-  "generated_at": "2026-12-19T06:54:13+09:00"
+  "generated_at": "2026-12-19T10:14:23+09:00"
  },
  {
   "id": "2026-12-19-land-5",
@@ -701,6 +701,6 @@
    }
   ],
   "score": 0.9,
-  "generated_at": "2026-12-19T06:54:13+09:00"
+  "generated_at": "2026-12-19T10:14:23+09:00"
  }
 ]
