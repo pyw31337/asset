@@ -20,17 +20,25 @@
   }
   const dart = (id) => /^\d{14}$/.test(id || '') ? `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${id}` : '';
   const realEstate = 'https://rt.molit.go.kr/';
+  function dowOf(iso) {
+    const m = String(iso).match(/^(\d{4})[-.](\d{2})[-.](\d{2})/);
+    if (!m) return '';
+    return ['일', '월', '화', '수', '목', '금', '토'][new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+  }
   function dateOnly(value) {
     const s = String(value || '');
     if (!s) return '';
-    if (window.LdsDate) return window.LdsDate.dateOnly(s) || s;
-    return s.slice(0, 10).replace(/-/g, '.');
+    if (window.LdsDate && window.LdsDate.dateOnly(s)) return window.LdsDate.dateOnly(s);
+    const m = s.match(/^(\d{4})[-.](\d{2})[-.](\d{2})/);
+    return m ? `${m[1]}.${m[2]}.${m[3]} (${dowOf(s)})` : s;
   }
   const formatDate = (value) => {
     const s = String(value || '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
     if (!s) return '기준일 미제공';
-    if (window.LdsDate) return window.LdsDate.format(s) || s;
-    return s.slice(0, 16).replace('T', ' ');
+    if (window.LdsDate && window.LdsDate.format(s)) return window.LdsDate.format(s);
+    const m = s.match(/^(\d{4})[-.](\d{2})[-.](\d{2})[T ]?(\d{2}:\d{2}(?::\d{2})?)?/);
+    if (!m) return s;
+    return `${m[1]}.${m[2]}.${m[3]} (${dowOf(s)})` + (m[4] ? ` ${m[4].length === 5 ? m[4] + ':00' : m[4]}` : '');
   };
   const number = (value, suffix = '') => Number.isFinite(value) ? `${value.toLocaleString('ko-KR')}${suffix}` : '—';
   const countLabel = (n) => `${n.toLocaleString('ko-KR')}건`;

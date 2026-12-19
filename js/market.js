@@ -10,8 +10,10 @@
   };
   const safe = (s) => s.replace(/[^A-Za-z0-9._-]/g, '_');
 
-  const ldsFmt = (value) => (window.LdsDate ? window.LdsDate.format(value) : '') || String(value).slice(0, 16).replace('T', ' ');
-  const ldsOnly = (value) => (window.LdsDate ? window.LdsDate.dateOnly(value) : '') || String(value).slice(0, 10).replace(/-/g, '.');
+  const dowOf = (v) => { const m = String(v || '').match(/^(\d{4})[-.](\d{2})[-.](\d{2})/); return m ? ['일','월','화','수','목','금','토'][new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()] : ''; };
+  const ldsFallback = (value) => { const s = String(value || ''), m = s.match(/^(\d{4})[-.](\d{2})[-.](\d{2})[T ]?(\d{2}:\d{2}(?::\d{2})?)?/); if (!m) return s; return `${m[1]}.${m[2]}.${m[3]} (${dowOf(s)})` + (m[4] ? ` ${m[4].length === 5 ? m[4] + ':00' : m[4]}` : ''); };
+  const ldsFmt = (value) => (window.LdsDate && window.LdsDate.format(value)) || ldsFallback(value);
+  const ldsOnly = (value) => (window.LdsDate && window.LdsDate.dateOnly(value)) || (ldsFallback(value).split(' ').slice(0, 2).join(' '));
   const capturedAt = (value) => value ? `${ldsFmt(value)} KST` : '기록 없음';
   function marketName(it) {
     return ({

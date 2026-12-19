@@ -64,7 +64,7 @@ export function mountLawBar() {
 function paint(host, feed, items) {
   const open = isOpen();
   const top = items.slice(0, TOP);
-  const stamp = feed.generated_at ? (window.LdsDate ? window.LdsDate.dateOnly(feed.generated_at) : feed.generated_at.slice(0, 10).replace(/-/g, '.')) : '';
+  const stamp = feed.generated_at ? ((window.LdsDate && window.LdsDate.dateOnly(feed.generated_at)) || (function(v){const m=String(v).match(/^(\d{4})[-.](\d{2})[-.](\d{2})/); if(!m) return String(v); const w=['일','월','화','수','목','금','토'][new Date(Date.UTC(+m[1],+m[2]-1,+m[3])).getUTCDay()]; return `${m[1]}.${m[2]}.${m[3]} (${w})`;})(feed.generated_at)) : '';
   host.innerHTML = `
     <div class="wrap">
       <div class="lb-bar">
