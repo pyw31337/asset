@@ -8,7 +8,7 @@ import { snapshot, marketTemp, stories, reSummary, primeLand, imageIndex, intrad
 import { sec, aptThumb } from '../ui.js';
 import { spark } from '../lists.js';
 
-import { n, pct, pctS, wonShort, dKr, esc, icon, MARKET_LABEL, tip } from '../fmt.js';
+import { n, pct, pctS, wonShort, dKr, dd, esc, icon, MARKET_LABEL, tip } from '../fmt.js?v=20261219b';
 import { bigMovers } from '../calc.js';
 import { watch } from '../store.js';
 
@@ -107,7 +107,7 @@ export async function render(root, route) {
   const usd = usdOf(snap);
   const temp = marketTemp(snap).temp ?? 0;
   const lastD = snap.asof || (ks && ks.asof) || '';
-  const snapAt = (snap.updated_at || '').replace('T', ' ').slice(0, 16);
+  const snapAt = snap.updated_at ? dd(snap.updated_at) : '';
   const gainers = (snap.items || []).filter((i) => Number.isFinite(i.chg1d)).sort((a, b) => b.chg1d - a.chg1d);
   const mover = gainers.filter((i) => TRADEABLE.has(i.group))[0] || null;
   const moverLabel = mover ? (MARKET_LABEL[mover.group] || mover.group) : '';
@@ -198,9 +198,9 @@ export async function render(root, route) {
       <div class="dn-thumb" data-dongne-thumb>${dongne.topHigh ? aptThumb(dongne.topHigh.code, dongne.topHigh.apt, 'lead', null) : ''}</div>
       <div>
         <div class="h3">${esc(dongne.region.name)}</div>
-        <p class="note">최근 3개월 거래 <b>${n(dongne.region.n3 || 0)}건</b> · 84㎡ 중위 <b>${dongne.region.p84_3 ? wonShort(dongne.region.p84_3 * 1e4) : '—'}</b> · 평당 3개월 전년비 <b>${pct(dongne.region.ppy3_yoy)}</b> · 최근 거래 ${esc(dongne.region.last_trade || '—')}</p>
+        <p class="note">최근 3개월 거래 <b>${n(dongne.region.n3 || 0)}건</b> · 84㎡ 중위 <b>${dongne.region.p84_3 ? wonShort(dongne.region.p84_3 * 1e4) : '—'}</b> · 평당 3개월 전년비 <b>${pct(dongne.region.ppy3_yoy)}</b> · 최근 거래 ${esc(dongne.region.last_trade ? dd(dongne.region.last_trade) : '—')}</p>
         ${dongne.sparkVals.length > 1 ? `<div style="margin-top:12px">${spark(dongne.sparkVals, { w: 320, h: 64, cls: 'spark-wide' })}</div><p class="note">평당가 월별 추이 (${esc(dongne.series[0]?.ym || '')}–${esc(dongne.series[dongne.series.length - 1]?.ym || '')})</p>` : ''}
-        ${dongne.topHigh ? `<p class="note" style="margin-top:10px">최근 30일 신고가 — <b>${esc(dongne.topHigh.apt)}</b> ${esc(dongne.topHigh.area || '')}㎡ ${wonShort((dongne.topHigh.price_man || 0) * 1e4)} (${esc(dongne.topHigh.date || '')})</p>` : ''}
+        ${dongne.topHigh ? `<p class="note" style="margin-top:10px">최근 30일 신고가 — <b>${esc(dongne.topHigh.apt)}</b> ${esc(dongne.topHigh.area || '')}㎡ ${wonShort((dongne.topHigh.price_man || 0) * 1e4)} · ${esc(dongne.topHigh.date ? dd(dongne.topHigh.date) : '')}</p>` : ''}
         <p class="toollinks"><a href="#/hood/r/${encodeURIComponent(dongne.region.code)}">${esc(dongne.region.name)} 실거래가 보기 ${icon.arrow}</a></p>
       </div>
     </div>

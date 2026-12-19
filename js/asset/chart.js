@@ -1,7 +1,7 @@
 // 공통 차트 엔진 — 주식·ETF·부동산 실거래에 같은 엔진을 쓴다.
 // 기본 40일 이동평균선, 20/60/120/200일선·볼린저(20,2)·RSI(14)·거래량을 켜고 끈다.
 import { chartSaved, chartStore } from './store.js';
-import { dShort, n, tip } from './fmt.js';
+import { dShort, dDot, n, tip } from './fmt.js?v=20261219b';
 
 // 색은 CSS 토큰에서 읽는다 — 다크 모드에서 선·축·글자가 배경에 묻히지 않게.
 function cssv(name, fb) {
@@ -323,7 +323,7 @@ export function chart(host, spec) {
     }).map(([k, label]) => `<button type="button" data-range="${k}" class="${state.range === k ? 'on' : ''}">${label}</button>`)
       .join('') + (RANGES.some(([k]) => k === state.range) ? '' : '');
 
-    $('[data-asof]').textContent = `${series[a].d.replace(/-/g, '.')} – ${series[b].d.replace(/-/g, '.')} · ${nPts.toLocaleString()}개 지점`;
+    $('[data-asof]').textContent = `${dDot(series[a].d)} – ${dDot(series[b].d)} · ${nPts.toLocaleString()}개 지점`;
     $('[data-src]').textContent = spec.source || '';
     // 기간이 바뀔 때마다(초기 그리기 포함) 바깥 화면에 알린다 — 섹션 제목·요약이
     // 차트와 같은 기간을 가리키게 한다. 콜백이 없으면 아무 일도 일어나지 않는다.
@@ -399,7 +399,7 @@ export function chart(host, spec) {
       hoverDots.push(el);
     }
 
-    tip.innerHTML = `<b>${s.d.replace(/-/g, '.')}${idx === series.length - 1 ? ' · 최근' : ''}</b>` +
+    tip.innerHTML = `<b>${dDot(s.d)}${idx === series.length - 1 ? ' · 최근' : ''}</b>` +
       rows.map(([k, v]) => `<div class="tr"><span>${k}</span><span>${v}</span></div>`).join('');
     clearTimeout(tipHideT);
     tip.hidden = false;

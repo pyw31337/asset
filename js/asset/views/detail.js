@@ -2,7 +2,7 @@
 import { snapshot, universe, hist, fxSeries, disclosures, insiders, richList, fundamentals, secProfiles, returns, findSymbol, itemCur, intraday, intraFresh } from '../data.js';
 import { star, srcLink, tag, logo, avatar } from '../ui.js';
 import { spark } from '../lists.js';
-import { chart } from '../chart.js';
+import { chart } from '../chart.js?v=20261219b';
 import { n, pct, pctS, cls, money, big, wonShort, dDot, dd, esc, icon, MARKET_LABEL, cur as curState } from '../fmt.js';
 import { watch, sameSymbol } from '../store.js';
 

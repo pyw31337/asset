@@ -67,7 +67,7 @@ export function dDot(d) { return d ? ldsDate(d) : '—'; }
 export function dd(s) { return s ? ldsDate(s) : '—'; }
 export function ddShort(s) { return s ? ldsDate(s, true) : '—'; }
 
-export function dKr(d) { return d ? `${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일` : '—'; }
+export function dKr(d) { return d ? ldsDate(d) : '—'; }
 export function ymKr(ym) { return `${ym.slice(0, 4)}.${ym.slice(4, 6)}`; }
 
 // ---------- 통화 표시 ----------

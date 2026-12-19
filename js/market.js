@@ -10,7 +10,9 @@
   };
   const safe = (s) => s.replace(/[^A-Za-z0-9._-]/g, '_');
 
-  const capturedAt = (value) => value ? `${String(value).slice(0, 16).replace('T', ' ')} KST` : '기록 없음';
+  const ldsFmt = (value) => (window.LdsDate ? window.LdsDate.format(value) : '') || String(value).slice(0, 16).replace('T', ' ');
+  const ldsOnly = (value) => (window.LdsDate ? window.LdsDate.dateOnly(value) : '') || String(value).slice(0, 10).replace(/-/g, '.');
+  const capturedAt = (value) => value ? `${ldsFmt(value)} KST` : '기록 없음';
   function marketName(it) {
     return ({
       'GC=F': '금 선물',
@@ -130,7 +132,7 @@
   const COLMAP = Object.fromEntries(COLS.map((c) => [c.k, c]));
   function cell(c, it) {
     const v = it[c.k];
-    if (c.t === 'price') return `<span class="num">${fmtPrice(v, it)}</span>${it.unit && !['pt', '원'].includes(it.unit) ? ` <span class="muted" style="font-size:12px">${esc(it.unit)}</span>` : ''}<span class="quote-status"><span>${esc(it.asof)}</span><span>${quoteLabel(it)}</span></span>`;
+    if (c.t === 'price') return `<span class="num">${fmtPrice(v, it)}</span>${it.unit && !['pt', '원'].includes(it.unit) ? ` <span class="muted" style="font-size:12px">${esc(it.unit)}</span>` : ''}<span class="quote-status"><span>${esc(ldsOnly(it.asof))}</span><span>${quoteLabel(it)}</span></span>`;
     if (c.t === 'pct') return pctCell(v);
     if (c.t === 'num') return v == null ? '—' : `<span class="${v >= 70 ? 'up' : v <= 30 ? 'down' : ''}">${v.toFixed(1)}</span>`;
     if (c.t === 'num1') return v == null ? '—' : `${v.toFixed(1)}%`;
@@ -230,7 +232,7 @@
     $('#pulse').innerHTML = PULSE.map((s) => BY[s]).filter(Boolean).map((it) => `<button type="button" class="pc" data-sym="${esc(it.y)}">
       <span class="n">${esc(marketName(it))}</span><span class="v num">${fmtPrice(it.last, it)}</span>
       <span class="c num ${sgn(it.chg1d)}">${fmtPct(it.chg1d)} <span class="muted" style="font-weight:600">· 올해 ${fmtPct(it.chgytd)}</span></span>
-      <span class="quote-status"><span>${esc(it.asof)}</span><span>${quoteLabel(it)}</span></span><canvas data-spark="${esc(it.y)}"></canvas></button>`).join('');
+      <span class="quote-status"><span>${esc(ldsOnly(it.asof))}</span><span>${quoteLabel(it)}</span></span><canvas data-spark="${esc(it.y)}"></canvas></button>`).join('');
     paintSparks($('#pulse'));
     const ups = SNAP.items.filter((x) => x.chg1d > 0).length; const downs = SNAP.items.filter((x) => x.chg1d < 0).length;
     $('#pulse-meta').textContent = `전체 ${SNAP.items.length}종 · 오른 것 ${ups} · 내린 것 ${downs}`;
@@ -251,7 +253,7 @@
       ${cols.map((c) => `<td class="${c.t === 'spark' ? 'spark-td' : ''}">${cell(c, it)}</td>`).join('')}</tr>`).join('');
     // 좁은 화면: 칸을 줄여 세로로 쌓는 카드
     const facts = cols.filter((c) => !['last', 'spark'].includes(c.k));
-    const cards = rows.map((it) => `<div class="rowc" data-sym="${esc(it.y)}"><span class="nm"><button class="starb ${st.watch.includes(it.y) ? 'on' : ''}" data-star="${esc(it.y)}" aria-pressed="${st.watch.includes(it.y)}" aria-label="관심 목록">${icon(STAR)}</button> <button type="button" data-sym="${esc(it.y)}">${esc(marketName(it))}</button></span><span class="v num">${fmtPrice(it.last, it)}<span class="quote-status"><span>${esc(it.asof)}</span><span>${quoteLabel(it)}</span></span></span>
+    const cards = rows.map((it) => `<div class="rowc" data-sym="${esc(it.y)}"><span class="nm"><button class="starb ${st.watch.includes(it.y) ? 'on' : ''}" data-star="${esc(it.y)}" aria-pressed="${st.watch.includes(it.y)}" aria-label="관심 목록">${icon(STAR)}</button> <button type="button" data-sym="${esc(it.y)}">${esc(marketName(it))}</button></span><span class="v num">${fmtPrice(it.last, it)}<span class="quote-status"><span>${esc(ldsOnly(it.asof))}</span><span>${quoteLabel(it)}</span></span></span>
       <div class="facts">${facts.map((c) => `<span><b>${esc(c.l)}</b>${cell(c, it)}</span>`).join('')}${naverUrl(it) ? `<span>${nvLink(naverUrl(it))}</span>` : ''}</div></div>`).join('');
     return `<table class="mk" data-tbl="${id}"><thead>${head}</thead><tbody>${body}</tbody></table><div class="cards">${cards}</div>`;
   }
@@ -393,7 +395,7 @@
     const it = BY[sym]; if (!it) return;
     sheetSym = sym;
     const F = (l, v) => `<div class="fact"><div class="l">${esc(l)}</div><div class="v num">${v}</div></div>`;
-    $('#sheet').innerHTML = `<div class="sh-h"><div><div class="t">${esc(marketName(it))}</div><div class="s">${esc(it.code || it.y)} · ${esc(SNAP.groups.find((g) => g.id === it.group)?.label || '')} · ${esc(it.asof)} 기준 · ${quoteLabel(it)}</div></div>
+    $('#sheet').innerHTML = `<div class="sh-h"><div><div class="t">${esc(marketName(it))}</div><div class="s">${esc(it.code || it.y)} · ${esc(SNAP.groups.find((g) => g.id === it.group)?.label || '')} · ${esc(ldsOnly(it.asof))} 기준 · ${quoteLabel(it)}</div></div>
       ${nvLink(naverUrl(it), '네이버', 'btn nvb')}<button class="btn starb ${st.watch.includes(sym) ? 'on' : ''}" data-star="${esc(sym)}">${icon(STAR)}관심</button>
       <button class="btn x" data-close aria-label="닫기">${icon(X)}</button></div>
       <div class="sh-v"><span class="v">${fmtPrice(it.last, it)}</span><span class="muted">${esc(it.unit || '')}</span><span class="c ${sgn(it.chg1d)}">${fmtPct(it.chg1d)}</span></div>
@@ -1216,7 +1218,7 @@
     });
     const footEl = $('#foot');
     if (footEl) {
-      const at = SNAP.updated_at ? SNAP.updated_at.slice(0, 16).replace('T', ' ') : '';
+      const at = SNAP.updated_at ? ldsFmt(SNAP.updated_at) : '';
       footEl.innerHTML = `<button class="lds-i tip-r" type="button" aria-label="자료 기준과 출처" aria-expanded="false" data-tip="${esc(`${at} 갱신 · ${SNAP.source} · 시세는 일봉 기준 · 기준일과 상태는 항목별 표시 · ${SNAP.items.length}종 · 내 설정은 이 브라우저에만 저장됩니다`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg></button>`;
     }
     renderPulse(); renderGroups(); renderTable();
@@ -1225,7 +1227,7 @@
     if (UNI) {
       UBY = Object.fromEntries(UNI.items.map((x) => [x[0], x]));
       USYM = Object.fromEntries(UNI.items.filter((x) => !isKR(x)).map((x) => [uSym(x), x]));
-      $('#foot').innerHTML += ` · 전 종목 ${UNI.items.length.toLocaleString('ko-KR')}개 (${esc(UNI.source)}, ${esc(UNI.updated_at.slice(0, 16).replace('T', ' '))})`;
+      $('#foot').innerHTML += ` · 전 종목 ${UNI.items.length.toLocaleString('ko-KR')}개 (${esc(UNI.source)}, ${esc(ldsFmt(UNI.updated_at))})`;
       renderGroups(); renderTable(); if (st.view === 'mine') { renderWatch(); renderScreener(); }
     } else if (st.group.startsWith('u_')) { st.group = 'kr_index'; renderGroups(); renderTable(); }
     renderCoverage();

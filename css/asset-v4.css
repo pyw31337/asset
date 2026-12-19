@@ -85,15 +85,17 @@ body.v4{
 /* ---------- 시장 지표 ---------- */
 .v4-market{display:flex;flex-direction:column;gap:12px}
 .v4-indgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.v4-ind{display:grid;grid-template-columns:1fr auto;grid-template-areas:"k s" "v s" "d s";gap:1px 8px;align-items:center;padding:11px 12px;border:1px solid var(--v4-line);border-radius:10px;background:#fff}
+.v4-ind{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"k" "v" "d" "s";gap:1px;align-items:center;padding:11px 12px;border:1px solid var(--v4-line);border-radius:10px;background:#fff}
 .v4-ind:hover{border-color:var(--v4-blue)}
 .v4-ind .k{grid-area:k;font-size:12px;color:var(--v4-mute)}
 .v4-ind .k small{font-size:11px;color:#94A3B8}
 .v4-ind .v{grid-area:v;font-size:16px;white-space:nowrap;overflow-wrap:normal;word-break:keep-all;font-weight:800;color:var(--v4-navy);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .v4-ind .d{grid-area:d;font-size:12.5px;font-weight:700}
 .v4-ind .d.dim{color:var(--v4-mute);font-weight:500}
-.v4-ind .spk,.v4-ind-spk{grid-area:s}
-.v4-ind.wide{grid-column:1/-1;grid-template-areas:"k s" "v s" "d s"}
+.v4-ind .spk,.v4-ind-spk{grid-area:s;display:block;width:100%;height:18px;margin-top:5px}
+.v4-ind .d{white-space:nowrap}
+.v4-ind.wide{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k s" "v s" "d s";gap:1px 8px}
+.v4-ind.wide .spk,.v4-ind.wide .v4-ind-spk{width:auto;height:28px;margin-top:0}
 .v4-market .v4-ind.wide{display:grid}
 .v4-market .v4-btn{margin-top:auto}
 
@@ -371,3 +373,46 @@ html[data-theme="dark"] .v4 .tbl td,
 html[data-lets-theme="dark"] .v4 .tbl td{border-bottom-color:#242428}
 html[data-theme="dark"] .v4 .tbl tbody tr:hover td,
 html[data-lets-theme="dark"] .v4 .tbl tbody tr:hover td{background:#222226}
+
+
+/* ======================================================================
+   2026-12-19 UI 감사 4조 — 320/768 보완
+   ====================================================================== */
+/* 모바일(≤720px) 지역 선택은 인라인 팝오버가 아니라 백드롭 + 바닥 시트 (§30-7) */
+@media (max-width: 720px) {
+  .cfgpop {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 10px 16px max(16px, env(safe-area-inset-bottom, 0px));
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    background: var(--paper, #fff);
+    box-shadow: 0 0 0 100vmax rgba(11, 18, 32, .45), 0 -18px 44px -18px rgba(11, 18, 32, .45);
+    z-index: 9999;
+    overscroll-behavior: contain;
+  }
+  .cfgpop::before {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 4px;
+    margin: 2px auto 10px;
+    border-radius: 999px;
+    background: #d7dbe4;
+  }
+  .cfgpop #region-list { max-height: none; overflow: visible; }
+  .cfgpop .opt { min-height: 44px; align-items: center; }
+}
+
+/* 320px: 공용 메뉴 5개가 한 화면에 (가로 끌기 없이) — 라벨 한 줄 유지 */
+@media (max-width: 380px) {
+  .v4 .hm .menu { gap: 0; }
+  .v4 .hm .menu a { padding: 0 7px; }
+  .v4 .hm .menu a b { font-size: 12.5px; }
+}

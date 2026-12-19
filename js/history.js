@@ -1,8 +1,13 @@
 (() => {
   const $ = (s) => document.querySelector(s);
-  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
+  /* 본문에 섞인 ISO·점 표기 날짜(2026-12-18 · 2026.12.18)도 LDS §27 표기로 바꾼다 */
+  function ldsify(text) {
+    let t = String(text).replace(/\((\d{4})[-.](\d{2})[-.](\d{2})\)/g, (m, y, mo, d) => dateOnly(`${y}-${mo}-${d}`) || m);
+    return t.replace(/\b(\d{4})[-.](\d{2})[-.](\d{2})\b(?!\s*\()/g, (m) => dateOnly(m) || m);
+  }
+  const esc = (value) => ldsify(String(value ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  })[c]);
+  })[c]));
   /* ⓘ — lds-tip.js(문서 단위 위임)가 동작을 맡는다. fmt.js tip()과 같은 마크업. */
   const tipBtn = (text, label) => `<button class="lds-i tip-d" type="button" aria-label="${esc(label || '자세히 보기')}" aria-expanded="false" data-tip="${esc(text)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg></button>`;
   function link(label, value) {
@@ -15,9 +20,17 @@
   }
   const dart = (id) => /^\d{14}$/.test(id || '') ? `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${id}` : '';
   const realEstate = 'https://rt.molit.go.kr/';
+  function dateOnly(value) {
+    const s = String(value || '');
+    if (!s) return '';
+    if (window.LdsDate) return window.LdsDate.dateOnly(s) || s;
+    return s.slice(0, 10).replace(/-/g, '.');
+  }
   const formatDate = (value) => {
-    const stamp = String(value || '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
-    return stamp ? stamp.slice(0, 16).replace('T', ' ') : '기준일 미제공';
+    const s = String(value || '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3');
+    if (!s) return '기준일 미제공';
+    if (window.LdsDate) return window.LdsDate.format(s) || s;
+    return s.slice(0, 16).replace('T', ' ');
   };
   const number = (value, suffix = '') => Number.isFinite(value) ? `${value.toLocaleString('ko-KR')}${suffix}` : '—';
   const countLabel = (n) => `${n.toLocaleString('ko-KR')}건`;
@@ -120,7 +133,7 @@
         if (id !== request) return;
         const days = [...new Set(index.stories.map((s) => s.date).filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day)))].sort().reverse();
         if (!days.length) { status.textContent = '공개된 시장 기록이 없습니다.'; return; }
-        controls.innerHTML = `<label class="field">기록 날짜 <select class="btn">${days.map((d) => `<option>${d}</option>`).join('')}</select></label>`;
+        controls.innerHTML = `<label class="field">기록 날짜 <select class="btn">${days.map((d) => `<option value="${d}">${esc(dateOnly(d))}</option>`).join('')}</select></label>`;
         let dayRequest = 0;
         const showDay = async (day) => {
           const current = ++dayRequest;
@@ -128,7 +141,7 @@
             const records = await read(`stories/${day}`);
             if (id !== request || current !== dayRequest) return;
             const cards = stories(records, day);
-            status.textContent = cards.length ? `${day} 기록 ${countLabel(cards.length)}` : '출처가 연결된 기록이 없습니다.';
+            status.textContent = cards.length ? `${dateOnly(day)} 기록 ${countLabel(cards.length)}` : '출처가 연결된 기록이 없습니다.';
             results.innerHTML = cards.join('');
           } catch (error) {
             if (id === request && current === dayRequest) {

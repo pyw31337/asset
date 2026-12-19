@@ -274,9 +274,11 @@
   function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function fmtDate(v) {
     if (!v) return '';
+    if (window.LdsDate) return window.LdsDate.dateOnly(v) || v;
     var p = v.split('-');
     if (p.length !== 3) return v;
-    return p[0] + '. ' + (+p[1]) + '. ' + (+p[2]) + '.';
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return p[0] + '.' + p[1] + '.' + p[2] + ' (' + '일월화수목금토'[d.getUTCDay()] + ')';
   }
   var CAL_ICON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="14" height="12" rx="2.5"/><path d="M3 9h14M7 3v3M13 3v3"/></svg>';
   var PREV = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5-5 5 5 5"/></svg>';
@@ -402,11 +404,11 @@
   function enhanceAll(root) {
     root = root || document;
     if (root.querySelectorAll) {
-      root.querySelectorAll('select').forEach(enhanceSelect);
+      /* <select> 는 공통 SDK(lets/js/lds-controls.js, lets-auth.js 가 자동 로드)가 한 번만 장식한다.
+         여기서 또 감싸면 버튼이 두 개로 겹친다(감사 6-7). */
       root.querySelectorAll('input[type="checkbox"],input[type="radio"],input[type="range"],input[type="number"]').forEach(enhanceInput);
       root.querySelectorAll('input[type="date"],input[type="datetime-local"],input[type="month"]').forEach(enhanceDate);
     }
-    if (root.matches && root.matches('select')) enhanceSelect(root);
     if (root.matches && root.matches('input')) enhanceInput(root);
   }
 

@@ -129,12 +129,14 @@ export function stageLabel(it) {
   return { '시행 예정': '시행 예정', '시행': '시행', '가결': '가결', '공포': '공포', '발의': '발의' }[it.stage] || it.stage || '';
 }
 
-// 날짜는 '12월 17일', 해가 다르면 '2024. 5. 28.' — 표마다 길이를 맞추려고 짧게 쓴다.
+// LDS §27 — 날짜는 2026.12.17 (목). 요일은 실제 날짜에서 계산한다.
+const DOW7 = ['일', '월', '화', '수', '목', '금', '토'];
 export function krDate(iso) {
   if (!iso) return '—';
-  const y = iso.slice(0, 4); const m = Number(iso.slice(5, 7)); const d = Number(iso.slice(8, 10));
-  if (String(new Date().getFullYear()) === y) return `${m}월 ${d}일`;
-  return `${y}. ${m}. ${d}.`;
+  const m = String(iso).match(/^(\d{4})[-.]?(\d{2})[-.]?(\d{2})/);
+  if (!m) return String(iso);
+  const w = DOW7[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+  return `${m[1]}.${m[2]}.${m[3]} (${w})`;
 }
 
 export function lawUrl(no) { return `https://pyw31337.github.io/law/bills.html?no=${encodeURIComponent(no)}`; }

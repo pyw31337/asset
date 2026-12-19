@@ -1,8 +1,8 @@
 // 부동산 법안 — 역대 부동산 관련 법안을 분야·정부·부처·상태로 걸러 보고, 법안별 타임라인과
 // 개정이유·처벌 조항·계도기간·관련 판례를 한 화면에서 확인한다. 원장은 렛츠로(law)의 부동산 법안 원장.
-import { lawIndex, lawDetail, lawVotes, krDate, lawUrl, newsUrl, CAT_HINT, STATUS_TONE } from '../lawsdata.js?v=20261218a';
+import { lawIndex, lawDetail, lawVotes, krDate, lawUrl, newsUrl, CAT_HINT, STATUS_TONE } from '../lawsdata.js?v=20261219b';
 import { empty, errBox } from '../ui.js';
-import { esc, icon, tip, n } from '../fmt.js';
+import { esc, icon, tip, n } from '../fmt.js?v=20261219b';
 
 const PAGE = 40;
 const STATUS_F = [['', '상태 전체'], ['live', '공포·시행'], ['passed', '가결·공포 대기'], ['hold', '계류'], ['end', '종료']];
@@ -33,7 +33,7 @@ export async function render(root, route = {}) {
   if (route.no) { S.pendingNo = route.no; }
 
   const stats = statsOf(idx);
-  const stamp = idx.generatedAt ? idx.generatedAt.slice(0, 10).replace(/-/g, '.') : '—';
+  const stamp = idx.generatedAt ? krDate(idx.generatedAt) : '—';
   root.innerHTML = `
     <section class="hero lw-hero">
       <div class="kick"><span>내 동네 · 부동산 · 법안</span>${tip(`렛츠로 부동산 법안 원장 ${n(idx.count)}건(기준 ${stamp}). 발의·가결·공포·시행과 개정이유·처벌 조항·관련 판례를 함께 싣습니다.`, 'tip-r', '자료 기준일과 출처')}</div>
@@ -58,7 +58,7 @@ export async function render(root, route = {}) {
       <div class="sh"><span class="no">02</span><h2>법안 찾기</h2><span class="meta">${n(idx.count)}건 · 분야 ${idx.cats.length}개</span></div>
       <div class="lw-f">
         <label class="search lw-q"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-          <input type="search" data-f="q" placeholder="법안 이름·부처·장관으로 찾기 (예: 임대차, 종부세, 원희룡)" aria-label="법안 검색" value="${esc(S.q)}" autocomplete="off"></label>
+          <input type="search" data-f="q" placeholder="법안·부처·장관 찾기" aria-label="법안 검색" value="${esc(S.q)}" autocomplete="off"></label>
         <div class="chips lw-cats" data-cats>
           <button type="button" data-cat="" class="${S.cat ? '' : 'on'}">분야 전체<span class="count">${n(idx.count)}</span></button>
           ${idx.cats.map(([c, k]) => `<button type="button" data-cat="${esc(c)}" class="${S.cat === c ? 'on' : ''}">${esc(c)}<span class="count">${n(k)}</span></button>`).join('')}

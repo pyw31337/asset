@@ -5,11 +5,11 @@ import {
   geoBounds, population, devProjects, imageIndex, metroStations, aptInfo, aptBldg,
 } from '../data.js';
 import { sec, star, empty, setImgIndex, logo, aptThumb, naverRow, naverLandUrl } from '../ui.js';
-import { chart } from '../chart.js';
+import { chart } from '../chart.js?v=20261219b';
 import { mountMap, flowBars, METRICS } from '../map.js';
 import { ic } from '../icons.js';
 import { spark } from '../lists.js';
-import { n, pct, pctS, eok, dDot, esc, icon, cssv, tip } from '../fmt.js';
+import { n, pct, pctS, eok, dDot, esc, icon, cssv, tip } from '../fmt.js?v=20261219b';
 import { prefs, savePrefs, watch, toggleHood, toggleApt, sameHood, sameApt } from '../store.js';
 import * as RT from '../realty.js?v=20261216b';
 import * as CMP from './aptcmp.js?v=20261216b';
@@ -1214,7 +1214,7 @@ function sixMonthsAgo(trades) {
   return shiftMonths(trades[trades.length - 1].date, -6);
 }
 
-function dShort(d) { return d ? d.slice(2).replace(/-/g, '.') : '—'; }
+function dShort(d) { return d ? dDot(d) : '—'; }
 
 
 // ---------- 전월세 · 개발·인구 (2차 메뉴 화면) ----------

@@ -5,12 +5,12 @@
 //  - 값이 없으면 지어내지 않고 빈 상태를 그린다.
 import { snapshot, reSummary, reApt, imageIndex } from '../data.js';
 import { aptThumb, setImgIndex, errBox } from '../ui.js';
-import { n, pct, pctS, esc, icon, wonShort, eokKr, dKr, tip, cls } from '../fmt.js';
+import { n, pct, pctS, esc, icon, wonShort, eokKr, dKr, dDot, tip, cls } from '../fmt.js?v=20261219b';
 import { spark } from '../lists.js';
 import { watch, prefs } from '../store.js';
 import * as P from '../portfolio.js';
 import { mountMarkedMap } from './hood.js?v=20261218a';
-import { lawIndex, lawAlerts, krDate } from '../lawsdata.js?v=20261218a';
+import { lawIndex, lawAlerts, krDate } from '../lawsdata.js?v=20261219b';
 
 const auth = () => window.LetsAuth;
 const won = (v) => (v === null || v === undefined || Number.isNaN(Number(v)) ? '—' : eokKr(Math.round(Number(v) / 1e4)));
@@ -58,7 +58,6 @@ function gateCard() {
       <button type="button" class="v4-btn primary" data-lauth="login">로그인 · 회원가입</button>
       <a class="v4-btn ghost" href="#/me?tab=watch">좋아요 종목·단지 보기</a>
     </div>
-    <div class="v4-skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </section>`;
 }
 
@@ -270,7 +269,7 @@ export async function render(root) {
   try { setImgIndex(await imageIndex()); } catch (e) { /* 이미지 색인이 없으면 도식 */ }
   const life = hero.life || lifecycle([]);
   const trades = hero.trades || (await loadTrades(life));
-  const asof = snap && snap.updated_at ? `${snap.updated_at.slice(0, 10).replace(/-/g, '.')} ${snap.updated_at.slice(11, 16)}` : '';
+  const asof = snap && snap.updated_at ? dDot(snap.updated_at) : '';
   const ms = mapSection(summ, life);
   root.innerHTML = `
   <div class="v4-top"><h1>내 통합 자산 &amp; 생애 주기 이력</h1>

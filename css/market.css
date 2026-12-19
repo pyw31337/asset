@@ -36,7 +36,7 @@ input, select { font: inherit; color: inherit; }
 .tabs a.on { background: var(--ink); color: var(--on-ink); }
 .tabs a:not(.on):hover { background: var(--subtle); }
 .top .asof { margin-left: auto; font-size: var(--lds-fs-caption, 12px); color: var(--mute); white-space: nowrap; }
-@media (max-width: 980px) { .top-in { flex-wrap: wrap; padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px); gap: var(--lds-sp-2, 8px); } .tabs { margin-left: 0; order: 3; width: 100%; } .top .asof { margin-left: auto; } }
+@media (max-width: 980px) { .top-in { flex-wrap: wrap; padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px); gap: var(--lds-sp-2, 8px); } .tabs { margin-left: 0; order: 3; width: 100%; } .top .asof { margin-left: auto; } .top-in > .lauth-slot { order: 2; margin-left: auto; } }
 /* 좁은 화면: 머리말 한 줄(브랜드 · 시각 · 설정) + 탭 다섯 칸을 폭에 맞춰 나눠 한눈에 (가로 스크롤 없음) */
 @media (max-width: 599px) {
   .top-in { padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px) 0; gap: var(--lds-sp-2, 8px) var(--lds-sp-2, 8px); }
@@ -47,9 +47,9 @@ input, select { font: inherit; color: inherit; }
   .top .asof { font-size: var(--lds-fs-caption, 12px); letter-spacing: -.01em; }
   #btn-settings { width: 32px; height: 32px; padding: 0; gap: 0; justify-content: center; font-size: 0; border-color: transparent; color: var(--sub); }
   #btn-settings .icon { width: 18px; height: 18px; }
-  .tabs { order: 4; width: calc(100% + 28px); margin: var(--lds-sp-1, 4px) -14px 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; overflow: visible; border-top: 1px solid var(--line); }
-  .tabs a { flex-direction: column; justify-content: center; gap: 3px; padding: var(--lds-sp-2, 8px) 1px var(--lds-sp-2, 8px); border-radius: 0; font-size: var(--lds-fs-caption, 12px); font-weight: 700; letter-spacing: -.03em; position: relative; }
-  .tabs a .icon { width: 17px; height: 17px; }
+  .tabs { order: 4; width: calc(100% + 28px); margin: var(--lds-sp-1, 4px) -14px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; overflow: visible; border-top: 1px solid var(--line); }
+  .tabs a { flex-direction: row; justify-content: center; gap: 3px; padding: var(--lds-sp-2, 8px) 1px var(--lds-sp-2, 8px); border-radius: 0; font-size: var(--lds-fs-caption, 12px); font-weight: 700; letter-spacing: -.03em; position: relative; min-height: 44px; }
+  .tabs a .icon { width: 14px; height: 14px; }
   .tabs a.on { background: none; color: var(--ink); }
   .tabs a.on::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 2px; border-radius: 2px; background: var(--ink); }
   .tabs a:not(.on):hover { background: none; }
@@ -301,3 +301,5 @@ html[data-theme="dark"], html[data-lets-theme="dark"] .tabs a.on { color: var(--
 @media (max-width: 599px) { html[data-theme="dark"], html[data-lets-theme="dark"] .tabs a.on { color: var(--ink); background: none; } }
 html[data-theme="dark"], html[data-lets-theme="dark"] .brand .bx { color: var(--on-primary); }
 html[data-theme="dark"], html[data-lets-theme="dark"] .chip.on, html[data-theme="dark"], html[data-lets-theme="dark"] .chip[aria-pressed="true"] { color: var(--bg); }
+
+@media (max-width: 359px) { .tabs a .icon { display: none; } }

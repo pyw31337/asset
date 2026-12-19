@@ -2,21 +2,21 @@
 import { snapshot, itemCur, imageIndex, reSummary } from './data.js';
 import { syncTargets } from './sync.js';
 import { prefs, savePrefs, watch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt, mergeAccountWatch } from './store.js';
-import { setFx, cur as curState, n, dDot, esc, icon, pct } from './fmt.js';
+import { setFx, cur as curState, n, dDot, esc, icon, pct } from './fmt.js?v=20261219b';
 import { errBox, setImgIndex } from './ui.js';
 import { bigMovers } from './calc.js';
 import { mountHeaderSearch, renderSearch } from './views/search.js';
-import * as today from './views/today.js?v=20261217a';
-import * as home from './views/home.js?v=20261218a';
+import * as today from './views/today.js?v=20261219b';
+import * as home from './views/home.js?v=20261219b';
 import * as capital from './views/capital.js';
-import * as hood from './views/hood.js?v=20261218a';
+import * as hood from './views/hood.js?v=20261219b';
 import * as watchView from './views/watch.js';
 import * as detail from './views/detail.js';
 import * as taste from './views/taste.js?v=20261215a';
 import * as me from './views/me.js?v=20261215b';
 import * as stocks from './views/stocks.js';
-import * as laws from './views/laws.js?v=20261218a';
-import { mountLawBar } from './lawbar.js?v=20261217c';
+import * as laws from './views/laws.js?v=20261219b';
+import { mountLawBar } from './lawbar.js?v=20261219b';
 
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
 /* 상단 내비게이션은 공용 메뉴만(LDS v5.3 §14). 좋아요·내 자산은 우측 [마이페이지] 안으로. */
@@ -25,8 +25,7 @@ const NAV = [
   ['today', '금융·투자', '국내·미국·ETF', '#/today'],
   ['hood', '부동산', '시세·지도·단지', '#/hood'],
   ['laws', '법안', '렛츠로 연동', '#/hood/laws'],
-  ['me', '내 자산', '이력·연금', '#/me'],
-  ['cmp', '자산 비교·CSV', '', 'compare.html'],
+  ['cmp', '비교·분석', '자산 비교·CSV', 'compare.html'],
 ];
 /* 두 축(주식·부동산) 아래 2차 메뉴. 자산과 무관한 환산·인물·기록 화면은 제거했다. */
 const SUB = {
@@ -78,8 +77,9 @@ function foldLong(root, name) {
 
 function navKeyOf(active, r) {
   if (active === 'hood') return r && r.laws ? 'laws' : 'hood';
-  if (active === 'home' || active === 'me') return active;
-  if (['watch', 'taste'].includes(active)) return 'me';
+  if (active === 'home') return 'home';
+  /* 내 자산(#/me)·좋아요·취향은 개인 화면이라 공용 메뉴에 두지 않는다(§14) — 활성 항목 없음 */
+  if (['me', 'watch', 'taste'].includes(active)) return '';
   return axisOf(active) === 'stock' ? 'today' : '';
 }
 
@@ -91,6 +91,13 @@ function paintNav(active, r) {
   }).join('');
   document.getElementById('nav').innerHTML = items;
   document.querySelectorAll('[data-nav]').forEach((el) => { el.innerHTML = items; });
+  /* 끌기 줄에 들어간 탭이라도 활성 탭은 처음 화면 안에 보이게(§4-2) */
+  document.querySelectorAll('#nav .on, [data-nav] .on').forEach((a) => {
+    const box = a.closest('.menu');
+    if (!box || box.offsetParent === null) return;
+    const ar = a.getBoundingClientRect(), br = box.getBoundingClientRect();
+    if (ar.left < br.left || ar.right > br.right) box.scrollLeft += (ar.left + ar.width / 2) - (br.left + br.width / 2);
+  });
   paintSub(active);
 }
 
