@@ -4,7 +4,7 @@
  "mode": "shadow",
  "blocking": false,
  "status": "ok",
- "checked_at": "2026-12-19T07:25:17.606309+00:00",
+ "checked_at": "2026-12-19T16:12:12.581259+00:00",
  "violation_count": 0,
  "violations": [],
  "datasets": [
@@ -15,7 +15,7 @@
    ],
    "files": 1,
    "bytes": 186975,
-   "age_hours": 0.48,
+   "age_hours": 0.47,
    "stale_hours": 36
   },
   {
@@ -25,7 +25,7 @@
    ],
    "files": 1,
    "bytes": 1085216,
-   "age_hours": 0.48,
+   "age_hours": 0.47,
    "stale_hours": 36
   },
   {
@@ -34,8 +34,8 @@
     "data/intel/insider_trades.json"
    ],
    "files": 1,
-   "bytes": 339020,
-   "age_hours": 0.48,
+   "bytes": 333736,
+   "age_hours": 0.47,
    "stale_hours": 36
   },
   {
@@ -45,7 +45,7 @@
    ],
    "files": 1,
    "bytes": 329003,
-   "age_hours": 0.48,
+   "age_hours": 0.47,
    "stale_hours": 36
   },
   {
@@ -54,8 +54,8 @@
     "data/intel/prime_land.json"
    ],
    "files": 1,
-   "bytes": 134090,
-   "age_hours": 0.48,
+   "bytes": 134120,
+   "age_hours": 0.47,
    "stale_hours": 36
   },
   {
@@ -65,7 +65,7 @@
    ],
    "files": 1,
    "bytes": 114167,
-   "age_hours": 1.26,
+   "age_hours": 1.23,
    "stale_hours": 48
   },
   {
@@ -74,7 +74,7 @@
     "data/realestate/apt_info.json"
    ],
    "files": 1,
-   "bytes": 8593351,
+   "bytes": 8794829,
    "age_hours": 0.0,
    "stale_hours": null
   },
@@ -84,8 +84,8 @@
     "data/market/**/*.json"
    ],
    "files": 179,
-   "bytes": 23960421,
-   "age_hours": 5.32,
+   "bytes": 23965977,
+   "age_hours": 3.69,
    "stale_hours": 12
   },
   {
@@ -95,7 +95,7 @@
    ],
    "files": 4175,
    "bytes": 52846420,
-   "age_hours": 0.5,
+   "age_hours": 0.48,
    "stale_hours": null
   },
   {
@@ -105,7 +105,7 @@
    ],
    "files": 1,
    "bytes": 793984,
-   "age_hours": 1.26,
+   "age_hours": 1.23,
    "stale_hours": 72
   },
   {
@@ -115,7 +115,7 @@
    ],
    "files": 1,
    "bytes": 3026127,
-   "age_hours": 1.26,
+   "age_hours": 1.23,
    "stale_hours": 72
   },
   {
@@ -124,8 +124,8 @@
     "data/intel/stories/index.json"
    ],
    "files": 1,
-   "bytes": 34611,
-   "age_hours": 0.48,
+   "bytes": 36562,
+   "age_hours": 0.47,
    "stale_hours": 36
   },
   {
@@ -135,7 +135,7 @@
    ],
    "files": 1,
    "bytes": 49152,
-   "age_hours": 1.26,
+   "age_hours": 1.23,
    "stale_hours": null
   }
  ],
