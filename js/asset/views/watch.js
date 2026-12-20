@@ -1,6 +1,6 @@
 // 내 좋아요 — 종목·ETF와 동네·단지를 한곳에. 브라우저(localStorage)에 저장되고 로그인하면 계정에도 남습니다.
 import { snapshot, universe, reSummary, rentSummary, reApt, median, uniBase, dongStats } from '../data.js';
-import { sec, star, empty, logo, aptThumb } from '../ui.js';
+import { sec, star, empty, logo, aptThumb, btnDone, btnLoading } from '../ui.js?v=20261220a';
 import { spark } from '../lists.js';
 import { n, pctS, eok, dDot, esc, money, big, icon, cssv, tip } from '../fmt.js';
 import { watch, saveWatch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt } from '../store.js';
@@ -43,9 +43,9 @@ export async function render(root) {
     <h1 class="big">${total ? `담아 둔 ${total}가지.` : '아직 담은 것이 없다.'}</h1>
     ${total ? '' : '<p class="lede">아직 담은 것이 없습니다.</p>'}
     <div class="sig">
-      <div><span class="k">종목·ETF</span><span class="v">${n(rows.length)}<small>개</small></span><span class="d">국내·미국·ETF</span></div>
-      <div><span class="k">동네</span><span class="v">${n(hoodRows.length)}<small>곳</small></span><span class="d">구·동 단위</span></div>
-      <div><span class="k">단지</span><span class="v">${n(aptRows.length)}<small>곳</small></span><span class="d">아파트</span></div>
+      <div><span class="k">종목·ETF</span><span class="v"><span data-roll="${n(rows.length)}">0</span><small>개</small></span><span class="d">국내·미국·ETF</span></div>
+      <div><span class="k">동네</span><span class="v"><span data-roll="${n(hoodRows.length)}">0</span><small>곳</small></span><span class="d">구·동 단위</span></div>
+      <div><span class="k">단지</span><span class="v"><span data-roll="${n(aptRows.length)}">0</span><small>곳</small></span><span class="d">아파트</span></div>
     </div>
   </section>
 
@@ -96,16 +96,19 @@ export async function render(root) {
   <p class="note" style="padding:20px 0 30px">♥ 좋아요는 이 브라우저에 저장되고, 로그인하면 렛츠 계정에도 남아 다른 기기와 이어집니다. 👍👎 취향 표시는 취향 분석에만 쓰입니다.</p>`;
 
   // 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업·복원할 수 있게
-  root.querySelector('#w-export')?.addEventListener('click', () => {
+  root.querySelector('#w-export')?.addEventListener('click', (e) => {
     const blob = new Blob([JSON.stringify({ v: 1, watch }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `lets-asset-watch-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
+    btnDone(e.currentTarget, { resetAfter: 1600 }); // §32-9 체크로 끝내기
   });
   // 저장소의 관심 단지 목록(config/watch_apts.json)을 ♥로 한꺼번에 담는다. 이미 담은 단지는 건너뛴다.
-  root.querySelector('#w-seed')?.addEventListener('click', async () => {
+  root.querySelector('#w-seed')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btnLoading(btn, true); // §32-8 버튼 안 로딩
     try {
       const j = await (await fetch('config/watch_apts.json', { cache: 'no-cache' })).json();
       let n = 0;
@@ -114,9 +117,11 @@ export async function render(root) {
         toggleApt({ code: a.code, apt: a.apt, umd: a.umd || '', region: a.region || '', q: a.q || '' });
         n++;
       }
+      btnLoading(btn, false);
+      btnDone(btn, { resetAfter: 1400 }); // §32-9
       (window.LDSC ? LDSC.toast : alert)(n ? `관심 단지 ${n}곳을 담았습니다.` : '이미 모두 담겨 있습니다.');
-      if (n) location.reload();
-    } catch { (window.LDSC ? LDSC.toast : alert)('관심 단지 목록을 읽지 못했습니다.'); }
+      if (n) setTimeout(() => location.reload(), 560);
+    } catch { btnLoading(btn, false); (window.LDSC ? LDSC.toast : alert)('관심 단지 목록을 읽지 못했습니다.'); }
   });
   root.querySelector('#w-import')?.addEventListener('change', async (e) => {
     const f = e.target.files?.[0];

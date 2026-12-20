@@ -1,6 +1,6 @@
 // 자본·공시 — DART 기록을 원문 링크와 함께. 판단하지 않고 누가 사고팔았는지만 적는다.
 import { disclosures, insiders, richList, lawyers, snapshot, imageIndex, secFilings } from '../data.js';
-import { sec, bar, srcLink, empty, tag, avatar, logo, setImgIndex } from '../ui.js';
+import { sec, bar, srcLink, empty, tag, avatar, logo, setImgIndex } from '../ui.js?v=20261220a';
 import { splitInsiders } from '../calc.js';
 import { n, pct, pctS, wonShort, dDot, dd, esc, icon, big, tip } from '../fmt.js';
 

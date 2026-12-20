@@ -2,7 +2,7 @@
 // 숫자는 모두 수집 파일에서 센 값이다(가짜 개수 금지). 시세만 있는 종목과 일봉 차트가 있는 종목을 구분해 알린다.
 import { snapshot, universe, usEtfList, uniBase } from '../data.js';
 import { esc, n, pct, pctS, MARKET_LABEL } from '../fmt.js';
-import { sec, empty, logo } from '../ui.js';
+import { sec, empty, logo } from '../ui.js?v=20261220a';
 import { spark } from '../lists.js';
 
 export const STOCK_TABS = [

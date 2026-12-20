@@ -4,6 +4,7 @@
 import { optional } from '../data.js';
 import { watch, mergeAccountWatch } from '../store.js';
 import { esc, n, pctS, tip } from '../fmt.js';
+import { skel } from '../ui.js?v=20261220a';
 
 const KIND_W = { 자산군: 1.0, 시장: 0.45, 규모: 0.55, 가격대: 0.35, 밸류: 0.4, 수익성: 0.3, 추세: 0.25, 섹터: 0.5, 지역: 0.8, 지역구: 0.4 };
 const DOWN_W = 1.5;   // 별로예요는 같은 축에서 1.5배로 덜어낸다
@@ -136,7 +137,7 @@ function sentence(t, rows) {
 }
 
 function heart(id, title, subtitle, url) {
-  return `<button type="button" class="t-heart" data-lets-like="${esc(id)}" data-lets-title="${esc(title)}" data-lets-subtitle="${esc(subtitle || '')}" data-lets-url="${esc(url || '')}" aria-pressed="false" aria-label="좋아요 ${esc(title)}">${HEART}</button>`;
+  return `<button type="button" class="t-heart" data-lets-like="${esc(id)}" data-lds-heart="true" data-lets-title="${esc(title)}" data-lets-subtitle="${esc(subtitle || '')}" data-lets-url="${esc(url || '')}" aria-pressed="false" aria-label="좋아요 ${esc(title)}">${HEART}</button>`;
 }
 
 /* 취향 표시(👍/👎) — 좋아요(♥)와 다른 버튼. 누른 기록만 추천을 배운다. */
@@ -209,7 +210,7 @@ function aptCard(x, pool) {
 }
 
 export async function render(root) {
-  root.innerHTML = '<div class="loading">취향을 계산하는 중…</div>';
+  root.innerHTML = skel(4, { avatar: true }); // §32-6 뼈대 먼저 보이기
   let pool = state.pool;
   if (!pool) {
     pool = await optional('data/taste_pool.json').catch(() => null);

@@ -2,7 +2,7 @@
 // 표를 숫자만 남기지 않고, 한 행에서 흐름이 먼저 보이게 한다.
 import { n, pctS, esc, money } from './fmt.js';
 import { itemCur } from './data.js';
-import { logo, liveTag } from './ui.js';
+import { logo, liveTag } from './ui.js?v=20261220a';
 
 // vals: 숫자 배열. 상승/하락은 첫값 대비 마지막값으로만 색을 정한다.
 export function spark(vals, { w = 72, h = 22, fill = true, dot = true, cls: extra = '' } = {}) {

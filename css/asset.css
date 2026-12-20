@@ -2039,3 +2039,13 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .lw-focus-b{padding-bottom:var(--lds-sp-4,16px)}
 .lw-focus .lw-det-in{padding-left:0;padding-right:0}
 @media(max-width:720px){.lw-focus .lw-det-in{padding-left:0;padding-right:0}}
+
+/* ── LDS v5.9 §32 마이크로인터랙션 보조 (2026-12-20) ─────────────────────
+   애니메이션은 공용 sdk/lds-common.css §32 블록에 있다. 여기에는 히트영역·자리만 둔다. */
+.star, .t-heart, .rt-star, .t-acts .t-heart { position: relative; }
+.star::after, .t-heart::after, .rt-star::after { content: ""; position: absolute; inset: -6px; }
+.tbl .star::after { inset: -10px; }
+.dtitle .star::after { inset: -5px; }
+.lds-skel-li { list-style: none; padding: 12px 0; border-bottom: 1px solid var(--hair, var(--line)); }
+.lds-skeleton-group > .lds-skeleton + .lds-skeleton { margin-top: 8px; }
+.at img[data-lds-blur], .rt-tt img[data-lds-blur] { object-fit: cover; }

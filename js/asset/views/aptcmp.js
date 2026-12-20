@@ -3,7 +3,7 @@
 import {
   reSummary, reApt, reRecent, reRentApt, aptInfo, aptBldg, devProjects, median, shiftMonths,
 } from '../data.js';
-import { sec, empty, aptThumb, star } from '../ui.js';
+import { sec, empty, aptThumb, star } from '../ui.js?v=20261220a';
 import { n, pct, eok, dDot, esc, tip } from '../fmt.js';
 import { watch, sameApt, prefs } from '../store.js';
 import * as RT from '../realty.js?v=20261216b';

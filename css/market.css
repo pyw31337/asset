@@ -123,7 +123,7 @@ table.mk td.star { width: 34px; padding-right: 0; }
 }
 
 /* 상세 시트 */
-.dim { position: fixed; inset: 0; background: var(--scrim); z-index: 50; display: none; }
+.dim { position: fixed; inset: 0; background: var(--lds-scrim, var(--scrim)); -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px)); backdrop-filter: blur(var(--lds-scrim-blur, 2px)); z-index: 50; display: none; transition: opacity var(--lds-dur-micro, 180ms) ease; }
 .dim.on { display: block; }
 .sheet { position: fixed; z-index: 51; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1000px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; background: var(--surface); border-radius: var(--r-lg); padding: var(--lds-sp-6, 24px); display: none; }
 .sheet.on { display: block; }

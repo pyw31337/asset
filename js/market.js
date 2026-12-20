@@ -10,6 +10,28 @@
   };
   const safe = (s) => s.replace(/[^A-Za-z0-9._-]/g, '_');
 
+  /* ── LDS v5.9 §32 마이크로인터랙션 — 공용 SDK(window.LDSMotion)만 부른다 ── */
+  const motion = () => window.LDSMotion || window.LdsMotion || null;
+  const motionWaiters = []; let motionTimer = 0;
+  function whenMotion(fn) {
+    const m = motion();
+    if (m) { try { return fn(m); } catch (e) { /* SDK 오류는 화면을 막지 않는다 */ } return; }
+    motionWaiters.push(fn);
+    if (motionTimer) return;
+    let tries = 0;
+    motionTimer = setInterval(() => {
+      const mm = motion();
+      if (mm || ++tries > 100) { clearInterval(motionTimer); motionTimer = 0; if (!mm) return; motionWaiters.splice(0).forEach((f) => { try { f(mm); } catch (e) { /* noop */ } }); }
+    }, 60);
+  }
+  const heartOn = (el) => { if (el) whenMotion((m) => { if (m.heartBurst) m.heartBurst(el, { size: 60 }); }); };
+  const shakeEl = (el) => { if (el) whenMotion((m) => { if (m.shake) m.shake(el); }); };
+  const btnLoading = (el, on) => { if (el) whenMotion((m) => { if (m.setButtonLoading) m.setButtonLoading(el, !!on); }); };
+  const btnDone = (el, opts) => { if (el) whenMotion((m) => { if (m.setButtonDone) m.setButtonDone(el, opts || { resetAfter: 1600 }); }); };
+  const flipOpen = (src, fn, opts = {}) => { const m = motion(); if (m && m.expandInPlace && src && src.getBoundingClientRect) { try { return m.expandInPlace(src, fn, opts); } catch (e) { /* noop */ } } return Promise.resolve().then(fn); };
+  const rollNumbers = (rootEl) => { if (rootEl) whenMotion((m) => { if (!m.rollNumber) return; rootEl.querySelectorAll('[data-roll]').forEach((el) => { if (el.dataset.rolled) return; el.dataset.rolled = '1'; const to = el.getAttribute('data-roll'); if (to == null || to === '' || !/\d/.test(to)) return; el.textContent = '0'; m.rollNumber(el, to); }); }); };
+  const skelHtml = (rows = 4) => '<div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중">' + '<span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span>' + Array.from({ length: rows }, () => '<span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>').join('') + '</div>';
+
   const dowOf = (v) => { const m = String(v || '').match(/^(\d{4})[-.](\d{2})[-.](\d{2})/); return m ? ['일','월','화','수','목','금','토'][new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()] : ''; };
   const ldsFallback = (value) => { const s = String(value || ''), m = s.match(/^(\d{4})[-.](\d{2})[-.](\d{2})[T ]?(\d{2}:\d{2}(?::\d{2})?)?/); if (!m) return s; return `${m[1]}.${m[2]}.${m[3]} (${dowOf(s)})` + (m[4] ? ` ${m[4].length === 5 ? m[4] + ':00' : m[4]}` : ''); };
   const ldsFmt = (value) => (window.LdsDate && window.LdsDate.format(value)) || ldsFallback(value);
@@ -266,7 +288,7 @@
   function renderTable() {
     const q = st.q.trim().toLowerCase();
     if (!q && st.group.startsWith('u_')) {
-      if (!UNI) { $('#tbl').innerHTML = '<div class="empty">전 종목 목록을 불러오는 중입니다.</div>'; return; }
+      if (!UNI) { $('#tbl').innerHTML = skelHtml(4); return; }
       const f = (UGROUPS.find((g) => g[0] === st.group) || UGROUPS[0])[2];
       const all = sortUni((UNI?.items || []).filter(f));
       $('#tbl').innerHTML = `<div class="hint" style="padding:10px 14px">${all.length.toLocaleString('ko-KR')}종목 중 ${Math.min(ust.more, all.length).toLocaleString('ko-KR')}개</div>${uniTable(all.slice(0, ust.more), { more: all.length > ust.more })}`;
@@ -679,10 +701,12 @@
     for (const [k, v] of Object.entries({ assets: symbols.join(','), period: cmpRange,
       currency: settings.currency, returns: settings.returns, through: rows.at(-1)[0] })) url.searchParams.set(k, v);
     try {
+      btnLoading($('#cmp-share'), true);
       await navigator.clipboard.writeText(url.href);
-      $('#cmp-share').textContent = '비교 링크 복사됨';
-      setTimeout(() => { $('#cmp-share').textContent = '비교 링크 복사'; }, 1800);
+      btnLoading($('#cmp-share'), false);
+      btnDone($('#cmp-share'), { resetAfter: 1600 }); // §32-9 체크로 끝내기
     } catch {
+      btnLoading($('#cmp-share'), false);
       const input = $('#cmp-share-url');
       input.hidden = false;
       input.value = url.href;
@@ -703,6 +727,7 @@
     a.download = `lets-asset-${rows[0][0]}-${rows.at(-1)[0]}.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    btnDone($('#cmp-csv'), { resetAfter: 1600 }); // §32-9
   }
 
   const PORTFOLIOS = [
@@ -1077,7 +1102,7 @@
     const t = e.target.closest('button, [data-sym], [data-uk], th[data-sort], th[data-usort], th[data-lsort], [data-lsel], .dim, a[data-view]');
     if (!t) return;
     if (t.matches('a[data-view]')) return; // hashchange 가 처리
-    if (t.dataset.star) { e.stopPropagation(); toggleStar(t.dataset.star); return; }
+    if (t.dataset.star) { e.stopPropagation(); const was = st.watch.includes(t.dataset.star); toggleStar(t.dataset.star); if (!was) heartOn(t); return; }
     if (t.dataset.close !== undefined || t.id === 'dim') { closeSheet(); return; }
     if (t.dataset.group) { st.group = t.dataset.group; st.q = ''; $('#q').value = ''; ust.more = 100; store.set('group', st.group); renderGroups(); renderTable(); return; }
     if (t.matches('th[data-usort]')) { const k = +t.dataset.usort; ust.sort = { k, dir: ust.sort.k === k ? -ust.sort.dir : k === 1 ? 1 : -1 }; store.set('usort', ust.sort); renderTable(); if (st.view === 'mine') renderWatch(); return; }
@@ -1119,9 +1144,13 @@
     if (t.dataset.cpreset) { cmp = CMP_PRESETS[+t.dataset.cpreset].s.filter((s) => BY[s]).slice(0, 6); changeComparison(); return; }
     if (t.dataset.rrange) { ratio.r = t.dataset.rrange; renderRatio(); return; }
     if (t.dataset.rpreset) { const p = RATIO_PRESETS[+t.dataset.rpreset]; ratio = { ...ratio, a: p.a, b: p.b }; renderRatio(); return; }
-    if (t.id === 'ratio-go') { const a = symOf($('#ratio-a').value); const b = symOf($('#ratio-b').value); if (a && b) { ratio = { ...ratio, a, b }; renderRatio(); } return; }
+    if (t.id === 'ratio-go') { const a = symOf($('#ratio-a').value); const b = symOf($('#ratio-b').value); if (a && b) { ratio = { ...ratio, a, b }; renderRatio(); } else { /* §32-4 흔들어 알리기 — 빈 입력 */ const bad = !a ? $('#ratio-a') : $('#ratio-b'); bad.setAttribute('aria-invalid', 'true'); shakeEl(bad); bad.focus(); } return; }
     if (t.dataset.uk) { openUni(t.dataset.uk, t.querySelector('button[data-uk]') || t); return; }
-    if (t.dataset.sym) openSheet(t.dataset.sym, t.querySelector('button[data-sym]') || t);
+    if (t.dataset.sym) {
+      const src = t.querySelector('button[data-sym]') || t;
+      /* §32-2 그 자리에서 펼치기 — 누른 줄의 자리에서 종목 시트가 이어서 펼쳐진다 */
+      flipOpen(src, () => openSheet(t.dataset.sym, src), { target: '#sheet' });
+    }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeSheet();
@@ -1224,6 +1253,9 @@
       footEl.innerHTML = `<button class="lds-i tip-r" type="button" aria-label="자료 기준과 출처" aria-expanded="false" data-tip="${esc(`${at} 갱신 · ${SNAP.source} · 시세는 일봉 기준 · 기준일과 상태는 항목별 표시 · ${SNAP.items.length}종 · 내 설정은 이 브라우저에만 저장됩니다`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".9" fill="currentColor" stroke="none"/></svg></button>`;
     }
     renderPulse(); renderGroups(); renderTable();
+    rollNumbers(document.querySelector('main'));
+    /* §32-7 당기면 늘어나기 — 맨 위에서 당기면 시세를 다시 불러온다 */
+    whenMotion((m) => { const el = document.documentElement; if (m.bindPull && !el.__ldsPullBound) m.bindPull(el, { threshold: 64, content: el, onRefresh: () => location.reload() }); });
     show(location.hash.slice(1) || 'market');
     UNI = await fetch('data/market/universe.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     if (UNI) {

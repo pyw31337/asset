@@ -1,6 +1,6 @@
 // 종목·ETF 상세 — 한 줄 요약, 통합 차트, 데이터 있는 항목만 아코디언.
 import { snapshot, universe, hist, fxSeries, disclosures, insiders, richList, fundamentals, secProfiles, returns, findSymbol, itemCur, intraday, intraFresh } from '../data.js';
-import { star, srcLink, tag, logo, avatar } from '../ui.js';
+import { star, srcLink, tag, logo, avatar } from '../ui.js?v=20261220a';
 import { spark } from '../lists.js';
 import { chart } from '../chart.js?v=20261219b';
 import { n, pct, pctS, cls, money, big, wonShort, dDot, dd, esc, icon, MARKET_LABEL, cur as curState } from '../fmt.js';
@@ -101,7 +101,7 @@ export async function render(root, route) {
     : name.startsWith('TIGER') ? { n: '미래에셋자산운용', u: 'https://www.tigeretf.com/' } : null) : null;
 
   const summary = [
-    price === null ? '' : `<b>${priceTxt}</b> <span class="${cls(chg)}">${pct(chg)}</span>`,
+    price === null ? '' : `<b data-roll="${esc(pRev.num + pRev.unit)}">0</b> <span class="${cls(chg)}">${pct(chg)}</span>`,
     item?.chg1w === null || item?.chg1w === undefined ? '' : `1주 <span class="${cls(item.chg1w)}">${pct(item.chg1w)}</span>`,
     item?.chg1y === null || item?.chg1y === undefined ? '' : `1년 <span class="${cls(item.chg1y)}">${pct(item.chg1y)}</span>`,
     u?.cap ? `시가총액 ${capTxt}` : '',
@@ -117,10 +117,10 @@ export async function render(root, route) {
   </section>` : '';
 
   const kvCells = [
-    item?.hi52 ? `<div><span class="k">52주 최고</span><div class="v">${cur ? money(item.hi52, cur) : n(item.hi52, 2)}</div><div class="d">${item.offhi52 === null || item.offhi52 === undefined ? '' : pct(item.offhi52)}</div></div>` : '',
-    item?.lo52 ? `<div><span class="k">52주 최저</span><div class="v">${cur ? money(item.lo52, cur) : n(item.lo52, 2)}</div><div class="d">${item.offlo52 === null || item.offlo52 === undefined ? '' : pct(item.offlo52)}</div></div>` : '',
-    u?.cap ? `<div><span class="k">시가총액</span><div class="v">${capTxt}</div><div class="d"></div></div>` : '',
-    rsi === null || rsi === undefined ? '' : `<div><span class="k">RSI(14일)</span><div class="v">${n(rsi, 1)}</div><div class="d">${rsi >= 70 ? '과열' : rsi <= 30 ? '침체' : '중립'}${item?.dma20 === null || item?.dma20 === undefined ? '' : ` · 20일선 ${pct(item.dma20)}`}</div></div>`,
+    item?.hi52 ? `<div><span class="k">52주 최고</span><div class="v" data-roll="${cur ? money(item.hi52, cur) : n(item.hi52, 2)}">0</div><div class="d">${item.offhi52 === null || item.offhi52 === undefined ? '' : pct(item.offhi52)}</div></div>` : '',
+    item?.lo52 ? `<div><span class="k">52주 최저</span><div class="v" data-roll="${cur ? money(item.lo52, cur) : n(item.lo52, 2)}">0</div><div class="d">${item.offlo52 === null || item.offlo52 === undefined ? '' : pct(item.offlo52)}</div></div>` : '',
+    u?.cap ? `<div><span class="k">시가총액</span><div class="v" data-roll="${capTxt}">0</div><div class="d"></div></div>` : '',
+    rsi === null || rsi === undefined ? '' : `<div><span class="k">RSI(14일)</span><div class="v" data-roll="${n(rsi, 1)}">0</div><div class="d">${rsi >= 70 ? '과열' : rsi <= 30 ? '침체' : '중립'}${item?.dma20 === null || item?.dma20 === undefined ? '' : ` · 20일선 ${pct(item.dma20)}`}</div></div>`,
   ].filter(Boolean);
 
   const retBody = retRows.length ? `<div class="tw"><table class="tbl">

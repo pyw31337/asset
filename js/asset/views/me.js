@@ -1,7 +1,7 @@
 // 내 자산관리 — 통합 로그인(lets-account) 본인만 여는 화면(#/me).
 // 개인 값은 서버(D1 user_assets)에서만 받는다. 이 파일에는 어떤 개인 값도 적지 않는다.
 import { snapshot, universe, reApt, disclosures, recordEvents, devProjects, imageIndex, reSummary } from '../data.js';
-import { sec, errBox, logo, aptThumb, setImgIndex } from '../ui.js';
+import { sec, errBox, logo, aptThumb, setImgIndex, btnDone, btnLoading, shakeEl, skel } from '../ui.js?v=20261220a';
 import { liveThumb } from '../map.js';
 import { n, eok, pctS, esc, dDot, pct, tip, moneyKr, eokKr } from '../fmt.js';
 import * as P from '../portfolio.js';
@@ -72,7 +72,7 @@ export async function render(root) {
   const A = auth();
   if (!A || !A.token) { gate(root); return; }
 
-  root.innerHTML = '<div class="loading">내 자산을 불러오는 중…</div>';
+  root.innerHTML = skel(4, { block: true }); // §32-6 뼈대 먼저 보이기
   let res, st;
   try {
     [res, st] = await Promise.all([
@@ -159,10 +159,10 @@ function heroSection(s, loanBal, homeValue, assets) {
     <p class="lede">총자산 <b>${won(s.totalAssets)}</b> − 부채 <b>${won(s.debt)}</b>.
       퇴직연금 <b>${won(s.pension)}</b>은 퇴직할 때 받는 돈이라 따로 두었습니다(포함하면 <b>${won(s.netWithPension)}</b>).</p>
     <div class="sig q4">
-      <div><span class="k">총자산</span><span class="v">${won(s.totalAssets)}</span><span class="d">부동산 · 주식·ETF · 현금 · 기타</span></div>
-      <div><span class="k">총부채</span><span class="v">${won(s.debt)}</span><span class="d">주담대 ${won(loanBal)}${ltv !== null ? ` · LTV ${n(ltv, 1)}%` : ''}</span></div>
-      <div><span class="k">순자산</span><span class="v">${won(s.net)}</span><span class="d">퇴직연금 제외</span></div>
-      <div><span class="k">퇴직연금 포함</span><span class="v">${won(s.netWithPension)}</span><span class="d">DC 적립금 ${won(s.pension)}</span></div>
+      <div><span class="k">총자산</span><span class="v" data-roll="${won(s.totalAssets)}">0</span><span class="d">부동산 · 주식·ETF · 현금 · 기타</span></div>
+      <div><span class="k">총부채</span><span class="v" data-roll="${won(s.debt)}">0</span><span class="d">주담대 ${won(loanBal)}${ltv !== null ? ` · LTV ${n(ltv, 1)}%` : ''}</span></div>
+      <div><span class="k">순자산</span><span class="v" data-roll="${won(s.net)}">0</span><span class="d">퇴직연금 제외</span></div>
+      <div><span class="k">퇴직연금 포함</span><span class="v" data-roll="${won(s.netWithPension)}">0</span><span class="d">DC 적립금 ${won(s.pension)}</span></div>
     </div>
   </section>`;
 }
@@ -214,7 +214,7 @@ function formHtml() {
     </div>
     ${S.err ? `<p class="me-err">${esc(S.err)}</p>` : ''}
     <div class="me-fbtns">
-      <button type="button" class="me-bt" data-act="save" ${S.busy ? 'disabled' : ''}>${S.busy ? '저장 중…' : '저장'}</button>
+      <button type="button" class="me-bt" data-act="save" ${S.busy ? 'disabled' : ''}>저장</button>
       <button type="button" class="me-bt ghost" data-act="close">취소</button>
       <span class="me-fhint">평단가는 <b>원화 기준</b>입니다. 달러 종목은 매입 때 환율로 환산한 원화 평단을 넣습니다.</span>
     </div>
@@ -656,6 +656,7 @@ async function onClick(e) {
     const A2 = auth();
 
     if (act === 'seed-apts') {
+      btnLoading(go, true);
       try {
         const j = await (await fetch('config/watch_apts.json', { cache: 'no-cache' })).json();
         let c = 0;
@@ -664,9 +665,12 @@ async function onClick(e) {
           toggleApt({ code: a.code, apt: a.apt, umd: a.umd || '', region: a.region || '', q: a.q || '' });
           c++;
         }
+        btnLoading(go, false);
+        btnDone(go, { resetAfter: 1400 }); // §32-9 체크로 끝내기
         (window.LDSC ? LDSC.toast : alert)(c ? `관심 단지 ${c}곳을 담았습니다.` : '이미 모두 담겨 있습니다.');
-      } catch (ex) { (window.LDSC ? LDSC.toast : alert)('관심 단지 목록을 읽지 못했습니다.'); }
-      await refresh(); return;
+        setTimeout(() => refresh().catch(() => {}), 520);
+      } catch (ex) { btnLoading(go, false); (window.LDSC ? LDSC.toast : alert)('관심 단지 목록을 읽지 못했습니다.'); }
+      return;
     }
     if (act === 'settings') { const A3 = auth(); if (A3 && A3.openPanel) A3.openPanel('settings'); return; }
     if (act === 'add') { S.mode = 'add'; S.editId = null; S.err = ''; S.f = { sym: '', name: '', category: 'etf', currency: 'KRW', qty: '', avg: '' }; S.sug = []; await refresh(); return; }
@@ -686,33 +690,45 @@ async function onClick(e) {
     }
     if (act === 'save') {
       const f = S.f;
-      if (!f.sym && !f.name) { S.err = '종목을 골라 주세요.'; await refresh(); return; }
+      const shakeNow = async () => { await refresh(); const form = root.querySelector('.me-form'); if (form) shakeEl(form); };
+      if (!f.sym && !f.name) { S.err = '종목을 골라 주세요.'; await shakeNow(); return; }
       const qty = f.qty === '' ? null : Number(f.qty);
       const avg = f.avg === '' ? null : Number(f.avg);
-      if (qty !== null && (!Number.isFinite(qty) || qty < 0)) { S.err = '수량을 확인해 주세요.'; await refresh(); return; }
-      if (avg !== null && (!Number.isFinite(avg) || avg < 0)) { S.err = '평단가를 확인해 주세요.'; await refresh(); return; }
+      if (qty !== null && (!Number.isFinite(qty) || qty < 0)) { S.err = '수량을 확인해 주세요.'; await shakeNow(); return; }
+      if (avg !== null && (!Number.isFinite(avg) || avg < 0)) { S.err = '평단가를 확인해 주세요.'; await shakeNow(); return; }
       S.busy = true;
       const payload = {
         category: f.category, symbol_or_code: f.sym, name: f.name || f.sym,
         quantity: qty, avg_price: avg, currency: f.currency,
         meta: { market: f.currency === 'USD' ? 'US' : 'KR' },
       };
+      btnLoading(go, true); // §32-8 버튼 안 로딩 — 글자 대신 버튼 안 스피너
+      let ok = false;
       try {
         if (S.editId) await A2.api('/me/assets/' + encodeURIComponent(S.editId), { method: 'PUT', body: payload });
         else await A2.api('/me/assets', { method: 'POST', body: payload });
-        S.mode = null; S.editId = null; S.busy = false; S.err = '';
+        S.mode = null; S.editId = null; S.busy = false; S.err = ''; ok = true;
       } catch (ex) { S.busy = false; S.err = ex.message; }
+      btnLoading(go, false);
+      if (ok) {
+        btnDone(go, { resetAfter: 1200 }); // §32-9
+        await new Promise((resolve) => setTimeout(resolve, 460));
+      }
       await refresh(); return;
     }
     if (act === 'res-save') {
       const g = (k) => { const el = root.querySelector(`[data-r="${k}"]`); return el ? el.value.trim() : ''; };
       const apt = g('apt');
-      if (!apt) { S.err = '단지 이름을 입력해 주세요.'; await refresh(); return; }
+      if (!apt) { S.err = '단지 이름을 입력해 주세요.'; await refresh(); const box = root.querySelector('.me-form'); if (box) shakeEl(box); return; }
       const val = g('val') === '' ? 0 : Number(g('val'));
       if (!Number.isFinite(val) || val < 0) { S.err = '장부가를 확인해 주세요.'; await refresh(); return; }
       const meta = { role: g('role'), apt_name: apt, apt_code: g('code'), umd: g('umd'), moved_in: g('from'), moved_out: g('to') };
       Object.keys(meta).forEach((k) => { if (!meta[k]) delete meta[k]; });
-      try { await A2.api('/me/assets', { method: 'POST', body: { category: 'realestate', name: apt, manual_value_krw: val, currency: 'KRW', meta } }); S.err = ''; } catch (ex) { S.err = ex.message; }
+      btnLoading(go, true);
+      let ok = false;
+      try { await A2.api('/me/assets', { method: 'POST', body: { category: 'realestate', name: apt, manual_value_krw: val, currency: 'KRW', meta } }); S.err = ''; ok = true; } catch (ex) { S.err = ex.message; }
+      btnLoading(go, false);
+      if (ok) { btnDone(go, { resetAfter: 1200 }); await new Promise((resolve) => setTimeout(resolve, 460)); }
       await refresh(); return;
     }
     if (act === 'num') { S.numEdit = id; await refresh(); return; }
@@ -721,7 +737,11 @@ async function onClick(e) {
       const inp = root.querySelector('[data-num="' + id + '"]');
       const v = inp ? Number(inp.value) : NaN;
       if (!Number.isFinite(v) || v < 0) { await refresh(); return; }
-      try { await A2.api('/me/assets/' + encodeURIComponent(id), { method: 'PUT', body: { manual_value_krw: v } }); } catch (ex) { S.err = ex.message; }
+      btnLoading(go, true);
+      let ok = false;
+      try { await A2.api('/me/assets/' + encodeURIComponent(id), { method: 'PUT', body: { manual_value_krw: v } }); ok = true; } catch (ex) { S.err = ex.message; }
+      btnLoading(go, false);
+      if (ok) { btnDone(go, { resetAfter: 1200 }); await new Promise((resolve) => setTimeout(resolve, 460)); }
       S.numEdit = null; await refresh(); return;
     }
   }

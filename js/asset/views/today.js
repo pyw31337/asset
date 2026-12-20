@@ -5,7 +5,7 @@
 // 헤드라인 각도는 날짜 결정 규칙으로 돌린다.
 
 import { snapshot, marketTemp, stories, reSummary, primeLand, imageIndex, intradaySnapshot, kstMarketOpen, intraFresh } from '../data.js';
-import { sec, aptThumb } from '../ui.js';
+import { sec, aptThumb } from '../ui.js?v=20261220a';
 import { spark } from '../lists.js';
 
 import { n, pct, pctS, wonShort, dKr, dd, esc, icon, MARKET_LABEL, tip } from '../fmt.js?v=20261219b';
@@ -147,8 +147,8 @@ export async function render(root, route) {
   <section class="hero">
     <div class="kick"><span>오늘 내 자산에 무슨 일이 있었나</span><span class="now">${esc(dKr(lastD))} · ${esc(snapAt)} 갱신 ${tip(`데이터는 매일 아침 최신화됩니다. 시장 수치는 전일 종가 기준입니다. 스냅샷은 Yahoo Finance 일봉과 네이버 증권 시가총액 상위를 씁니다.`, 'tip-r', '기준일')}</span></div>
     <h1>${esc(head.h1)}</h1>
-    <p class="fresh">어제와 달라진 것 <b>${changedN}개</b> · 오늘 이야기 ${storiesToday.length}건 · 3% 이상 움직인 자산 ${(snap.items || []).filter((i) => Math.abs(i.chg1d || 0) >= 3).length}개</p>
-    <p class="lede">선별 자산 ${(snap.items || []).length}개 가운데 <b>${upCount}개 상승</b>${mover ? ` · 가장 많이 오른 건 <b>${esc(mover.name)} ${pct(mover.chg1d)}</b>` : ''}${losers.length ? ` · 가장 많이 내린 건 <b>${esc(losers[0].name)} ${pct(losers[0].chg1d)}</b>` : ''}. ${esc(head.sub)}</p>
+    <p class="fresh">어제와 달라진 것 <b data-roll="${changedN}">0</b>개 · 오늘 이야기 <span data-roll="${storiesToday.length}">0</span>건 · 3% 이상 움직인 자산 <span data-roll="${(snap.items || []).filter((i) => Math.abs(i.chg1d || 0) >= 3).length}">0</span>개</p>
+    <p class="lede">선별 자산 ${(snap.items || []).length}개 가운데 <b data-roll="${upCount}">0</b>개 상승${mover ? ` · 가장 많이 오른 건 <b>${esc(mover.name)} ${pct(mover.chg1d)}</b>` : ''}${losers.length ? ` · 가장 많이 내린 건 <b>${esc(losers[0].name)} ${pct(losers[0].chg1d)}</b>` : ''}. ${esc(head.sub)}</p>
     ${intraOk && intraMovers.length >= 6 ? `<div class="like-strip">장중 움직임 <b>15분 지연 · ${intraAt} 수집</b> — 오른 쪽 ${intraMovers.slice(0, 3).map((i) => `<a href="#/s/${encodeURIComponent(i.y)}">${esc(i.name)} ${pct(i.chg)}</a>`).join(' · ')} / 내린 쪽 ${intraMovers.slice(-3).reverse().map((i) => `<a href="#/s/${encodeURIComponent(i.y)}">${esc(i.name)} ${pct(i.chg)}</a>`).join(' · ')}</div>`
       : mkt.any ? `<div class="like-strip">장중 시세 갱신 지연 — 지금은 전일 종가를 보여줍니다.</div>` : ''}
     <div class="hero-cta">
@@ -183,9 +183,9 @@ export async function render(root, route) {
 
   ${ks || usd ? sec(secNo(), '시장 스트립', `${dKr(lastD)} · ${intraOk ? '장중' : '전일 종가'} 기준`, `
     <div class="sig strip">
-      ${ks ? `<div><span class="k">코스피</span><span class="v">${ksIntra ? n(ksIntra.last, 2) : n(ks.last, 2)}</span><span class="d">${ksIntra ? `${pct(ksIntra.chg)} · 장중 · 15분 지연 · ${intraAt} 수집` : `${pct(ks.chg1d)} · ${quoteTag(ks)}`}</span></div>` : ''}
-      <div><span class="k">시장 온도</span><span class="v">${Math.round(temp)}°</span><span class="d">${temp >= 75 ? '대부분의 자산이 20일선 위' : temp <= 25 ? '대부분의 자산이 20일선 아래' : '중립'}</span></div>
-      ${usd ? `<div><span class="k">원/달러</span><span class="v">${usdIntra ? n(usdIntra.last, 2) : n(usd.last, 2)}</span><span class="d">${usdIntra ? `${pct(usdIntra.chg)} · 장중 · 15분 지연 · ${intraAt} 수집` : `${pct(usd.chg1d)} · ${quoteTag(usd)}`}</span></div>` : ''}
+      ${ks ? `<div><span class="k">코스피</span><span class="v" data-roll="${ksIntra ? n(ksIntra.last, 2) : n(ks.last, 2)}">0</span><span class="d">${ksIntra ? `${pct(ksIntra.chg)} · 장중 · 15분 지연 · ${intraAt} 수집` : `${pct(ks.chg1d)} · ${quoteTag(ks)}`}</span></div>` : ''}
+      <div><span class="k">시장 온도</span><span class="v" data-roll="${Math.round(temp)}°">0</span><span class="d">${temp >= 75 ? '대부분의 자산이 20일선 위' : temp <= 25 ? '대부분의 자산이 20일선 아래' : '중립'}</span></div>
+      ${usd ? `<div><span class="k">원/달러</span><span class="v" data-roll="${usdIntra ? n(usdIntra.last, 2) : n(usd.last, 2)}">0</span><span class="d">${usdIntra ? `${pct(usdIntra.chg)} · 장중 · 15분 지연 · ${intraAt} 수집` : `${pct(usd.chg1d)} · ${quoteTag(usd)}`}</span></div>` : ''}
       ${mover ? `<div><span class="k">가장 많이 오른 자산</span><span class="v sm"><a href="#/s/${encodeURIComponent(mover.y)}">${esc(mover.name)}</a></span><span class="d">${pct(mover.chg1d)} · ${esc(moverLabel)}</span></div>` : ''}
       ${losers.length ? `<div><span class="k">가장 많이 내린 자산</span><span class="v sm"><a href="#/s/${encodeURIComponent(losers[0].y)}">${esc(losers[0].name)}</a></span><span class="d">${pct(losers[0].chg1d)} · ${esc(MARKET_LABEL[losers[0].group] || losers[0].group || '')}</span></div>` : ''}
     </div>
@@ -198,7 +198,7 @@ export async function render(root, route) {
       <div class="dn-thumb" data-dongne-thumb>${dongne.topHigh ? aptThumb(dongne.topHigh.code, dongne.topHigh.apt, 'lead', null) : ''}</div>
       <div>
         <div class="h3">${esc(dongne.region.name)}</div>
-        <p class="note">최근 3개월 거래 <b>${n(dongne.region.n3 || 0)}건</b> · 84㎡ 중위 <b>${dongne.region.p84_3 ? wonShort(dongne.region.p84_3 * 1e4) : '—'}</b> · 평당 3개월 전년비 <b>${pct(dongne.region.ppy3_yoy)}</b> · 최근 거래 ${esc(dongne.region.last_trade ? dd(dongne.region.last_trade) : '—')}</p>
+        <p class="note">최근 3개월 거래 <b data-roll="${n(dongne.region.n3 || 0)}건">0</b> · 84㎡ 중위 <b data-roll="${dongne.region.p84_3 ? wonShort(dongne.region.p84_3 * 1e4) : '—'}">0</b> · 평당 3개월 전년비 <b data-roll="${pct(dongne.region.ppy3_yoy)}">0</b> · 최근 거래 ${esc(dongne.region.last_trade ? dd(dongne.region.last_trade) : '—')}</p>
         ${dongne.sparkVals.length > 1 ? `<div style="margin-top:12px">${spark(dongne.sparkVals, { w: 320, h: 64, cls: 'spark-wide' })}</div><p class="note">평당가 월별 추이 (${esc(dongne.series[0]?.ym || '')}–${esc(dongne.series[dongne.series.length - 1]?.ym || '')})</p>` : ''}
         ${dongne.topHigh ? `<p class="note" style="margin-top:10px">최근 30일 신고가 — <b>${esc(dongne.topHigh.apt)}</b> ${esc(dongne.topHigh.area || '')}㎡ ${wonShort((dongne.topHigh.price_man || 0) * 1e4)} · ${esc(dongne.topHigh.date ? dd(dongne.topHigh.date) : '')}</p>` : ''}
         <p class="toollinks"><a href="#/hood/r/${encodeURIComponent(dongne.region.code)}">${esc(dongne.region.name)} 실거래가 보기 ${icon.arrow}</a></p>

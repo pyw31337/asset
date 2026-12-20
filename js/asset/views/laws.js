@@ -1,7 +1,7 @@
 // 부동산 법안 — 역대 부동산 관련 법안을 분야·정부·부처·상태로 걸러 보고, 법안별 타임라인과
 // 개정이유·처벌 조항·계도기간·관련 판례를 한 화면에서 확인한다. 원장은 렛츠로(law)의 부동산 법안 원장.
 import { lawIndex, lawDetail, lawVotes, krDate, lawUrl, newsUrl, CAT_HINT, STATUS_TONE } from '../lawsdata.js?v=20261219b';
-import { empty, errBox } from '../ui.js';
+import { empty, errBox, btnDone, btnLoading, flipOpen, rollNumbers, skel } from '../ui.js?v=20261220a';
 import { esc, icon, tip, n } from '../fmt.js?v=20261219b';
 
 const PAGE = 40;
@@ -40,11 +40,11 @@ export async function render(root, route = {}) {
       <div class="dtitle" style="margin-top:12px"><h1>부동산 법안 원장</h1></div>
       <p class="lead" style="margin-top:12px">전세·재건축·세금·청약·건축 허가까지, <b>내 집과 내 돈에 닿는 법</b>이 지금 어디까지 왔는지 봅니다. 발의에서 시행까지 단계와 날짜를 그대로 싣고, 법안마다 원문과 관련 사건으로 넘어갈 수 있습니다.</p>
       <div class="rt-sig lw-sig">
-        <div><span class="k">역대 법안</span><span class="v">${n(idx.count)}</span><span class="d">국회 의안정보 · 법령정보센터</span></div>
-        <div><span class="k">공포·시행</span><span class="v">${n(stats.live)}</span><span class="d">법이 된 법안</span></div>
-        <div><span class="k">계류 중</span><span class="v">${n(stats.hold)}</span><span class="d">국회 심사 중</span></div>
-        <div><span class="k">가결 대기</span><span class="v">${n(stats.passed)}</span><span class="d">본회의 통과 · 공포 전</span></div>
-        <div><span class="k">최근 30일 발의</span><span class="v">${n(stats.recent)}</span><span class="d">아직 심사 중</span></div>
+        <div><span class="k">역대 법안</span><span class="v" data-roll="${n(idx.count)}">0</span><span class="d">국회 의안정보 · 법령정보센터</span></div>
+        <div><span class="k">공포·시행</span><span class="v" data-roll="${n(stats.live)}">0</span><span class="d">법이 된 법안</span></div>
+        <div><span class="k">계류 중</span><span class="v" data-roll="${n(stats.hold)}">0</span><span class="d">국회 심사 중</span></div>
+        <div><span class="k">가결 대기</span><span class="v" data-roll="${n(stats.passed)}">0</span><span class="d">본회의 통과 · 공포 전</span></div>
+        <div><span class="k">최근 30일 발의</span><span class="v" data-roll="${n(stats.recent)}">0</span><span class="d">아직 심사 중</span></div>
       </div>
     </section>
     <div id="lw-body"></div>`;
@@ -75,7 +75,7 @@ export async function render(root, route = {}) {
         <button type="button" class="v4-csv" data-csv>현재 목록 CSV 내려받기</button>
       </div>
       <div class="lw-focus" data-focus hidden></div>
-      <div class="lw-list" data-list aria-live="polite"><div class="loading">법안을 고르는 중…</div></div>
+      <div class="lw-list" data-list aria-live="polite">${skel(4, { title: false })}</div>
     </section>`;
   const list = body.querySelector('[data-list]');
   const sumEl = body.querySelector('[data-sum]');
@@ -84,8 +84,9 @@ export async function render(root, route = {}) {
   const apply = () => {
     const rows = filter(idx);
     sumEl.innerHTML = rows.length
-      ? `<b>${n(rows.length)}건</b>${S.q ? ` · ‘${esc(S.q)}’ 검색` : ''}${S.cat ? ` · ${esc(S.cat)}` : ''}${S.minister ? ` · ${esc(S.minister)} 장관` : ''}${S.status ? ` · ${esc(statusLabelOf(S.status))}` : ''}${S.special === '1' ? ' · 특별법만' : S.special === '0' ? ' · 일반법만' : ''}`
+      ? `<b data-roll="${n(rows.length)}">0</b>건${S.q ? ` · ‘${esc(S.q)}’ 검색` : ''}${S.cat ? ` · ${esc(S.cat)}` : ''}${S.minister ? ` · ${esc(S.minister)} 장관` : ''}${S.status ? ` · ${esc(statusLabelOf(S.status))}` : ''}${S.special === '1' ? ' · 특별법만' : S.special === '0' ? ' · 일반법만' : ''}`
       : '조건에 맞는 법안이 없습니다';
+    rollNumbers(sumEl);
     body.querySelectorAll('[data-gov]').forEach((b) => b.classList.toggle('on', !!S.gov && b.dataset.gov === S.gov));
     drawRows(list, rows);
   };
@@ -97,7 +98,7 @@ export async function render(root, route = {}) {
       const sel = body.querySelector('select[data-f="gov"]'); if (sel) sel.value = idx.govs.some(([g]) => g === S.gov) ? S.gov : '';
       S.shown = PAGE; S.openNo = ''; apply(); return;
     }
-    if (e.target.closest('[data-csv]')) { downloadCsv(filter(idx)); return; }
+    if (e.target.closest('[data-csv]')) { downloadCsv(filter(idx)); btnDone(e.target.closest('[data-csv]'), { resetAfter: 1600 }); return; }
     const chip = e.target.closest('[data-cat]');
     if (chip) {
       S.cat = chip.dataset.cat;
@@ -106,9 +107,15 @@ export async function render(root, route = {}) {
     }
     if (e.target.closest('[data-more]')) { S.shown += PAGE; apply(); return; }
     const retry = e.target.closest('[data-shard-retry]');
-    if (retry) { toggleDetail(list, retry.dataset.shardRetry, true); return; }
+    if (retry) { btnLoading(retry, true); toggleDetail(list, retry.dataset.shardRetry, true); return; }
     const row = e.target.closest('[data-no]');
-    if (row) { toggleDetail(list, row.dataset.no); }
+    if (row) {
+      const no = row.dataset.no;
+      const opening = S.openNo !== no;
+      /* §32-2 그 자리에서 펼치기 — 누른 법안 행의 자리에서 상세가 이어서 펼쳐진다 */
+      if (opening) flipOpen(row, () => { toggleDetail(list, no); return list.querySelector('.lw-det'); });
+      else toggleDetail(list, no);
+    }
   });
   body.addEventListener('input', (e) => {
     const f = e.target.closest('[data-f="q"]');
@@ -136,7 +143,7 @@ export async function render(root, route = {}) {
 
 function showFocus(el, fact) {
   el.hidden = false;
-  el.innerHTML = `<div class="lw-focus-h"><span>알림에서 연 법안</span><button type="button" data-focus-close>닫기</button></div><div class="lw-focus-b"><div class="loading">법안 상세를 불러오는 중…</div></div>`;
+  el.innerHTML = `<div class="lw-focus-h"><span>알림에서 연 법안</span><button type="button" data-focus-close>닫기</button></div><div class="lw-focus-b">${skel(3, { title: false })}</div>`;
   // 배너·공유 링크로 들어왔으면 그 법안이 바로 보이게 — 머리말(고정 높이)만큼 띄운다.
   try {
     const top = el.getBoundingClientRect().top + window.scrollY - 150;
@@ -312,7 +319,7 @@ function fillDetail(list, no, row) {
   const box = document.createElement('div');
   box.className = 'lw-det';
   box.dataset.det = no;
-  box.innerHTML = '<div class="loading">법안 상세를 불러오는 중…</div>';
+  box.innerHTML = skel(3, { title: false }); // §32-6
   row.after(box);
   Promise.all([lawDetail(no), lawVotes()]).then(([d, votes]) => {
     if (S.openNo !== no) return;

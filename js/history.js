@@ -134,6 +134,8 @@
     const results = $('#history-results');
     controls.replaceChildren();
     results.replaceChildren();
+    /* §32-6 뼈대 먼저 보이기 */
+    results.innerHTML = '<div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중" style="padding:8px 0"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div>';
     status.textContent = '자료를 불러오고 있습니다.';
     try {
       if (tab === 'stories') {
@@ -195,5 +197,11 @@
     }
   }
   window.addEventListener('hashchange', render);
+  /* §32-7 당기면 늘어나기 — 맨 위에서 당기면 기록을 다시 불러온다 */
+  (function pull() {
+    const m = window.LDSMotion || window.LdsMotion;
+    if (m && m.bindPull) { const el = document.documentElement; if (!el.__ldsPullBound) m.bindPull(el, { threshold: 64, content: el, onRefresh: () => location.reload() }); return; }
+    let tries = 0; const t = setInterval(() => { const mm = window.LDSMotion || window.LdsMotion; if (mm || ++tries > 80) { clearInterval(t); if (mm && mm.bindPull) { const el = document.documentElement; if (!el.__ldsPullBound) mm.bindPull(el, { threshold: 64, content: el, onRefresh: () => location.reload() }); } } }, 80);
+  })();
   render();
 })();

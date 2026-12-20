@@ -3,19 +3,19 @@ import { snapshot, itemCur, imageIndex, reSummary } from './data.js';
 import { syncTargets } from './sync.js';
 import { prefs, savePrefs, watch, toggleSymbol, toggleHood, toggleApt, sameSymbol, sameHood, sameApt, mergeAccountWatch } from './store.js';
 import { setFx, cur as curState, n, dDot, esc, icon, pct } from './fmt.js?v=20261219b';
-import { errBox, setImgIndex } from './ui.js';
+import { errBox, setImgIndex, bindPullDoc, btnDone, btnLoading, flipOpen, heartOn, refreshBlur, rollNumbers, shakeEl, skel, whenMotion } from './ui.js?v=20261220a';
 import { bigMovers } from './calc.js';
 import { mountHeaderSearch, renderSearch } from './views/search.js';
-import * as today from './views/today.js?v=20261219b';
-import * as home from './views/home.js?v=20261219b';
+import * as today from './views/today.js?v=20261220a';
+import * as home from './views/home.js?v=20261220a';
 import * as capital from './views/capital.js';
-import * as hood from './views/hood.js?v=20261219b';
+import * as hood from './views/hood.js?v=20261220a';
 import * as watchView from './views/watch.js';
-import * as detail from './views/detail.js';
-import * as taste from './views/taste.js?v=20261215a';
-import * as me from './views/me.js?v=20261215b';
+import * as detail from './views/detail.js?v=20261220a';
+import * as taste from './views/taste.js?v=20261220a';
+import * as me from './views/me.js?v=20261220a';
 import * as stocks from './views/stocks.js';
-import * as laws from './views/laws.js?v=20261219b';
+import * as laws from './views/laws.js?v=20261220a';
 import { mountLawBar } from './lawbar.js?v=20261219c';
 
 /* 메뉴는 2~4자 명사. 홈은 상단 로고(렛츠에셋)를 눌러 이동한다(LDS v4 머리말 규칙). */
@@ -173,7 +173,7 @@ async function route() {
   const r = parseRoute();
   paintNav(r.name === 'search' ? 'search' : r.name, r);
   paintSub(r.name, r.name === 'hood' ? (r.cmp ? 'cmp' : r.laws ? 'laws' : (r.v === 'ask' ? 'complex' : r.v)) : r.tab);
-  app.innerHTML = '<div class="loading">불러오는 중…</div>';
+  app.innerHTML = skel(4, { block: true }); // §32-6 뼈대 먼저 보이기
   window.scrollTo(0, 0);
   try {
     if (r.name === 'home') await home.render(app);
@@ -197,6 +197,8 @@ async function route() {
   if (r.name === 'today' || r.name === 'hood') { try { mountLawBar(); } catch (e) { /* 알림은 화면을 막지 않는다 */ } }
   else { const lb = document.getElementById('lawbar'); if (lb) lb.hidden = true; }
   animate(app);
+  rollNumbers(app);      // §32-5 숫자 굴리기
+  refreshBlur(app);      // §32-10 흐릅에서 선명하게 (동적 이미지)
   foldLong(app, r.name);
   // 화면이 바뀌면 키보드·스크린리더 포커스를 본문 맨 앞으로
   app.setAttribute('tabindex', '-1');
@@ -404,6 +406,7 @@ document.addEventListener('click', (e) => {
   b.classList.toggle('on', added);
   b.setAttribute('aria-pressed', String(added));
   b.innerHTML = added ? icon.heartFill : icon.heart;
+  if (added) heartOn(b, { size: 60 }); // §32-1 하트 터부리기 — 켤 때만
   refreshNav();
 });
 
@@ -416,7 +419,17 @@ document.addEventListener('click', (e) => {
   const a = tr.querySelector('a[href^="#/s/"]');
   if (!a) return;
   if (String(window.getSelection ? window.getSelection() : '')) return;
-  location.hash = a.getAttribute('href');
+  const href = a.getAttribute('href');
+  /* §32-2 그 자리에서 펼치기 — 누른 행의 자리에서 종목 상세 머리말이 이어서 펼쳐진다 */
+  flipOpen(tr, async () => {
+    location.hash = href;
+    for (let i = 0; i < 40; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 40));
+      const head = document.querySelector('.dhead');
+      if (head) return head;
+    }
+    return null;
+  });
 });
 
 // ---------- 부팅 ----------
@@ -425,6 +438,8 @@ document.getElementById('curbtn-m').addEventListener('click', toggleCur);
 document.getElementById('locbtn').addEventListener('click', (e) => locPanel(e.currentTarget));
 document.getElementById('locbtn-m').addEventListener('click', (e) => locPanel(e.currentTarget));
 window.addEventListener('hashchange', route);
+/* §32-7 당기면 늘어나기 — 맨 위에서 당기면 기운 시세·실거래를 다시 받아온다 */
+bindPullDoc(() => location.reload());
 // 지역 선택기·지도·동 화면에서 prefs.hood가 바뀌면 헤더 '내 동네' 표시를 다시 그린다.
 // (예전에는 header() 부팅 때만 paintLoc()이 돌아 헤더가 예전 동에 머물렀다.)
 window.addEventListener('lets:hood-change', paintLoc);

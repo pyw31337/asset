@@ -1,6 +1,6 @@
 // 통합 검색 — 국내·미국 주식, ETF, 단지, 동네, 공시 회사를 한 번에.
 import { searchIndex, snapshot, uniBase } from '../data.js';
-import { sec, empty, logo, aptThumb } from '../ui.js';
+import { sec, empty, logo, aptThumb, shakeEl } from '../ui.js?v=20261220a';
 import { n, pctS, eok, esc, icon, MARKET_LABEL, money } from '../fmt.js';
 
 let idxPromise = null;
@@ -136,6 +136,11 @@ export function mountHeaderSearch() {
     input.addEventListener('focus', () => { if (input.value.trim()) run(); });
     input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 160); });
     input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && panel.hidden) {
+        if (input.value.trim()) { e.preventDefault(); go(`/search?q=${encodeURIComponent(input.value.trim())}`); }
+        else { /* §32-4 흔들어 알리기 — 빈 검색어 */ e.preventDefault(); shakeEl(input.closest('.searchbox') || input); input.focus(); }
+        return;
+      }
       if (panel.hidden) return;
       const opts = [...panel.querySelectorAll('.opt')];
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -147,6 +152,7 @@ export function mountHeaderSearch() {
       } else if (e.key === 'Enter') {
         if (sel >= 0 && items[sel]) { e.preventDefault(); go(items[sel].href); }
         else if (input.value.trim()) { e.preventDefault(); go(`/search?q=${encodeURIComponent(input.value.trim())}`); }
+        else { /* §32-4 흔들어 알리기 — 빈 검색어 */ e.preventDefault(); shakeEl(input.closest('.searchbox') || input); input.focus(); }
       } else if (e.key === 'Escape') { close(); input.blur(); }
     });
     document.addEventListener('pointerdown', (e) => {

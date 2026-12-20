@@ -4,7 +4,7 @@ import {
   reSummary, rentSummary, reApt, reRecent, reRentApt, shiftMonths, median,
   geoBounds, population, devProjects, imageIndex, metroStations, aptInfo, aptBldg,
 } from '../data.js';
-import { sec, star, empty, setImgIndex, logo, aptThumb, naverRow, naverLandUrl } from '../ui.js';
+import { sec, star, empty, setImgIndex, logo, aptThumb, naverRow, naverLandUrl } from '../ui.js?v=20261220a';
 import { chart } from '../chart.js?v=20261219b';
 import { mountMap, flowBars, METRICS } from '../map.js';
 import { ic } from '../icons.js';
@@ -152,10 +152,10 @@ function regionShell(region, rentR, regions, trades, rows) {
       <div class="cfgpop" id="region-pop" hidden></div>
     </div>
     <div class="rt-sig">
-      <div><span class="k">84㎡ 실거래</span><span class="v">${eok(region.p84_3)}</span><span class="d">최근 3개월 ${n(region.n3)}건</span></div>
-      ${askMed ? `<div><span class="k">84㎡ 호가</span><span class="v">${eok(Math.round(askMed))}</span><span class="d">${asks.length}개 단지 · 매물 ${n(asks.reduce((s, r) => s + ((r.ask.t84 || r.ask.tAll).n || 0), 0))}건</span></div>` : `<div><span class="k">단지</span><span class="v">${n(rows.length)}곳</span><span class="d">최근 3개월 ${n(region.n3)}건</span></div>`}
-      <div><span class="k">전세 84㎡</span><span class="v">${rentR ? eok(rentR.jeonse84) : '—'}</span><span class="d">전세가율 ${ratio === null || ratio === undefined ? '—' : pct(ratio, 1, false)}</span></div>
-      <div><span class="k">평당가 1년</span><span class="v">${pctS(region.ppy3_yoy, 1)}</span><span class="d">평당 ${n(region.ppy3)}만</span></div>
+      <div><span class="k">84㎡ 실거래</span><span class="v" data-roll="${eok(region.p84_3)}">0</span><span class="d">최근 3개월 ${n(region.n3)}건</span></div>
+      ${askMed ? `<div><span class="k">84㎡ 호가</span><span class="v" data-roll="${eok(Math.round(askMed))}">0</span><span class="d">${asks.length}개 단지 · 매물 ${n(asks.reduce((s, r) => s + ((r.ask.t84 || r.ask.tAll).n || 0), 0))}건</span></div>` : `<div><span class="k">단지</span><span class="v" data-roll="${n(rows.length)}곳">0</span><span class="d">최근 3개월 ${n(region.n3)}건</span></div>`}
+      <div><span class="k">전세 84㎡</span><span class="v" data-roll="${rentR ? eok(rentR.jeonse84) : '—'}">0</span><span class="d">전세가율 ${ratio === null || ratio === undefined ? '—' : pct(ratio, 1, false)}</span></div>
+      <div><span class="k">평당가 1년</span><span class="v" data-roll="${pctS(region.ppy3_yoy, 1)}">0</span><span class="d">평당 ${n(region.ppy3)}만</span></div>
     </div>
   </section>
   <div id="hood-body"></div>`;
@@ -381,7 +381,7 @@ function mountExplorer(body, { region, rows, dongs, trades, ctx, regions, infoOf
     const href = `#/hood/a/${r.code}/${encodeURIComponent(r.apt)}?u=${encodeURIComponent(r.umd || '')}${r.z ? '&z=' + r.z : ''}`;
     const facts = [r.year ? `${r.year}년` : '', r.units ? `${n(r.units)}세대` : '', r.dongs ? `${r.dongs}동` : ''].filter(Boolean).join(' · ');
     const thumb = aptThumb(r.code, r.apt, 'rt-ph', ctx.info?.items?.[`${r.code}|${r.apt}|${r.umd}`] || null);
-    const img = `${thumb}${r.img ? `<img class="rt-zimg" src="${esc(r.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}`;
+    const img = `${thumb}${r.img ? `<img class="rt-zimg" src="${esc(r.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-lds-blur onerror="this.remove()">` : ''}`;
     return `<div class="rt-card" data-href="${esc(href)}" role="link" tabindex="0">
       <div class="rt-thumb">${img}</div>
       <div class="rt-info">
@@ -1007,7 +1007,7 @@ async function renderApt(root, route, { bldgOf, region, rent, aptData, rentApt, 
 
 /** 노후도·재건축 참고 지표 — 부동산플래닛(노후도)·리치고(재건축)를 우리 실측 자료로 대신한다. */
 function ageSection({ age, dev, cues, name, no }) {
-  const tile = (k, v, d = '') => `<div><span class="k">${k}</span><span class="v">${v || '—'}</span>${d ? `<span class="d">${d}</span>` : ''}</div>`;
+  const tile = (k, v, d = '') => `<div><span class="k">${k}</span><span class="v" data-roll="${v || '—'}">0</span>${d ? `<span class="d">${d}</span>` : ''}</div>`;
   const srcNote = [age.src ? `준공 ${age.src}` : '', age.farSrc ? `용적률 ${age.farSrc}` : ''].filter(Boolean).join(' · ');
   const head = `<div class="rt-sig rt-sig4">
     ${tile('준공', age.year ? `${age.year}년` : null, age.date ? dDot(age.date.length === 7 ? `${age.date}-01` : age.date) : '사용승인일')}
@@ -1224,10 +1224,10 @@ function rentSection(region, rentR, rent) {
   const max = Math.max(...peers.map((r) => r.ratio84), 1);
   const gap = rentR.sale84 && rentR.jeonse84 ? rentR.sale84 - rentR.jeonse84 : null;
   const kpi = `<div class="rt-sig">
-      <div><span class="k">전세 84㎡</span><span class="v">${eok(rentR.jeonse84)}</span><span class="d">매매 ${eok(rentR.sale84)}</span></div>
-      <div><span class="k">전세가율 84㎡</span><span class="v">${pct(rentR.ratio84, 1, false)}</span><span class="d">59㎡ ${rentR.ratio59 == null ? '—' : pct(rentR.ratio59, 1, false)}</span></div>
-      <div><span class="k">매매–전세 차이</span><span class="v">${gap == null ? '—' : eok(gap)}</span><span class="d"></span></div>
-      <div><span class="k">월세 비중</span><span class="v">${pct(rentR.wolse_share, 1, false)}</span><span class="d">갱신 ${pct(rentR.renewal_share, 1, false)} · 계약 ${n(rentR.n)}건</span></div>
+      <div><span class="k">전세 84㎡</span><span class="v" data-roll="${eok(rentR.jeonse84)}">0</span><span class="d">매매 ${eok(rentR.sale84)}</span></div>
+      <div><span class="k">전세가율 84㎡</span><span class="v" data-roll="${pct(rentR.ratio84, 1, false)}">0</span><span class="d">59㎡ ${rentR.ratio59 == null ? '—' : pct(rentR.ratio59, 1, false)}</span></div>
+      <div><span class="k">매매–전세 차이</span><span class="v" data-roll="${gap == null ? '—' : eok(gap)}">0</span><span class="d"></span></div>
+      <div><span class="k">월세 비중</span><span class="v" data-roll="${pct(rentR.wolse_share, 1, false)}">0</span><span class="d">갱신 ${pct(rentR.renewal_share, 1, false)} · 계약 ${n(rentR.n)}건</span></div>
     </div>`;
   const rank = peers.map((r, i) => `<tr class="${r.code === region.code ? 'me' : ''}"><td class="dim">${i + 1}</td>
       <td><a href="#/hood/r/${r.code}?v=rent"><span class="nm">${esc(r.name)}</span></a></td>

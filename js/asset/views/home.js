@@ -4,7 +4,7 @@
 //  - 시안의 예시 숫자는 쓰지 않는다. 모든 수치는 data/ 의 실측 또는 내 원장에서 계산한다(RULE #75).
 //  - 값이 없으면 지어내지 않고 빈 상태를 그린다.
 import { snapshot, reSummary, reApt, imageIndex } from '../data.js';
-import { aptThumb, setImgIndex, errBox } from '../ui.js';
+import { aptThumb, setImgIndex, errBox } from '../ui.js?v=20261220a';
 import { n, pct, pctS, esc, icon, wonShort, eokKr, dKr, dDot, tip, cls } from '../fmt.js?v=20261219b';
 import { spark } from '../lists.js';
 import { watch, prefs } from '../store.js';
@@ -28,7 +28,7 @@ function marketCard(snap, summ) {
     const sp = (i.spark || []).slice(-30);
     return `<a class="v4-ind" href="#/s/${encodeURIComponent(y)}">
       <span class="k">${esc(label)}</span>
-      <span class="v">${n(i.last, dec)}</span>
+      <span class="v" data-roll="${n(i.last, dec)}">0</span>
       <span class="d ${cls(i.chg1d)}">${pctS(i.chg1d)}</span>
       ${sp.length > 4 ? spark(sp, { w: 64, h: 18, fill: false, dot: false, cls: 'v4-ind-spk' }) : ''}
     </a>`;
@@ -42,8 +42,8 @@ function marketCard(snap, summ) {
   return `<aside class="v4-card v4-market" aria-label="주요 금융·시장 지표">
     <div class="v4-ch"><h2>주요 금융·시장 지표</h2><a class="v4-more" href="#/today">시장 전체 ${icon.arrow}</a></div>
     <div class="v4-indgrid">${body}</div>
-    ${gold ? `<a class="v4-ind wide" href="#/s/${encodeURIComponent(gold.y)}"><span class="k">금 1돈 <small>(선물 기준 원화 환산)</small></span><span class="v">${n(gold.last)}원</span><span class="d ${cls(gold.chg1d)}">${pctS(gold.chg1d)}</span>${(gold.spark || []).length > 4 ? spark(gold.spark.slice(-40), { w: 120, h: 28, fill: true, dot: true }) : ''}</a>` : ''}
-    ${seoulYoy !== null ? `<div class="v4-ind wide"><span class="k">서울 아파트 평당가 <small>3개월 중위 · 전년 대비</small></span><span class="v ${cls(seoulYoy)}">${pctS(seoulYoy, 1)}</span><span class="d dim">25개 구 거래 가중</span></div>` : ''}
+    ${gold ? `<a class="v4-ind wide" href="#/s/${encodeURIComponent(gold.y)}"><span class="k">금 1돈 <small>(선물 기준 원화 환산)</small></span><span class="v" data-roll="${n(gold.last)}원">0</span><span class="d ${cls(gold.chg1d)}">${pctS(gold.chg1d)}</span>${(gold.spark || []).length > 4 ? spark(gold.spark.slice(-40), { w: 120, h: 28, fill: true, dot: true }) : ''}</a>` : ''}
+    ${seoulYoy !== null ? `<div class="v4-ind wide"><span class="k">서울 아파트 평당가 <small>3개월 중위 · 전년 대비</small></span><span class="v ${cls(seoulYoy)}" data-roll="${pctS(seoulYoy, 1)}">0</span><span class="d dim">25개 구 거래 가중</span></div>` : ''}
     <a class="v4-btn ghost" href="compare.html">자산 비교 · CSV 내려받기 ${icon.arrow}</a>
   </aside>`;
 }
@@ -157,8 +157,8 @@ async function heroCard() {
   const legend = parts.map((p, i) => `<span><i class="v4-dot ${tones[i % 4]}"></i>${esc(p.label)} ${n(p.share, 0)}%</span>`).join('') + (s.pension ? `<span><i class="v4-dot k4"></i>퇴직연금 ${won(s.pension)} <small>(별도)</small></span>` : '');
   const html = `<section class="v4-card v4-hero">
     <div class="v4-ch"><h2>내 통합 자산</h2><a class="v4-more" href="#/me">내 자산관리 ${icon.arrow}</a></div>
-    <div class="v4-big"><span class="v4-bigv">${won(s.net)}</span><span class="v4-bigl">순자산 <small>(퇴직연금 제외)</small></span></div>
-    <p class="v4-sub">총자산 <b>${won(s.totalAssets)}</b> − 부채 <b>${won(s.debt)}</b>${s.pension ? ` · 퇴직연금 포함 <b>${won(s.netWithPension)}</b>` : ''}</p>
+    <div class="v4-big"><span class="v4-bigv" data-roll="${won(s.net)}">0</span><span class="v4-bigl">순자산 <small>(퇴직연금 제외)</small></span></div>
+    <p class="v4-sub">총자산 <b data-roll="${won(s.totalAssets)}">0</b> − 부채 <b data-roll="${won(s.debt)}">0</b>${s.pension ? ` · 퇴직연금 포함 <b data-roll="${won(s.netWithPension)}">0</b>` : ''}</p>
     ${parts.length ? `<div class="v4-alloc" role="img" aria-label="자산 구성">${bar}</div><div class="v4-legend">${legend}</div>` : '<p class="v4-fine">아직 적어 둔 자산이 없습니다. 내 자산관리에서 추가해 주세요.</p>'}
     <h3 class="v4-h3">나의 부동산 생애 주기 이력 <small>이전 거주 → 현재 → 이사 후보지</small></h3>
     ${life.length ? `<div class="v4-lifeline">${life.map((h) => lifeCard(h, trades)).join('')}</div>` : '<p class="v4-fine">부동산 자산을 등록하면 거주 이력이 여기에 이어집니다. 단지에 ♥를 누르면 이사 후보지로 들어옵니다.</p>'}
