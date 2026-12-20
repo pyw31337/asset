@@ -1917,7 +1917,7 @@ tr.rt-row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
   .rt-cmp-thumb{height:104px}
 }
 @media(max-width:380px){
-  .rt-ext-b{font-size:11px;padding:5px 8px}
+  .rt-ext-b{font-size:12px;padding:5px 8px}
   .rt-cmp th[scope="row"]{width:44%}
 }
 
