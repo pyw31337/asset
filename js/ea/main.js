@@ -1,10 +1,11 @@
 // 렛츠에셋 셸 — 해시 라우터 · 통합 검색 · 관심(★) 처리 · 계정 연결.
-import { esc, $, $$, snapshot, universe, aptIndex, reSummary, toggleSym, toggleApt, watch, mergeAccountWatch, onWatch, toast, prefs, savePrefs, n, pct, tone } from './core.js';
-import { loading, failed, icon } from './ui.js';
+import { esc, $, $$, snapshot, universe, aptIndex, reSummary, toggleSym, toggleApt, signedIn, syncWatchUser, watch, mergeAccountWatch, onWatch, toast, prefs, savePrefs, n, pct, tone } from './core.js';
+import { invalidate as invalidateMine } from './mine.js';
+import { loading, failed, icon, promptLogin } from './ui.js';
 
 const ROUTES = [
   { re: /^$|^home$|^today$/, mod: './views/home.js', nav: 'home', title: '홈' },
-  { re: /^me(?:\/(\w+))?$/, mod: './views/me.js', nav: 'me', title: '내 자산' },
+  { re: /^me(?:\/(\w+))?$/, mod: './views/me.js', nav: 'me', title: '마이페이지' },
   { re: /^market$/, mod: './views/market.js', nav: 'market', title: '시장' },
   { re: /^(?:s|i)\/(.+)$/, mod: './views/detail.js', nav: 'market', title: '' },
   { re: /^indicators$/, mod: './views/indicators.js', nav: 'ind', title: '투자지표' },
@@ -12,8 +13,8 @@ const ROUTES = [
   { re: /^apt\/(\d+)\/([^/]+)(?:\/([^/]+))?$/, mod: './views/apt.js', nav: 'realty', title: '' },
   { re: /^watch$/, mod: './views/watch.js', nav: 'watch', title: '관심' },
 ];
-const NAV = [['home', '홈', '#/'], ['me', '내 자산', '#/me'], ['market', '시장', '#/market'], ['ind', '투자지표', '#/indicators'], ['realty', '부동산', '#/realty']];
-const TAB_ICON = { home: 'home', me: 'wallet', market: 'chart', ind: 'globe', realty: 'map' };
+const NAV = [['home', '홈', '#/'], ['market', '시장', '#/market'], ['ind', '투자지표', '#/indicators'], ['realty', '부동산', '#/realty'], ['me', '마이페이지', '#/me']];
+const TAB_ICON = { home: 'home', me: 'user', market: 'chart', ind: 'globe', realty: 'map' };
 
 /** 이전 주소(#/hood/…, #/stocks …)를 새 주소로 옮긴다. */
 function legacy(path) {
@@ -140,6 +141,7 @@ function wireGlobal() {
     const s = e.target.closest('[data-star]');
     if (s) {
       e.preventDefault(); e.stopPropagation();
+      if (!signedIn()) { toast('로그인하면 관심 목록이 내 계정에 저장돼요'); promptLogin(); return; }
       const kind = s.dataset.star; const key = s.dataset.key; let on;
       if (kind === 'sym') on = toggleSym(key, s.dataset.name || key, s.dataset.sub || '');
       else { const [code, apt] = key.split('\u0001'); on = toggleApt(code, apt, s.dataset.umd || '', s.dataset.region || ''); }
@@ -159,13 +161,14 @@ function paintCur() { $$('#curs button').forEach((b) => b.classList.toggle('on',
 
 export function boot() {
   window.__EA_V = window.__EA_V || '0';
-  wireSearch(); wireGlobal(); paintCur();
+  syncWatchUser(); wireSearch(); wireGlobal(); paintCur();
   window.addEventListener('hashchange', go);
+  window.addEventListener('ea:needlogin', () => { toast('로그인하면 관심 목록이 내 계정에 저장돼요'); promptLogin(); });
   const A = window.LetsAuth;
   if (A && A.on) {
-    A.on('ready', () => { mergeAccountWatch(); });
+    A.on('ready', () => { mergeAccountWatch(); go(); });
     A.on('likes', () => { if (mergeAccountWatch()) { const h = location.hash; if (/^#\/(watch)?$/.test(h) || h === '') go(); } });
-    A.on('auth', () => go());
+    A.on('auth', () => { invalidateMine(); mergeAccountWatch(); go(); });
   }
   // 데이터 갱신 시각 표시
   snapshot().then((s) => { const f = $('#asof'); if (f) f.textContent = `시세 기준 ${String(s.updated_at || '').replace('T', ' ').slice(0, 16)}`; }).catch(() => {});

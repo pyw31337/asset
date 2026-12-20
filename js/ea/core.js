@@ -217,28 +217,37 @@ const lsGet = (k, fb) => { try { const v = localStorage.getItem(k); return v ? J
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 용량·사생활 모드 */ } };
 export { lsGet, lsSet };
 
-const W_KEY = 'ea.watch.v1';
-const OLD_W_KEY = 'letsasset.watch.v1';
-function loadWatch() {
-  const w = lsGet(W_KEY, null);
-  if (w && Array.isArray(w.s)) return { s: w.s, a: w.a || [] };
-  // 이전 버전 저장분을 가져온다
-  const o = lsGet(OLD_W_KEY, null);
-  if (o) {
-    return {
-      s: (o.symbols || []).map((x) => x.k).filter(Boolean),
-      a: (o.apts || []).map((x) => ({ code: x.code, apt: x.apt, umd: x.umd || '', region: x.region || '' })),
-    };
-  }
-  return { s: [], a: [] };
-}
-export const watch = loadWatch();
-const listeners = new Set();
-export const onWatch = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
-function saveWatch() { lsSet(W_KEY, watch); listeners.forEach((f) => { try { f(); } catch { /* 구독자 오류가 저장을 막지 않는다 */ } }); }
-
+// 관심 목록은 로그인한 계정별로 나눠 저장한다(ea.watch.v2:<계정>). 로그아웃 상태에서는 비어 있고 보이지 않는다.
+const W_PREFIX = 'ea.watch.v2:';
+const OLD_W_KEYS = ['ea.watch.v1', 'letsasset.watch.v1'];
+export const watch = { s: [], a: [] };
 const A = () => window.LetsAuth || null;
 export const signedIn = () => !!(A() && A().token);
+const uid = () => { const u = A() && A().user; return u ? String(u.id || u.user_id || u.sub || u.email || '') : ''; };
+let wKey = null;
+function legacyWatch() {
+  const w = lsGet(OLD_W_KEYS[0], null);
+  if (w && Array.isArray(w.s)) return { s: w.s, a: w.a || [] };
+  const o = lsGet(OLD_W_KEYS[1], null);
+  if (o) return { s: (o.symbols || []).map((x) => x.k).filter(Boolean), a: (o.apts || []).map((x) => ({ code: x.code, apt: x.apt, umd: x.umd || '', region: x.region || '' })) };
+  return null;
+}
+/** 지금 로그인한 계정의 관심 목록으로 바꿔 끼운다(로그아웃이면 비운다). */
+export function syncWatchUser() {
+  const id = signedIn() ? uid() : '';
+  const key = id ? W_PREFIX + id : null;
+  if (key === wKey && (key || (!watch.s.length && !watch.a.length))) return false;
+  wKey = key;
+  let w = key ? lsGet(key, null) : null;
+  if (key && !w) { w = legacyWatch() || { s: [], a: [] }; lsSet(key, w); OLD_W_KEYS.forEach((k) => { try { localStorage.removeItem(k); } catch { /* 무시 */ } }); }
+  watch.s = (w && w.s) || []; watch.a = (w && w.a) || [];
+  listeners.forEach((f) => { try { f(); } catch { /* 구독자 오류 */ } });
+  return true;
+}
+const listeners = new Set();
+export const onWatch = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
+function saveWatch() { if (wKey) lsSet(wKey, watch); listeners.forEach((f) => { try { f(); } catch { /* 구독자 오류가 저장을 막지 않는다 */ } }); }
+
 export const api = (path, opts) => { const a = A(); if (!a || !a.api) return Promise.reject(new Error('로그인이 필요합니다.')); return a.api(path, opts); };
 
 function pushLike(id, on, meta) {
@@ -248,6 +257,7 @@ function pushLike(id, on, meta) {
 }
 export const hasSym = (k) => watch.s.includes(k);
 export function toggleSym(k, name = '', sub = '') {
+  if (!signedIn()) { window.dispatchEvent(new CustomEvent('ea:needlogin')); return false; }
   const on = !hasSym(k);
   watch.s = on ? [...watch.s, k] : watch.s.filter((x) => x !== k);
   saveWatch();
@@ -256,6 +266,7 @@ export function toggleSym(k, name = '', sub = '') {
 }
 export const hasApt = (code, apt) => watch.a.some((x) => x.code === code && x.apt === apt);
 export function toggleApt(code, apt, umd = '', region = '') {
+  if (!signedIn()) { window.dispatchEvent(new CustomEvent('ea:needlogin')); return false; }
   const on = !hasApt(code, apt);
   watch.a = on ? [...watch.a, { code, apt, umd, region }] : watch.a.filter((x) => !(x.code === code && x.apt === apt));
   saveWatch();
@@ -264,6 +275,7 @@ export function toggleApt(code, apt, umd = '', region = '') {
 }
 /** 다른 기기에서 누른 ♥ 를 이 기기 목록에 합친다(위로 올리지는 않는다). */
 export function mergeAccountWatch() {
+  syncWatchUser();
   const a = A();
   if (!a || !a.token || !a.likes) return false;
   let changed = false;
