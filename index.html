@@ -4,17 +4,15 @@
 <script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fafaf8">
-  <title>렛츠에셋 — 내 통합 자산</title>
-  <meta name="description" content="오늘 내 자산에 무슨 일이 있었나. 관심 종목과 동네의 움직임, 시장의 오늘을 한 화면에서.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
+  <title>렛츠에셋 — 내 투자 이력과 시장, 부동산 지도</title>
+  <meta name="description" content="보유 주식·ETF·부동산의 이력을 기록하고, 국내외 종목·ETF·금·원유 같은 투자지표의 추이와 분석, 아파트 실거래·호가 지도를 한곳에서 봅니다.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
-  <link rel="stylesheet" href="css/asset.css?v=20261220a">
-  <link rel="stylesheet" href="css/asset-v4.css?v=20261219b">
-  <script src="js/quote-state.js?v=20261208a"></script>
-  <script type="module" src="js/asset/app.js?v=20261220a"></script>
-  <link rel="stylesheet" href="css/lds-controls.css?v=20261217a">
+  <link rel="stylesheet" href="css/ea.css?v=20261220a">
+  <script>window.__EA_V = '20261220a';</script>
+  <script type="module">import { boot } from './js/ea/main.js?v=20261220a'; boot();</script>
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico?v=20261208" sizes="any">
@@ -26,75 +24,40 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="렛츠에셋">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="렛츠에셋 · 오늘 내 자산에 무슨 일이 있었나">
-<meta property="og:description" content="관심 종목과 동네의 움직임, 시장의 오늘을 한 화면에서.">
+<meta property="og:title" content="렛츠에셋 · 내 투자 이력과 시장, 부동산 지도">
+<meta property="og:description" content="보유 종목·부동산 이력 관리, 국내외 종목·ETF·원자재 지표, 아파트 실거래 지도.">
 <meta property="og:url" content="https://pyw31337.github.io/asset/">
 <meta property="og:image" content="https://pyw31337.github.io/asset/og-1200x630.png?v=20261208">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="렛츠에셋 — 관심 종목과 동네의 움직임, 시장의 오늘을 한 화면에서.">
+<meta property="og:image:alt" content="렛츠에셋 — 내 투자 이력과 시장, 부동산 지도">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="렛츠에셋 · 오늘 내 자산에 무슨 일이 있었나">
-<meta name="twitter:description" content="관심 종목과 동네의 움직임, 시장의 오늘을 한 화면에서.">
+<meta name="twitter:title" content="렛츠에셋 · 내 투자 이력과 시장, 부동산 지도">
+<meta name="twitter:description" content="보유 종목·부동산 이력 관리, 국내외 종목·ETF·원자재 지표, 아파트 실거래 지도.">
 <meta name="twitter:image" content="https://pyw31337.github.io/asset/og-1200x630.png?v=20261208">
 <link rel="manifest" href="manifest.webmanifest?v=20261217a">
 <!-- /brand:brand-2026-12-07 -->
 </head>
-<body class="v4">
+<body>
 <header class="hdr">
-  <div class="wrap">
-    <div class="hd">
-      <a class="brand" href="#/home"><img class="brand-sym" src="favicon-64.png" alt="" width="22" height="22" decoding="async">렛츠에셋</a>
-      <nav class="menu" id="nav" aria-label="메뉴"></nav>
-      <div class="tools">
-<div class="searchbox" data-searchbox>
-  <label class="search"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input data-searchinput type="search" placeholder="종목·단지 검색" aria-label="통합 검색" autocomplete="off"></label>
-</div>
-
-        <button class="curbtn" id="curbtn" type="button" aria-label="표시 통화 바꾸기"><b>원화</b></button>
-        <button class="locbtn" id="locbtn" type="button" aria-haspopup="true" aria-label="내 동네 고르기">
-          <svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-          <span id="locname">내 동네</span>
-        </button>
-        <div data-lets-account></div>
-      </div>
+  <div class="hdr-in">
+    <a class="brand" href="#/" aria-label="렛츠에셋 홈"><img src="favicon-64.png" alt="" width="22" height="22" decoding="async"><span>렛츠에셋</span></a>
+    <nav class="nav" id="nav" aria-label="주 메뉴"></nav>
+    <div class="hdr-sp"></div>
+    <div class="search">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="종목 · ETF · 금 · 단지 검색  ( / )" aria-label="통합 검색" autocomplete="off" enterkeyhint="search">
+      <div class="sr-box" id="qbox" hidden></div>
     </div>
-    <div class="hm">
-      <div class="hm1">
-        <a class="brand" href="#/home"><img class="brand-sym" src="favicon-64.png" alt="" width="22" height="22" decoding="async">렛츠에셋</a>
-        <div class="searchbox" data-searchbox>
-          <label class="search"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input data-searchinput type="search" placeholder="종목·단지 검색" aria-label="통합 검색" autocomplete="off"></label>
-        </div>
-        <button class="curbtn" id="curbtn-m" type="button" aria-label="표시 통화 바꾸기"><b>원화</b></button>
-        <button class="locbtn" id="locbtn-m" type="button" aria-haspopup="true" aria-label="내 동네 고르기">
-          <svg class="ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-          <span data-locname>내 동네</span>
-        </button>
-        <div data-lets-account></div>
-      </div>
-      <div class="hm2">
-        <nav class="menu" aria-label="메뉴" data-nav></nav>
-        
-      </div>
-    </div>
+    <div class="seg-cur" id="curs" role="group" aria-label="표시 통화"><button type="button" data-cur="KRW">원화</button><button type="button" data-cur="USD">달러</button></div>
+    <a class="iconbtn" id="watchbtn" href="#/watch" aria-label="관심 목록" title="관심 목록"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/></svg></a>
+    <div data-lets-account></div>
   </div>
 </header>
-
-<div id="subnav" class="subnav"></div>
-<div id="alertbar" class="alertbar" role="status" hidden></div>
-<div id="lawbar" class="lawbar" role="region" aria-label="부동산 법안 알림" hidden></div>
-<!-- 데이터 갱신 시각: 런타임에 data/market/snapshot.json의 updated_at을 js/asset/app.js가 읽어 푸터 (i)에 표시한다(6시간 넘게 묵으면 수집 중단으로 판단). 날짜를 여기에 하드코딩하지 말 것. -->
-<main id="app" class="wrap"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중" style="padding:24px 0"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--block" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></main>
-
-<footer class="foot"><div class="wrap"><div class="in">
-  <div><b>렛츠에셋</b></div>
-  <div class="foot-links">
-    <button class="lds-i tip-r" id="foottip" type="button" aria-label="자료 기준일과 출처 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6h.01"/></svg></button>
-    <a href="#/me">내 자산관리</a> · <a href="compare.html">자산 비교 · CSV</a>
-  </div>
-</div></div></footer>
-  <script src="js/lds-tip.js?v=20261217c" defer></script>
-  <script src="js/lds-controls.js?v=20261219a" defer></script>
+<main id="app" tabindex="-1"><div class="page"><div class="load" aria-busy="true"><div class="skel" style="height:34px;width:40%"></div><div class="skel" style="height:180px"></div></div></div></main>
+<nav class="tabbar" id="tabbar" aria-label="하단 메뉴"></nav>
+<noscript><div class="page"><p>렛츠에셋은 자바스크립트가 필요합니다.</p></div></noscript>
+<footer class="page" style="padding-top:0;padding-bottom:28px"><p class="note" id="asof"></p><p class="note">투자 판단과 책임은 본인에게 있습니다. 이 사이트는 매수·매도를 권하지 않으며, 수집한 공개 자료의 기준일과 출처를 각 화면에 적습니다. 내 자산 기록은 로그인한 본인만 볼 수 있는 비공개 원장에 저장됩니다.</p></footer>
 </body>
 </html>

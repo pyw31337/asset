@@ -9,11 +9,11 @@ from pathlib import Path
 
 
 REQUIRED_MARKET = ("^KS11", "^GSPC", "GC=F", "BTC-USD", "KRW=X")
-STATIC_PATHS = ("index.html", "admin/index.html", "admin/admin.js", "listings/index.html", "listings/listings.js", "listings/match.js", "history.html", "compare.html", "js/analysis.js", "js/market.js", "js/history.js",
-                "css/market.css", "css/asset.css", "js/asset/app.js", "js/asset/chart.js",
-                "js/asset/data.js", "js/asset/map.js", "js/asset/lists.js", "js/asset/icons.js",
-                "js/asset/lawsdata.js", "js/asset/lawbar.js", "js/asset/views/laws.js",
-                "js/asset/views/today.js", "js/asset/views/hood.js")
+STATIC_PATHS = ("index.html", "admin/index.html", "admin/admin.js", "listings/index.html", "listings/listings.js", "listings/match.js",
+                "history.html", "compare.html", "me.html", "css/ea.css", "js/asset/sync.js", "js/ea/main.js", "js/ea/core.js",
+                "js/ea/ledger.js", "js/ea/chart.js", "js/ea/stats.js", "js/ea/map.js", "js/ea/ui.js", "js/ea/mine.js", "js/ea/tradeform.js",
+                "js/ea/views/home.js", "js/ea/views/market.js", "js/ea/views/detail.js", "js/ea/views/indicators.js",
+                "js/ea/views/me.js", "js/ea/views/realty.js", "js/ea/views/apt.js", "js/ea/views/watch.js")
 OPTIONAL_DATA = ("data/admin/status.json", "data/market/universe.json", "data/realestate/summary.json",
                  "data/realestate/apt_index.json", "data/realestate/apt_info.json",
                  "data/law/re_laws_alerts.json",
