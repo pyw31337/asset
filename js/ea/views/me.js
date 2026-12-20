@@ -1,4 +1,4 @@
-// 내 자산 — 보유 현황 · 거래 이력(이력관리) · 부동산 이력 · 현금·부채. 로그인한 본인의 비공개 원장.
+// 마이페이지(내 자산) — 보유 현황 · 거래 이력(이력관리) · 부동산 이력 · 현금·부채. 로그인한 본인의 비공개 원장.
 import { esc, n, pct, tone, won, wonFull, price, dDot, today, signedIn, hist, fxRows, eok, aptIndex, reApt, prefs, toast } from '../core.js';
 import { line, sliceRange, donut } from '../chart.js';
 import { loginCta, loading, empty, modal, COLORS, px } from '../ui.js';
@@ -10,7 +10,7 @@ const TABS = [['', '보유 현황'], ['trades', '거래 이력'], ['homes', '부
 let curveRange = 12;
 
 function head(tab) {
-  return `<div class="page-hd"><div><h1>내 자산</h1><p>보유 종목과 부동산의 이력을 기록하고 평가합니다 · 로그인한 나만 보는 비공개 원장</p></div><button class="btn pri" type="button" id="addtr">+ 거래 기록</button></div>
+  return `<div class="page-hd"><div><h1>마이페이지</h1><p>보유 종목과 부동산의 이력을 기록하고 평가합니다 · 로그인한 나만 보는 비공개 원장</p></div><button class="btn pri" type="button" id="addtr">+ 거래 기록</button></div>
   <div class="seg" style="margin-bottom:16px">${TABS.map(([k, l]) => `<a href="#/me${k ? '/' + k : ''}" class="${k === tab ? 'on' : ''}">${l}</a>`).join('')}</div>`;
 }
 const sgn = (v, f) => (v === null || v === undefined ? '—' : (v >= 0 ? '+' : '−') + f(Math.abs(v)));
@@ -139,7 +139,7 @@ function otherTab(box, pf, again) {
 export async function render(root, params) {
   const tab = params.m[0] || '';
   if (!signedIn()) {
-    root.innerHTML = `<div class="page"><div class="page-hd"><div><h1>내 자산</h1><p>보유 종목과 부동산의 이력을 기록하고 평가합니다</p></div></div>${loginCta()}
+    root.innerHTML = `<div class="page"><div class="page-hd"><div><h1>마이페이지</h1><p>보유 종목과 부동산의 이력을 기록하고 평가합니다</p></div></div>${loginCta()}
       <div class="grid g3" style="margin-top:14px">${[['거래 이력', '매수·매도를 날짜별로 적으면 평단과 실현·평가손익, 시간에 따른 평가금액 추이가 자동으로 만들어집니다.'], ['부동산 이력', '살았던 집과 보유 중인 집, 눈여겨보는 단지를 시간 순서로 적고 현재 실거래가와 함께 봅니다.'], ['비공개 원장', '기록은 로그인한 본인만 읽을 수 있는 서버에 저장되고, 공개 저장소에는 어떤 값도 올라가지 않습니다.']].map(([t, b]) => `<div class="card"><h2>${t}</h2><p class="sub" style="margin-top:6px">${b}</p></div>`).join('')}</div></div>`;
     return;
   }
