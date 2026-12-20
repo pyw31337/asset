@@ -28,6 +28,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -83,6 +84,40 @@ def norm(s) -> str:
     return re.sub(r'아파트|\s|[()\[\]·.,\-#]', '', str(s or '')).lower()
 
 
+def dong_root(umd) -> str:
+    """법정동 이름을 직방 설명문에 쓰는 읍·면·동 단위로 줄인다: '소흘읍 송우리' → '소흘읍'."""
+    s = str(umd or '').strip()
+    parts = s.split()
+    if len(parts) > 1 and parts[0].endswith(('읍', '면')):
+        return parts[0]
+    return s
+
+
+def soft_name(s) -> str:
+    """norm 에서 단지 번호 표기만 맞춘 이름: …부영1차아파트 ↔ …부영1단지 → …부영1."""
+    return re.sub(r'(단지|차)$', '', norm(s))
+
+
+def name_score(a, b) -> int:
+    """단지 이름이 닮은 정도. 4 이름 같음 · 3 1차↔1단지만 다름 · 2 한쪽이 다른 쪽을 품음 · 1 어순만 다름 · 0 남."""
+    na, nb = norm(a), norm(b)
+    if not na or not nb:
+        return 0
+    if na == nb:
+        return 4
+    sa, sb = soft_name(a), soft_name(b)
+    if sa and sa == sb:
+        return 3
+    if na in nb or nb in na:
+        return 2
+    if len(sa) >= 4 and len(sb) >= 4 and sorted(re.findall(r'\d+', sa)) == sorted(re.findall(r'\d+', sb)):
+        ga = {sa[i:i + 2] for i in range(len(sa) - 1)}
+        gb = {sb[i:i + 2] for i in range(len(sb) - 1)}
+        if len(ga & gb) / len(ga | gb) >= 0.6:      # 주공1(은동마을) ↔ 은동마을주공1단지 (숫자가 다르면 다른 단지)
+            return 1
+    return 0
+
+
 def km(a, b, c, d) -> float:
     p = math.pi / 180
     x = math.sin((c - a) * p / 2) ** 2 + math.cos(a * p) * math.cos(c * p) * math.sin((d - b) * p / 2) ** 2
@@ -129,8 +164,17 @@ def load_apt_info():
 
 
 # ---------------------------------------------------------------- 직방
-def search_dong(umd: str, gu: str = ''):
-    """동 이름으로 직방 아파트 목록. 같은 이름의 다른 시·도 동은 주소로 걸러 낸다."""
+def search_dong(umd: str, gu: str = '', code: str = ''):
+    """동 이름으로 직방 아파트 목록. 같은 이름의 다른 시·도 동은 주소로 걸러 낸다.
+
+    umd 가 비면 호출하지 않는다(직방이 q 빈 값에 400을 준다). '소흘읍 송우리' 처럼 리까지 붙은 이름은
+    직방 설명문('경기도 포천시 소흘읍')에 맞게 부모 읍·면으로 거른다. code(시군구 5자리)를 주면 법정동코드
+    앞자리로 거른다 — 동 표기가 어긋나도 같은 시군구의 단지를 찾는다.
+    """
+    umd = str(umd or '').strip()
+    if not umd:
+        return []
+    root = dong_root(umd)
     q = f'{gu} {umd}'.strip()
     j = get(f'{API}/v2/search?q={urllib.parse.quote(q)}&serviceType={urllib.parse.quote("아파트")}')
     items = (j or {}).get('items') or []
@@ -138,12 +182,69 @@ def search_dong(umd: str, gu: str = ''):
     for x in items:
         if x.get('type') != 'apartment' or not x.get('id'):
             continue
+        src = x.get('_source') or {}
         desc = str(x.get('description') or '')
-        if umd not in desc:
-            continue
-        if gu and gu not in desc:
-            continue
+        bjd = str(src.get('법정동코드') or '')
+        local3 = str(src.get('local3') or '')
+        if code and bjd:
+            if not bjd.startswith(str(code)):
+                continue
+        else:
+            if not (umd in desc or root in desc or root == local3):
+                continue
+            if gu and gu not in desc:
+                continue
         out.append({'z': x['id'], 'name': x['name'], 'umd': umd, 'lat': x.get('lat'), 'lon': x.get('lng')})
+    return out
+
+
+def search_name(name: str, code: str = '', umd: str = ''):
+    """단지 이름으로 직방 검색. code 가 있으면 같은 시군구만, 없으면 읍·면·동 이름으로 거른다."""
+    name = str(name or '').strip()
+    if not name:
+        return []
+    root = dong_root(umd)
+    j = get(f'{API}/v2/search?q={urllib.parse.quote(name)}&serviceType={urllib.parse.quote("아파트")}')
+    items = (j or {}).get('items') or []
+    out = []
+    for x in items:
+        if x.get('type') != 'apartment' or not x.get('id'):
+            continue
+        src = x.get('_source') or {}
+        desc = str(x.get('description') or '')
+        bjd = str(src.get('법정동코드') or '')
+        local3 = str(src.get('local3') or '')
+        if code and bjd:
+            if not bjd.startswith(str(code)):
+                continue
+        elif root:
+            if not (root in desc or root == local3):
+                continue
+        out.append({'z': x['id'], 'name': x['name'], 'umd': root or local3, 'lat': x.get('lat'), 'lon': x.get('lng')})
+    return out
+
+
+def name_queries(label: str):
+    """♥ 라벨처럼 직방 이름과 다를 수 있는 이름 → 차례대로 검색해 볼 문구."""
+    s = str(label or '').strip()
+    out = []
+
+    def add(q):
+        q = re.sub(r'\s+', ' ', str(q or '')).strip()
+        if q and q not in out:
+            out.append(q)
+
+    add(s)
+    bare = re.sub(r'\s*아파트$', '', s)
+    add(bare)
+    add(re.sub(r'(\d+)차$', r'\1단지', bare))      # …부영1차아파트 → …부영1단지
+    add(re.sub(r'(\d+)단지$', r'\1차', bare))
+    m = re.match(r'^(.*?)\((.+)\)\s*$', s)          # 주공1(은동마을) → 은동마을주공1
+    if m:
+        outer, inner = m.group(1).strip(), m.group(2).strip()
+        add(f'{inner}{outer}')
+        add(f'{inner} {outer}')
+    add(re.sub(r'[()]', ' ', s))
     return out
 
 
@@ -384,40 +485,72 @@ def cmd_track(args):
         if key in seen:      # 우리집과 ♥가 같은 단지일 수 있다
             continue
         seen.add(key)
-        d = resolve_danji(t, by_name, molit)
+        try:
+            d = resolve_danji(t, by_name, molit)
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            log(f'건너뜀(검색 실패) — {key} ({e})')     # 한 건 실패로 전체 track 을 죽이지 않는다
+            continue
         if not d:
             log(f'단지 못 찾음 — {key}')
             continue
-        collect_one(d, t['code'], t['apt'], t['umd'])
+        try:
+            collect_one(d, t['code'], t['apt'], t['umd'])
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            log(f'건너뜀(수집 실패) — {key} ({e})')
+            continue
+
+
+def pick_danji(t, cands):
+    """후보 중 이름이 가장 닮은 직방 단지. 같으면 좌표가 가까운 쪽(좌표가 있으면)."""
+    best = None
+    for c in cands:
+        s = name_score(t['apt'], c.get('name'))
+        if not s:
+            continue
+        dist = km(t['lat'], t['lon'], c.get('lat'), c.get('lon')) if (t.get('lat') and c.get('lat') and c.get('lon')) else 9
+        key = (s, -dist)
+        if best is None or key > best[0]:
+            best = (key, c)
+    return best[1] if best else None
 
 
 def resolve_danji(t, by_name, molit):
-    """(구코드, 단지명, 법정동) → 직방 단지. 이름이 정확히 같고 동이 같은 것을 먼저 본다."""
-    cands = list(by_name.get((str(t['code']), t['umd']), []))
-    n = norm(t['apt'])
-    exact = [c for c in cands if norm(c['name']) == n]
-    if len(exact) == 1:
-        return exact[0]
-    if exact and t.get('lat'):
-        exact.sort(key=lambda c: km(t['lat'], t['lon'], c['lat'], c['lon']))
-        return exact[0]
-    if not cands:     # 동까지 안 맞으면 동 이름으로 새로 찾는다
+    """(구코드, 단지명, 법정동) → 직방 단지. 이름이 정확히 같고 동이 같은 것을 먼저 본다.
+
+    ① 이미 찾아 둔 단지(danjis.json) ② 동 이름 검색 — '소흘읍 송우리' 는 부모 읍·면과 시군구 코드로 거른다
+    ③ 이름 직접 검색 — 법정동이 비었거나 ♥ 라벨이 직방 이름과 다를 때(1차↔1단지, 어순 차이).
+    검색 실패(HTTP 4xx 등)는 이 항목만 건너뛴다. 403/429 는 Stop 으로 올려보내 그날을 멈춘다.
+    """
+    code = str(t.get('code') or '')
+    umd = str(t.get('umd') or '').strip()
+    root = dong_root(umd)
+    cands = []
+    for u in dict.fromkeys(x for x in (umd, root) if x):
+        for c in by_name.get((code, u), []):
+            if c not in cands:
+                cands.append(c)
+    d = pick_danji(t, cands)
+    if d:
+        return d
+    if umd:      # 동 이름으로 새로 찾는다
         try:
-            cands = [dict(x, code=str(t['code'])) for x in search_dong(t['umd'], '')]
-        except Stop:
-            return None
-        for c in cands:
-            c.setdefault('code', str(t['code']))
-    score = []
-    for c in cands:
-        cn = norm(c['name'])
-        s = 3 if cn == n else 2 if (n and (cn in n or n in cn)) else 0
-        if not s:
-            continue
-        dist = km(t['lat'], t['lon'], c['lat'], c['lon']) if (t.get('lat') and c.get('lat')) else 9
-        score.append((s, -dist, c))
-    score.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return score[0][2] if score else None
+            found = [dict(x, code=code) for x in search_dong(umd, '', code)]
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            log(f'동 검색 실패 — {code}|{t.get("apt")}|{umd}: {e}')
+            found = []
+        d = pick_danji(t, found)
+        if d:
+            return d
+    for q in name_queries(t.get('apt')):      # 이름 직접 검색(법정동 빈 값·이름 차이)
+        try:
+            found = [dict(x, code=code) for x in search_name(q, code, root)]
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            log(f'이름 검색 실패 — {code}|{t.get("apt")}: {e}')
+            break
+        d = pick_danji(t, found)
+        if d:
+            return d
+    return None
 
 
 def collect_one(d, code, apt, umd):
@@ -456,7 +589,9 @@ def collect_one(d, code, apt, umd):
                         'p': price, 'ld': day, 'st': 'active'})
             cur.pop('gd', None)
             ob = cur.get('ob') or []
-            if not ob or ob[-1][1] != price:
+            if ob and ob[-1][0] == day:
+                ob[-1][1] = price      # 같은 날 다시 읽으면 그날 한 줄만 갱신한다(재실행해도 관측 줄이 늘지 않는다)
+            elif not ob or ob[-1][1] != price:
                 ob.append([day, price])
                 cur['ob'] = ob[-KEEP_OBS:]
             listings[iid] = cur
@@ -476,7 +611,7 @@ def collect_one(d, code, apt, umd):
     hist[day] = dayrow
     days = [hist[k] for k in sorted(hist)][-730:]
     out = {
-        'z': danji, 'n': apt or d['name'], 'zn': d['name'], 'code': str(code), 'umd': umd,
+        'z': danji, 'n': apt or d['name'], 'zn': d['name'], 'code': str(code), 'umd': dong_root(umd) or dong_root(d.get('umd') or ''),
         'lat': d.get('lat'), 'lon': d.get('lon'), 'info': info, 'days': days,
         'ls': sorted(listings.values(), key=lambda x: (x['t'], -(x.get('p') or 0))),
         'updated': day,
@@ -512,9 +647,19 @@ def likes_targets(molit, token):
             if c == code and a == apt:
                 umd = u
                 break
+        if not umd:      # ♥ 라벨이 국토부 이름과 조금 달라도(…1차아파트 ↔ …1단지) 같은 시군구에서 찾는다
+            best = None
+            for (c, a, u) in molit:
+                if c != code:
+                    continue
+                s = name_score(apt, a)
+                if s >= 3 and (best is None or s > best[0]):
+                    best = (s, u)
+            if best:
+                umd = best[1]
         if not umd:
             sub = str(r.get('subtitle') or '')
-            m = re.search(r'([가-힣]+동)', sub)
+            m = re.search(r'([가-힣]+(?:동|읍|면))', sub)
             umd = m.group(1) if m else ''
         out.append({'code': code, 'apt': apt, 'umd': umd})
     log(f'♥ 관심 단지 {len(out)}곳')
