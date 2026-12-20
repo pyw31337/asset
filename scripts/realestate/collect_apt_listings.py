@@ -44,6 +44,9 @@ TRADE = {'trade': 'A1', 'charter': 'B1', 'rental': 'B2'}
 DELAY = float(os.environ.get('LS_DELAY', '1.8'))
 KEEP_OBS = 500          # 매물 하나의 관측 줄 상한
 GONE_KEEP_DAYS = 400    # 사라진 매물을 남겨 두는 기간
+# 통합 로그인(lets-account) 좋아요(♥)의 주인. bookmarks 는 모든 사용자가 함께 쓰는 표라
+# user_id 조건 없이 읽으면 다른 사용자의 ♥ 가 섞인다. --user-id 또는 환경변수 LETS_USER_ID 로 바꾼다.
+OWNER_USER_ID = os.environ.get('LETS_USER_ID') or 'u_nJjgyIzjUd2QPL5'
 
 
 class Stop(Exception):
@@ -473,7 +476,7 @@ def cmd_track(args):
         if len(parts) >= 2:
             targets.append({'code': parts[0], 'apt': parts[1], 'umd': parts[2] if len(parts) > 2 else ''})
     if args.from_likes:
-        targets += likes_targets(molit, args.cf_token)
+        targets += likes_targets(molit, args.cf_token, args.user_id or None)
     dmap = load_danjis()
     by_name = {}
     for d in dmap.values():
@@ -622,17 +625,23 @@ def collect_one(d, code, apt, umd):
     log(f'{out["n"]} — 매물 {len(act)}건 · 84㎡ 매매 {t84.get("n", 0)}건 · 파일 {os.path.getsize(path)//1024}KB')
 
 
-def likes_targets(molit, token):
-    """통합 로그인 좋아요(♥)에 담긴 단지 — 로그인한 본인의 기록만 읽는다."""
+def likes_targets(molit, token, user_id=None):
+    """통합 로그인 좋아요(♥)에 담긴 단지 — 로그인한 본인의 기록만 읽는다.
+
+    bookmarks 는 사용자 공용 표라 user_id 로 반드시 걸러야 다른 사람의 ♥ 가 섞이지 않는다.
+    대상은 기본적으로 본인 계정(OWNER_USER_ID, pyw213@naver.com)이고 --user-id·LETS_USER_ID 로 바꿀 수 있다.
+    """
     token = token or os.environ.get('CF_D1_TOKEN') or ''
     if not token:
         return []
+    user_id = str(user_id or os.environ.get('LETS_USER_ID') or OWNER_USER_ID)
     acc = '219da05ef86405073e2fa53d350a7716'
     db = 'e173e760-1e0a-4b94-8e76-f267e164e94b'
-    sql = ("select user_id,item_id,subtitle from bookmarks where app='asset' and item_id like 'a:%'")
+    sql = ("select user_id,item_id,subtitle from bookmarks"
+           " where app='asset' and item_id like 'a:%' and user_id = ?")
     req = urllib.request.Request(
         f'https://api.cloudflare.com/client/v4/accounts/{acc}/d1/database/{db}/query',
-        data=json.dumps({'sql': sql}).encode(),
+        data=json.dumps({'sql': sql, 'params': [user_id]}).encode(),
         headers={'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=25) as r:
         rows = json.loads(r.read())['result'][0].get('results', [])
@@ -674,6 +683,7 @@ def main():
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--targets', nargs='*', default=[])
     ap.add_argument('--from-likes', action='store_true')
+    ap.add_argument('--user-id', default='', help='좋아요를 읽을 lets-account user_id (기본: 본인 계정)')
     ap.add_argument('--cf-token', default='')
     args = ap.parse_args()
     os.makedirs(LS, exist_ok=True)
