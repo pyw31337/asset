@@ -180,6 +180,12 @@ jobs:
         run: python3 scripts/geo/collect_metro_stations.py
         continue-on-error: true
         timeout-minutes: 8
+      # 렛츠로(law)가 만드는 부동산 법안 원장을 렛츠에셋 화면용으로 줄여 받는다.
+      # 원장이 갱신되지 않았으면 파일을 건드리지 않아 커밋도 생기지 않는다.
+      - name: 부동산 법안 요약 (렛츠로 원장 → 법안 화면·상단 알림)
+        run: python3 scripts/law/build_law_digest.py
+        continue-on-error: true
+        timeout-minutes: 10
       - name: 실행 관측 원장 기록 (LetsHub latest.json)
         run: python3 scripts/record_observability.py
         continue-on-error: true
@@ -191,7 +197,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/intel data/geo data/dev data/img data/observability/intel.json data/observability/dart.json data/observability/backfill.json data/observability/latest.json data/observability/contract.json data/raw/world_bank_kr_gdp.json data/raw/apt_basis.json data/raw/apt_osm.json 2>/dev/null || true
+          git add data/intel data/geo data/dev data/img data/observability/intel.json data/observability/dart.json data/observability/backfill.json data/observability/latest.json data/observability/contract.json data/raw/world_bank_kr_gdp.json data/raw/apt_basis.json data/raw/apt_osm.json data/law 2>/dev/null || true
           git add -f data/realestate/apt_info.json data/realestate/apt_bldg.json 2>/dev/null || true
           git diff --staged --quiet && exit 0
           git commit -m "data(intel): $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M') 부자 순위·부동산 원장·공시·이야기 갱신 [skip ci]"
