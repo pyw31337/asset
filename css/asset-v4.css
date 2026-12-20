@@ -416,3 +416,5 @@ html[data-lets-theme="dark"] .v4 .tbl tbody tr:hover td{background:#222226}
   .v4 .hm .menu a { padding: 0 7px; }
   .v4 .hm .menu a b { font-size: 12.5px; }
 }
+
+@media (max-width: 719px) { .v4-more { min-height: 40px; } }
