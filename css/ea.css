@@ -268,3 +268,10 @@ body.map-page .page{max-width:none;padding:0}
 }
 @media print{.hdr,.tabbar,.toast{display:none}}
 body.map-page footer{display:none}
+
+/* 모바일 320px 기준(LDS §31): 칩 터치 40px·차트 눈금 글자 12px */
+@media (max-width: 719px) {
+  .chip { position: relative; height: 36px; }
+  .chip::after { content: ""; position: absolute; inset: -2px 0; }
+  .chart .ax { font-size: 12px; }
+}
