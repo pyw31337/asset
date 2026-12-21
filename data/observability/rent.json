@@ -2,16 +2,15 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-21T00:37:35+00:00",
- "duration_s": 2713.0,
+ "observed_at": "2026-12-21T07:03:22+00:00",
+ "duration_s": 2436.0,
  "key_present": true,
  "counts": {
   "calls": 700,
-  "ok": 608,
+  "ok": 698,
   "failed": 2,
-  "rows": 164342,
+  "rows": 183133,
   "skipped_existing": 1220,
-  "stopped_by_deadline": true,
   "rent_apt": {
    "regions": 219,
    "apts": 20982,
@@ -23,12 +22,12 @@
  },
  "errors": [
   {
-   "code": "41830",
+   "code": "47280",
    "ym": "202612",
-   "error": "요청 실패: <urlopen error _ssl.c:1001: The handshake operation timed out>"
+   "error": "요청 실패: Remote end closed connection without response"
   },
   {
-   "code": "43760",
+   "code": "47920",
    "ym": "202612",
    "error": "요청 실패: <urlopen error _ssl.c:1001: The handshake operation timed out>"
   }
