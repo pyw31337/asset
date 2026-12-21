@@ -1,50 +1,23 @@
 {
- "updated_at": "2026-12-21T17:00:21+09:00",
+ "updated_at": "2026-12-22T04:06:12+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 113,
+  "ok": 116,
   "mismatch": [
    {
-    "symbol": "028260.KS",
-    "name": "삼성물산",
-    "yahoo": 314000.0,
+    "symbol": "226950.KQ",
+    "name": "올릭스",
+    "yahoo": 116000.0,
     "yahoo_date": "2026-12-21",
-    "naver": 318000.0,
-    "diff_pct": -1.26,
-    "ok": false
-   },
-   {
-    "symbol": "000810.KS",
-    "name": "삼성화재",
-    "yahoo": 578000.0,
-    "yahoo_date": "2026-12-21",
-    "naver": 585000.0,
-    "diff_pct": -1.2,
-    "ok": false
-   },
-   {
-    "symbol": "053800.KQ",
-    "name": "안랩",
-    "yahoo": 333000.0,
-    "yahoo_date": "2026-12-21",
-    "naver": 327500.0,
-    "diff_pct": 1.68,
-    "ok": false
-   },
-   {
-    "symbol": "298380.KQ",
-    "name": "에이비엘바이오",
-    "yahoo": 52100.0,
-    "yahoo_date": "2026-12-21",
-    "naver": 52700.0,
-    "diff_pct": -1.14,
+    "naver": 117200.0,
+    "diff_pct": -1.02,
     "ok": false
    }
   ],
   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"
  },
  "holdings_report_vs_insider": {
-  "checked": 135,
+  "checked": 133,
   "same": 97,
   "changed": [
    {
@@ -88,20 +61,6 @@
     "report_shares": 16500000,
     "insider_shares": 16800000,
     "insider_date": "2026-10-08"
-   },
-   {
-    "name": "서경배",
-    "corp": "아모레퍼시픽홀딩스",
-    "report_shares": 43674708,
-    "insider_shares": 45251829,
-    "insider_date": "2025-08-06"
-   },
-   {
-    "name": "서경배",
-    "corp": "아모레퍼시픽홀딩스",
-    "report_shares": 1577121,
-    "insider_shares": 45251829,
-    "insider_date": "2025-08-06"
    },
    {
     "name": "정용지",
@@ -258,18 +217,18 @@
     "insider_date": "2025-09-05"
    },
    {
-    "name": "원종석",
-    "corp": "신영증권",
-    "report_shares": 1375623,
-    "insider_shares": 1384453,
-    "insider_date": "2026-10-16"
-   },
-   {
     "name": "한상열",
     "corp": "인제니아테라퓨틱스",
     "report_shares": 6377495,
     "insider_shares": 8503295,
     "insider_date": "2026-11-17"
+   },
+   {
+    "name": "원종석",
+    "corp": "신영증권",
+    "report_shares": 1375623,
+    "insider_shares": 1384453,
+    "insider_date": "2026-10-16"
    },
    {
     "name": "김남용",
@@ -293,6 +252,13 @@
     "insider_date": "2026-10-30"
    },
    {
+    "name": "박동현",
+    "corp": "메지온",
+    "report_shares": 1854723,
+    "insider_shares": 1860263,
+    "insider_date": "2026-10-29"
+   },
+   {
     "name": "양홍석",
     "corp": "대신증권",
     "report_shares": 5547326,
@@ -305,13 +271,6 @@
     "report_shares": 130,
     "insider_shares": 5574253,
     "insider_date": "2026-11-30"
-   },
-   {
-    "name": "박동현",
-    "corp": "메지온",
-    "report_shares": 1854723,
-    "insider_shares": 1860263,
-    "insider_date": "2026-10-29"
    }
   ],
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
@@ -423,7 +382,7 @@
   "firm_confirmed": 1
  },
  "fundamentals_sanity": {
-  "companies": 2598,
+  "companies": 2594,
   "per_over_1000": 20,
   "pbr_over_50": 18,
   "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"
