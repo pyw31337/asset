@@ -1,26 +1,26 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-21",
- "generated_at": "2026-12-21T06:50:13+09:00",
- "title": "연세대학교 동문 7명의 상장주식 6.6조",
- "kicker": "학연 · 자본",
- "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>연세대학교</b>이 있는 사람 중 <b>7명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>6.6조</b>입니다. 이 가운데 <b>1쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>1건</b>입니다.",
+ "generated_at": "2026-12-21T10:43:36+09:00",
+ "title": "두산에너빌리티 — 지분이 겹치는 7명, 3.2조",
+ "kicker": "한 회사 · 자본",
+ "lede": "렛츠에셋 DART 자료에 <b>두산에너빌리티</b> 지분·매매가 함께 나오는 사람 중 <b>7명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>3.2조</b>입니다. 최근 45일 안에 남긴 공시 기록은 <b>1건</b>입니다.",
  "theme": {
-  "type": "school",
-  "type_label": "학연",
-  "key": "연세대학교",
-  "label": "연세대학교",
-  "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
+  "type": "corp",
+  "type_label": "한 회사",
+  "key": "두산에너빌리티",
+  "label": "두산에너빌리티",
+  "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
   "shared_corp": []
  },
  "stats": {
   "people": 7,
-  "cap_krw": 6590440368910,
-  "flows": 13,
+  "cap_krw": 3154477585550,
+  "flows": 21,
   "dated_flows": 1,
-  "edges": 8,
-  "family_pairs": 1,
-  "corp_pairs": 0
+  "edges": 28,
+  "family_pairs": 0,
+  "corp_pairs": 21
  },
  "facts": [
   {
@@ -29,92 +29,111 @@
   },
   {
    "label": "신고된 상장주식",
-   "value": "6.6조"
+   "value": "3.2조"
   },
   {
    "label": "가족 연결",
-   "value": "1쌍"
+   "value": "—"
   },
   {
    "label": "공동 지분",
-   "value": "—"
+   "value": "21쌍"
   }
  ],
  "graph": {
   "nodes": [
    {
-    "id": "h:연세대학교",
+    "id": "h:두산에너빌리티",
     "kind": "hub",
-    "type": "학연",
-    "name": "연세대학교",
-    "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
+    "type": "한 회사",
+    "name": "두산에너빌리티",
+    "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
     "count": 7,
-    "total": 880
+    "total": null
    },
    {
-    "id": "p:김종희",
+    "id": "p:박용성",
     "kind": "person",
-    "name": "김종희",
+    "name": "박용성",
     "role": "지분",
-    "desc": "대한민국의 기업인, 한화그룹 창업주",
-    "cap_krw": 381750000000,
-    "rank": 107,
-    "top_corp": "동서",
-    "pct": 15.05,
+    "desc": "대한민국의 기업인",
+    "cap_krw": 390832731800,
+    "rank": 104,
+    "top_corp": "두산",
+    "pct": 3.55,
     "photo": null,
-    "qid": "Q6408475",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EC%A2%85%ED%9D%AC",
-    "source": "https://www.wikidata.org/wiki/Q6408475",
+    "qid": "Q7138150",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%EC%9A%A9%EC%84%B1",
+    "source": "https://www.wikidata.org/wiki/Q7138150",
     "educations": [
-     "경기상업고등학교",
-     "연세대학교"
+     "뉴욕 대학교 스턴 스쿨 오브 비즈니스",
+     "서울대학교 경제학과",
+     "뉴욕대학"
     ],
     "birth": [
-     "일제강점기 충청남도 천안군 천안면 부대리"
+     "서울특별시"
     ],
-    "family": {
-     "spouse": [
-      "강태영"
-     ]
-    }
+    "family": {}
    },
    {
-    "id": "p:김지현",
+    "id": "p:박용현",
     "kind": "person",
-    "name": "김지현",
-    "role": "임원",
-    "desc": "대한민국의 IT 전략가·작가, 미래전략랩 대표",
-    "cap_krw": 0,
-    "rank": null,
-    "top_corp": "카카오페이",
-    "pct": null,
+    "name": "박용현",
+    "role": "지분",
+    "desc": "넥슨게임즈 넥슨게임즈 대표이사",
+    "cap_krw": 405844534550,
+    "rank": 95,
+    "top_corp": "두산",
+    "pct": 3.51,
     "photo": null,
-    "qid": "Q142354565",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EC%A7%80%ED%98%84",
-    "source": "https://www.wikidata.org/wiki/Q142354565",
-    "educations": [
-     "연세대학교"
-    ],
+    "qid": "elite-f2cd537e675c",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%EC%9A%A9%ED%98%84",
+    "source": "https://www.wikidata.org/wiki/elite-f2cd537e675c",
+    "educations": [],
     "birth": [],
     "family": {}
    },
    {
-    "id": "p:박순재",
+    "id": "p:박인원",
     "kind": "person",
-    "name": "박순재",
+    "name": "박인원",
     "role": "지분",
-    "desc": "South Korean biochemist and businessman (born 1954)",
-    "cap_krw": 2439948420000,
-    "rank": 13,
-    "top_corp": "알테오젠",
-    "pct": 19.0,
+    "desc": "대한민국의 정치인·기업인",
+    "cap_krw": 248259184800,
+    "rank": 159,
+    "top_corp": "두산",
+    "pct": 2.03,
     "photo": null,
-    "qid": "Q131542748",
-    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%EC%88%9C%EC%9E%AC",
-    "source": "https://www.wikidata.org/wiki/Q131542748",
+    "qid": "Q3612620",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%EC%9D%B8%EC%9B%90",
+    "source": "https://www.wikidata.org/wiki/Q3612620",
     "educations": [
-     "연세대학교",
-     "퍼듀 대학교"
+     ".03 ~ 1949.02:호서남초등학교(경북 문경시 흥덕동)",
+     ".03 ~ 1952.02:대륜중학교(대구시 수성구 만촌3동)",
+     ".03 ~ 1955.02:대륜고등학교(대구시 수성구 만촌3동)",
+     "한국방송통신대학교"
+    ],
+    "birth": [
+     "문경시"
+    ],
+    "family": {}
+   },
+   {
+    "id": "p:박정원",
+    "kind": "person",
+    "name": "박정원",
+    "role": "지분 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 911806685000,
+    "rank": 40,
+    "top_corp": "두산",
+    "pct": 7.97,
+    "photo": null,
+    "qid": "Q20947315",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%EC%A0%95%EC%9B%90",
+    "source": "https://www.wikidata.org/wiki/Q20947315",
+    "educations": [
+     "고려대학교"
     ],
     "birth": [],
     "family": {}
@@ -125,7 +144,7 @@
     "name": "박지원",
     "role": "지분",
     "desc": "대한민국의 기업인",
-    "cap_krw": 644362506800,
+    "cap_krw": 647813467600,
     "rank": 61,
     "top_corp": "두산",
     "pct": 5.67,
@@ -141,236 +160,298 @@
     "family": {}
    },
    {
-    "id": "p:서경배",
+    "id": "p:박태원",
     "kind": "person",
-    "name": "서경배",
+    "name": "박태원",
     "role": "지분",
-    "desc": "대한민국의 기업인 아모레퍼시픽 회장",
-    "cap_krw": 1262526029100,
-    "rank": 27,
-    "top_corp": "아모레퍼시픽홀딩스",
-    "pct": 57.12,
+    "desc": "KAIST 이사장, 인하대 총장",
+    "cap_krw": 316772888200,
+    "rank": 127,
+    "top_corp": "두산",
+    "pct": 2.75,
     "photo": null,
-    "qid": "Q19663454",
-    "people": "https://pyw31337.github.io/people/?q=%EC%84%9C%EA%B2%BD%EB%B0%B0",
-    "source": "https://www.wikidata.org/wiki/Q19663454",
-    "educations": [
-     "경성고등학교",
-     "연세대학교 경영학과 학사",
-     "코넬 대학교 경영대학원 석사"
-    ],
-    "birth": [
-     "서울특별시"
-    ],
-    "family": {
-     "spouse": [
-      "신윤경"
-     ]
-    }
+    "qid": "Q56651402",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%ED%83%9C%EC%9B%90",
+    "source": "https://www.wikidata.org/wiki/Q56651402",
+    "educations": [],
+    "birth": [],
+    "family": {}
    },
    {
-    "id": "p:정기선",
+    "id": "p:박형원",
     "kind": "person",
-    "name": "정기선",
+    "name": "박형원",
     "role": "지분",
     "desc": "대한민국의 기업인",
-    "cap_krw": 1114468435500,
-    "rank": 32,
-    "top_corp": "HD현대",
-    "pct": 9.67,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Kisun.jpg?width=320",
-    "qid": "Q55734052",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EA%B8%B0%EC%84%A0",
-    "source": "https://www.wikidata.org/wiki/Q55734052",
-    "educations": [
-     "대일외국어고등학교",
-     "Stanford Graduate School of Business",
-     "연세대학교 경제학 학사",
-     "스탠퍼드대학교 경영대학원 경영학 석사"
-    ],
-    "birth": [
-     "대한민국 서울특별시 종로구"
-    ],
-    "family": {
-     "father": [
-      "정몽준"
-     ],
-     "mother": [
-      "김영명"
-     ],
-     "spouse": [
-      "정현선"
-     ]
-    }
-   },
-   {
-    "id": "p:정지선",
-    "kind": "person",
-    "name": "정지선",
-    "role": "지분",
-    "desc": "대한민국의 기업인",
-    "cap_krw": 747384977510,
-    "rank": 51,
-    "top_corp": "현대지에프홀딩스",
-    "pct": 33.7,
+    "cap_krw": 233148093600,
+    "rank": 169,
+    "top_corp": "두산",
+    "pct": 2.03,
     "photo": null,
-    "qid": "Q12616026",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%A7%80%EC%84%A0",
-    "source": "https://www.wikidata.org/wiki/Q12616026",
+    "qid": "Q55730124",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%ED%98%95%EC%9B%90",
+    "source": "https://www.wikidata.org/wiki/Q55730124",
     "educations": [
-     "연세대학교"
+     "대한민국 육군보병학교"
     ],
     "birth": [],
-    "family": {
-     "father": [
-      "정도원"
-     ],
-     "spouse": [
-      "정의선"
-     ]
-    }
-   },
-   {
-    "id": "c:강태영",
-    "kind": "context",
-    "name": "강태영",
-    "rel": "배우자",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+    "family": {}
    }
   ],
   "edges": [
    {
-    "a": "h:연세대학교",
-    "b": "p:김종희",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:두산에너빌리티",
+    "b": "p:박용성",
+    "type": "한 회사",
+    "label": "두산에너빌리티",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:연세대학교",
-    "b": "p:김지현",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:두산에너빌리티",
+    "b": "p:박용현",
+    "type": "한 회사",
+    "label": "두산에너빌리티",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:연세대학교",
-    "b": "p:박순재",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:두산에너빌리티",
+    "b": "p:박인원",
+    "type": "한 회사",
+    "label": "두산에너빌리티",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:연세대학교",
+    "a": "h:두산에너빌리티",
+    "b": "p:박정원",
+    "type": "한 회사",
+    "label": "두산에너빌리티",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:두산에너빌리티",
     "b": "p:박지원",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "type": "한 회사",
+    "label": "두산에너빌리티",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:연세대학교",
-    "b": "p:서경배",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:두산에너빌리티",
+    "b": "p:박태원",
+    "type": "한 회사",
+    "label": "두산에너빌리티",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:연세대학교",
-    "b": "p:정기선",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "h:두산에너빌리티",
+    "b": "p:박형원",
+    "type": "한 회사",
+    "label": "두산에너빌리티",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:연세대학교",
-    "b": "p:정지선",
-    "type": "학연",
-    "label": "연세대학교",
-    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "a": "p:박용성",
+    "b": "p:박용현",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:김종희",
-    "b": "c:강태영",
-    "type": "가족",
-    "label": "배우자",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "a": "p:박용성",
+    "b": "p:박인원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박용성",
+    "b": "p:박정원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박용성",
+    "b": "p:박지원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박용성",
+    "b": "p:박태원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박용성",
+    "b": "p:박형원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박용현",
+    "b": "p:박인원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박용현",
+    "b": "p:박정원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박용현",
+    "b": "p:박지원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박용현",
+    "b": "p:박태원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박용현",
+    "b": "p:박형원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박인원",
+    "b": "p:박정원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박인원",
+    "b": "p:박지원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박인원",
+    "b": "p:박태원",
+    "type": "공동 지분",
+    "label": "나노신소재",
+    "evidence": "DART 공시에 두 사람의 나노신소재 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박인원",
+    "b": "p:박형원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박정원",
+    "b": "p:박지원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박정원",
+    "b": "p:박태원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박정원",
+    "b": "p:박형원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박지원",
+    "b": "p:박태원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박지원",
+    "b": "p:박형원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박태원",
+    "b": "p:박형원",
+    "type": "공동 지분",
+    "label": "두산",
+    "evidence": "DART 공시에 두 사람의 두산 지분·매매가 함께 있다",
     "conf": "사실"
    }
   ]
  },
  "flows": [
   {
-   "person": "김지현",
-   "kind": "임원·주요주주",
-   "corp": "카카오페이",
-   "code": "377300",
-   "shares": -4000,
-   "pct": 0.0,
-   "pct_change": -0.01,
-   "value_krw": -133000000,
-   "date": "2026-11-20",
-   "basis": "Payment Service Clan 클랜장",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120000515",
-   "naver": "https://m.stock.naver.com/domestic/stock/377300"
+   "person": "박정원",
+   "kind": "5% 대량보유",
+   "corp": "두산",
+   "code": "000150",
+   "shares": 0,
+   "pct": 46.68,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-11-27",
+   "basis": "5% 대량보유 · 계약 내용의 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001607",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
   },
   {
-   "person": "박순재",
+   "person": "박정원",
    "kind": "지분",
-   "corp": "알테오젠",
-   "code": "196170",
-   "shares": 13267800,
-   "pct": 19.0,
-   "value_krw": 2439948420000,
+   "corp": "두산",
+   "code": "000150",
+   "shares": 1291003,
+   "pct": 7.97,
+   "value_krw": 876591037000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%95%8C%ED%85%8C%EC%98%A4%EC%A0%A0",
-   "naver": "https://m.stock.naver.com/domestic/stock/196170"
-  },
-  {
-   "person": "서경배",
-   "kind": "지분",
-   "corp": "아모레퍼시픽홀딩스",
-   "code": "002790",
-   "shares": 43674708,
-   "pct": 57.12,
-   "value_krw": 1218524353200,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%95%84%EB%AA%A8%EB%A0%88%ED%8D%BC%EC%8B%9C%ED%94%BD%ED%99%80%EB%94%A9%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/002790"
-  },
-  {
-   "person": "정기선",
-   "kind": "지분",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 7637985,
-   "pct": 9.67,
-   "value_krw": 1114382011500,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
-  },
-  {
-   "person": "정지선",
-   "kind": "지분",
-   "corp": "현대지에프홀딩스",
-   "code": "005440",
-   "shares": 61847333,
-   "pct": 33.7,
-   "value_krw": 715573642810,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EC%A7%80%EC%97%90%ED%94%84%ED%99%80%EB%94%A9%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/005440"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
   },
   {
    "person": "박지원",
@@ -379,50 +460,89 @@
    "code": "000150",
    "shares": 917957,
    "pct": 5.67,
-   "value_krw": 619620975000,
+   "value_krw": 623292803000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
    "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
    "naver": "https://m.stock.naver.com/domestic/stock/000150"
   },
   {
-   "person": "김종희",
+   "person": "박용성",
    "kind": "지분",
-   "corp": "동서",
-   "code": "026960",
-   "shares": 15000000,
-   "pct": 15.05,
-   "value_krw": 381750000000,
+   "corp": "두산",
+   "code": "000150",
+   "shares": 574913,
+   "pct": 3.55,
+   "value_krw": 390365927000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%8F%99%EC%84%9C",
-   "naver": "https://m.stock.naver.com/domestic/stock/026960"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
   },
   {
-   "person": "서경배",
+   "person": "박용현",
    "kind": "지분",
-   "corp": "아모레퍼시픽홀딩스",
-   "code": "002790",
-   "shares": 1577121,
-   "pct": 11.65,
-   "value_krw": 44001675900,
+   "corp": "두산",
+   "code": "000150",
+   "shares": 567860,
+   "pct": 3.51,
+   "value_krw": 385576940000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%95%84%EB%AA%A8%EB%A0%88%ED%8D%BC%EC%8B%9C%ED%94%BD%ED%99%80%EB%94%A9%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/002790"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
   },
   {
-   "person": "정지선",
+   "person": "박태원",
    "kind": "지분",
-   "corp": "현대백화점",
-   "code": "069960",
-   "shares": 413556,
-   "pct": 1.92,
-   "value_krw": 31719745200,
+   "corp": "두산",
+   "code": "000150",
+   "shares": 445965,
+   "pct": 2.75,
+   "value_krw": 302810235000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EB%B0%B1%ED%99%94%EC%A0%90",
-   "naver": "https://m.stock.naver.com/domestic/stock/069960"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "박인원",
+   "kind": "지분",
+   "corp": "두산",
+   "code": "000150",
+   "shares": 328479,
+   "pct": 2.03,
+   "value_krw": 223037241000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "박형원",
+   "kind": "지분",
+   "corp": "두산",
+   "code": "000150",
+   "shares": 328479,
+   "pct": 2.03,
+   "value_krw": 223037241000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "박정원",
+   "kind": "지분",
+   "corp": "두산에너빌리티",
+   "code": "034020",
+   "shares": 425705,
+   "pct": 0.07,
+   "value_krw": 21455532000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/034020"
   },
   {
    "person": "박지원",
@@ -431,7 +551,85 @@
    "code": "034020",
    "shares": 335935,
    "pct": 0.05,
-   "value_krw": 17199872000,
+   "value_krw": 16931124000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/034020"
+  },
+  {
+   "person": "박용현",
+   "kind": "지분",
+   "corp": "넥슨게임즈",
+   "code": "225570",
+   "shares": 2215549,
+   "pct": 3.37,
+   "value_krw": 16284285150,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%84%A5%EC%8A%A8%EA%B2%8C%EC%9E%84%EC%A6%88",
+   "naver": "https://m.stock.naver.com/domestic/stock/225570"
+  },
+  {
+   "person": "박인원",
+   "kind": "지분",
+   "corp": "제룡전기",
+   "code": "033100",
+   "shares": 375644,
+   "pct": 2.34,
+   "value_krw": 14650116000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%A0%9C%EB%A3%A1%EC%A0%84%EA%B8%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/033100"
+  },
+  {
+   "person": "박정원",
+   "kind": "지분",
+   "corp": "두산",
+   "code": "000150",
+   "shares": 20070,
+   "pct": 0.41,
+   "value_krw": 13627530000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "박태원",
+   "kind": "지분",
+   "corp": "두산에너빌리티",
+   "code": "034020",
+   "shares": 195133,
+   "pct": 0.03,
+   "value_krw": 9834703200,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/034020"
+  },
+  {
+   "person": "박인원",
+   "kind": "지분",
+   "corp": "두산에너빌리티",
+   "code": "034020",
+   "shares": 146047,
+   "pct": 0.02,
+   "value_krw": 7360768800,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/034020"
+  },
+  {
+   "person": "박형원",
+   "kind": "지분",
+   "corp": "두산에너빌리티",
+   "code": "034020",
+   "shares": 142799,
+   "pct": 0.02,
+   "value_krw": 7197069600,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
    "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0",
@@ -444,37 +642,63 @@
    "code": "000150",
    "shares": 10109,
    "pct": 0.21,
-   "value_krw": 6823575000,
+   "value_krw": 6864011000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
    "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
    "naver": "https://m.stock.naver.com/domestic/stock/000150"
   },
   {
-   "person": "정지선",
+   "person": "박용현",
    "kind": "지분",
-   "corp": "카카오",
-   "code": "035720",
-   "shares": 3110,
-   "pct": 0.0,
-   "value_krw": 91589500,
+   "corp": "두산",
+   "code": "000150",
+   "shares": 4881,
+   "pct": 0.1,
+   "value_krw": 3314199000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%B9%B4%EC%B9%B4%EC%98%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/035720"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
   },
   {
-   "person": "정기선",
+   "person": "박태원",
    "kind": "지분",
-   "corp": "HD현대일렉트릭",
-   "code": "267260",
-   "shares": 156,
-   "pct": 0.0,
-   "value_krw": 86424000,
+   "corp": "두산",
+   "code": "000150",
+   "shares": 4830,
+   "pct": 0.1,
+   "value_krw": 3279570000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD",
-   "naver": "https://m.stock.naver.com/domestic/stock/267260"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "박형원",
+   "kind": "지분",
+   "corp": "두산",
+   "code": "000150",
+   "shares": 3621,
+   "pct": 0.07,
+   "value_krw": 2458659000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "박용성",
+   "kind": "지분",
+   "corp": "두산에너빌리티",
+   "code": "034020",
+   "shares": 9262,
+   "pct": 0.0,
+   "value_krw": 466804800,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/034020"
   }
  ],
  "sources": [
@@ -495,10 +719,10 @@
  ],
  "inputs": {
   "rich_people": 300,
-  "insider_rows": 581,
-  "major5_rows": 259,
+  "insider_rows": 582,
+  "major5_rows": 260,
   "disclosures": 500
  },
- "theme_key": "school:연세대학교",
+ "theme_key": "corp:두산에너빌리티",
  "backfill": false
 }
