@@ -4,7 +4,7 @@
  "mode": "shadow",
  "blocking": false,
  "status": "ok",
- "checked_at": "2026-12-21T01:44:03.698884+00:00",
+ "checked_at": "2026-12-21T08:35:30.558043+00:00",
  "violation_count": 0,
  "violations": [],
  "datasets": [
@@ -14,8 +14,8 @@
     "data/intel/disclosures.json"
    ],
    "files": 1,
-   "bytes": 186847,
-   "age_hours": 0.6,
+   "bytes": 186862,
+   "age_hours": 0.59,
    "stale_hours": 36
   },
   {
@@ -24,8 +24,8 @@
     "data/intel/fundamentals.json"
    ],
    "files": 1,
-   "bytes": 1082736,
-   "age_hours": 0.6,
+   "bytes": 1084396,
+   "age_hours": 0.58,
    "stale_hours": 36
   },
   {
@@ -34,8 +34,8 @@
     "data/intel/insider_trades.json"
    ],
    "files": 1,
-   "bytes": 313229,
-   "age_hours": 0.6,
+   "bytes": 314360,
+   "age_hours": 0.59,
    "stale_hours": 36
   },
   {
@@ -44,8 +44,8 @@
     "data/intel/rich_list.json"
    ],
    "files": 1,
-   "bytes": 327038,
-   "age_hours": 0.6,
+   "bytes": 328204,
+   "age_hours": 0.59,
    "stale_hours": 36
   },
   {
@@ -55,7 +55,7 @@
    ],
    "files": 1,
    "bytes": 134144,
-   "age_hours": 0.6,
+   "age_hours": 0.59,
    "stale_hours": 36
   },
   {
@@ -64,7 +64,7 @@
     "data/intel/rent_summary.json"
    ],
    "files": 1,
-   "bytes": 114315,
+   "bytes": 114642,
    "age_hours": 1.35,
    "stale_hours": 48
   },
@@ -74,7 +74,7 @@
     "data/realestate/apt_info.json"
    ],
    "files": 1,
-   "bytes": 9761714,
+   "bytes": 9973154,
    "age_hours": 0.01,
    "stale_hours": null
   },
@@ -84,8 +84,8 @@
     "data/market/**/*.json"
    ],
    "files": 179,
-   "bytes": 23957909,
-   "age_hours": 1.61,
+   "bytes": 23971580,
+   "age_hours": 2.47,
    "stale_hours": 12
   },
   {
@@ -95,7 +95,7 @@
    ],
    "files": 4175,
    "bytes": 52856514,
-   "age_hours": 0.61,
+   "age_hours": 0.59,
    "stale_hours": null
   },
   {
@@ -124,8 +124,8 @@
     "data/intel/stories/index.json"
    ],
    "files": 1,
-   "bytes": 38393,
-   "age_hours": 0.6,
+   "bytes": 38405,
+   "age_hours": 0.58,
    "stale_hours": 36
   },
   {

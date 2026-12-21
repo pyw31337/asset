@@ -1,249 +1,51 @@
 {
- "updated_at": "2026-12-21T10:08:15+09:00",
+ "updated_at": "2026-12-21T17:00:21+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 91,
+  "ok": 113,
   "mismatch": [
    {
-    "symbol": "005930.KS",
-    "name": "삼성전자",
-    "yahoo": 178100.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 180900.0,
-    "diff_pct": -1.55,
-    "ok": false
-   },
-   {
-    "symbol": "000660.KS",
-    "name": "SK하이닉스",
-    "yahoo": 1225000.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 1240000.0,
-    "diff_pct": -1.21,
-    "ok": false
-   },
-   {
-    "symbol": "005935.KS",
-    "name": "삼성전자우",
-    "yahoo": 152500.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 154200.0,
-    "diff_pct": -1.1,
-    "ok": false
-   },
-   {
-    "symbol": "009150.KS",
-    "name": "삼성전기",
-    "yahoo": 977000.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 998000.0,
-    "diff_pct": -2.1,
-    "ok": false
-   },
-   {
-    "symbol": "005380.KS",
-    "name": "현대차",
-    "yahoo": 272500.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 278500.0,
-    "diff_pct": -2.15,
-    "ok": false
-   },
-   {
-    "symbol": "000270.KS",
-    "name": "기아",
-    "yahoo": 96300.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 97900.0,
-    "diff_pct": -1.63,
-    "ok": false
-   },
-   {
-    "symbol": "006400.KS",
-    "name": "삼성SDI",
-    "yahoo": 470000.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 479500.0,
-    "diff_pct": -1.98,
+    "symbol": "028260.KS",
+    "name": "삼성물산",
+    "yahoo": 314000.0,
+    "yahoo_date": "2026-12-21",
+    "naver": 318000.0,
+    "diff_pct": -1.26,
     "ok": false
    },
    {
     "symbol": "000810.KS",
     "name": "삼성화재",
-    "yahoo": 570000.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 579000.0,
-    "diff_pct": -1.55,
+    "yahoo": 578000.0,
+    "yahoo_date": "2026-12-21",
+    "naver": 585000.0,
+    "diff_pct": -1.2,
     "ok": false
    },
    {
-    "symbol": "009540.KS",
-    "name": "HD한국조선해양",
-    "yahoo": 252500.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 249000.0,
-    "diff_pct": 1.41,
+    "symbol": "053800.KQ",
+    "name": "안랩",
+    "yahoo": 333000.0,
+    "yahoo_date": "2026-12-21",
+    "naver": 327500.0,
+    "diff_pct": 1.68,
     "ok": false
    },
    {
-    "symbol": "003670.KS",
-    "name": "포스코퓨처엠",
-    "yahoo": 183300.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 185300.0,
-    "diff_pct": -1.08,
-    "ok": false
-   },
-   {
-    "symbol": "003550.KS",
-    "name": "LG",
-    "yahoo": 102100.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 103700.0,
-    "diff_pct": -1.54,
-    "ok": false
-   },
-   {
-    "symbol": "006800.KS",
-    "name": "미래에셋증권",
-    "yahoo": 23950.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 24650.0,
-    "diff_pct": -2.84,
-    "ok": false
-   },
-   {
-    "symbol": "247540.KQ",
-    "name": "에코프로비엠",
-    "yahoo": 99200.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 102400.0,
-    "diff_pct": -3.12,
-    "ok": false
-   },
-   {
-    "symbol": "086520.KQ",
-    "name": "에코프로",
-    "yahoo": 72000.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 73600.0,
-    "diff_pct": -2.17,
-    "ok": false
-   },
-   {
-    "symbol": "036930.KQ",
-    "name": "주성엔지니어링",
-    "yahoo": 151700.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 153700.0,
-    "diff_pct": -1.3,
-    "ok": false
-   },
-   {
-    "symbol": "000250.KQ",
-    "name": "삼천당제약",
-    "yahoo": 200000.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 202500.0,
-    "diff_pct": -1.23,
-    "ok": false
-   },
-   {
-    "symbol": "222800.KQ",
-    "name": "심텍",
-    "yahoo": 109500.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 111300.0,
-    "diff_pct": -1.62,
-    "ok": false
-   },
-   {
-    "symbol": "058470.KQ",
-    "name": "리노공업",
-    "yahoo": 54700.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 55400.0,
-    "diff_pct": -1.26,
-    "ok": false
-   },
-   {
-    "symbol": "108490.KQ",
-    "name": "로보티즈",
-    "yahoo": 268000.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 271500.0,
-    "diff_pct": -1.29,
-    "ok": false
-   },
-   {
-    "symbol": "310210.KQ",
-    "name": "보로노이",
-    "yahoo": 208500.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 216500.0,
-    "diff_pct": -3.7,
-    "ok": false
-   },
-   {
-    "symbol": "039030.KQ",
-    "name": "이오테크닉스",
-    "yahoo": 310000.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 317500.0,
-    "diff_pct": -2.36,
-    "ok": false
-   },
-   {
-    "symbol": "028300.KQ",
-    "name": "HLB",
-    "yahoo": 27600.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 28050.0,
-    "diff_pct": -1.6,
-    "ok": false
-   },
-   {
-    "symbol": "240810.KQ",
-    "name": "원익IPS",
-    "yahoo": 75600.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 77400.0,
-    "diff_pct": -2.33,
-    "ok": false
-   },
-   {
-    "symbol": "403870.KQ",
-    "name": "HPSP",
-    "yahoo": 43100.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 44100.0,
-    "diff_pct": -2.27,
-    "ok": false
-   },
-   {
-    "symbol": "031980.KQ",
-    "name": "피에스케이홀딩스",
-    "yahoo": 145700.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 154600.0,
-    "diff_pct": -5.76,
-    "ok": false
-   },
-   {
-    "symbol": "319660.KQ",
-    "name": "피에스케이",
-    "yahoo": 91900.0,
-    "yahoo_date": "2026-12-18",
-    "naver": 94500.0,
-    "diff_pct": -2.75,
+    "symbol": "298380.KQ",
+    "name": "에이비엘바이오",
+    "yahoo": 52100.0,
+    "yahoo_date": "2026-12-21",
+    "naver": 52700.0,
+    "diff_pct": -1.14,
     "ok": false
    }
   ],
   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"
  },
  "holdings_report_vs_insider": {
-  "checked": 136,
-  "same": 98,
+  "checked": 135,
+  "same": 97,
   "changed": [
    {
     "name": "이재용",
@@ -386,18 +188,18 @@
     "insider_date": "2026-10-23"
    },
    {
-    "name": "최광수",
-    "corp": "스피어",
-    "report_shares": 13991769,
-    "insider_shares": 14734992,
-    "insider_date": "2026-05-11"
-   },
-   {
     "name": "김동선",
     "corp": "한화머시너리앤서비스홀딩스",
     "report_shares": 4908642,
     "insider_shares": 29935147,
     "insider_date": "2026-12-02"
+   },
+   {
+    "name": "최광수",
+    "corp": "스피어",
+    "report_shares": 13991769,
+    "insider_shares": 14734992,
+    "insider_date": "2026-05-11"
    },
    {
     "name": "박석원",
@@ -456,6 +258,13 @@
     "insider_date": "2025-09-05"
    },
    {
+    "name": "원종석",
+    "corp": "신영증권",
+    "report_shares": 1375623,
+    "insider_shares": 1384453,
+    "insider_date": "2026-10-16"
+   },
+   {
     "name": "한상열",
     "corp": "인제니아테라퓨틱스",
     "report_shares": 6377495,
@@ -463,11 +272,11 @@
     "insider_date": "2026-11-17"
    },
    {
-    "name": "원종석",
-    "corp": "신영증권",
-    "report_shares": 1375623,
-    "insider_shares": 1384453,
-    "insider_date": "2026-10-16"
+    "name": "김남용",
+    "corp": "큐리옥스바이오시스템즈",
+    "report_shares": 2810368,
+    "insider_shares": 2240368,
+    "insider_date": "2026-10-30"
    },
    {
     "name": "김한준",
@@ -496,13 +305,6 @@
     "report_shares": 130,
     "insider_shares": 5574253,
     "insider_date": "2026-11-30"
-   },
-   {
-    "name": "김남용",
-    "corp": "큐리옥스바이오시스템즈",
-    "report_shares": 2810368,
-    "insider_shares": 2240368,
-    "insider_date": "2026-10-30"
    },
    {
     "name": "박동현",
@@ -610,7 +412,7 @@
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."
  },
  "photos": {
-  "checked": 161,
+  "checked": 162,
   "with_photo": 16,
   "match_corp": 19,
   "match_biz_only": 22
@@ -621,7 +423,7 @@
   "firm_confirmed": 1
  },
  "fundamentals_sanity": {
-  "companies": 2594,
+  "companies": 2598,
   "per_over_1000": 20,
   "pbr_over_50": 18,
   "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"
