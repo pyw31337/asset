@@ -5,6 +5,7 @@ import { loginCta, loading, empty, modal, COLORS, px } from '../ui.js';
 import { portfolio, saveAsset, addAsset, removeAsset, writeTrades } from '../mine.js';
 import { CATS, CAT_ORDER, equityCurve, replay, tradesOf, homeRole, ROLE_LABEL, ordered } from '../ledger.js';
 import { openTrade } from '../tradeform.js';
+import { pickApt } from '../apts.js';
 
 const TABS = [['', '보유 현황'], ['trades', '거래 이력'], ['homes', '부동산 이력'], ['other', '현금·부채']];
 let curveRange = 12;
@@ -23,8 +24,8 @@ async function overview(box, pf, again) {
   const closed = rows.filter((r) => r.closed);
   const cats = CAT_ORDER.filter((c) => c !== 'debt' && sum.by[c] > 0);
   const items = cats.map((c, i) => ({ label: CATS[c], value: sum.by[c], color: COLORS[i % COLORS.length] }));
-  box.innerHTML = `<div class="card"><div class="alloc"><div style="flex:1;min-width:240px"><p class="sub">순자산</p><p class="big">${f(sum.net)}</p>
-      <dl class="kpis" style="margin-top:16px"><div><dt>총자산</dt><dd>${f(sum.gross)}</dd></div><div><dt>부채</dt><dd>${f(sum.debt)}</dd></div><div><dt>평가손익 (보유 종목)</dt><dd class="${tone(sum.pnl)}">${sgn(sum.pnl, f)} <small>${pct(sum.pnlPct, 1)}</small></dd></div><div><dt>실현손익 (누적)</dt><dd class="${tone(sum.realized)}">${sgn(sum.realized, f)}</dd></div></dl></div>
+  box.innerHTML = `<div class="card"><div class="alloc"><div style="flex:1;min-width:240px"><p class="sub">순자산${sum.pension ? ' <span class="note">연금 제외</span>' : ''}</p><p class="big">${f(sum.net)}</p>
+      <dl class="kpis" style="margin-top:16px"><div><dt>총자산</dt><dd>${f(sum.gross)}</dd></div><div><dt>부채</dt><dd>${f(sum.debt)}</dd></div>${sum.pension ? `<div><dt>연금 (별도)</dt><dd>${f(sum.pension)}</dd></div>` : ''}<div><dt>평가손익 (보유 종목)</dt><dd class="${tone(sum.pnl)}">${sgn(sum.pnl, f)} <small>${pct(sum.pnlPct, 1)}</small></dd></div><div><dt>실현손익 (누적)</dt><dd class="${tone(sum.realized)}">${sgn(sum.realized, f)}</dd></div></dl></div>
       ${items.length ? `<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${donut(items, { size: 160, center: '<b style="color:var(--ink);font-size:13px">자산 구성</b>' })}<ul class="alloc" style="min-width:160px">${items.map((i) => `<li><i style="background:${i.color}"></i>${esc(i.label)}<b>${n(i.value / sum.gross * 100, 0)}%</b></li>`).join('')}</ul></div>` : ''}</div>
       ${sum.unknown ? `<p class="note" style="margin-top:10px">시세나 금액을 알 수 없는 항목 ${sum.unknown}개는 합계에서 뺐습니다.</p>` : ''}</div>
     <section class="block"><div class="sec-hd"><h2>평가금액 추이</h2><div class="seg" id="crg">${[['6M', 6], ['1Y', 12], ['3Y', 36], ['전체', 0]].map(([l, m]) => `<button type="button" data-m="${m}" class="${curveRange === m ? 'on' : ''}">${l}</button>`).join('')}</div></div><div class="card"><div class="chart-box" id="curve"><div class="chart-empty">계산 중…</div></div><div class="legend" id="curvelg" style="margin-top:6px"></div></div></section>
@@ -37,7 +38,7 @@ async function overview(box, pf, again) {
   const itemsC = await Promise.all(pf.assets.filter((a) => a.category === 'stock' || a.category === 'etf').map(async (a) => {
     const rw = rows.find((r) => r.id === a.id); const key = pf.ctx.find(a.symbol_or_code).item ? pf.ctx.find(a.symbol_or_code).item.y : a.symbol_or_code;
     const h = await hist(key).catch(() => null);
-    return { trades: tradesOf(a), hist: h && h.rows, usd: rw && rw.cur === 'USD' };
+    return { trades: pf.trades(a), hist: h && h.rows, usd: rw && rw.cur === 'USD' };
   }));
   const cur = equityCurve(itemsC, fxr);
   const cv = box.querySelector('#curve');
@@ -57,12 +58,12 @@ async function overview(box, pf, again) {
 function tradesTab(box, pf, again) {
   const all = [];
   for (const a of pf.assets.filter((x) => x.category === 'stock' || x.category === 'etf')) {
-    const list = tradesOf(a); const fills = replay(list).fills; const byI = new Map(fills.map((f) => [f.i, f]));
+    const list = tradesOf(a); const adj = pf.trades(a); const fills = replay(adj).fills; const byI = new Map(fills.map((f) => [f.i, f]));
     const usd = a.currency === 'USD';
-    list.forEach((t, i) => { const fl = byI.get(i); all.push({ a, i, d: t[0], side: t[1], q: t[2], p: t[3], fx: t[4], fee: t[5], usd, fl, legacy: !(a.meta && a.meta.tr && a.meta.tr.length) }); });
+    list.forEach((t, i) => { const fl = byI.get(i); all.push({ a, i, d: t[0], side: t[1], q: t[2], p: t[3], fx: t[4], fee: t[5], usd, fl, sq: adj[i] !== t ? adj[i][2] : null, legacy: !(a.meta && a.meta.tr && a.meta.tr.length) }); });
   }
   all.sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : y.i - x.i));
-  box.innerHTML = all.length ? `<div class="card" style="padding:8px 12px"><div class="scroll-x"><table class="tbl"><thead><tr><th>날짜</th><th>종목</th><th>구분</th><th>수량</th><th>가격</th><th class="hide-m">거래금액(원)</th><th>실현손익</th><th></th></tr></thead><tbody>${all.map((r) => `<tr><td>${dDot(r.d)}</td><td style="text-align:left"><a class="nm" href="#/s/${encodeURIComponent(r.a.symbol_or_code)}">${esc(r.a.name)}</a></td><td><span class="badge ${r.side === 'B' ? 'up' : 'down'}">${r.side === 'B' ? '매수' : '매도'}</span></td><td>${qtyTxt(r.q)}</td><td>${r.usd ? '$' + price(r.p, 'USD') : n(r.p, r.p < 100 ? 2 : 0)}${r.usd && r.fx ? `<span class="cd">× ${n(r.fx, 0)}원</span>` : ''}</td><td class="hide-m">${n(r.q * r.p * (r.fx || 1))}</td><td class="${tone(r.fl && r.fl.realized)}">${r.fl && r.fl.realized !== undefined ? sgn(r.fl.realized, (v) => won(v, 0)) : '—'}</td><td>${r.legacy ? '<span class="cd">이전 기록</span>' : `<button type="button" class="iconbtn" style="width:30px;height:30px" data-del="${esc(r.a.id)}:${r.i}" aria-label="이 거래 삭제" title="삭제">✕</button>`}</td></tr>`).join('')}</tbody></table></div></div><p class="note" style="margin-top:10px">실현손익 = 매도금액 − 매도 시점 평단 × 수량 − 수수료. 잘못 적은 거래는 ✕로 지우고 다시 기록하세요.</p>` : empty('거래 기록이 없습니다', '<p>매수·매도를 기록하면 평단과 손익, 추이가 자동으로 만들어집니다.</p>');
+  box.innerHTML = all.length ? `<div class="card" style="padding:8px 12px"><div class="scroll-x"><table class="tbl"><thead><tr><th>날짜</th><th>종목</th><th>구분</th><th>수량</th><th>가격</th><th class="hide-m">거래금액(원)</th><th>실현손익</th><th></th></tr></thead><tbody>${all.map((r) => `<tr><td>${dDot(r.d)}</td><td style="text-align:left"><a class="nm" href="#/s/${encodeURIComponent(r.a.symbol_or_code)}">${esc(r.a.name)}</a></td><td><span class="badge ${r.side === 'B' ? 'up' : 'down'}">${r.side === 'B' ? '매수' : '매도'}</span></td><td>${qtyTxt(r.q)}${r.sq === null ? '' : `<span class="cd">분할 반영 ${qtyTxt(r.sq)}</span>`}</td><td>${r.usd ? '$' + price(r.p, 'USD') : n(r.p, r.p < 100 ? 2 : 0)}${r.usd && r.fx ? `<span class="cd">× ${n(r.fx, 0)}원</span>` : ''}</td><td class="hide-m">${n(r.q * r.p * (r.fx || 1))}</td><td class="${tone(r.fl && r.fl.realized)}">${r.fl && r.fl.realized !== undefined ? sgn(r.fl.realized, wonFull) : '—'}</td><td>${r.legacy ? '<span class="cd">이전 기록</span>' : `<button type="button" class="iconbtn" style="width:30px;height:30px" data-del="${esc(r.a.id)}:${r.i}" aria-label="이 거래 삭제" title="삭제">✕</button>`}</td></tr>`).join('')}</tbody></table></div></div><p class="note" style="margin-top:10px">실현손익 = 매도금액 − 매도 시점 평단 × 수량 − 수수료. 잘못 적은 거래는 ✕로 지우고 다시 기록하세요.</p>` : empty('거래 기록이 없습니다', '<p>매수·매도를 기록하면 평단과 손익, 추이가 자동으로 만들어집니다.</p>');
   box.addEventListener('click', async (e) => {
     const d = e.target.closest('[data-del]'); if (!d) return;
     const [id, ix] = d.dataset.del.split(':'); const a = pf.assets.find((x) => x.id === id); if (!a) return;
@@ -113,8 +114,8 @@ async function homesTab(box, pf, again) {
   for (const el of box.querySelectorAll('.mkt[data-code]')) {
     const code = el.dataset.code; if (!code) continue;
     reApt(code).then((d) => {
-      if (!d) return; const key = Object.keys(d).find((k) => k === el.dataset.name) || Object.keys(d).find((k) => k.replace(/\s/g, '') === el.dataset.name.replace(/\s/g, '')); if (!key) return;
-      const area = Number(el.dataset.area) || 84; const tr = d[key].filter((r) => !r[4] && Math.abs(r[1] - area) <= 4).sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, 3);
+      const hit = d && pickApt(d, el.dataset.name, el.dataset.umd); if (!hit || (!hit.matched && hit.others.length)) return;
+      const area = Number(el.dataset.area) || 84; const tr = hit.rows.filter((r) => !r[4] && Math.abs(r[1] - area) <= 4).sort((a, b) => (a[0] < b[0] ? 1 : -1)).slice(0, 3);
       if (tr.length) el.innerHTML = `최근 실거래 ${n(area, 0)}㎡대 <b>${eok(tr[0][3])}</b> (${dDot(tr[0][0])}, ${tr[0][2]}층)`;
     }).catch(() => {});
   }
@@ -123,7 +124,7 @@ async function homesTab(box, pf, again) {
 /* ------------------------------------------------------------ 현금·부채 */
 function otherTab(box, pf, again) {
   const list = pf.assets.filter((a) => !['stock', 'etf', 'realestate'].includes(a.category));
-  box.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px"><p class="sub">예금·현금·연금·대출처럼 시세가 없는 항목은 금액을 직접 적고 갱신합니다.</p><button class="btn pri" type="button" id="addo">+ 항목 추가</button></div>
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px"><p class="sub">예금·현금·연금·대출처럼 시세가 없는 항목은 금액을 직접 적고 갱신합니다. 연금은 순자산에 넣지 않고 따로 보여 줍니다.</p><button class="btn pri" type="button" id="addo">+ 항목 추가</button></div>
     ${list.length ? `<div class="card"><div class="rows">${list.map((a) => `<a class="rowlink" href="#" data-edit="${esc(a.id)}"><div class="grow"><span class="nm">${esc(a.name)}</span><span class="meta">${esc(CATS[a.category] || a.category)}${a.meta && a.meta.memo ? ' · ' + esc(a.meta.memo) : ''}${a.meta && a.meta.as_of ? ' · ' + dDot(a.meta.as_of) + ' 기준' : ''}</span></div><div class="r"><b class="${a.category === 'debt' ? 'down' : ''}">${a.category === 'debt' ? '−' : ''}${wonFull(a.manual_value_krw)}</b></div></a>`).join('')}</div></div>` : empty('기록이 없습니다')}`;
   const form = (a) => {
     const cat = a ? a.category : 'cash';

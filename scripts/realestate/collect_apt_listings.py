@@ -651,9 +651,9 @@ def likes_targets(molit, token, user_id=None):
             _, code, apt = (r['item_id'] or '').split(':', 2)
         except ValueError:
             continue
-        umd = ''
+        apt, _, umd = apt.partition('|')      # 새 형식 a:<구코드>:<단지>|<법정동>. 옛 기록에는 법정동이 없다
         for (c, a, u) in molit:
-            if c == code and a == apt:
+            if not umd and c == code and a == apt:
                 umd = u
                 break
         if not umd:      # ♥ 라벨이 국토부 이름과 조금 달라도(…1차아파트 ↔ …1단지) 같은 시군구에서 찾는다

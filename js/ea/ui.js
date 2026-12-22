@@ -23,7 +23,7 @@ export const icon = (name, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 
 
 export const starBtn = (kind, key, on) => `<button type="button" class="star ${on ? 'on' : ''}" data-star="${kind}" data-key="${esc(key)}" aria-pressed="${on ? 'true' : 'false'}" aria-label="${on ? '관심 해제' : '관심 추가'}">${icon('star')}</button>`;
 export const symStar = (k) => starBtn('sym', k, hasSym(k));
-export const aptStar = (code, apt) => starBtn('apt', code + '\u0001' + apt, hasApt(code, apt));
+export const aptStar = (code, apt, umd = '') => starBtn('apt', code + '\u0001' + apt + '\u0001' + umd, hasApt(code, apt, umd));
 
 export const loading = () => '<div class="load" aria-busy="true"><div class="skel" style="height:34px;width:40%"></div><div class="skel" style="height:180px"></div><div class="skel" style="height:90px"></div></div>';
 export const empty = (title, body = '') => `<div class="empty"><b>${esc(title)}</b>${body}</div>`;

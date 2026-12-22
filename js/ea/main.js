@@ -144,7 +144,7 @@ function wireGlobal() {
       if (!signedIn()) { toast('로그인하면 관심 목록이 내 계정에 저장돼요'); promptLogin(); return; }
       const kind = s.dataset.star; const key = s.dataset.key; let on;
       if (kind === 'sym') on = toggleSym(key, s.dataset.name || key, s.dataset.sub || '');
-      else { const [code, apt] = key.split('\u0001'); on = toggleApt(code, apt, s.dataset.umd || '', s.dataset.region || ''); }
+      else { const [code, apt, umd] = key.split('\u0001'); on = toggleApt(code, apt, umd || s.dataset.umd || '', s.dataset.region || ''); }
       s.classList.toggle('on', on); s.setAttribute('aria-pressed', String(on));
       toast(on ? '관심 목록에 담았어요' : '관심 목록에서 뺐어요');
       return;

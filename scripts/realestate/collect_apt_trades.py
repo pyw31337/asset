@@ -160,9 +160,12 @@ def summarize(cfg) -> dict:
             (OUT / "apt").mkdir(parents=True, exist_ok=True)
             (OUT / "apt" / f"{code}.json").write_text(json.dumps({k: sorted(v) for k, v in by_apt.items()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             for k, v in by_apt.items():
-                ok_ = [x for x in v if not x[4]]
-                if ok_:
-                    apt_index.append([code, k, v[0][6], len(ok_), max(x[0] for x in ok_)])
+                by_umd = {}  # 같은 시군구에 이름이 같은 다른 단지가 있어 법정동별로 따로 싣는다
+                for x in v:
+                    if not x[4]:
+                        by_umd.setdefault(x[6], []).append(x[0])
+                for umd, days in by_umd.items():
+                    apt_index.append([code, k, umd, len(days), max(days)])
         if recent:
             (OUT / "recent").mkdir(parents=True, exist_ok=True)
             (OUT / "recent" / f"{code}.json").write_text(json.dumps(sorted(recent, reverse=True), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
