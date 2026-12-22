@@ -219,11 +219,12 @@ def prime_land():
         code = p.stem
         reg = regs.get(code, {})
         label = f"{reg.get('group_label', '')} {reg.get('name', code)}".strip()
+        cplx: dict[tuple, list] = {}  # 이름이 같은 다른 단지(법정동이 다름)를 섞지 않는다 — 섞으면 가짜 신고가가 난다
         for apt, rows in load(p, {}).items():
-            ok = [r for r in rows if not r[4]]  # [일, 전용, 층, 거래가(만원), 해제, 동, 법정동]
-            if not ok:
-                continue
-            umd = ok[-1][6]
+            for r in rows:
+                if not r[4]:  # [일, 전용, 층, 거래가(만원), 해제, 동, 법정동]
+                    cplx.setdefault((apt, r[6]), []).append(r)
+        for (apt, umd), ok in cplx.items():
             for r in ok:
                 if r[0] >= d90:
                     trades.append({"date": r[0], "apt": apt, "region": label, "code": code, "umd": umd, "area": r[1], "floor": r[2], "price_man": r[3]})

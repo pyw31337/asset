@@ -12,8 +12,8 @@ const TABS = [
 const SORTS = { cap: ['시가총액', (a, b) => (b.cap || 0) - (a.cap || 0)], up: ['상승률', (a, b) => (b.c ?? -1e9) - (a.c ?? -1e9)], dn: ['하락률', (a, b) => (a.c ?? 1e9) - (b.c ?? 1e9)], tv: ['거래대금', (a, b) => (b.tv || 0) - (a.tv || 0)], m3: ['3개월 수익률', (a, b) => (b.c3 ?? -1e9) - (a.c3 ?? -1e9)], az: ['가나다', (a, b) => a.n.localeCompare(b.n, 'ko')] };
 const S = { tab: 'kr', mk: '', sort: 'cap', q: '', shown: 50 };
 
-const capTxt = (r) => (r.cap == null ? '—' : isKR(r.m) ? won(r.cap * 1e8, 0) : '$' + won(r.cap * 1e6, 1).replace('원', ''));
-const tvTxt = (r) => (r.tv == null ? '—' : isKR(r.m) ? won(r.tv * 1e6, 0) : '$' + won(r.tv * 1e3, 1));
+const capTxt = (r) => (r.cap == null ? '—' : isKR(r.m) ? won(r.cap * 1e8) : '$' + won(r.cap * 1e6, 1).replace('원', ''));
+const tvTxt = (r) => (r.tv == null ? '—' : isKR(r.m) ? won(r.tv * 1e6) : '$' + won(r.tv * 1e3, 1));
 const sector = (r) => { if (!r.x) return ''; const p = String(r.x).split('|'); return p[2] || p[1] || ''; };
 
 export async function render(root) {

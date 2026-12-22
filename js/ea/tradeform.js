@@ -1,7 +1,7 @@
 // 거래 기록 입력창 — 매수·매도 한 건을 적으면 평단·손익은 원장 계산이 알아서 다시 만든다.
 import { esc, n, today, universe, snapshot, fxOn, fxNow, isKR, baseCode, toast, signedIn } from './core.js';
 import { modal, promptLogin } from './ui.js';
-import { loadAssets, writeTrades, tradesOf, valuationCtx } from './mine.js';
+import { loadAssets, writeTrades, tradesOf, valuationCtx, adjusted } from './mine.js';
 import { trade, replay } from './ledger.js';
 
 async function pickCandidates(q) {
@@ -72,10 +72,11 @@ export async function openTrade(opts = {}) {
     if (chosen.usd && !(fx > 0)) { err.textContent = '환율을 입력해 주세요.'; return; }
     const base = target || { category: chosen.cat, symbol_or_code: chosen.symbol, name: chosen.name, currency: chosen.usd ? 'USD' : 'KRW', meta: { market: chosen.usd ? 'US' : 'KR' } };
     const list = [...tradesOf(base), trade(d, side, q, p, fx, fee)];
-    if (side === 'S' && replay(list).issues.length) { err.textContent = '보유 수량보다 많이 팔 수는 없습니다. 이전 매수 기록부터 확인해 주세요.'; return; }
+    const adj = side === 'S' ? await valuationCtx().then((ctx) => adjusted(base, ctx, list)).catch(() => list) : list;
+    if (side === 'S' && replay(adj).issues.length) { err.textContent = '보유 수량보다 많이 팔 수는 없습니다. 이전 매수 기록부터 확인해 주세요.'; return; }
     const btn = e.submitter; if (btn) btn.disabled = true;
     try { await writeTrades(base, list); m.close(); toast('기록했어요'); if (opts.onSaved) opts.onSaved(); }
     catch (ex) { err.textContent = ex.message || '저장하지 못했습니다.'; if (btn) btn.disabled = false; }
   });
-  void chosenKey; void valuationCtx; void n;
+  void chosenKey; void n;
 }

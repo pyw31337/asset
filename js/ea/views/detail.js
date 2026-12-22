@@ -1,11 +1,12 @@
 // 종목·ETF·지표 상세 — 차트(이동평균·기간·내 거래 표식) · 기간 수익률 · 분석 · 보유 현황 · 연관 지표.
-import { esc, n, pct, tone, won, price, snapshot, findSym, hist, curOf, isKR, baseCode, signedIn, lsGet, lsSet, optional, dDot } from '../core.js';
+import { esc, n, pct, tone, won, wonFull, price, snapshot, findSym, hist, curOf, isKR, baseCode, signedIn, lsGet, lsSet, optional, dDot } from '../core.js';
 import { line, sma, sliceRange, RANGES, periodReturns } from '../chart.js';
 import { readout, correlation } from '../stats.js';
 import { px, symStar as star, empty } from '../ui.js';
 import { portfolio } from '../mine.js';
 import { replay, tradesOf } from '../ledger.js';
 import { openTrade } from '../tradeform.js';
+import { quoteBasis } from '../quote.js';
 
 const REFS = [['KRW=X', '원/달러'], ['^KS11', '코스피'], ['^GSPC', 'S&P 500'], ['^IXIC', '나스닥'], ['GC=F', '금'], ['CL=F', 'WTI 원유'], ['^TNX', '미 10년 금리'], ['DX-Y.NYB', '달러 인덱스'], ['BTC-USD', '비트코인']];
 const CK = 'ea.chart.v1';
@@ -43,9 +44,9 @@ export async function render(root, params, app) {
     <p class="crumbs"><a href="${back[0]}">${back[1]}</a> ›</p>
     <div class="page-hd" style="margin-top:6px"><div><h1>${esc(name)} <span class="sub" style="font-size:15px;font-weight:600">${esc(baseCode(code))}${uni ? ' · ' + esc(uni.m) : ''}${uni && uni.t === 'etf' ? ' · ETF' : ''}</span></h1>
       <p style="margin-top:8px"><span class="big">${cur ? px(last, cur) : n(last, 2) + esc(unit)}</span> <span class="${tone(chg)}" style="font-size:17px;font-weight:700;margin-left:6px">${pct(chg)}</span></p>
-      <p class="note">${item && item.asof ? `${dDot(item.asof)} 종가 기준` : '직전 시세'}${item && item.quote_status === 'previous' ? ' · 장 마감 값' : ''}${cur === 'USD' ? ' · 달러 표시' : ''}</p></div>
+      <p class="note">${quoteBasis(item)}${cur === 'USD' ? ' · 달러 표시' : ''}</p></div>
       <div style="display:flex;gap:8px;align-items:center">${isIdx ? star(code).replace('<button', `<button data-name="${esc(name)}" data-sub="지표"`) : star(code).replace('<button', `<button data-name="${esc(name)}" data-sub="${esc(uni ? uni.m : '')}"`)}${!isIdx ? '<button class="btn pri" type="button" id="addtr">+ 거래 기록</button>' : ''}</div></div>
-    ${mineRow && !mineRow.closed ? `<div class="card" style="margin-bottom:14px"><div class="sec-hd" style="margin-bottom:6px"><h2>내 보유</h2><a href="#/me/trades">거래 이력 →</a></div><dl class="kpis"><div><dt>수량</dt><dd>${n(mineRow.qty, 4).replace(/\.?0+$/, '')}</dd></div><div><dt>평단 (원화)</dt><dd>${won(mineRow.avgKrw, 0).replace('원', '')}원</dd></div><div><dt>평가금액</dt><dd>${won(mineRow.evalKrw)}</dd></div><div><dt>평가손익</dt><dd class="${tone(mineRow.pnl)}">${mineRow.pnl === null ? '—' : (mineRow.pnl >= 0 ? '+' : '−') + won(Math.abs(mineRow.pnl))} <small>${pct(mineRow.pnlPct, 1)}</small></dd></div></dl></div>` : ''}
+    ${mineRow && !mineRow.closed ? `<div class="card" style="margin-bottom:14px"><div class="sec-hd" style="margin-bottom:6px"><h2>내 보유</h2><a href="#/me/trades">거래 이력 →</a></div><dl class="kpis"><div><dt>수량</dt><dd>${n(mineRow.qty, 4).replace(/\.?0+$/, '')}</dd></div><div><dt>평단 (원화)</dt><dd>${wonFull(mineRow.avgKrw)}</dd></div><div><dt>평가금액</dt><dd>${won(mineRow.evalKrw)}</dd></div><div><dt>평가손익</dt><dd class="${tone(mineRow.pnl)}">${mineRow.pnl === null ? '—' : (mineRow.pnl >= 0 ? '+' : '−') + won(Math.abs(mineRow.pnl))} <small>${pct(mineRow.pnlPct, 1)}</small></dd></div></dl></div>` : ''}
     <div class="card"><div class="chart-bar"><div class="seg" id="rg" role="group" aria-label="기간">${RANGES.map(([l, m]) => `<button type="button" data-m="${m}" class="${CS.range === m ? 'on' : ''}">${l}</button>`).join('')}</div>
       <div class="chips" id="mas">${[20, 60, 120, 200].map((w) => `<button type="button" class="chip ${CS.ma.includes(w) ? 'on' : ''}" data-w="${w}">${w}일선</button>`).join('')}</div></div>
       <div class="chart-box" id="cb"></div><div class="legend" id="lg" style="margin-top:6px"></div></div>
@@ -57,8 +58,8 @@ export async function render(root, params, app) {
       <div class="card"><div class="sec-hd"><h2>핵심 정보</h2></div><dl class="spec" style="grid-template-columns:1fr">${[
         item && item.hi52 != null ? ['52주 최고', (cur ? px(item.hi52, cur) : n(item.hi52, 2))] : null,
         item && item.lo52 != null ? ['52주 최저', (cur ? px(item.lo52, cur) : n(item.lo52, 2))] : null,
-        uni && uni.cap != null ? ['시가총액', kr ? won(uni.cap * 1e8, 0) : '$' + won(uni.cap * 1e6, 1).replace('원', '')] : null,
-        uni && uni.tv != null ? ['거래대금', kr ? won(uni.tv * 1e6, 0) : '$' + won(uni.tv * 1e3, 1)] : null,
+        uni && uni.cap != null ? ['시가총액', kr ? won(uni.cap * 1e8) : '$' + won(uni.cap * 1e6, 1).replace('원', '')] : null,
+        uni && uni.tv != null ? ['거래대금', kr ? won(uni.tv * 1e6) : '$' + won(uni.tv * 1e3, 1)] : null,
         uni && uni.nav ? ['순자산가치(NAV)', px(uni.nav, cur)] : null, uni && uni.nav ? ['NAV 괴리', pct((uni.p / uni.nav - 1) * 100, 2)] : null,
         uni && uni.x ? ['업종', esc(String(uni.x).split('|').slice(-1)[0])] : null,
         h ? ['시세 기록', `${esc(h.rows[0].d)} ~ ${esc(h.rows[h.rows.length - 1].d)}`] : null,
@@ -67,7 +68,9 @@ export async function render(root, params, app) {
       <div id="disc"></div></div></div></div>`;
 
   const cb = root.querySelector('#cb'); let ctl = null;
-  const markers = mineAsset ? replay(tradesOf(mineAsset)).fills.map((f) => ({ d: f.d, side: f.side, label: `${n(f.q, 4).replace(/\.?0+$/, '')}주 @ ${price(f.p, cur)}` })) : [];
+  const raw = mineAsset ? tradesOf(mineAsset) : []; const adj = mineAsset ? pf.trades(mineAsset) : []; const qt = (q) => n(q, 4).replace(/\.?0+$/, '');
+  const markers = replay(adj).fills.map((f) => ({ d: f.d, side: f.side, label: `${qt(raw[f.i][2])}주 @ ${price(raw[f.i][3], cur)}${adj[f.i] !== raw[f.i] ? ` · 분할 반영 ${qt(adj[f.i][2])}주` : ''}` }));
+  if (adj.some((t, i) => t !== raw[i])) { const dl = root.querySelector('.kpis'); if (dl && mineRow && !mineRow.closed) dl.insertAdjacentHTML('afterend', '<p class="note" style="margin-top:8px">액면분할·병합 전에 적은 거래는 지금 주식 수 기준으로 환산했습니다.</p>'); }
   function draw() {
     if (ctl) ctl.destroy();
     if (!h || h.rows.length < 2) {

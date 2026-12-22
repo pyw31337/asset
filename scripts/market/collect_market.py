@@ -76,7 +76,7 @@ def kr_top(market: str, n: int) -> list[dict]:
 def fetch_daily(sym: str, rng: str) -> tuple[list[list], dict]:
     q = urllib.parse.quote(sym, safe="")
     host = "query1" if hash(sym) % 2 else "query2"
-    d = get_json(f"https://{host}.finance.yahoo.com/v8/finance/chart/{q}?range={rng}&interval=1d&includePrePost=false")
+    d = get_json(f"https://{host}.finance.yahoo.com/v8/finance/chart/{q}?range={rng}&interval=1d&includePrePost=false&events=split")
     res = (d.get("chart") or {}).get("result") or []
     if not res:
         raise RuntimeError(f"{sym}: 결과 없음 {(d.get('chart') or {}).get('error')}")
@@ -113,11 +113,25 @@ def parse_daily(r: dict, now: datetime) -> tuple[list[list], dict]:
         else:
             status = "unconfirmed"
         rows[day] = [day.isoformat(), round(float(c), 6 if abs(c) < 10 else 4), int(v), adj, status]
+    splits = {}
+    for s in ((r.get("events") or {}).get("splits") or {}).values():
+        num, den = s.get("numerator"), s.get("denominator")
+        if s.get("date") and num and den and num != den:
+            splits[datetime.fromtimestamp(s["date"], tz=exchange_tz).date().isoformat()] = round(num / den, 8)
     return list(rows[k] for k in sorted(rows)), {
+        "splits": [[k, splits[k]] for k in sorted(splits)],
         "currency": meta.get("currency"),
         "timezone": str(exchange_tz),
         "fetched_at": now.astimezone(KST).isoformat(timespec="seconds"),
     }
+
+
+def load_splits(sym: str) -> list | None:
+    """저장해 둔 분할 기록 [[날짜, 비율]]. 아직 받은 적이 없으면 None(10년 치를 한 번 다시 받는다)."""
+    try:
+        return json.loads((HIST / f"{safe(sym)}.json").read_text(encoding="utf-8")).get("splits")
+    except (OSError, json.JSONDecodeError):
+        return None
 
 
 def load_hist(sym: str) -> list[list]:
@@ -366,10 +380,12 @@ def main():
             if only and sym not in only:
                 hist[sym] = old
                 continue
-            rng = "10y" if (a.full or len(old) < 30) else "1mo"
+            old_splits = load_splits(sym)
+            rng = "10y" if (a.full or len(old) < 30 or old_splits is None) else "1mo"
             try:
                 rows, meta = fetch_daily(sym, rng)
-                if rng != "10y" and history_revised(old, rows):
+                new_split = any(s not in (old_splits or []) for s in meta["splits"])
+                if rng != "10y" and (new_split or history_revised(old, rows)):
                     rng = "10y"
                     rows, meta = fetch_daily(sym, rng)
                 if not rows:
@@ -381,6 +397,8 @@ def main():
                         print(f"  + {sym} 네이버로 {filled}일 보충 ({rows[-1][0]})", file=sys.stderr)
                 except Exception as e:  # noqa: BLE001  (보충 실패는 야후 값만으로 진행)
                     print("  ! 네이버 지수 보충 실패", sym, str(e)[:120], file=sys.stderr)
+                if rng != "10y":
+                    meta["splits"] = old_splits
                 merged = rows if rng == "10y" else merge(old, rows)
                 new_rows += max(0, len(merged) - len(old))
                 hist[sym] = merged
@@ -408,10 +426,12 @@ def main():
             continue
         sym = it["y"]
         prior = prev_by_symbol.get(sym, {})
-        meta = quotes.get(sym) or {k: prior.get(k) for k in ("currency", "timezone", "fetched_at")}
+        meta = quotes.get(sym) or {k: prior.get(k) for k in ("currency", "timezone", "fetched_at", "splits")}
         status = "calculated" if it.get("derived") else "cached"
         if sym in quotes:
             status = rows[-1][4]
+        if not meta.get("splits"):
+            meta = {k: v for k, v in meta.items() if k != "splits"}
         snap_items.append({**it, **m, **meta, "quote_status": status})
 
     group_meta = [{"id": g["id"], "label": g["label"]} for g in groups] + [{"id": "ratio", "label": "비율·스프레드"}]

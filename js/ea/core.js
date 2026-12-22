@@ -264,13 +264,19 @@ export function toggleSym(k, name = '', sub = '') {
   pushLike('s:' + k, on, { title: name || k, subtitle: '종목 · ' + sub, target_url: 'https://pyw31337.github.io/asset/#/s/' + encodeURIComponent(k) });
   return on;
 }
-export const hasApt = (code, apt) => watch.a.some((x) => x.code === code && x.apt === apt);
+// 단지는 구코드·이름·법정동으로 구분한다. 법정동을 모르는 옛 기록은 이름만 맞아도 같은 단지로 본다.
+const sameApt = (x, code, apt, umd) => x.code === code && x.apt === apt && (!umd || !x.umd || x.umd === umd);
+export const hasApt = (code, apt, umd = '') => watch.a.some((x) => sameApt(x, code, apt, umd));
+const umdOfUrl = (u) => { const m = String(u || '').match(/#\/apt\/[^/]+\/[^/]+\/([^/?]+)/); try { return m ? decodeURIComponent(m[1]) : ''; } catch { return ''; } };
 export function toggleApt(code, apt, umd = '', region = '') {
   if (!signedIn()) { window.dispatchEvent(new CustomEvent('ea:needlogin')); return false; }
-  const on = !hasApt(code, apt);
-  watch.a = on ? [...watch.a, { code, apt, umd, region }] : watch.a.filter((x) => !(x.code === code && x.apt === apt));
+  const on = !hasApt(code, apt, umd);
+  watch.a = on ? [...watch.a, { code, apt, umd, region }] : watch.a.filter((x) => !sameApt(x, code, apt, umd));
   saveWatch();
-  pushLike('a:' + code + ':' + apt, on, { title: apt, subtitle: '단지 · ' + region, target_url: 'https://pyw31337.github.io/asset/#/apt/' + code + '/' + encodeURIComponent(apt) + (umd ? '/' + encodeURIComponent(umd) : '') });
+  const old = 'a:' + code + ':' + apt; const likes = (A() && A().likes) || {};
+  // 예전에는 법정동 없이 저장했다 — 같은 단지의 옛 기록이 있으면 함께 지운다(남으면 다시 합쳐져 되살아난다)
+  if (!on && umd && likes['asset:' + old]) { const u = umdOfUrl(likes['asset:' + old].target_url); if (!u || u === umd) pushLike(old, false); }
+  pushLike(old + (umd ? '|' + umd : ''), on, { title: apt, subtitle: '단지 · ' + region, target_url: 'https://pyw31337.github.io/asset/#/apt/' + code + '/' + encodeURIComponent(apt) + (umd ? '/' + encodeURIComponent(umd) : '') });
   return on;
 }
 /** 다른 기기에서 누른 ♥ 를 이 기기 목록에 합친다(위로 올리지는 않는다). */
@@ -286,8 +292,9 @@ export function mergeAccountWatch() {
       if (key && !watch.s.includes(key)) { watch.s.push(key); changed = true; }
     } else if (id.indexOf('a:') === 0) {
       const rest = id.slice(2); const i = rest.indexOf(':');
-      const code = rest.slice(0, i); const apt = rest.slice(i + 1);
-      if (code && apt && !hasApt(code, apt)) { watch.a.push({ code, apt, umd: '', region: String(meta.subtitle || '').replace(/^단지 · /, '') }); changed = true; }
+      const code = rest.slice(0, i);
+      const [apt, u = ''] = rest.slice(i + 1).split('|'); const umd = u || umdOfUrl(meta.target_url);
+      if (code && apt && !hasApt(code, apt, umd)) { watch.a.push({ code, apt, umd, region: String(meta.subtitle || '').replace(/^단지 · /, '') }); changed = true; }
     }
   }
   if (changed) saveWatch();

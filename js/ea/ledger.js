@@ -12,7 +12,6 @@ export const META_LIMIT = 8192;
 
 export const trade = (d, s, q, p, fx = null, fee = 0) => [d, s === 'S' ? 'S' : 'B', Number(q), Number(p), fx == null ? null : Number(fx), Number(fee) || 0];
 
-/** 거래 목록 → 현재 보유와 실현손익. 보유보다 많이 판 거래는 issues 에 남기고 보유 수량만큼만 반영한다. */
 /** 거래를 시간 순(같은 날은 매수 먼저)으로 세운다. i 는 원래 목록의 위치. */
 export function ordered(trades) {
   return (trades || []).map((t, i) => ({ t, i })).filter(({ t }) => t && t[0] && Number(t[2]) > 0 && Number(t[3]) >= 0)
@@ -64,9 +63,9 @@ export function tradesOf(a) {
   return [];
 }
 
-/** 거래를 바꾼 뒤 서버에 보낼 본문. 용량이 넘으면 오류를 던진다. */
-export function rowPayload(a, trades) {
-  const p = replay(trades);
+/** 거래를 바꾼 뒤 서버에 보낼 본문. 거래는 적은 그대로, 수량·평단·손익은 분할을 반영한(adjusted) 값으로 저장한다. 용량이 넘으면 오류를 던진다. */
+export function rowPayload(a, trades, adjusted = trades) {
+  const p = replay(adjusted);
   const meta = { ...(a.meta || {}), tr: trades.map((t) => trade(...t)) };
   meta.realized = Math.round(p.realized);
   meta.first = p.first || undefined; meta.last = p.last || undefined;
@@ -79,10 +78,11 @@ export function rowPayload(a, trades) {
 
 /**
  * 보유 한 줄의 평가. ctx = { find(symbol) → {item, uni}, fx }.
+ * trades 는 분할을 반영한 거래(생략하면 적힌 그대로).
  *   price/priceKrw 현재가, evalKrw 평가금액, costKrw 원금, pnl/pnlPct 평가손익, realized 실현손익
  */
-export function valueRow(a, ctx) {
-  const pos = replay(tradesOf(a));
+export function valueRow(a, ctx, trades = tradesOf(a)) {
+  const pos = replay(trades);
   const { item, uni } = ctx.find(a.symbol_or_code) || {};
   const isUS = a.currency === 'USD' || (!item && uni && !(uni.m === 'KOSPI' || uni.m === 'KOSDAQ'));
   const px = num(item && item.last) ?? num(uni && uni.p);
@@ -102,10 +102,13 @@ export function valueRow(a, ctx) {
   };
 }
 
-/** 비중·합계. 부채는 음수로 더해 순자산을 낸다. */
+/**
+ * 비중·합계. 부채는 음수로 더해 순자산을 낸다.
+ * 연금은 '퇴직할 때 받는 돈'이라 총자산·순자산에서 빼고 pension 으로 따로 센다(2026-11-21 영우님 확정 — 라임리와 같은 기준).
+ */
 export function summarize(assets, rows) {
   const by = {};
-  let gross = 0; let debt = 0; let cost = 0; let pnl = 0; let realized = 0; let pnlBase = 0; let unknown = 0;
+  let gross = 0; let debt = 0; let cost = 0; let pnl = 0; let realized = 0; let pnlBase = 0; let unknown = 0; let pension = 0;
   for (const r of rows) {
     realized += r.realized || 0;
     if (r.closed) continue;
@@ -119,11 +122,12 @@ export function summarize(assets, rows) {
     const v = num(a.manual_value_krw);
     if (v === null) { unknown += 1; continue; }
     if (a.category === 'debt') { debt += v; continue; }
+    if (a.category === 'pension') { pension += v; continue; }
     const role = (a.meta || {}).role;
     if (a.category === 'realestate' && (role === 'past' || role === 'candidate')) continue; // 이력·후보는 자산이 아니다
     by[a.category] = (by[a.category] || 0) + v; gross += v;
   }
-  return { by, gross, debt, net: gross - debt, cost, pnl, pnlPct: pnlBase ? (pnl / pnlBase) * 100 : null, realized, unknown };
+  return { by, gross, debt, net: gross - debt, pension, cost, pnl, pnlPct: pnlBase ? (pnl / pnlBase) * 100 : null, realized, unknown };
 }
 
 /** 부동산 줄의 역할: 보유(own) · 살았던 집(past) · 관심(candidate) */
@@ -144,7 +148,7 @@ export function equityCurve(items, fx) {
   for (const x of usable) for (const r of x.hist) if (r.d >= first) dates.add(r.d);
   const days = [...dates].sort();
   const fxAt = (d) => { let lo = 0; let hi = fx.length - 1; let b = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (fx[m].d <= d) { b = m; lo = m + 1; } else hi = m - 1; } return b >= 0 ? fx[b].v : null; };
-  const state = usable.map((x) => ({ x, ts: [...x.trades].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)), i: 0, qty: 0, cost: 0, hi: 0 }));
+  const state = usable.map((x) => ({ x, ts: ordered(x.trades).map((o) => o.t), i: 0, qty: 0, cost: 0, hi: 0 }));
   const points = [];
   for (const d of days) {
     let value = 0; let invested = 0; let ok = false;
@@ -156,9 +160,9 @@ export function equityCurve(items, fx) {
       }
       while (s.hi + 1 < s.x.hist.length && s.x.hist[s.hi + 1].d <= d) s.hi += 1;
       const h = s.x.hist[s.hi];
-      if (!h || h.d > d) { invested += s.cost; continue; }
       const rate = s.x.usd ? fxAt(d) : 1;
-      if (s.qty > 0 && rate) { value += s.qty * h.v * rate; ok = true; }
+      if (!h || h.d > d || !rate) continue; // 그날 시세를 모르면 평가액·원금 모두 뺀다(원금만 더하면 가짜 손실로 보인다)
+      if (s.qty > 0) { value += s.qty * h.v * rate; ok = true; }
       invested += s.cost;
     }
     if (ok) points.push({ d, v: value, c: invested });

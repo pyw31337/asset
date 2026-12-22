@@ -44,7 +44,10 @@ export function line(box, opts) {
   const padL = 8; const padR = 58; const padT = 10; const padB = 22;
   const all = series.flatMap((s) => s.rows);
   const dates = [...new Set(all.map((r) => r.d))].sort();
-  const dIdx = new Map(dates.map((d, i) => [d, i]));
+  // 가로축은 자료 순번이 아니라 실제 날짜 간격 — 거래가 뜸한 단지의 공백이 그대로 보인다
+  const ms = dates.map((d) => Date.parse(d)); const t0 = ms[0]; const tSpan = ms[ms.length - 1] - t0;
+  const longSpan = tSpan > 550 * 86400000;
+  const nearest = (t) => { let a = 0; let b = ms.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (ms[m] <= t) a = m; else b = m; } return t - ms[a] <= ms[b] - t ? a : b; };
   let lo = Infinity; let hi = -Infinity;
   for (const s of series) for (const r of s.rows) { if (r.v < lo) lo = r.v; if (r.v > hi) hi = r.v; }
   if (opts.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
@@ -54,11 +57,11 @@ export function line(box, opts) {
   function render() {
     W = box.clientWidth || W;
     const iw = W - padL - padR; const ih = H - padT - padB;
-    const X = (d) => padL + (dates.length < 2 ? 0 : (dIdx.get(d) / (dates.length - 1)) * iw);
+    const X = (d) => padL + (tSpan > 0 ? ((Date.parse(d) - t0) / tSpan) * iw : 0);
     const Y = (v) => padT + (1 - (v - lo) / (hi - lo)) * ih;
     const grid = ticks.map((t) => `<line class="gl" x1="${padL}" x2="${W - padR}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}"/><text class="ax" x="${W - padR + 6}" y="${(Y(t) + 3.5).toFixed(1)}">${esc(fmt(t, true))}</text>`).join('');
     const xl = []; const nx = W < 520 ? 3 : 5;
-    for (let i = 0; i < nx; i += 1) { const d = dates[Math.round((i / (nx - 1)) * (dates.length - 1))]; if (d) xl.push(`<text class="ax" x="${X(d).toFixed(1)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === nx - 1 ? 'end' : 'middle'}">${esc(dates.length > 400 ? d.slice(0, 7) : d.slice(2).replace(/-/g, '.'))}</text>`); }
+    for (let i = 0; i < nx; i += 1) { const d = new Date(t0 + (tSpan * i) / (nx - 1)).toISOString().slice(0, 10); xl.push(`<text class="ax" x="${X(d).toFixed(1)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === nx - 1 ? 'end' : 'middle'}">${esc((longSpan ? d.slice(0, 7) : d.slice(2)).replace(/-/g, '.'))}</text>`); }
     const paths = series.map((s, si) => {
       const pts = s.rows.map((r) => `${X(r.d).toFixed(1)},${Y(r.v).toFixed(1)}`);
       const dstr = 'M' + pts.join('L');
@@ -80,8 +83,7 @@ export function line(box, opts) {
     function at(clientX) {
       const rect = svg.getBoundingClientRect();
       const x = ((clientX - rect.left) / rect.width) * W;
-      const i = Math.max(0, Math.min(dates.length - 1, Math.round(((x - padL) / iw) * (dates.length - 1))));
-      const d = dates[i]; const px = X(d);
+      const d = dates[nearest(t0 + ((x - padL) / iw) * tSpan)]; const px = X(d);
       hv.style.display = ''; hv.querySelector('line').setAttribute('x1', px); hv.querySelector('line').setAttribute('x2', px);
       let dh = ''; let th = `<b>${esc(d)}</b>`;
       series.forEach((s, si) => {
@@ -150,10 +152,11 @@ export function periodReturns(rows) {
     let b = null; for (let i = rows.length - 1; i >= 0; i -= 1) if (rows[i].d <= from) { b = rows[i]; break; }
     return b ? (last.v / b.v - 1) * 100 : null;
   };
-  const ytdBase = rows.find((r) => r.d >= last.d.slice(0, 4) + '-01-01');
+  // 올해 수익률은 지난해 마지막 종가가 기준이다(없으면 표시하지 않는다)
+  const y0 = rows.findIndex((r) => r.d >= last.d.slice(0, 4) + '-01-01'); const ytdBase = y0 > 0 ? rows[y0 - 1] : null;
   return [['1주', null], ['1개월', 1], ['3개월', 3], ['6개월', 6], ['올해', 'ytd'], ['1년', 12], ['3년', 36], ['5년', 60]].map(([label, m]) => {
     if (label === '1주') { const t = new Date(last.d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - 7); const f = t.toISOString().slice(0, 10); let b = null; for (let i = rows.length - 1; i >= 0; i -= 1) if (rows[i].d <= f) { b = rows[i]; break; } return [label, b ? (last.v / b.v - 1) * 100 : null]; }
-    if (m === 'ytd') return [label, ytdBase && ytdBase.d !== last.d ? (last.v / ytdBase.v - 1) * 100 : null];
+    if (m === 'ytd') return [label, ytdBase ? (last.v / ytdBase.v - 1) * 100 : null];
     return [label, at(m)];
   });
 }

@@ -3,23 +3,10 @@ import { esc, n, pct, tone, eok, dDot, reSummary, reApt, aptInfo, aptIndex, geoB
 import { mountMap, geocode, cachedGeo } from '../map.js';
 import { loadAssets } from '../mine.js';
 import { homeRole } from '../ledger.js';
-import { aptStar, empty } from '../ui.js';
+import { empty } from '../ui.js';
+import { BANDS, norm, aptStats, aptGroups, THIN } from '../apts.js';
 
-export const BANDS = { all: ['전체', 0, 999], s: ['~65㎡', 0, 66], m: ['66~79㎡', 66, 80], l: ['84㎡대', 80, 96], xl: ['96㎡~', 96, 999] };
-const norm = (s) => String(s || '').replace(/아파트|\s|[()[\]·.,-]/g, '').toLowerCase();
 const DAY = 86400000;
-
-/** 단지 거래 → 요약. rows: [date, area, floor, price(만원), cancel, dong, umd] */
-export function aptStats(rows, band = 'all', now = Date.now()) {
-  const [, lo, hi] = BANDS[band];
-  const ok = rows.filter((r) => !r[4] && r[1] >= lo && r[1] < hi).sort((a, b) => (a[0] < b[0] ? 1 : -1));
-  if (!ok.length) return null;
-  const t = (r) => Date.parse(r[0]);
-  const recent = ok.filter((r) => now - t(r) <= 120 * DAY); const prev = ok.filter((r) => now - t(r) > 120 * DAY && now - t(r) <= 300 * DAY);
-  const base = recent.length ? recent : ok.slice(0, 3);
-  const med = median(base.map((r) => r[3])); const pm = prev.length >= 1 ? median(prev.map((r) => r[3])) : null;
-  return { last: ok[0], med, chg: pm && med ? (med / pm - 1) * 100 : null, n: ok.length, nRecent: recent.length, hi: Math.max(...ok.map((r) => r[3])) };
-}
 
 export async function render(root, params) {
   const [sum, bounds, info, aidx, ask] = await Promise.all([reSummary(), geoBounds(), aptInfo(), aptIndex().catch(() => []), askIndex().catch(() => null)]);
@@ -36,7 +23,7 @@ export async function render(root, params) {
   const assets = signedIn() ? await loadAssets().catch(() => []) : [];
   const mineList = [];
   for (const a of assets.filter((x) => x.category === 'realestate')) { const m = a.meta || {}; if (m.apt_code && m.apt_name) mineList.push({ code: m.apt_code, apt: m.apt_name, umd: m.umd || '', role: homeRole(a) }); }
-  for (const w of watch.a) if (!mineList.some((x) => x.code === w.code && x.apt === w.apt)) mineList.push({ code: w.code, apt: w.apt, umd: w.umd || '', role: 'watch' });
+  for (const w of watch.a) if (!mineList.some((x) => x.code === w.code && x.apt === w.apt && (!x.umd || !w.umd || x.umd === w.umd))) mineList.push({ code: w.code, apt: w.apt, umd: w.umd || '', role: 'watch' });
   const infoBy = new Map(); for (const [k, v] of Object.entries((info && info.items) || {})) infoBy.set(k, v);
   const askBy = new Map(); if (ask) for (const [k, v] of Object.entries(ask.items || {})) askBy.set(k, v);
 
@@ -49,7 +36,7 @@ export async function render(root, params) {
   $('#f-band').value = S.band;
 
   /* 구별 거래 자료(필요할 때만 읽음) */
-  const loadGu = async (code) => { if (S.tradesBy.has(code)) return S.tradesBy.get(code); const p = reApt(code).then((d) => d || {}); S.tradesBy.set(code, p); return p; };
+  const loadGu = async (code) => { if (S.tradesBy.has(code)) return S.tradesBy.get(code); const p = reApt(code).then(aptGroups); S.tradesBy.set(code, p); return p; };
   const coordOf = (code, name, umd) => {
     const it = infoBy.get(aptKey(code, name, umd)); if (it && it.lat) return [it.lat, it.lon];
     const a = askBy.get(aptKey(code, name, umd)); if (a && a.lat) return [a.lat, a.lon];
@@ -63,8 +50,8 @@ export async function render(root, params) {
 
   async function guList() {
     const data = await loadGu(S.code); const out = [];
-    for (const [name, rows] of Object.entries(data)) {
-      const umd = (rows[0] && rows[0][6]) || ''; if (S.umd && umd !== S.umd) continue;
+    for (const { name, umd, rows } of data) {
+      if (S.umd && umd !== S.umd) continue;
       if (S.q && !norm(name).includes(norm(S.q))) continue;
       const st = aptStats(rows, S.band); if (!st) continue;
       out.push({ code: S.code, name, umd, st, ask: askOf(S.code, name, umd), ll: coordOf(S.code, name, umd) });
@@ -76,8 +63,8 @@ export async function render(root, params) {
     const my = ++seq; const list = await guList(); if (my !== seq) return;
     const r = regions.get(S.code);
     $('#crumb').innerHTML = `<a href="#/realty" data-reset>전국</a> › <a href="#/realty?c=${S.code}">${esc(regLabel(S.code))}</a>${S.umd ? ` › <b>${esc(S.umd)}</b>` : ''}${r && r.p84_3 ? ` <span class="sub2">· 84㎡ 중위 ${eok(r.p84_3, true)} · 3개월 ${n(r.n3)}건</span>` : ''}`;
-    $('#list').innerHTML = list.length ? list.slice(0, 120).map((x, i) => { const a = x.ask && x.ask.t && (x.ask.t[S.band === 'l' ? '84' : 'all'] || x.ask.t.all); return `<div class="aptrow ${S.hot === x.name ? 'hot' : ''}" data-i="${i}"><span class="nm">${esc(x.name)} ${hasApt(x.code, x.name) ? '<span class="badge ok">관심</span>' : ''}</span><span class="p">${priceTxt(x.st.med)}</span><span class="m">${esc(x.umd)} · 실거래 ${x.st.n}건 · ${dDot(x.st.last[0]).slice(0, 10)}${a && a.med ? ` · 호가 ${priceTxt(a.med)}` : ''}</span><span class="d ${tone(x.st.chg)}">${x.st.chg === null ? '' : pct(x.st.chg, 1)}</span></div>`; }).join('') + (list.length > 120 ? `<p class="note" style="padding:12px 16px">상위 120개만 표시합니다. 필터로 좁혀 보세요.</p>` : '') : `<div style="padding:24px 16px">${empty('이 조건의 실거래가 없습니다', '<p>면적이나 동 선택을 바꿔 보세요.</p>')}</div>`;
-    $('#list').onclick = (e) => { const row = e.target.closest('.aptrow'); if (!row) return; const x = list[+row.dataset.i]; if (x.ll && map) { map.moveTo(x.ll[0], x.ll[1], Math.max(map.view().zoom, 16)); S.hot = x.name; } else location.hash = `#/apt/${x.code}/${encodeURIComponent(x.name)}/${encodeURIComponent(x.umd)}`; };
+    $('#list').innerHTML = list.length ? list.slice(0, 120).map((x, i) => { const a = x.ask && x.ask.t && (x.ask.t[S.band === 'l' ? '84' : 'all'] || x.ask.t.all); return `<div class="aptrow ${S.hot === x.name + '|' + x.umd ? 'hot' : ''}" data-i="${i}"><span class="nm">${esc(x.name)} ${hasApt(x.code, x.name, x.umd) ? '<span class="badge ok">관심</span>' : ''}</span><span class="p">${priceTxt(x.st.med)}</span><span class="m">${esc(x.umd)} · 실거래 ${x.st.n}건 · ${dDot(x.st.last[0]).slice(0, 10)}${a && a.med ? ` · 호가 ${priceTxt(a.med)}` : ''}</span><span class="d ${tone(x.st.chg)}">${x.st.chg === null ? THIN : pct(x.st.chg, 1)}</span></div>`; }).join('') + (list.length > 120 ? `<p class="note" style="padding:12px 16px">상위 120개만 표시합니다. 필터로 좁혀 보세요.</p>` : '') : `<div style="padding:24px 16px">${empty('이 조건의 실거래가 없습니다', '<p>면적이나 동 선택을 바꿔 보세요.</p>')}</div>`;
+    $('#list').onclick = (e) => { const row = e.target.closest('.aptrow'); if (!row) return; const x = list[+row.dataset.i]; if (x.ll && map) { map.moveTo(x.ll[0], x.ll[1], Math.max(map.view().zoom, 16)); S.hot = x.name + '|' + x.umd; } else location.hash = `#/apt/${x.code}/${encodeURIComponent(x.name)}/${encodeURIComponent(x.umd)}`; };
     $('#list').ondblclick = (e) => { const row = e.target.closest('.aptrow'); if (!row) return; const x = list[+row.dataset.i]; location.hash = `#/apt/${x.code}/${encodeURIComponent(x.name)}/${encodeURIComponent(x.umd)}`; };
     return list;
   }
@@ -95,7 +82,7 @@ export async function render(root, params) {
       const code = S.code; const s = sgg.get(code); const dongs = (bounds && bounds.dong && bounds.dong[code]) || [];
       const data = await loadGu(code);
       const byUmd = new Map();
-      for (const [name, rows] of Object.entries(data)) { const st = aptStats(rows, 'l'); if (!st) continue; const u = rows[0][6]; (byUmd.get(u) || byUmd.set(u, []).get(u)).push(...rows.filter((r) => !r[4] && r[1] >= 80 && r[1] < 96 && Date.now() - Date.parse(r[0]) <= 180 * DAY).map((r) => r[3])); }
+      for (const { umd: u, rows } of data) { (byUmd.get(u) || byUmd.set(u, []).get(u)).push(...rows.filter((r) => !r[4] && r[1] >= 80 && r[1] < 96 && Date.now() - Date.parse(r[0]) <= 180 * DAY).map((r) => r[3])); }
       if (z < 15) for (const d of dongs) {
         polys.push({ rings: d.rings, hot: d.name === S.umd, fillOpacity: d.name === S.umd ? 0.12 : 0.05, onClick: () => { S.umd = d.name === S.umd ? '' : d.name; paintList(); paintMap(); } });
         const arr = byUmd.get(d.name); if (!arr || arr.length < 3 || !inView(d.center[1], d.center[0])) continue;
@@ -107,7 +94,7 @@ export async function render(root, params) {
           if (!x.ll && !geoBusy && tried < 8 && map.kind === 'kakao' && z >= 15) { tried += 1; const reg = regions.get(code); const ll = await geocode(`${reg.group_label} ${reg.name} ${x.umd} ${x.name}`); if (ll) x.ll = ll; }
           if (!x.ll || !inView(x.ll[0], x.ll[1])) continue;
           const a = x.ask && x.ask.t && (x.ask.t.all || null);
-          items.push({ id: 'a' + code + x.name, lat: x.ll[0], lon: x.ll[1], cls: tone(x.st.chg), html: `<span class="pill"><small>${esc(x.name)}</small><b>${priceTxt(x.st.med)}</b>${a && a.med ? `<small>호가 ${priceTxt(a.med)}</small>` : ''}</span>`, z: 6 + (x.name === S.hot ? 50 : 0), kind: 'apt', code, name: x.name, umd: x.umd });
+          items.push({ id: 'a' + code + x.name + '|' + x.umd, lat: x.ll[0], lon: x.ll[1], cls: tone(x.st.chg), html: `<span class="pill"><small>${esc(x.name)}</small><b>${priceTxt(x.st.med)}</b>${a && a.med ? `<small>호가 ${priceTxt(a.med)}</small>` : ''}</span>`, z: 6 + (x.name + '|' + x.umd === S.hot ? 50 : 0), kind: 'apt', code, name: x.name, umd: x.umd });
           if (items.length > 220) break;
         }
       }
@@ -119,7 +106,7 @@ export async function render(root, params) {
       const reg = regions.get(m.code); let ll = coordOf(m.code, m.apt, m.umd);
       if (!ll && map.kind === 'kakao' && reg) ll = await geocode(`${reg.group_label} ${reg.name} ${m.umd} ${m.apt}`);
       if (!ll) continue;
-      items.push({ id: 'm' + m.code + m.apt, lat: ll[0], lon: ll[1], cls: 'mine', html: `<span class="pill"><small>${m.role === 'own' ? '내 집' : m.role === 'past' ? '살았던 집' : m.role === 'candidate' ? '관심 집' : '관심'}</small><b>${esc(m.apt)}</b></span>`, z: 100, kind: 'apt', code: m.code, name: m.apt, umd: m.umd });
+      items.push({ id: 'm' + m.code + m.apt + '|' + m.umd, lat: ll[0], lon: ll[1], cls: 'mine', html: `<span class="pill"><small>${m.role === 'own' ? '내 집' : m.role === 'past' ? '살았던 집' : m.role === 'candidate' ? '관심 집' : '관심'}</small><b>${esc(m.apt)}</b></span>`, z: 100, kind: 'apt', code: m.code, name: m.apt, umd: m.umd });
     }
     map.setItems(items); map.setPolys(polys);
   }
