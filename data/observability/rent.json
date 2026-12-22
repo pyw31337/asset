@@ -2,16 +2,15 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-21T18:59:35+00:00",
- "duration_s": 2715.2,
+ "observed_at": "2026-12-22T02:37:17+00:00",
+ "duration_s": 663.6,
  "key_present": true,
  "counts": {
   "calls": 700,
-  "ok": 598,
-  "failed": 1,
-  "rows": 161400,
+  "ok": 0,
+  "failed": 5,
+  "rows": 0,
   "skipped_existing": 1220,
-  "stopped_by_deadline": true,
   "rent_apt": {
    "regions": 219,
    "apts": 20982,
@@ -23,9 +22,29 @@
  },
  "errors": [
   {
-   "code": "31140",
+   "code": "11680",
    "ym": "202612",
-   "error": "요청 실패: <urlopen error _ssl.c:1001: The handshake operation timed out>"
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "11650",
+   "ym": "202612",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "11710",
+   "ym": "202612",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "11740",
+   "ym": "202612",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "11170",
+   "ym": "202612",
+   "error": "요청 실패: <urlopen error timed out>"
   }
  ]
 }
