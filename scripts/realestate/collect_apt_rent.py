@@ -28,6 +28,8 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from fetch_order import fetch_order
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from collect_apt_trades import key_param, month_list, txt  # noqa: E402
 
@@ -179,40 +181,36 @@ def main():
     key = os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip()
     if not a.summarize_only and key:
         months = month_list(int(cfg.get("rent_backfill_months", 24)))
-        recent3 = set(months[:3])
         cap = int(cfg.get("rent_max_calls_per_run", 2000))
         # 수도권 우선: 호출 한도·마감에 걸려도 서울·인천·경기부터 채워진다
         prio = {g: i for i, g in enumerate(cfg.get("priority_groups", ["seoul", "incheon", "gyeonggi"]))}
         ordered_groups = sorted(cfg["groups"], key=lambda g: prio.get(g["id"], len(prio)))
         targets = [(c, n) for g in ordered_groups for c, n in g["regions"]]
         consec = 0
-        for ym in months:
-            for code, name in targets:
-                p = OUT / code / f"{ym}.json"
-                if p.exists() and ym not in recent3:
-                    stats["skipped_existing"] += 1
-                    continue
-                if stats["calls"] >= cap:
-                    continue
-                if (datetime.now(timezone.utc) - started).total_seconds() > float(os.environ.get("RENT_DEADLINE_MIN", "45")) * 60:
-                    stats["stopped_by_deadline"] = True  # 시간 안에 요약까지 마치려고 멈춤 → 다음 실행에서 이어 받음
-                    stats["calls"] = cap
-                    continue
-                stats["calls"] += 1
-                try:
-                    rows = fetch_month(key, code, ym)
-                    p.parent.mkdir(parents=True, exist_ok=True)
-                    p.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-                    stats["ok"] += 1
-                    stats["rows"] += len(rows)
-                    consec = 0
-                except Exception as e:  # noqa: BLE001
-                    stats["failed"] += 1
-                    consec += 1
-                    errors.append({"code": code, "ym": ym, "error": str(e)[:200]})
-                    if consec >= 5:  # 활용 신청 안 됨·한도 초과 → 다음 실행에서
-                        stats["calls"] = cap
-                time.sleep(0.15)
+        pending = fetch_order(months, targets, lambda c, ym: OUT / c / f"{ym}.json", time.time())
+        stats["skipped_existing"] = len(months) * len(targets) - len(pending)
+        limit_s = float(os.environ.get("RENT_DEADLINE_MIN", "45")) * 60
+        for ym, code, _name in pending:
+            if stats["calls"] >= cap or consec >= 5:  # 연속 실패 = 활용 신청 안 됨·한도 초과 → 다음 실행에서
+                break
+            if (datetime.now(timezone.utc) - started).total_seconds() > limit_s:
+                stats["stopped_by_deadline"] = True  # 시간 안에 요약까지 마치려고 멈춤 → 다음 실행에서 이어 받음
+                break
+            p = OUT / code / f"{ym}.json"
+            stats["calls"] += 1
+            try:
+                rows = fetch_month(key, code, ym)
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                stats["ok"] += 1
+                stats["rows"] += len(rows)
+                consec = 0
+            except Exception as e:  # noqa: BLE001
+                stats["failed"] += 1
+                consec += 1
+                errors.append({"code": code, "ym": ym, "error": str(e).replace(key, "[redacted]")[:200]})
+            time.sleep(0.15)
+        stats["pending_left"] = max(0, len(pending) - stats["calls"])
     summ = summarize(cfg)
     stats["rent_apt"] = build_apt_rent(cfg)
     (ROOT / "data" / "intel").mkdir(parents=True, exist_ok=True)

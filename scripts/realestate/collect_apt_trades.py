@@ -9,7 +9,7 @@
 대상: config/realestate_regions.json (시군구 LAWD_CD)
 수집 규칙 (RULE #76 — 하루 한도 안에서 이어 받기)
   - 처음: 지역마다 backfill_months 개월치. 한 번에 max_calls_per_run 호출까지만 → 다음 실행에서 이어서(받아 둔 달은 건너뜀)
-  - 매번: 최근 3개월은 다시 받는다(신고 기한 30일 · 해제 신고 반영)
+  - 최근 3개월은 받은 지 오래된 것부터 다시 받는다(신고 기한 30일 · 해제 신고 반영 — fetch_order.py)
 결과
   data/realestate/trades/<코드>/<YYYYMM>.json   [일, 단지, 법정동, 전용㎡, 층, 거래가(만원), 건축년도, 해제(1/0), 동, 직거래(1/0)]
   data/realestate/summary.json                  지역×월 거래 수·평당 중위가·59/84㎡ 중위가 + 지역 요약
@@ -31,6 +31,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+from fetch_order import fetch_order
 
 ROOT = Path(__file__).resolve().parents[2]
 CFG = ROOT / "config" / "realestate_regions.json"
@@ -223,10 +225,8 @@ def main():
             print("[realestate] DATA_GO_KR_SERVICE_KEY 가 없어 수집을 건너뜁니다(요약만).", file=sys.stderr)
         else:
             months = month_list(int(cfg.get("backfill_months", 36)))
-            recent3 = set(months[:3])
             cap = int(cfg.get("max_calls_per_run", 1200))
             consec = 0
-            # 최근 달부터, 지역을 번갈아 → 한도에 걸려도 모든 지역의 최근 자료부터 채워진다
             # 수도권 우선: 호출 한도·마감에 걸려도 서울·인천·경기부터 채워진다
             prio = {g: i for i, g in enumerate(cfg.get("priority_groups", ["seoul", "incheon", "gyeonggi"]))}
             ordered_groups = sorted(cfg["groups"], key=lambda g: prio.get(g["id"], len(prio)))
@@ -236,7 +236,8 @@ def main():
                 targets = [t for t in targets if str(t[0]) in want]
                 print(f"[realestate] --regions 지정: {sorted(want)}만 받는다 ({len(targets)}곳)")
             deadline = started + timedelta(minutes=float(os.environ.get("RE_DEADLINE_MIN", "45")))
-            pending = ((ym, code, name) for ym in months for code, name in targets)
+            pending = fetch_order(months, targets, lambda c, ym: OUT / "trades" / c / f"{ym}.json", time.time(), force=bool(a.regions))
+            stats["skipped_existing"] = len(months) * len(targets) - len(pending)
             for ym, code, name in pending:
                 if stats["calls"] >= cap or consec >= 5:
                     break
@@ -244,9 +245,6 @@ def main():
                     stats["stopped_by_deadline"] = True
                     break
                 p = OUT / "trades" / code / f"{ym}.json"
-                if p.exists() and ym not in recent3:
-                    stats["skipped_existing"] += 1
-                    continue
                 stats["calls"] += 1
                 try:
                     rows = fetch_month(key, code, ym)
@@ -264,6 +262,7 @@ def main():
                     errors.append({"code": code, "ym": ym, "error": reason})
                     print("  ✗", name, ym, reason, file=sys.stderr)
                 time.sleep(0.15)
+            stats["pending_left"] = max(0, len(pending) - stats["calls"])
             if stats["calls"] and stats["ok"] == 0:
                 errors_at_end = True
                 print("[realestate] 모든 호출 실패 — 키·신청 상태를 확인해 주세요:", errors[:2], file=sys.stderr)
@@ -282,6 +281,8 @@ def main():
            "observed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "duration_s": round((datetime.now(timezone.utc) - started).total_seconds(), 1),
            "counts": {**stats, "regions": len(summ["regions"]), "month_files": len(list((OUT / "trades").glob("*/*.json"))) if (OUT / "trades").exists() else 0},
+           # 1년 넘게 받았는데 거래가 한 건도 없는 곳 — 행정구역 코드가 바뀌었는지 확인할 단서(2026-07 광주·전남 사례)
+           "zero_trade_regions": [f"{r['code']} {r['name']}" for r in summ["regions"] if r["months"] >= 12 and not r["total"]],
            "errors": errors[:20], "key_present": bool(key), "last_success_at": last_success}
     (ROOT / "data" / "observability").mkdir(parents=True, exist_ok=True)
     if not a.summarize_only:

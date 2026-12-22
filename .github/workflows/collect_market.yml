@@ -51,6 +51,10 @@ jobs:
       - name: 미국 ETF·ETN 전체 목록
         run: python3 scripts/market/collect_us_etf_list.py
         continue-on-error: true
+      - name: 차트용 일봉 넓히기 (국내·미국 상위 종목과 ETF · 오래된 것부터 260개씩)
+        run: python3 scripts/market/collect_hist_ext.py
+        continue-on-error: true
+        timeout-minutes: 12
       - name: 미국 SEC 공시
         # SEC 는 연락처 이메일이 든 User-Agent 를 요구한다. 저장소 Secret SEC_USER_AGENT 가 없으면 건너뛴다.
         env:

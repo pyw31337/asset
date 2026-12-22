@@ -17,6 +17,7 @@
 | `data/market/hist/<심볼>.json` | 위 종목 10년 일봉 `{d:[[날짜,가격,거래량,조정종가,마감상태]…]}`. 이전 3열 배열도 지원 | 〃 | 〃 | X |
 | `data/market/corr.json` | 주요 자산 90일 상관계수 | 〃 | 〃 | X |
 | `data/market/universe.json` | **수집된 국내·미국 종목 목록과 하루치 시세**: `items[[키, 이름, 시장, 종류, 현재가, 등락률, 시총, 거래대금, 영문명/업종, NAV, 3개월]]` — 국내 코스피·코스닥(ETF·ETN 포함), 미국 나스닥·뉴욕·아멕스, 미국 주요 ETF 148 | `scripts/market/collect_universe.py` | 네이버 증권 | X |
+| `data/geo/bounds.json` · `data/geo/dong/<코드>.json` | 전국 256개 시군구 경계 · 행정동 3,559곳 경계(법정동 이름 후보 포함) | 통계청 SGIS · vuski/admdongkor(CC BY 4.0) |
 | `data/realestate/summary.json` | 전국 255개 시군구 × 월: 거래 수·평당 중위가·59/84㎡ 중위가, 지역 요약(최근 3개월·1년 전 대비) | `scripts/realestate/collect_apt_trades.py` | 국토교통부 아파트 매매 실거래가 | X |
 | `data/realestate/recent/<시군구>.json` | 최근 6개월 거래 `[일, 단지, 법정동, 전용, 층, 거래가(만원), 건축, 해제, 동, 직거래]` | 〃 | 〃 | X |
 | `data/realestate/apt/<시군구>.json` | 단지별 전체 기간 거래 `{단지:[[일, 전용, 층, 거래가, 해제, 동, 법정동]…]}` | 〃 | 〃 | X |

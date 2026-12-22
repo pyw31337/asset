@@ -21,9 +21,15 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "geo"))
+from dongs import dongs_of  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 INFO = ROOT / "data/realestate/apt_info.json"
 BOUNDS = ROOT / "data/geo/bounds.json"
+DONG = ROOT / "data/geo/dong"
 CACHE = ROOT / "data/raw/apt_osm.json"
 ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 UA = "LetsAsset/1.0 (osm coordinates; contact pyw213@naver.com)"
@@ -42,7 +48,7 @@ def norm(name: str) -> str:
     return s.lower()
 
 
-def overpass(query: str) -> list[dict]:
+def overpass(query: str) -> list[dict] | None:
     data = urllib.parse.urlencode({"data": query}).encode()
     for url in ENDPOINTS:
         for _ in range(2):
@@ -53,10 +59,10 @@ def overpass(query: str) -> list[dict]:
                 return d.get("elements", [])
             except Exception:  # noqa: BLE001
                 time.sleep(3)
-    return []
+    return None
 
 
-def fetch_region(bbox: list[float]) -> list[dict]:
+def fetch_region(bbox: list[float]) -> list[dict] | None:
     w, s, e, n = bbox
     box = f"{s},{w},{n},{e}"
     q = f"""[out:json][timeout:120];
@@ -67,8 +73,11 @@ def fetch_region(bbox: list[float]) -> list[dict]:
   nwr["name"~"아파트"]["building"]({box});
 );
 out center tags;"""
+    els = overpass(q)
+    if els is None:
+        return None
     out = []
-    for el in overpass(q):
+    for el in els:
         t = el.get("tags") or {}
         name = t.get("name")
         c = el.get("center") or ({"lat": el.get("lat"), "lon": el.get("lon")} if el.get("lat") else None)
@@ -86,12 +95,14 @@ def dist(a_lat, a_lon, b_lat, b_lon) -> float:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--regions", default="")
+    ap.add_argument("--budget-min", type=float, default=12.0, help="OSM 을 새로 받는 시간 한도 — 남은 시군구는 다음 실행에서 이어 받는다")
     args = ap.parse_args()
 
     info = json.loads(INFO.read_text())
     bounds = json.loads(BOUNDS.read_text())
-    sgg = {s["legal"]: s for s in bounds.get("sgg", []) if s.get("legal")}
-    dongs = bounds.get("dong", {})
+    sgg = {s["code"]: s for s in bounds.get("sgg", [])}
+    t0 = time.time()
+    waiting = 0
     cache = {}
     if CACHE.exists():
         try:
@@ -113,10 +124,20 @@ def main() -> int:
     found = total = 0
     for code in codes:
         region = sgg.get(code)
-        if not region or code not in dongs:
+        if not region or not (DONG / f"{code}.json").exists():
             continue
+        dongs = json.loads((DONG / f"{code}.json").read_text())
         if code not in cache:
-            cache[code] = fetch_region(region["bbox"])
+            if (time.time() - t0) / 60 > args.budget_min:
+                waiting += 1
+                continue
+            got = fetch_region(region["bbox"])
+            if got is None:   # 서버 오류는 '단지 없음'으로 굳히지 않고 다음 실행에서 다시 받는다
+                waiting += 1
+                continue
+            cache[code] = got
+            CACHE.parent.mkdir(parents=True, exist_ok=True)
+            CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")))   # 중간에 끊겨도 받은 만큼 남긴다
             time.sleep(2)
         cands = cache[code]
         by_norm: dict[str, list[dict]] = {}
@@ -132,8 +153,7 @@ def main() -> int:
             center = None
             dbox = None
             umd = item.get("umd") or ""
-            exact = [d for d in dongs[code] if d.get("name") == umd]
-            near = exact or [d for d in dongs[code] if umd.endswith("동") and d.get("name", "").startswith(umd[:-1])]
+            near = dongs_of(dongs, umd)
             if near:
                 lons = [d["center"][0] for d in near if d.get("center")]
                 lats = [d["center"][1] for d in near if d.get("center")]
@@ -162,8 +182,8 @@ def main() -> int:
                 continue
             if len(pool) > 1 and center:
                 pool.sort(key=lambda c: dist(c["lat"], c["lon"], center[1], center[0]))
-            elif len(pool) > 1:
-                pool.sort(key=lambda c: 0)
+            elif len(pool) > 1:   # 동을 특정하지 못했는데 후보가 여럿이면 고르지 않는다
+                continue
             # 여러 후보가 서로 멀리 떨어져 있고 동 중심과의 거리 차가 작으면 특정하지 않는다
             if len(pool) > 1 and center:
                 d0 = dist(pool[0]["lat"], pool[0]["lon"], center[1], center[0])
@@ -177,10 +197,10 @@ def main() -> int:
 
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")))
-    info["coords_updated_at"] = "2026-12-04"
+    info["coords_updated_at"] = time.strftime("%Y-%m-%d")
     info["coords_source"] = "© OpenStreetMap contributors (ODbL) — 단지 폴리곤·건물 이름 중심점"
     INFO.write_text(json.dumps(info, ensure_ascii=False, separators=(",", ":")))
-    print(f"apt_coords: {len(codes)}개 시군구 · {found}/{total}곳 좌표 확보 · OSM 후보 {sum(len(v) for v in cache.values())}개")
+    print(f"apt_coords: {len(codes)}개 시군구 · {found}/{total}곳 좌표 확보 · 다음에 받을 시군구 {waiting} · OSM 후보 {sum(len(v) for v in cache.values())}개")
     return 0
 
 

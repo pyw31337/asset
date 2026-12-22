@@ -134,8 +134,12 @@ export async function universe() {
 }
 export const baseCode = (k) => String(k).replace(/\.(KS|KQ|O|N|A|K)$/i, '');
 export const isKR = (m) => m === 'KOSPI' || m === 'KOSDAQ';
+/** 유니버스 행의 일봉 파일 이름(야후 심볼): 005930.KS · BRK-B */
+export const yahooSym = (uni) => (isKR(uni.m) ? baseCode(uni.k) + (uni.m === 'KOSDAQ' ? '.KQ' : '.KS') : (String(uni.x || '').split('|')[0] || baseCode(uni.k)).trim().replace(/[ .]/g, '-'));
 
 const histCache = new Map();
+/** 요약(snapshot)에 없는 종목 중 차트용 일봉이 있는 것: 심볼 → [마지막 날짜, 분할 기록]. 목록이 아직 없으면 null */
+export const histIndex = () => optional('data/market/hist_index.json').then((d) => (d ? d.items : null)).catch(() => null);
 export const histKey = (sym) => String(sym).replace(/[^A-Za-z0-9._-]/g, '_');
 /** 일봉. 없으면 null. rows: [{d,v,n}] 오름차순 */
 export function hist(sym) {
@@ -199,6 +203,7 @@ export const reRecent = (code) => optional(`data/realestate/recent/${code}.json`
 export const aptInfo = () => optional('data/realestate/apt_info.json');
 export const rentSummary = () => optional('data/intel/rent_summary.json');
 export const geoBounds = () => optional('data/geo/bounds.json');
+export const geoDong = (code) => optional(`data/geo/dong/${code}.json`);
 export const population = () => optional('data/geo/population.json');
 export const metroStations = () => optional('data/geo/metro_stations.json');
 export const devProjects = () => optional('data/dev/projects.json');
