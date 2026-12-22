@@ -1,53 +1,10 @@
 [
  {
-  "id": "2026-12-22-market-1",
-  "date": "2026-12-22",
-  "kind": "market",
-  "title": "시총 1조 이상 306개 중 가장 많이 오른 프로티나(+18.99%), 가장 많이 내린 한올바이오파마(-6.30%)",
-  "lede": "국내 상장 4,330종목 중 오른 종목 2,940개, 내린 종목 1,115개입니다. 시가총액 1조 원 이상 대형주에서는 프로티나이(가) +18.99%로 가장 많이 올랐고 한올바이오파마이(가) -6.30%로 가장 많이 내렸습니다.",
-  "facts": [
-   {
-    "label": "프로티나",
-    "value": "99,000원 (+18.99%)"
-   },
-   {
-    "label": "한올바이오파마",
-    "value": "58,000원 (-6.30%)"
-   },
-   {
-    "label": "오른·내린 종목",
-    "value": "2,940 / 1,115"
-   }
-  ],
-  "entities": [
-   {
-    "type": "stock",
-    "code": "468530",
-    "name": "프로티나",
-    "naver": "https://m.stock.naver.com/domestic/stock/468530"
-   },
-   {
-    "type": "stock",
-    "code": "009420",
-    "name": "한올바이오파마",
-    "naver": "https://m.stock.naver.com/domestic/stock/009420"
-   }
-  ],
-  "sources": [
-   {
-    "name": "네이버 증권 (전 종목 하루치 시세)",
-    "url": "https://m.stock.naver.com"
-   }
-  ],
-  "score": 3.53,
-  "generated_at": "2026-12-22T04:06:12+09:00"
- },
- {
   "id": "2026-12-22-disclosure-8",
   "date": "2026-12-22",
   "kind": "disclosure",
-  "title": "5% 대량보유 공시 44건 — 엘앤에프, DN오토모티브, 효성",
-  "lede": "최근 사흘 동안 금융감독원 전자공시에 '5% 대량보유' 공시가 44건 올라왔습니다. 시가총액이 큰 순서로 엘앤에프, DN오토모티브, 효성입니다.",
+  "title": "5% 대량보유 공시 53건 — 엘앤에프, DN오토모티브, 현대엘리베이터",
+  "lede": "최근 사흘 동안 금융감독원 전자공시에 '5% 대량보유' 공시가 53건 올라왔습니다. 시가총액이 큰 순서로 엘앤에프, DN오토모티브, 현대엘리베이터입니다.",
   "facts": [
    {
     "label": "엘앤에프",
@@ -56,6 +13,10 @@
    {
     "label": "DN오토모티브",
     "value": "주식등의대량보유상황보고서(약식) (2026.12.21)"
+   },
+   {
+    "label": "현대엘리베이터",
+    "value": "주식등의대량보유상황보고서(약식) (2026.12.22)"
    },
    {
     "label": "효성",
@@ -67,10 +28,6 @@
    },
    {
     "label": "솔브레인",
-    "value": "주식등의대량보유상황보고서(일반) (2026.12.21)"
-   },
-   {
-    "label": "성호전자",
     "value": "주식등의대량보유상황보고서(일반) (2026.12.21)"
    }
   ],
@@ -88,6 +45,13 @@
     "name": "DN오토모티브",
     "naver": "https://m.stock.naver.com/domestic/stock/007340",
     "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000069"
+   },
+   {
+    "type": "stock",
+    "code": "017800",
+    "name": "현대엘리베이터",
+    "naver": "https://m.stock.naver.com/domestic/stock/017800",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000069"
    },
    {
     "type": "stock",
@@ -109,13 +73,6 @@
     "name": "솔브레인",
     "naver": "https://m.stock.naver.com/domestic/stock/357780",
     "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000266"
-   },
-   {
-    "type": "stock",
-    "code": "043260",
-    "name": "성호전자",
-    "naver": "https://m.stock.naver.com/domestic/stock/043260",
-    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000221"
    }
   ],
   "sources": [
@@ -124,11 +81,11 @@
     "url": "https://dart.fss.or.kr"
    }
   ],
-  "score": 3.2,
-  "generated_at": "2026-12-22T04:06:12+09:00"
+  "score": 3.65,
+  "generated_at": "2026-12-22T12:25:54+09:00"
  },
  {
-  "id": "2026-12-22-land-4",
+  "id": "2026-12-22-land-3",
   "date": "2026-12-22",
   "kind": "land",
   "title": "최근 열흘 아파트 신고가 200건 — 최고 효자촌(동아) 20억 9,000만",
@@ -137,10 +94,6 @@
    {
     "label": "효자촌(동아) 128.28㎡",
     "value": "20억 9,000만 (이전 20억 4,000만)"
-   },
-   {
-    "label": "주공13 121.26㎡",
-    "value": "20억 5,000만 (이전 19억 2,000만)"
    },
    {
     "label": "서초네이처힐5단지 114.95㎡",
@@ -157,44 +110,48 @@
    {
     "label": "서초네이처힐2단지 114.71㎡",
     "value": "18억 3,350만 (이전 18억 1,300만)"
+   },
+   {
+    "label": "서초네이처힐5단지 114.95㎡",
+    "value": "18억 2,800만 (이전 17억 9,250만)"
    }
   ],
   "entities": [
    {
     "type": "apt",
-    "name": "광교모아엘가레이크파크",
-    "region": "경기 수원 영통구",
-    "naver_land": "https://m.land.naver.com/search/result/%EA%B4%91%EA%B5%90%EB%AA%A8%EC%95%84%EC%97%98%EA%B0%80%EB%A0%88%EC%9D%B4%ED%81%AC%ED%8C%8C%ED%81%AC"
+    "name": "오라동벽강하이본타워4차",
+    "region": "제주 제주시",
+    "naver_land": "https://m.land.naver.com/search/result/%EC%98%A4%EB%9D%BC%EB%8F%99%EB%B2%BD%EA%B0%95%ED%95%98%EC%9D%B4%EB%B3%B8%ED%83%80%EC%9B%8C4%EC%B0%A8"
    },
    {
     "type": "apt",
-    "name": "DMC 진흥",
-    "region": "서울 은평구",
-    "naver_land": "https://m.land.naver.com/search/result/DMC%20%EC%A7%84%ED%9D%A5"
+    "name": "반도보라",
+    "region": "부산 동래구",
+    "naver_land": "https://m.land.naver.com/search/result/%EB%B0%98%EB%8F%84%EB%B3%B4%EB%9D%BC"
    },
    {
     "type": "apt",
-    "name": "나노시티역롯데캐슬",
-    "region": "경기 화성 병점구",
-    "naver_land": "https://m.land.naver.com/search/result/%EB%82%98%EB%85%B8%EC%8B%9C%ED%8B%B0%EC%97%AD%EB%A1%AF%EB%8D%B0%EC%BA%90%EC%8A%AC"
+    "name": "현대(890)",
+    "region": "충북 청주 청원구",
+    "naver_land": "https://m.land.naver.com/search/result/%ED%98%84%EB%8C%80%28890%29"
    },
    {
     "type": "apt",
-    "name": "브라운스톤연제2단지",
-    "region": "부산 연제구",
-    "naver_land": "https://m.land.naver.com/search/result/%EB%B8%8C%EB%9D%BC%EC%9A%B4%EC%8A%A4%ED%86%A4%EC%97%B0%EC%A0%9C2%EB%8B%A8%EC%A7%80"
+    "name": "문성서희스타힐스",
+    "region": "경북 구미시",
+    "naver_land": "https://m.land.naver.com/search/result/%EB%AC%B8%EC%84%B1%EC%84%9C%ED%9D%AC%EC%8A%A4%ED%83%80%ED%9E%90%EC%8A%A4"
    },
    {
     "type": "apt",
-    "name": "우미린센트포레2단지",
-    "region": "경기 화성 병점구",
-    "naver_land": "https://m.land.naver.com/search/result/%EC%9A%B0%EB%AF%B8%EB%A6%B0%EC%84%BC%ED%8A%B8%ED%8F%AC%EB%A0%882%EB%8B%A8%EC%A7%80"
+    "name": "유승",
+    "region": "인천 계양구",
+    "naver_land": "https://m.land.naver.com/search/result/%EC%9C%A0%EC%8A%B9"
    },
    {
     "type": "apt",
-    "name": "신영지웰",
-    "region": "충북 청주 흥덕구",
-    "naver_land": "https://m.land.naver.com/search/result/%EC%8B%A0%EC%98%81%EC%A7%80%EC%9B%B0"
+    "name": "에이스아파트(4차)",
+    "region": "경기 동두천시",
+    "naver_land": "https://m.land.naver.com/search/result/%EC%97%90%EC%9D%B4%EC%8A%A4%EC%95%84%ED%8C%8C%ED%8A%B8%284%EC%B0%A8%29"
    }
   ],
   "sources": [
@@ -204,10 +161,53 @@
    }
   ],
   "score": 3.0,
-  "generated_at": "2026-12-22T04:06:12+09:00"
+  "generated_at": "2026-12-22T12:25:54+09:00"
  },
  {
-  "id": "2026-12-22-disclosure-6",
+  "id": "2026-12-22-market-1",
+  "date": "2026-12-22",
+  "kind": "market",
+  "title": "시총 1조 이상 305개 중 가장 많이 오른 LIG디펜스앤에어로스페이스(+10.75%), 가장 많이 내린 롯데에너지머티리얼즈(-7.93%)",
+  "lede": "국내 상장 4,340종목 중 오른 종목 1,733개, 내린 종목 2,159개입니다. 시가총액 1조 원 이상 대형주에서는 LIG디펜스앤에어로스페이스이(가) +10.75%로 가장 많이 올랐고 롯데에너지머티리얼즈이(가) -7.93%로 가장 많이 내렸습니다.",
+  "facts": [
+   {
+    "label": "LIG디펜스앤에어로스페이스",
+    "value": "463,500원 (+10.75%)"
+   },
+   {
+    "label": "롯데에너지머티리얼즈",
+    "value": "44,700원 (-7.93%)"
+   },
+   {
+    "label": "오른·내린 종목",
+    "value": "1,733 / 2,159"
+   }
+  ],
+  "entities": [
+   {
+    "type": "stock",
+    "code": "079550",
+    "name": "LIG디펜스앤에어로스페이스",
+    "naver": "https://m.stock.naver.com/domestic/stock/079550"
+   },
+   {
+    "type": "stock",
+    "code": "020150",
+    "name": "롯데에너지머티리얼즈",
+    "naver": "https://m.stock.naver.com/domestic/stock/020150"
+   }
+  ],
+  "sources": [
+   {
+    "name": "네이버 증권 (전 종목 하루치 시세)",
+    "url": "https://m.stock.naver.com"
+   }
+  ],
+  "score": 2.87,
+  "generated_at": "2026-12-22T12:25:54+09:00"
+ },
+ {
+  "id": "2026-12-22-disclosure-5",
   "date": "2026-12-22",
   "kind": "disclosure",
   "title": "최대주주 변경 공시 8건 — 하나머티리얼즈, 미코, 삼표시멘트",
@@ -289,89 +289,67 @@
    }
   ],
   "score": 2.4,
-  "generated_at": "2026-12-22T04:06:12+09:00"
+  "generated_at": "2026-12-22T12:25:54+09:00"
  },
  {
-  "id": "2026-12-22-wealth-3",
+  "id": "2026-12-22-disclosure-6",
   "date": "2026-12-22",
-  "kind": "wealth",
-  "title": "상장주식 부자 1위 이재용 26.1조 · 오늘 가장 크게 움직인 이재용 +1.2조",
-  "lede": "DART 최대주주 현황의 보유 주식에 네이버 증권 수집 가격을 곱한 상장주식 평가액 기준입니다. 상위 50명 가운데 이재용(삼성전자 등)의 평가액이 하루 +4.64% 변했습니다.",
+  "kind": "disclosure",
+  "title": "공개매수 공시 2건 — 메타바이오메드, 메타바이오메드",
+  "lede": "최근 사흘 동안 금융감독원 전자공시에 '공개매수' 공시가 2건 올라왔습니다. 시가총액이 큰 순서로 메타바이오메드, 메타바이오메드입니다.",
   "facts": [
    {
-    "label": "1위 이재용",
-    "value": "26.1조 (삼성전자)"
+    "label": "메타바이오메드",
+    "value": "공개매수설명서 (2026.12.22)"
    },
    {
-    "label": "2위 홍라희",
-    "value": "13.5조 (삼성전자)"
-   },
-   {
-    "label": "3위 조정호",
-    "value": "12.6조 (메리츠금융지주)"
-   },
-   {
-    "label": "4위 최태원",
-    "value": "7.1조 (SK)"
-   },
-   {
-    "label": "5위 정몽구",
-    "value": "7.1조 (현대자동차)"
+    "label": "메타바이오메드",
+    "value": "공개매수신고서 (2026.12.22)"
    }
   ],
   "entities": [
    {
-    "type": "person",
-    "name": "이재용"
+    "type": "stock",
+    "code": "059210",
+    "name": "메타바이오메드",
+    "naver": "https://m.stock.naver.com/domestic/stock/059210",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000004"
    },
    {
-    "type": "person",
-    "name": "홍라희"
-   },
-   {
-    "type": "person",
-    "name": "조정호"
-   },
-   {
-    "type": "person",
-    "name": "최태원"
-   },
-   {
-    "type": "person",
-    "name": "정몽구"
+    "type": "stock",
+    "code": "059210",
+    "name": "메타바이오메드",
+    "naver": "https://m.stock.naver.com/domestic/stock/059210",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000003"
    }
   ],
   "sources": [
    {
-    "name": "금융감독원 DART 최대주주 현황",
-    "url": "https://opendart.fss.or.kr"
-   },
-   {
-    "name": "네이버 증권 (전 종목 하루치 시세)",
-    "url": "https://m.stock.naver.com"
+    "name": "금융감독원 전자공시 DART",
+    "url": "https://dart.fss.or.kr"
    }
   ],
-  "score": 2.03,
-  "generated_at": "2026-12-22T04:06:12+09:00"
+  "score": 2.1,
+  "generated_at": "2026-12-22T12:25:54+09:00"
  },
  {
   "id": "2026-12-22-insider-9",
   "date": "2026-12-22",
   "kind": "insider",
   "title": "최근 1주 임원·주요주주 10억 원 이상 매매 13건 — 매수 7 · 매도 6",
-  "lede": "DART 임원·주요주주 특정증권 소유 보고 기준으로 최근 1주 동안 평가액 10억 원이 넘는 지분 변동이 13건 보고됐습니다. 가장 큰 건은 현대제철 국민연금공단(-)의 매수 13,363,339주(약 4,029억)입니다.",
+  "lede": "DART 임원·주요주주 특정증권 소유 보고 기준으로 최근 1주 동안 평가액 10억 원이 넘는 지분 변동이 13건 보고됐습니다. 가장 큰 건은 현대제철 국민연금공단(-)의 매수 13,363,339주(약 4,129억)입니다.",
   "facts": [
    {
     "label": "현대제철 국민연금공단",
-    "value": "+13,363,339주 · 약 4,029억 (2026-12-16)"
+    "value": "+13,363,339주 · 약 4,129억 (2026-12-16)"
    },
    {
     "label": "엔키화이트햇 이성권",
-    "value": "+3,415,500주 · 약 2,811억 (2026-12-15)"
+    "value": "+3,415,500주 · 약 3,026억 (2026-12-15)"
    },
    {
     "label": "엔키화이트햇 조정현",
-    "value": "+402,000주 · 약 331억 (2026-12-15)"
+    "value": "+402,000주 · 약 356억 (2026-12-15)"
    },
    {
     "label": "서울보증보험 예금보험공사",
@@ -379,11 +357,11 @@
    },
    {
     "label": "롯데쇼핑 국민연금공단",
-    "value": "-229,338주 · 약 164억 (2026-12-15)"
+    "value": "-229,338주 · 약 166억 (2026-12-15)"
    },
    {
     "label": "두산 국민연금공단",
-    "value": "-17,592주 · 약 118억 (2026-12-15)"
+    "value": "-17,592주 · 약 117억 (2026-12-15)"
    }
   ],
   "entities": [
@@ -441,7 +419,70 @@
    }
   ],
   "score": 1.73,
-  "generated_at": "2026-12-22T04:06:12+09:00"
+  "generated_at": "2026-12-22T12:25:54+09:00"
+ },
+ {
+  "id": "2026-12-22-wealth-2",
+  "date": "2026-12-22",
+  "kind": "wealth",
+  "title": "상장주식 부자 1위 이재용 25.5조 · 오늘 가장 크게 움직인 이재용 -5,934억",
+  "lede": "DART 최대주주 현황의 보유 주식에 네이버 증권 수집 가격을 곱한 상장주식 평가액 기준입니다. 상위 50명 가운데 이재용(삼성전자 등)의 평가액이 하루 -2.27% 변했습니다.",
+  "facts": [
+   {
+    "label": "1위 이재용",
+    "value": "25.5조 (삼성전자)"
+   },
+   {
+    "label": "2위 홍라희",
+    "value": "13.2조 (삼성전자)"
+   },
+   {
+    "label": "3위 조정호",
+    "value": "12.7조 (메리츠금융지주)"
+   },
+   {
+    "label": "4위 정몽구",
+    "value": "7.2조 (현대자동차)"
+   },
+   {
+    "label": "5위 정의선",
+    "value": "7.1조 (현대글로비스)"
+   }
+  ],
+  "entities": [
+   {
+    "type": "person",
+    "name": "이재용"
+   },
+   {
+    "type": "person",
+    "name": "홍라희"
+   },
+   {
+    "type": "person",
+    "name": "조정호"
+   },
+   {
+    "type": "person",
+    "name": "정몽구"
+   },
+   {
+    "type": "person",
+    "name": "정의선"
+   }
+  ],
+  "sources": [
+   {
+    "name": "금융감독원 DART 최대주주 현황",
+    "url": "https://opendart.fss.or.kr"
+   },
+   {
+    "name": "네이버 증권 (전 종목 하루치 시세)",
+    "url": "https://m.stock.naver.com"
+   }
+  ],
+  "score": 1.55,
+  "generated_at": "2026-12-22T12:25:54+09:00"
  },
  {
   "id": "2026-12-22-disclosure-7",
@@ -526,7 +567,7 @@
    }
   ],
   "score": 1.4,
-  "generated_at": "2026-12-22T04:06:12+09:00"
+  "generated_at": "2026-12-22T12:25:54+09:00"
  },
  {
   "id": "2026-12-22-insider-10",
@@ -611,51 +652,10 @@
    }
   ],
   "score": 1.4,
-  "generated_at": "2026-12-22T04:06:12+09:00"
+  "generated_at": "2026-12-22T12:25:54+09:00"
  },
  {
-  "id": "2026-12-22-market-2",
-  "date": "2026-12-22",
-  "kind": "market",
-  "title": "최근 일봉이 52주 고점에 닿은 자산 2개",
-  "lede": "수집한 마감 일봉에서 현재 값이 표시상 52주 고점과 같은 자산입니다. 자산별 거래일이 다를 수 있습니다.",
-  "facts": [
-   {
-    "label": "삼성E&A",
-    "value": "72,200.00 · 2026-12-21"
-   },
-   {
-    "label": "안랩",
-    "value": "330,000.00 · 2026-12-21"
-   }
-  ],
-  "entities": [
-   {
-    "type": "symbol",
-    "code": "028050.KS",
-    "name": "삼성E&A"
-   },
-   {
-    "type": "symbol",
-    "code": "053800.KQ",
-    "name": "안랩"
-   }
-  ],
-  "sources": [
-   {
-    "name": "Yahoo Finance · 삼성E&A",
-    "url": "https://finance.yahoo.com/quote/028050.KS/history/"
-   },
-   {
-    "name": "Yahoo Finance · 안랩",
-    "url": "https://finance.yahoo.com/quote/053800.KQ/history/"
-   }
-  ],
-  "score": 1.3,
-  "generated_at": "2026-12-22T04:06:12+09:00"
- },
- {
-  "id": "2026-12-22-land-5",
+  "id": "2026-12-22-land-4",
   "date": "2026-12-22",
   "kind": "land",
   "title": "수집된 최근 3개월 아파트 최고가: 서울 용산구 나인원한남 262억",
@@ -701,6 +701,6 @@
    }
   ],
   "score": 0.9,
-  "generated_at": "2026-12-22T04:06:12+09:00"
+  "generated_at": "2026-12-22T12:25:54+09:00"
  }
 ]

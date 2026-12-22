@@ -1,24 +1,123 @@
 {
- "updated_at": "2026-12-22T04:06:12+09:00",
+ "updated_at": "2026-12-22T12:25:54+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 116,
+  "ok": 105,
   "mismatch": [
+   {
+    "symbol": "009150.KS",
+    "name": "삼성전기",
+    "yahoo": 958000.0,
+    "yahoo_date": "2026-12-22",
+    "naver": 970000.0,
+    "diff_pct": -1.24,
+    "ok": false
+   },
+   {
+    "symbol": "028260.KS",
+    "name": "삼성물산",
+    "yahoo": 313500.0,
+    "yahoo_date": "2026-12-22",
+    "naver": 317000.0,
+    "diff_pct": -1.1,
+    "ok": false
+   },
+   {
+    "symbol": "012450.KS",
+    "name": "한화에어로스페이스",
+    "yahoo": 732000.0,
+    "yahoo_date": "2026-12-22",
+    "naver": 740000.0,
+    "diff_pct": -1.08,
+    "ok": false
+   },
+   {
+    "symbol": "329180.KS",
+    "name": "HD현대중공업",
+    "yahoo": 280000.0,
+    "yahoo_date": "2026-12-22",
+    "naver": 284000.0,
+    "diff_pct": -1.41,
+    "ok": false
+   },
+   {
+    "symbol": "267260.KS",
+    "name": "HD현대일렉트릭",
+    "yahoo": 552000.0,
+    "yahoo_date": "2026-12-22",
+    "naver": 559000.0,
+    "diff_pct": -1.25,
+    "ok": false
+   },
+   {
+    "symbol": "277810.KQ",
+    "name": "레인보우로보틱스",
+    "yahoo": 520000.0,
+    "yahoo_date": "2026-12-22",
+    "naver": 526000.0,
+    "diff_pct": -1.14,
+    "ok": false
+   },
+   {
+    "symbol": "310210.KQ",
+    "name": "보로노이",
+    "yahoo": 217500.0,
+    "yahoo_date": "2026-12-22",
+    "naver": 222500.0,
+    "diff_pct": -2.25,
+    "ok": false
+   },
+   {
+    "symbol": "053800.KQ",
+    "name": "안랩",
+    "yahoo": 354500.0,
+    "yahoo_date": "2026-12-22",
+    "naver": 350500.0,
+    "diff_pct": 1.14,
+    "ok": false
+   },
+   {
+    "symbol": "108490.KQ",
+    "name": "로보티즈",
+    "yahoo": 262500.0,
+    "yahoo_date": "2026-12-22",
+    "naver": 265500.0,
+    "diff_pct": -1.13,
+    "ok": false
+   },
+   {
+    "symbol": "298380.KQ",
+    "name": "에이비엘바이오",
+    "yahoo": 51900.0,
+    "yahoo_date": "2026-12-22",
+    "naver": 53900.0,
+    "diff_pct": -3.71,
+    "ok": false
+   },
    {
     "symbol": "226950.KQ",
     "name": "올릭스",
-    "yahoo": 116000.0,
-    "yahoo_date": "2026-12-21",
-    "naver": 117200.0,
-    "diff_pct": -1.02,
+    "yahoo": 115500.0,
+    "yahoo_date": "2026-12-22",
+    "naver": 117800.0,
+    "diff_pct": -1.95,
+    "ok": false
+   },
+   {
+    "symbol": "122630.KS",
+    "name": "KODEX 레버리지",
+    "yahoo": 54140.0,
+    "yahoo_date": "2026-12-22",
+    "naver": 54825.0,
+    "diff_pct": -1.25,
     "ok": false
    }
   ],
   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"
  },
  "holdings_report_vs_insider": {
-  "checked": 133,
-  "same": 97,
+  "checked": 138,
+  "same": 100,
   "changed": [
    {
     "name": "이재용",
@@ -61,6 +160,20 @@
     "report_shares": 16500000,
     "insider_shares": 16800000,
     "insider_date": "2026-10-08"
+   },
+   {
+    "name": "서경배",
+    "corp": "아모레퍼시픽홀딩스",
+    "report_shares": 43674708,
+    "insider_shares": 45251829,
+    "insider_date": "2025-08-06"
+   },
+   {
+    "name": "서경배",
+    "corp": "아모레퍼시픽홀딩스",
+    "report_shares": 1577121,
+    "insider_shares": 45251829,
+    "insider_date": "2025-08-06"
    },
    {
     "name": "정용지",
@@ -203,18 +316,18 @@
     "insider_date": "2026-03-09"
    },
    {
-    "name": "박성식",
-    "corp": "제주반도체",
-    "report_shares": 3566420,
-    "insider_shares": 3849456,
-    "insider_date": "2026-05-22"
-   },
-   {
     "name": "이선호",
     "corp": "CJ",
     "report_shares": 932503,
     "insider_shares": 2163893,
     "insider_date": "2025-09-05"
+   },
+   {
+    "name": "박성식",
+    "corp": "제주반도체",
+    "report_shares": 3566420,
+    "insider_shares": 3849456,
+    "insider_date": "2026-05-22"
    },
    {
     "name": "한상열",
@@ -252,13 +365,6 @@
     "insider_date": "2026-10-30"
    },
    {
-    "name": "박동현",
-    "corp": "메지온",
-    "report_shares": 1854723,
-    "insider_shares": 1860263,
-    "insider_date": "2026-10-29"
-   },
-   {
     "name": "양홍석",
     "corp": "대신증권",
     "report_shares": 5547326,
@@ -271,12 +377,19 @@
     "report_shares": 130,
     "insider_shares": 5574253,
     "insider_date": "2026-11-30"
+   },
+   {
+    "name": "박동현",
+    "corp": "메지온",
+    "report_shares": 1854723,
+    "insider_shares": 1860263,
+    "insider_date": "2026-10-29"
    }
   ],
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 7069,
+  "duplicate_rows": 7113,
   "over_5x_region_ppy": 11,
   "samples": [
    {
@@ -309,7 +422,7 @@
     "date": "2026-05-01",
     "area": 18.8,
     "price_man": 16976,
-    "region_ppy3": 512
+    "region_ppy3": 514
    },
    {
     "region": "51230",
@@ -317,7 +430,7 @@
     "date": "2026-05-01",
     "area": 18.95,
     "price_man": 16976,
-    "region_ppy3": 512
+    "region_ppy3": 514
    },
    {
     "region": "51230",
@@ -325,7 +438,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 512
+    "region_ppy3": 514
    },
    {
     "region": "51230",
@@ -333,7 +446,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 512
+    "region_ppy3": 514
    },
    {
     "region": "51230",
@@ -341,7 +454,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 512
+    "region_ppy3": 514
    },
    {
     "region": "51230",
@@ -349,7 +462,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 512
+    "region_ppy3": 514
    },
    {
     "region": "51230",
@@ -357,7 +470,7 @@
     "date": "2026-05-01",
     "area": 22.02,
     "price_man": 18207,
-    "region_ppy3": 512
+    "region_ppy3": 514
    },
    {
     "region": "51230",
@@ -365,7 +478,7 @@
     "date": "2026-05-01",
     "area": 22.25,
     "price_man": 18207,
-    "region_ppy3": 512
+    "region_ppy3": 514
    }
   ],
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."
@@ -382,8 +495,8 @@
   "firm_confirmed": 1
  },
  "fundamentals_sanity": {
-  "companies": 2594,
-  "per_over_1000": 20,
+  "companies": 2598,
+  "per_over_1000": 19,
   "pbr_over_50": 18,
   "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"
  }
