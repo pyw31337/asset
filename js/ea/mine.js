@@ -1,6 +1,6 @@
 // 내 자산 원장 접근 — 계정 서버(/me/assets, 비공개)와 이 기기 캐시 사이의 얇은 층.
 // 공개 저장소·정적 파일에는 개인 값이 없다. 로그인한 본인만 서버에서 읽는다.
-import { api, signedIn, snapshot, universe, findSym, fxNow, baseCode, hist, lastAt } from './core.js';
+import { api, signedIn, snapshot, universe, findSym, fxNow, baseCode, hist, histIndex, yahooSym, lastAt } from './core.js';
 import { valueRow, summarize, tradesOf, replay, rowPayload } from './ledger.js';
 import { adjustTrades, factorAfter } from './splits.js';
 
@@ -35,10 +35,11 @@ export async function valuationCtx() {
 
 /** 분할을 반영한 거래 목록. 분할이 없던 종목은 적힌 그대로 돌려준다. */
 export async function adjusted(a, ctx, trades = tradesOf(a)) {
-  const { item } = ctx.find(a.symbol_or_code) || {};
-  const splits = item && item.splits;
+  const { item, uni } = ctx.find(a.symbol_or_code) || {};
+  const sym = item ? item.y : uni ? yahooSym(uni) : null;
+  const splits = item ? item.splits : sym && ((await histIndex()) || {})[sym]?.[1];
   if (!splits || !trades.some((t) => factorAfter(splits, t[0]) !== 1)) return trades;
-  const h = await hist(item.y); const usd = a.currency === 'USD';
+  const h = await hist(sym); const usd = a.currency === 'USD';
   return adjustTrades(trades, splits, {
     closeAt: (d) => { const r = h && lastAt(h.rows, d); return r ? r.v : null; },
     // 달러 종목인데 환율이 1이면 원화 평단으로 옮겨 온 옛 기록이라 달러 종가와 견줄 수 없다

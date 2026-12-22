@@ -48,6 +48,19 @@ export async function geocode(query) {
   return hit;
 }
 export const cachedGeo = (query) => geoCache[query];
+/** 동네 이름(예: '서울 관악구 봉천동')의 가운데. 장소 검색과 달리 행정구역 주소로만 찾는다. */
+export async function geocodeArea(query) {
+  const key = 'area:' + query;
+  if (geoCache[key] !== undefined) return geoCache[key];
+  let maps;
+  try { maps = await loadKakao(); } catch { return null; }
+  if (!maps.services) return null;
+  const { status, data } = await new Promise((resolve) => new maps.services.Geocoder().addressSearch(query, (d, s) => resolve({ data: d, status: s })));
+  if (status !== maps.services.Status.OK && status !== maps.services.Status.ZERO_RESULT) return null; // 일시 오류는 저장하지 않는다
+  const r = (data || []).find((x) => x.address_type === 'REGION');
+  geoCache[key] = r ? [Number(r.y), Number(r.x)] : null; saveGeo();
+  return geoCache[key];
+}
 
 /* ------------------------------------------------------------------ 공통 */
 const LEVEL_TO_Z = (l) => 19 - l;

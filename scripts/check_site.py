@@ -11,7 +11,7 @@ from pathlib import Path
 REQUIRED_MARKET = ("^KS11", "^GSPC", "GC=F", "BTC-USD", "KRW=X")
 STATIC_PATHS = ("index.html", "admin/index.html", "admin/admin.js", "listings/index.html", "listings/listings.js", "listings/match.js",
                 "history.html", "compare.html", "me.html", "css/ea.css", "js/asset/sync.js", "js/ea/main.js", "js/ea/core.js",
-                "js/ea/ledger.js", "js/ea/apts.js", "js/ea/splits.js", "js/ea/quote.js", "js/ea/chart.js", "js/ea/stats.js", "js/ea/map.js", "js/ea/ui.js", "js/ea/mine.js", "js/ea/tradeform.js",
+                "js/ea/ledger.js", "js/ea/apts.js", "js/ea/dongs.js", "js/ea/splits.js", "js/ea/quote.js", "js/ea/chart.js", "js/ea/stats.js", "js/ea/map.js", "js/ea/ui.js", "js/ea/mine.js", "js/ea/tradeform.js",
                 "js/ea/views/home.js", "js/ea/views/market.js", "js/ea/views/detail.js", "js/ea/views/indicators.js",
                 "js/ea/views/me.js", "js/ea/views/realty.js", "js/ea/views/apt.js", "js/ea/views/watch.js")
 OPTIONAL_DATA = ("data/admin/status.json", "data/market/universe.json", "data/realestate/summary.json",
@@ -48,7 +48,9 @@ def check(directory):
     geo = directory / "data/geo/bounds.json"
     if geo.exists():
         b = json.loads(geo.read_bytes())
-        assert b["sgg"] and b["dong"], "empty geo boundaries"
+        assert len(b["sgg"]) > 200, "empty geo boundaries"
+        for s in b["sgg"]:
+            assert (directory / f"data/geo/dong/{s['code']}.json").is_file(), f"missing dong boundaries: {s['code']}"
     pop = directory / "data/geo/population.json"
     if pop.exists():
         p = json.loads(pop.read_bytes())

@@ -174,3 +174,21 @@ test('올해 수익률은 지난해 마지막 종가 기준', () => {
   const r = periodReturns([{ d: '2025-12-30', v: 100 }, { d: '2026-01-02', v: 110 }, { d: '2026-12-22', v: 121 }]);
   assert.ok(Math.abs(r.find((x) => x[0] === '올해')[1] - 21) < 1e-9);
 });
+
+test('행정동 경계와 실거래 법정동을 잇는다', async () => {
+  const { linkDongs, sggAt, spread } = await import('../js/ea/dongs.js');
+  const D = [{ name: '구로1동', legal: ['구로1동', '구로동'], center: [1, 1] }, { name: '구로2동', legal: ['구로2동', '구로동'], center: [3, 1] }, { name: '행운동', legal: ['행운동'], center: [9, 9] }, { name: '봉담읍', legal: ['봉담읍'], center: [5, 5] }];
+  const r = linkDongs(D, ['구로동', '봉천동', '봉담읍 상리', '봉담읍 와우리']);
+  assert.deepEqual(r.loose, ['봉천동']);
+  assert.deepEqual(r.groups.map((g) => [g.label, g.umds.length, g.parts.length]), [['구로동', 1, 2], ['봉담읍', 2, 1]]);
+  const sq = (code, x) => ({ code, bbox: [x, 0, x + 1, 1], center: [x + 0.5, 0.5], rings: [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]] });
+  assert.equal(sggAt([sq('a', 0), sq('b', 1)], 0.9, 1.05), 'b');
+  assert.equal(sggAt([sq('a', 0), sq('b', 1)], 0.5, 9), 'b');
+  assert.deepEqual(spread([[0, 0], [10, 10], [200, 0]], (p) => p), [[0, 0], [200, 0]]);
+});
+
+test('유니버스 행에서 일봉 파일 이름을 만든다', async () => {
+  const { yahooSym } = await import('../js/ea/core.js');
+  assert.equal(yahooSym({ k: '247540', m: 'KOSDAQ' }), '247540.KQ');
+  assert.equal(yahooSym({ k: 'BRKb', m: 'NYSE', x: 'BRK B|Berkshire|금융' }), 'BRK-B');
+});

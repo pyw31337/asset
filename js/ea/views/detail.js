@@ -1,5 +1,5 @@
 // 종목·ETF·지표 상세 — 차트(이동평균·기간·내 거래 표식) · 기간 수익률 · 분석 · 보유 현황 · 연관 지표.
-import { esc, n, pct, tone, won, wonFull, price, snapshot, findSym, hist, curOf, isKR, baseCode, signedIn, lsGet, lsSet, optional, dDot } from '../core.js';
+import { esc, n, pct, tone, won, wonFull, price, snapshot, findSym, hist, histIndex, yahooSym, curOf, isKR, baseCode, signedIn, lsGet, lsSet, optional, dDot } from '../core.js';
 import { line, sma, sliceRange, RANGES, periodReturns } from '../chart.js';
 import { readout, correlation } from '../stats.js';
 import { px, symStar as star, empty } from '../ui.js';
@@ -11,14 +11,6 @@ import { quoteBasis } from '../quote.js';
 const REFS = [['KRW=X', '원/달러'], ['^KS11', '코스피'], ['^GSPC', 'S&P 500'], ['^IXIC', '나스닥'], ['GC=F', '금'], ['CL=F', 'WTI 원유'], ['^TNX', '미 10년 금리'], ['DX-Y.NYB', '달러 인덱스'], ['BTC-USD', '비트코인']];
 const CK = 'ea.chart.v1';
 
-function histCandidates(key, item, uni) {
-  const c = [];
-  if (item) c.push(item.y);
-  c.push(key);
-  if (uni) { const b = baseCode(uni.k); if (isKR(uni.m)) c.push(b + (uni.m === 'KOSDAQ' ? '.KQ' : '.KS')); else c.push(b); }
-  return [...new Set(c)];
-}
-
 export async function render(root, params, app) {
   const key = params.m[0];
   const { item, uni } = await findSym(key); await snapshot();
@@ -28,7 +20,8 @@ export async function render(root, params, app) {
   const cur = curOf(item, uni);
   app.setTitle(name);
   let h = null;
-  for (const c of histCandidates(key, item, uni)) { h = await hist(c); if (h) break; }
+  if (item) h = await hist(item.y);
+  else { const sym = yahooSym(uni); const ix = await histIndex(); if (!ix || ix[sym]) h = await hist(sym); } // 없는 파일은 부르지 않는다
   const last = item ? item.last : uni.p; const chg = item ? item.chg1d : uni.c;
   const kr = uni && isKR(uni.m);
   const back = isIdx ? ['#/indicators', '투자지표'] : ['#/market', '시장'];
@@ -74,7 +67,7 @@ export async function render(root, params, app) {
   function draw() {
     if (ctl) ctl.destroy();
     if (!h || h.rows.length < 2) {
-      cb.innerHTML = `<div class="chart-empty">${esc(name)}의 일봉 기록은 아직 수집하지 않습니다.<br><span class="sub">대표 종목·ETF·지표부터 일봉을 쌓고 있습니다.${ext.length ? ` 차트는 ${ext.map(([l, u]) => `<a class="link" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join(' ')}에서 볼 수 있어요.` : ''}</span></div>`;
+      cb.innerHTML = `<div class="chart-empty">${esc(name)}의 일봉 기록은 아직 수집하지 않습니다.<br><span class="sub">국내·미국 시가총액 상위 종목과 ETF부터 일봉을 받고 있습니다.${ext.length ? ` 차트는 ${ext.map(([l, u]) => `<a class="link" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join(' ')}에서 볼 수 있어요.` : ''}</span></div>`;
       root.querySelector('#lg').innerHTML = ''; return;
     }
     const all = h.rows; const rows = sliceRange(all, CS.range);

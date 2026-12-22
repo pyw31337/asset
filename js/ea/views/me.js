@@ -1,5 +1,5 @@
 // 마이페이지(내 자산) — 보유 현황 · 거래 이력(이력관리) · 부동산 이력 · 현금·부채. 로그인한 본인의 비공개 원장.
-import { esc, n, pct, tone, won, wonFull, price, dDot, today, signedIn, hist, fxRows, eok, aptIndex, reApt, prefs, toast } from '../core.js';
+import { esc, n, pct, tone, won, wonFull, price, dDot, today, signedIn, hist, yahooSym, fxRows, eok, aptIndex, reApt, prefs, toast } from '../core.js';
 import { line, sliceRange, donut } from '../chart.js';
 import { loginCta, loading, empty, modal, COLORS, px } from '../ui.js';
 import { portfolio, saveAsset, addAsset, removeAsset, writeTrades } from '../mine.js';
@@ -36,7 +36,7 @@ async function overview(box, pf, again) {
   // 추이
   const fxr = await fxRows();
   const itemsC = await Promise.all(pf.assets.filter((a) => a.category === 'stock' || a.category === 'etf').map(async (a) => {
-    const rw = rows.find((r) => r.id === a.id); const key = pf.ctx.find(a.symbol_or_code).item ? pf.ctx.find(a.symbol_or_code).item.y : a.symbol_or_code;
+    const rw = rows.find((r) => r.id === a.id); const { item, uni } = pf.ctx.find(a.symbol_or_code); const key = item ? item.y : uni ? yahooSym(uni) : a.symbol_or_code;
     const h = await hist(key).catch(() => null);
     return { trades: pf.trades(a), hist: h && h.rows, usd: rw && rw.cur === 'USD' };
   }));

@@ -1,214 +1,83 @@
 #!/usr/bin/env python3
-"""행정구역 경계 수집기 — 공개 GeoJSON(KOSTAT 2013, southkorea-maps)을 받아
-화면용 경량 GeoJSON 한 파일로 줄인다.
+"""행정구역 경계 — 최신 행정동 경계(전국)를 화면용으로 줄인다.
 
-- 대상: 서울 25개 구(전체 동), 인천·경기 시군구(지도 맥락), 그리고 실거래 자료가 있는
-  비서울 시군구의 행정동.
-- 줄이기: Douglas–Peucker 단순화 + 좌표 4자리 반올림. 원본 좌표계는 WGS84(경위도).
-- 결과: data/geo/bounds.json  (화면은 이 파일만 읽는다)
+  pip install shapely && python3 scripts/geo/collect_bounds.py [--force]
 
-출처: 통계청 SGIS 기준 2013 행정구역 경계 (southkorea/southkorea-maps, 공개 저장소)
-사용: python3 scripts/geo/collect_bounds.py [--cache tmp/geo]
+- 원천: vuski/admdongkor(통계청 SGIS 경계에 행정구역 변경을 반영한 파일, CC BY 4.0). 아래 VERSION 한 판을 고정해 쓴다.
+  행정구역이 바뀌면 https://github.com/vuski/admdongkor 의 새 판 날짜로 VERSION 을 올린다.
+- 결과
+    data/geo/bounds.json       시군구 {code, name, center, bbox, rings} — code 는 실거래와 같은 시군구 5자리
+    data/geo/dong/<code>.json  행정동 {name, legal(법정동 이름 후보), center, bbox, rings} — 지도에서 그 구를 볼 때만 읽는다
+- 이미 같은 판으로 만들었으면 바로 끝낸다(수집 작업이 매번 불러도 34MB 를 다시 받지 않는다).
 """
-
 from __future__ import annotations
 
 import argparse
 import json
-import math
+import sys
 import urllib.request
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = "https://raw.githubusercontent.com/southkorea/southkorea-maps/master/kostat/2013/json"
-FILES = {
-    "sgg": "skorea_municipalities_geo_simple.json",
-    "dong": "skorea_submunicipalities_geo_simple.json",
-}
-# 서울 11, 인천 23, 경기 31 — 지도에 함께 그리는 광역
-WANT_SIDO = ("11", "23", "31")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dongs import legal_names  # noqa: E402
+
+VERSION = "20261001"
+URL = f"https://raw.githubusercontent.com/vuski/admdongkor/master/ver{VERSION}/HangJeongDong_ver{VERSION}.geojson"
+OUT = ROOT / "data/geo/bounds.json"
+DONG = ROOT / "data/geo/dong"
+TOL_SGG, TOL_DONG = 0.002, 0.0004    # 도 단위 — 약 200m · 40m
+MIN_ISLAND = 2e-5                    # 이보다 작은 섬(약 0.2㎢)은 가장 큰 조각이 아니면 그리지 않는다
 
 
-def fetch(name: str, cache: Path) -> dict:
-    cache.mkdir(parents=True, exist_ok=True)
-    path = cache / name
-    if not path.exists() or path.stat().st_size < 1000:
-        url = f"{BASE}/{name}"
-        with urllib.request.urlopen(url, timeout=60) as r:
-            path.write_bytes(r.read())
-    return json.loads(path.read_text())
-
-
-def perp(p, a, b) -> float:
-    (x, y), (x1, y1), (x2, y2) = p, a, b
-    dx, dy = x2 - x1, y2 - y1
-    if dx == 0 and dy == 0:
-        return math.hypot(x - x1, y - y1)
-    t = max(0.0, min(1.0, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)))
-    return math.hypot(x - (x1 + t * dx), y - (y1 + t * dy))
-
-
-def simplify(pts: list, tol: float) -> list:
-    """Douglas–Peucker (반복 구현) — 링의 닫힘은 유지한다."""
-    if len(pts) <= 4:
-        return pts
-    keep = [False] * len(pts)
-    keep[0] = keep[-1] = True
-    stack = [(0, len(pts) - 1)]
-    while stack:
-        i, j = stack.pop()
-        best, idx = -1.0, -1
-        for k in range(i + 1, j):
-            d = perp(pts[k], pts[i], pts[j])
-            if d > best:
-                best, idx = d, k
-        if best > tol:
-            keep[idx] = True
-            stack.append((i, idx))
-            stack.append((idx, j))
-    out = [p for p, k in zip(pts, keep) if k]
-    return out if len(out) >= 4 else pts
-
-
-def rings_of(geom: dict) -> list:
-    if geom["type"] == "Polygon":
-        return geom["coordinates"]
-    if geom["type"] == "MultiPolygon":
-        return [r for poly in geom["coordinates"] for r in poly]
-    return []
-
-
-def clean(geom: dict, tol: float) -> list:
-    out = []
-    for ring in rings_of(geom):
-        pts = [(round(float(x), 4), round(float(y), 4)) for x, y in ring]
-        pts = simplify(pts, tol)
-        if pts[0] != pts[-1]:
-            pts.append(pts[0])
-        if len(pts) >= 4:
-            out.append(pts)
-    return out
-
-
-def centroid(rings: list) -> tuple:
-    """면적 가중 무게중심(간단한 다각형 공식, 첫 링 기준)."""
-    ring = rings[0] if rings else []
-    a = cx = cy = 0.0
-    for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
-        cross = x1 * y2 - x2 * y1
-        a += cross
-        cx += (x1 + x2) * cross
-        cy += (y1 + y2) * cross
-    if abs(a) < 1e-12:
-        xs = [p[0] for p in ring] or [0]
-        ys = [p[1] for p in ring] or [0]
-        return [round(sum(xs) / len(xs), 4), round(sum(ys) / len(ys), 4)]
-    a *= 0.5
-    return [round(cx / (6 * a), 4), round(cy / (6 * a), 4)]
-
-
-def bbox(rings: list) -> list:
-    xs = [p[0] for r in rings for p in r]
-    ys = [p[1] for r in rings for p in r]
-    return [min(xs), min(ys), max(xs), max(ys)]
+def shape_out(geom, tol: float, min_island: float = MIN_ISLAND) -> dict:
+    polys = sorted(getattr(geom, "geoms", [geom]), key=lambda p: -p.area)
+    main = polys[0]
+    c = main.centroid if main.contains(main.centroid) else main.representative_point()
+    rings = []
+    for p in polys:
+        if p is not main and p.area < min_island:
+            continue
+        s = p.simplify(tol)
+        rings.append([[round(x, 4), round(y, 4)] for x, y in s.exterior.coords])
+    xs, ys = [x for r in rings for x, _ in r], [y for r in rings for _, y in r]
+    return {"center": [round(c.x, 4), round(c.y, 4)], "bbox": [min(xs), min(ys), max(xs), max(ys)], "rings": rings}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cache", default="tmp/geo")
-    ap.add_argument("--out", default="data/geo/bounds.json")
-    ap.add_argument("--tol-sgg", type=float, default=0.0006)
-    ap.add_argument("--tol-dong", type=float, default=0.00035)
-    args = ap.parse_args()
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--src", help="받아 둔 GeoJSON 경로")
+    a = ap.parse_args()
+    if OUT.exists() and not a.force and json.loads(OUT.read_text(encoding="utf-8")).get("version") == VERSION:
+        print(f"bounds: {VERSION} 판이 이미 있어 건너뜀")
+        return 0
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
 
-    sgg_src = fetch(FILES["sgg"], ROOT / args.cache)
-    dong_src = fetch(FILES["dong"], ROOT / args.cache)
-
-    # 실거래 자료가 있는 비서울 시군구 — 그 구의 행정동까지 그린다
-    summary_path = ROOT / "data/realestate/summary.json"
-    data_codes = set()
-    if summary_path.exists():
-        for r in json.loads(summary_path.read_text())["regions"]:
-            if r.get("months") and r.get("n3"):
-                data_codes.add(r["code"])
-    extra_names = {"성남시분당구"}  # 법정동 코드 41135
-
+    names = {str(c): n for g in json.loads((ROOT / "config/realestate_regions.json").read_text(encoding="utf-8"))["groups"] for c, n in g["regions"]}
+    raw = Path(a.src).read_bytes() if a.src else urllib.request.urlopen(URL, timeout=180).read()
+    by = defaultdict(list)
+    for f in json.loads(raw)["features"]:
+        p = f["properties"]
+        by[p["sgg"]].append((p["adm_nm"].split()[-1], shape(f["geometry"]).buffer(0)))
+    gap = set(names) ^ set(by)
+    if gap:   # 코드가 어긋나면 실거래도 0건이 된다 — 조용히 넘어가지 않는다
+        print("bounds: 경계와 config/realestate_regions.json 의 시군구 코드가 다릅니다:", sorted(gap), file=sys.stderr)
+        return 1
+    DONG.mkdir(parents=True, exist_ok=True)
     sgg = []
-    name_to_code = {}
-    for f in sgg_src["features"]:
-        p = f["properties"]
-        code = str(p.get("code", ""))
-        if code[:2] not in WANT_SIDO:
-            continue
-        rings = clean(f["geometry"], args.tol_sgg)
-        if not rings:
-            continue
-        item = {
-            "code": code,
-            "name": p["name"],
-            "center": centroid(rings),
-            "bbox": bbox(rings),
-            "rings": rings,
-        }
-        sgg.append(item)
-        name_to_code.setdefault(p["name"], code)
-
-    # KOSTAT 코드(11010…)와 법정동 코드(11110…)는 다르다 — 이름으로 잇는다
-    legal_by_name = {}
-    if summary_path.exists():
-        for r in json.loads(summary_path.read_text())["regions"]:
-            if r["group"] in ("seoul", "gyeonggi", "incheon") or r["code"][:2] in ("11", "23", "31"):
-                legal_by_name.setdefault(r["name"].replace(" ", ""), r["code"])
-
-    for item in sgg:
-        legal = legal_by_name.get(item["name"].replace(" ", ""))
-        item["legal"] = legal
-        if legal:
-            item["has_dong"] = legal in data_codes or legal in ("11530", "11560", "11680", "11710") or True
-
-    # 서울 전체 + 실거래 있는 비서울 구의 행정동
-    sgg_of_kostat = {item["code"]: item for item in sgg}
-    dongs = {}
-    for f in dong_src["features"]:
-        p = f["properties"]
-        code = str(p.get("code", ""))
-        parent = code[:5]
-        if parent not in sgg_of_kostat:
-            continue
-        if not parent.startswith("11") and sgg_of_kostat[parent].get("legal") not in data_codes:
-            continue
-        rings = clean(f["geometry"], args.tol_dong)
-        if not rings:
-            continue
-        legal = sgg_of_kostat[parent].get("legal")
-        if not legal:
-            continue
-        dongs.setdefault(legal, []).append({
-            "name": p["name"],
-            "center": centroid(rings),
-            "bbox": bbox(rings),
-            "rings": rings,
-        })
-
-    for d in dongs.values():
-        d.sort(key=lambda x: x["name"])
-
-    out = {
-        "updated_at": "2026-12-04",
-        "source": {
-            "name": "통계청 SGIS 기준 2013 행정구역 경계",
-            "url": "https://github.com/southkorea/southkorea-maps",
-            "note": "구 경계는 서울·인천·경기, 동 경계는 서울 전체와 실거래 자료가 있는 구. 좌표 단순화(≈60m)·반올림.",
-        },
-        "sgg": sgg,
-        "dong": dongs,
-    }
-    path = ROOT / args.out
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    size = path.stat().st_size
-    print(f"bounds: 구 {len(sgg)} · 동 {sum(len(v) for v in dongs.values())}개 / {size/1024:.0f}KB")
-    print("동 포함 구:", {k: len(v) for k, v in dongs.items()})
+    for code, dongs in sorted(by.items()):
+        sgg.append({"code": code, "name": names[code], **shape_out(unary_union([g.buffer(1e-6) for _, g in dongs]), TOL_SGG, MIN_ISLAND * 5)})
+        rows = [{"name": n, "legal": legal_names(n), **shape_out(g, TOL_DONG)} for n, g in sorted(dongs, key=lambda x: x[0])]
+        (DONG / f"{code}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    OUT.write_text(json.dumps({
+        "version": VERSION,
+        "source": {"name": "통계청 SGIS 행정동 경계(공공누리 1유형) · vuski/admdongkor(CC BY 4.0)", "url": "https://github.com/vuski/admdongkor",
+                   "note": "행정구역 변경을 반영한 판을 시군구로 합치고 단순화했다."},
+        "sgg": sgg}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"bounds: 시군구 {len(sgg)} · {OUT.stat().st_size / 1024:.0f}KB / 행정동 {sum(map(len, by.values()))} · {sum(p.stat().st_size for p in DONG.glob('*.json')) / 1024:.0f}KB")
     return 0
 
 

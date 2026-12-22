@@ -26,7 +26,7 @@
 - 시세: `data/market/snapshot.json`(149개 자산 요약·기술지표), `data/market/hist/<심볼>.json`(일봉), `data/market/universe.json`(11,550개 상장 종목 시세·시총)
 - 공시·지분: `data/intel/disclosures.json`, `insider_trades.json`, `rich_list.json`, `fundamentals.json`, `lawyers.json`
 - 부동산: `data/realestate/summary.json`(지역·월), `apt/<시군구>.json`(단지별 실거래), `apt_index.json`(단지 색인), `apt_info.json`(K-apt 세대수·시공사·난방·주차·면적 분포 등 단지 스펙 + OSM 좌표), `data/intel/rent_summary.json`(전월세·전세가율)
-- 지도·보조지표: `data/geo/bounds.json`(구·동 경계, 통계청 SGIS 단순화), `data/geo/population.json`(행안부 주민등록 인구·세대 월별), `data/dev/projects.json`(서울시 정비사업 추진현황 + 철도)
+- 지도·보조지표: `data/geo/bounds.json`(전국 시군구 경계)·`data/geo/dong/<코드>.json`(행정동 경계 — 통계청 SGIS · vuski/admdongkor CC BY 4.0, 단순화), `data/geo/population.json`(행안부 주민등록 인구·세대 월별), `data/dev/projects.json`(서울시 정비사업 추진현황 + 철도)
 - 이미지: `data/img/index.json` + `logo/*.webp`(각 사 공식 파비콘 64px), `apt/*.webp`(Wikimedia Commons 자유 라이선스만). 없으면 모노그램·단지 도식 SVG
 - 화면은 이 파일들을 런타임에 읽습니다. 별도 빌드 단계는 없고, 수집 작업이 갱신한 파일이 다음 배포에 그대로 실립니다.
 

@@ -160,10 +160,10 @@ def load_bounds():
     b = json.loads(p.read_text())
     gu, dongs = {}, {}
     for s in b["sgg"]:
-        if s.get("legal"):
-            gu[s["legal"]] = s["center"]
-    for code, arr in b["dong"].items():
-        dongs[code] = {x["name"]: x["center"] for x in arr}
+        gu[s["code"]] = s["center"]
+        d = ROOT / f"data/geo/dong/{s['code']}.json"
+        if d.exists():
+            dongs[s["code"]] = {x["name"]: x["center"] for x in json.loads(d.read_text())}
     return gu, dongs
 
 

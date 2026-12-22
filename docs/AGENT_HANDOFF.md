@@ -79,3 +79,12 @@
 - **연금은 총자산·순자산에서 빼고** `summarize().pension`으로 따로 보여 준다.
 - 차트 가로축은 실제 날짜 간격이고, 시세 기준 문구는 `js/ea/quote.js`가 `quote_status`로 정한다(장중 값을 종가라고 적지 않는다).
 - 회귀 테스트: `node --test tests/ea.test.mjs`, `python3 -m pytest tests`.
+
+## 빈 곳 메우기 (2026-12-22 · Claude)
+- **시군구 코드**: 광주·전남은 2026-07-01 통합특별시 출범으로 코드가 `12xxx`로 바뀌었다(`config/realestate_regions.json`). 행정구역이 또 바뀌면 `scripts/geo/collect_bounds.py`의 `VERSION`을 올리고 돌린다 → 경계와 설정의 코드가 다르면 실패하며 목록을 알려 준다. 1년 치를 받고도 0건인 곳은 `data/observability/realestate.json`의 `zero_trade_regions`에 적힌다(옹진군은 실제로 거래가 없다).
+- **받는 순서**: `scripts/realestate/fetch_order.py`(매매·전월세 공용). 없는 최근 달 → 오래된 최근 달(이번 달 6시간·지난 두 달 20시간) → 없는 지난 달. 예전에는 최근 3개월만 되풀이하다 한도가 끝나 지난 달이 채워지지 않았다.
+- **경계**: `bounds.json`은 시군구만, 행정동은 `data/geo/dong/<코드>.json`으로 나눠 지도에서 볼 때만 읽는다. 원천이 CC BY 4.0이라 화면의 출처 표기를 지우면 안 된다.
+- **행정동 ↔ 법정동**: 이름 규칙 `scripts/geo/dongs.py`가 만든 `legal`을 `js/ea/dongs.js`가 쓴다(거래의 약 77% 연결). 봉천동처럼 이름이 바뀐 동은 카카오 주소 검색으로 배지 자리만 찾는다. 못 찾으면 지도에 올리지 않는다.
+- **단지 좌표**: `collect_apt_coords.py`가 전국 시군구를 돈다. OSM을 새로 받는 시간은 회차당 12분이고, 남은 곳은 다음 실행에서 이어 받는다. 서버 오류는 빈 결과로 저장하지 않는다. 화면은 좌표가 없는 단지를 카카오로 찾아 그 기기에만 저장한다.
+- **일봉 넓히기**: `scripts/market/collect_hist_ext.py`(매시간, 하루 한 바퀴) → `data/market/hist/<심볼>.json`(`ext: 1`, 5년)과 `hist_index.json`. 대상은 시가총액·거래대금 순위로만 정한다. **보유·관심 종목 목록은 비공개라 대상에 넣지 않는다.**
+- 외부 의존 지점: 야후 차트(연속 8회 실패 시 그 회차 중단), Overpass, 카카오 지도 SDK. 모두 실패해도 직전 결과로 화면이 뜬다.
