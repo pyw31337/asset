@@ -394,3 +394,20 @@ body.sheet-open{overflow:hidden}
   .rl-search-row #f-q{margin-top:0!important;height:var(--ea-ctl-h,40px)!important;min-height:var(--ea-ctl-h,40px)!important;font-size:13.5px}
   .ea-list-sort select,.ea-list-sort .lds-pick{height:34px;min-height:34px;padding-top:0;padding-bottom:0;font-size:12.5px}
 }
+
+/* 2026-12-23 모바일 헤더: 우측 별표 아이콘의 우측 여백을 좌측 브랜드 아이콘의 좌측 여백(14px)과 같게 — 빈 계정 슬롯과 별표 버튼 안쪽 여백만큼 검색창을 넓힌다 */
+@media (max-width:760px){
+  .hdr-in > [data-lets-account]:empty{display:none}
+  .hdr-in > #watchbtn:last-child,.hdr-in:has(> [data-lets-account]:empty) > #watchbtn{margin-right:-10px}
+}
+
+/* 터치 기기: 탭한 행·별표에 :hover 가 남아 상세에서 돌아왔을 때 행이 회색(--hover)으로 남는 문제 제거 */
+@media (hover:none){
+  .tbl tr.click:hover td{background:transparent}
+}
+
+/* 시장 목록(모바일) 회사 로고 시각 크기 균형: 가로로 길고 꽉 찬 SAMSUNG 워드마크(삼성전자·삼성물산·삼성SDI 등)는 높이를 낮춰
+   SK하이닉스·LG·현대차 같은 심볼형 로고와 눈으로 보았을 때 비슷한 무게로 보이게 한다. 다른 가로형 로고(삼성증권·아모레퍼시픽 등 가는 글자)는 그대로 */
+@media (max-width:767px){
+  #mk-body .tbl .nm img.corp-logo[src*="2784576eb9"]{height:11.5px;max-height:11.5px;width:auto;max-width:80px}
+}
