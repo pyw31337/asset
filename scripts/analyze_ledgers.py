@@ -144,7 +144,7 @@ def analyze_prime_land():
 def analyze_rent():
     d = load("data/intel/rent_summary.json") or {}
     regions = d.get("regions") or []
-    ratios = [r.get("ratio84") for r in regions if isinstance(r.get("ratio84"), (int, float))]
+    ratios = [r.get("ratio84") for r in regions if isinstance(r.get("ratio84"), (int, float)) and r.get("ratio84") <= 100]  # 전세가율 가드: 100% 초과는 평균·통계에서 제외 (원본은 그대로 둔다)
     over = d.get("over_100") or []
     return {
         "source": d.get("source"),
@@ -154,7 +154,7 @@ def analyze_rent():
         "median_ratio84": round(statistics.median(ratios), 1) if ratios else None,
         "regions_above_80_ratio84": sum(1 for r in ratios if r > 80),
         "over_100_count": len(over),
-        "over_100_top": [{"region": o.get("region"), "apt": o.get("apt"), "ratio": o.get("ratio")} for o in over[:5]],
+        "over_100_top": [{"region": o.get("region"), "apt": o.get("apt"), "ratio": None, "guard": "확인 필요"} for o in over[:5]],
         "high_ratio_complexes": len(d.get("high_ratio_complexes") or []),
     }
 

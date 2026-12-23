@@ -198,10 +198,10 @@ export function curOf(item, uni) {
 /* ------------------------------------------------------------------ 부동산 자료 */
 export const reSummary = () => json('data/realestate/summary.json');
 export const reApt = (code) => optional(`data/realestate/apt/${code}.json`);
-export const reRent = (code) => optional(`data/realestate/rent_apt/${code}.json`);
+export const reRent = (code) => optional(`data/realestate/rent_apt/${code}.json`).then(guardJeonse);
 export const reRecent = (code) => optional(`data/realestate/recent/${code}.json`);
 export const aptInfo = () => optional('data/realestate/apt_info.json');
-export const rentSummary = () => optional('data/intel/rent_summary.json');
+/* 전세가율 가드: 100% 초과는 데이터 오류·특수 사례로 보고 정상 수치로 표시하지 않는다.    원본 데이터는 그대로 두고 표시·집계 단계에서만 제외하고 '확인 필요'로 표시한다. */ export const JEONSE_RATIO_MAX = 100; export const jeonseRatioLabel = (v) => (typeof v === 'number' && v > JEONSE_RATIO_MAX ? '확인 필요' : v == null ? '—' : `${v}%`); const guardJeonse = (d, seen = new Set()) => {   if (!d || typeof d !== 'object' || seen.has(d)) return d;   seen.add(d);   if (Array.isArray(d.high_ratio_complexes)) d.high_ratio_complexes = d.high_ratio_complexes.filter((c) => !(typeof c?.ratio === 'number' && c.ratio > JEONSE_RATIO_MAX));   for (const [k, v] of Object.entries(d)) {     if (/ratio/.test(k) && typeof v === 'number' && v > JEONSE_RATIO_MAX) { d[k] = null; d.guard = '확인 필요'; }     else guardJeonse(v, seen);   }   if (Array.isArray(d.over_100)) d.over_100 = d.over_100.map((c) => ({ ...c, guard: '확인 필요' }));   return d; }; export const rentSummary = () => optional('data/intel/rent_summary.json').then(guardJeonse);
 export const geoBounds = () => optional('data/geo/bounds.json');
 export const geoDong = (code) => optional(`data/geo/dong/${code}.json`);
 export const population = () => optional('data/geo/population.json');
