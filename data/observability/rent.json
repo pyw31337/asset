@@ -2,45 +2,31 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-23T08:08:34+00:00",
- "duration_s": 2649.7,
+ "observed_at": "2026-12-23T16:45:23+00:00",
+ "duration_s": 2708.3,
  "key_present": true,
  "counts": {
-  "calls": 700,
-  "ok": 696,
-  "failed": 4,
-  "rows": 164380,
-  "skipped_existing": 1449,
-  "pending_left": 3995,
+  "calls": 625,
+  "ok": 624,
+  "failed": 1,
+  "rows": 188107,
+  "skipped_existing": 1839,
+  "stopped_by_deadline": true,
+  "pending_left": 3680,
   "rent_apt": {
-   "regions": 246,
-   "apts": 23130,
-   "rows": 311522
+   "regions": 247,
+   "apts": 24200,
+   "rows": 367361
   },
   "regions_with_data": 252,
-  "month_files": 2386,
+  "month_files": 2703,
   "complexes_ratio": 300
  },
  "errors": [
   {
-   "code": "48123",
-   "ym": "202610",
-   "error": "요청 실패: <urlopen error _ssl.c:1001: The handshake operation timed out>"
-  },
-  {
-   "code": "28155",
-   "ym": "202608",
-   "error": "요청 실패: Remote end closed connection without response"
-  },
-  {
-   "code": "12850",
-   "ym": "202607",
-   "error": "요청 실패: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
-  },
-  {
-   "code": "11740",
+   "code": "47730",
    "ym": "202604",
-   "error": "요청 실패: <urlopen error [Errno 104] Connection reset by peer>"
+   "error": "요청 실패: Remote end closed connection without response"
   }
  ]
 }
