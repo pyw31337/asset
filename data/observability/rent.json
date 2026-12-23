@@ -2,17 +2,16 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-23T16:45:23+00:00",
- "duration_s": 2708.3,
+ "observed_at": "2026-12-23T21:48:09+00:00",
+ "duration_s": 664.1,
  "key_present": true,
  "counts": {
-  "calls": 625,
-  "ok": 624,
-  "failed": 1,
-  "rows": 188107,
-  "skipped_existing": 1839,
-  "stopped_by_deadline": true,
-  "pending_left": 3680,
+  "calls": 5,
+  "ok": 0,
+  "failed": 5,
+  "rows": 0,
+  "skipped_existing": 2149,
+  "pending_left": 3990,
   "rent_apt": {
    "regions": 247,
    "apts": 24200,
@@ -24,9 +23,29 @@
  },
  "errors": [
   {
-   "code": "47730",
-   "ym": "202604",
-   "error": "요청 실패: Remote end closed connection without response"
+   "code": "41131",
+   "ym": "202611",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "41133",
+   "ym": "202611",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "41290",
+   "ym": "202611",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "41450",
+   "ym": "202611",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "41210",
+   "ym": "202611",
+   "error": "요청 실패: <urlopen error timed out>"
   }
  ]
 }
