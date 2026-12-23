@@ -2,7 +2,7 @@
 import { esc, n, pct, tone, won, wonFull, price, snapshot, findSym, hist, histIndex, yahooSym, curOf, isKR, baseCode, signedIn, lsGet, lsSet, optional, dDot } from '../core.js';
 import { line, sma, sliceRange, RANGES, periodReturns } from '../chart.js';
 import { readout, correlation } from '../stats.js';
-import { px, symStar as star, empty } from '../ui.js';
+import { px, symStar as star, empty, icon, openFilterSheet } from '../ui.js';
 import { portfolio } from '../mine.js';
 import { replay, tradesOf } from '../ledger.js';
 import { openTrade } from '../tradeform.js';
@@ -41,7 +41,8 @@ export async function render(root, params, app) {
       <div style="display:flex;gap:8px;align-items:center">${isIdx ? star(code).replace('<button', `<button data-name="${esc(name)}" data-sub="지표"`) : star(code).replace('<button', `<button data-name="${esc(name)}" data-sub="${esc(uni ? uni.m : '')}"`)}${!isIdx ? '<button class="btn pri" type="button" id="addtr">+ 거래 기록</button>' : ''}</div></div>
     ${mineRow && !mineRow.closed ? `<div class="card" style="margin-bottom:14px"><div class="sec-hd" style="margin-bottom:6px"><h2>내 보유</h2><a href="#/me/trades">거래 이력 →</a></div><dl class="kpis"><div><dt>수량</dt><dd>${n(mineRow.qty, 4).replace(/\.?0+$/, '')}</dd></div><div><dt>평단 (원화)</dt><dd>${wonFull(mineRow.avgKrw)}</dd></div><div><dt>평가금액</dt><dd>${won(mineRow.evalKrw)}</dd></div><div><dt>평가손익</dt><dd class="${tone(mineRow.pnl)}">${mineRow.pnl === null ? '—' : (mineRow.pnl >= 0 ? '+' : '−') + won(Math.abs(mineRow.pnl))} <small>${pct(mineRow.pnlPct, 1)}</small></dd></div></dl></div>` : ''}
     <div class="card"><div class="chart-bar"><div class="seg" id="rg" role="group" aria-label="기간">${RANGES.map(([l, m]) => `<button type="button" data-m="${m}" class="${CS.range === m ? 'on' : ''}">${l}</button>`).join('')}</div>
-      <div class="chips" id="mas">${[20, 60, 120, 200].map((w) => `<button type="button" class="chip ${CS.ma.includes(w) ? 'on' : ''}" data-w="${w}">${w}일선</button>`).join('')}</div></div>
+      <div class="chips desk-only" id="mas">${[20, 60, 120, 200].map((w) => `<button type="button" class="chip ${CS.ma.includes(w) ? 'on' : ''}" data-w="${w}">${w}일선</button>`).join('')}</div>
+      <button type="button" class="mob-pick-btn mob-only" id="ma-mob-pick" aria-haspopup="dialog"><span class="mob-pick-val" id="ma-mob-val">이동평균선</span>${icon('down', 'mob-pick-ic')}</button></div>
       <div class="chart-box" id="cb"></div><div class="legend" id="lg" style="margin-top:6px"></div></div>
     <div class="grid g-main" style="margin-top:14px"><div class="grid" style="align-content:start">
       <div class="card"><div class="sec-hd"><h2>기간별 수익률</h2></div><div class="grid g4 keep" id="pr"></div></div>
@@ -85,7 +86,26 @@ export async function render(root, params, app) {
   const pr = root.querySelector('#pr');
   pr.innerHTML = h ? periodReturns(h.rows).map(([l, v]) => `<div><p class="sub" style="font-size:12.5px">${l}</p><p class="${tone(v)}" style="font-weight:800;font-size:17px">${v === null ? '—' : pct(v, 1)}</p></div>`).join('') : '<p class="sub">일봉 기록이 없어 계산할 수 없습니다.</p>';
   root.querySelector('#rg').addEventListener('click', (e) => { const b = e.target.closest('button[data-m]'); if (!b) return; CS.range = +b.dataset.m; lsSet(CK, CS); root.querySelectorAll('#rg button').forEach((x) => x.classList.toggle('on', x === b)); draw(); });
-  root.querySelector('#mas').addEventListener('click', (e) => { const b = e.target.closest('button[data-w]'); if (!b) return; const w = +b.dataset.w; CS.ma = CS.ma.includes(w) ? CS.ma.filter((x) => x !== w) : [...CS.ma, w]; lsSet(CK, CS); b.classList.toggle('on'); draw(); });
+  const maMobBtn = root.querySelector('#ma-mob-pick');
+  const maMobVal = root.querySelector('#ma-mob-val');
+  const syncMaUi = () => {
+    const sorted = [...CS.ma].sort((a, b) => a - b);
+    root.querySelectorAll('#mas button[data-w]').forEach((b) => b.classList.toggle('on', CS.ma.includes(+b.dataset.w)));
+    if (maMobVal) {
+      maMobVal.textContent = sorted.length ? `이동평균선 · ${sorted.join('·')}일` : '이동평균선 · 표시 안 함';
+      maMobBtn.classList.toggle('active', sorted.length > 0);
+    }
+  };
+  syncMaUi();
+  const toggleMa = (w) => { CS.ma = CS.ma.includes(w) ? CS.ma.filter((x) => x !== w) : [...CS.ma, w]; lsSet(CK, CS); syncMaUi(); draw(); };
+  root.querySelector('#mas').addEventListener('click', (e) => { const b = e.target.closest('button[data-w]'); if (!b) return; toggleMa(+b.dataset.w); });
+  if (maMobBtn) maMobBtn.addEventListener('click', () => {
+    openFilterSheet({
+      title: '이동평균선',
+      items: [20, 60, 120, 200].map((w) => ({ value: String(w), label: `${w}일 이동평균선`, active: CS.ma.includes(w) })),
+      onSelect: (v) => toggleMa(+v),
+    });
+  });
   const add = root.querySelector('#addtr'); if (add) add.addEventListener('click', () => openTrade({ sym: code, name, asset: mineAsset || null, onSaved: () => render(root, params, app) }));
 
   // 연관 지표(지표 화면에서만): 최근 1년 일간 수익률 상관
