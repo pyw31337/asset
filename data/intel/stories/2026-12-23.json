@@ -3,24 +3,24 @@
   "id": "2026-12-23-disclosure-9",
   "date": "2026-12-23",
   "kind": "disclosure",
-  "title": "5% 대량보유 공시 104건 — DN오토모티브, 엘앤에프, 현대엘리베이터",
-  "lede": "최근 사흘 동안 금융감독원 전자공시에 '5% 대량보유' 공시가 104건 올라왔습니다. 시가총액이 큰 순서로 DN오토모티브, 엘앤에프, 현대엘리베이터입니다.",
+  "title": "5% 대량보유 공시 108건 — 엘앤에프, DN오토모티브, 효성",
+  "lede": "최근 사흘 동안 금융감독원 전자공시에 '5% 대량보유' 공시가 108건 올라왔습니다. 시가총액이 큰 순서로 엘앤에프, DN오토모티브, 효성입니다.",
   "facts": [
-   {
-    "label": "DN오토모티브",
-    "value": "주식등의대량보유상황보고서(약식) (2026.12.21)"
-   },
    {
     "label": "엘앤에프",
     "value": "주식등의대량보유상황보고서(일반) (2026.12.21)"
    },
    {
-    "label": "현대엘리베이터",
-    "value": "주식등의대량보유상황보고서(약식) (2026.12.22)"
+    "label": "DN오토모티브",
+    "value": "주식등의대량보유상황보고서(약식) (2026.12.21)"
    },
    {
     "label": "효성",
     "value": "주식등의대량보유상황보고서(일반) (2026.12.21)"
+   },
+   {
+    "label": "현대엘리베이터",
+    "value": "주식등의대량보유상황보고서(약식) (2026.12.22)"
    },
    {
     "label": "제일기획",
@@ -34,13 +34,6 @@
   "entities": [
    {
     "type": "stock",
-    "code": "007340",
-    "name": "DN오토모티브",
-    "naver": "https://m.stock.naver.com/domestic/stock/007340",
-    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000069"
-   },
-   {
-    "type": "stock",
     "code": "066970",
     "name": "엘앤에프",
     "naver": "https://m.stock.naver.com/domestic/stock/066970",
@@ -48,10 +41,10 @@
    },
    {
     "type": "stock",
-    "code": "017800",
-    "name": "현대엘리베이터",
-    "naver": "https://m.stock.naver.com/domestic/stock/017800",
-    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000069"
+    "code": "007340",
+    "name": "DN오토모티브",
+    "naver": "https://m.stock.naver.com/domestic/stock/007340",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000069"
    },
    {
     "type": "stock",
@@ -59,6 +52,13 @@
     "name": "효성",
     "naver": "https://m.stock.naver.com/domestic/stock/004800",
     "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000302"
+   },
+   {
+    "type": "stock",
+    "code": "017800",
+    "name": "현대엘리베이터",
+    "naver": "https://m.stock.naver.com/domestic/stock/017800",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000069"
    },
    {
     "type": "stock",
@@ -81,51 +81,8 @@
     "url": "https://dart.fss.or.kr"
    }
   ],
-  "score": 6.2,
-  "generated_at": "2026-12-23T05:40:24+09:00"
- },
- {
-  "id": "2026-12-23-market-1",
-  "date": "2026-12-23",
-  "kind": "market",
-  "title": "시총 1조 이상 304개 중 가장 많이 오른 삼성에피스홀딩스(+14.87%), 가장 많이 내린 티에스이(-10.40%)",
-  "lede": "국내 상장 4,343종목 중 오른 종목 1,805개, 내린 종목 2,272개입니다. 시가총액 1조 원 이상 대형주에서는 삼성에피스홀딩스이(가) +14.87%로 가장 많이 올랐고 티에스이이(가) -10.40%로 가장 많이 내렸습니다.",
-  "facts": [
-   {
-    "label": "삼성에피스홀딩스",
-    "value": "405,500원 (+14.87%)"
-   },
-   {
-    "label": "티에스이",
-    "value": "167,100원 (-10.40%)"
-   },
-   {
-    "label": "오른·내린 종목",
-    "value": "1,805 / 2,272"
-   }
-  ],
-  "entities": [
-   {
-    "type": "stock",
-    "code": "0126Z0",
-    "name": "삼성에피스홀딩스",
-    "naver": "https://m.stock.naver.com/domestic/stock/0126Z0"
-   },
-   {
-    "type": "stock",
-    "code": "131290",
-    "name": "티에스이",
-    "naver": "https://m.stock.naver.com/domestic/stock/131290"
-   }
-  ],
-  "sources": [
-   {
-    "name": "네이버 증권 (전 종목 하루치 시세)",
-    "url": "https://m.stock.naver.com"
-   }
-  ],
-  "score": 3.53,
-  "generated_at": "2026-12-23T05:40:24+09:00"
+  "score": 6.4,
+  "generated_at": "2026-12-23T10:34:01+09:00"
  },
  {
   "id": "2026-12-23-land-4",
@@ -204,7 +161,7 @@
    }
   ],
   "score": 3.0,
-  "generated_at": "2026-12-23T05:40:24+09:00"
+  "generated_at": "2026-12-23T10:34:01+09:00"
  },
  {
   "id": "2026-12-23-disclosure-6",
@@ -289,15 +246,19 @@
    }
   ],
   "score": 2.65,
-  "generated_at": "2026-12-23T05:40:24+09:00"
+  "generated_at": "2026-12-23T10:34:01+09:00"
  },
  {
   "id": "2026-12-23-disclosure-7",
   "date": "2026-12-23",
   "kind": "disclosure",
-  "title": "공개매수 공시 2건 — 메타바이오메드, 메타바이오메드",
-  "lede": "최근 사흘 동안 금융감독원 전자공시에 '공개매수' 공시가 2건 올라왔습니다. 시가총액이 큰 순서로 메타바이오메드, 메타바이오메드입니다.",
+  "title": "공개매수 공시 3건 — 메타바이오메드, 메타바이오메드, 메타바이오메드",
+  "lede": "최근 사흘 동안 금융감독원 전자공시에 '공개매수' 공시가 3건 올라왔습니다. 시가총액이 큰 순서로 메타바이오메드, 메타바이오메드, 메타바이오메드입니다.",
   "facts": [
+   {
+    "label": "메타바이오메드",
+    "value": "공개매수결과보고서 (2026.12.23)"
+   },
    {
     "label": "메타바이오메드",
     "value": "공개매수설명서 (2026.12.22)"
@@ -308,6 +269,13 @@
    }
   ],
   "entities": [
+   {
+    "type": "stock",
+    "code": "059210",
+    "name": "메타바이오메드",
+    "naver": "https://m.stock.naver.com/domestic/stock/059210",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000002"
+   },
    {
     "type": "stock",
     "code": "059210",
@@ -329,82 +297,66 @@
     "url": "https://dart.fss.or.kr"
    }
   ],
-  "score": 2.1,
-  "generated_at": "2026-12-23T05:40:24+09:00"
+  "score": 2.15,
+  "generated_at": "2026-12-23T10:34:01+09:00"
  },
  {
-  "id": "2026-12-23-wealth-3",
+  "id": "2026-12-23-market-1",
   "date": "2026-12-23",
-  "kind": "wealth",
-  "title": "상장주식 부자 1위 이재용 25.2조 · 오늘 가장 크게 움직인 이재용 -9,298억",
-  "lede": "DART 최대주주 현황의 보유 주식에 네이버 증권 수집 가격을 곱한 상장주식 평가액 기준입니다. 상위 50명 가운데 이재용(삼성전자 등)의 평가액이 하루 -3.56% 변했습니다.",
+  "kind": "market",
+  "title": "시총 1조 이상 303개 중 가장 많이 오른 포스코인터내셔널(+5.58%), 가장 많이 내린 엘앤씨바이오(-2.52%)",
+  "lede": "국내 상장 4,336종목 중 오른 종목 1,608개, 내린 종목 1,331개입니다. 시가총액 1조 원 이상 대형주에서는 포스코인터내셔널이(가) +5.58%로 가장 많이 올랐고 엘앤씨바이오이(가) -2.52%로 가장 많이 내렸습니다.",
   "facts": [
    {
-    "label": "1위 이재용",
-    "value": "25.2조 (삼성전자)"
+    "label": "포스코인터내셔널",
+    "value": "52,000원 (+5.58%)"
    },
    {
-    "label": "2위 홍라희",
-    "value": "13.0조 (삼성전자)"
+    "label": "엘앤씨바이오",
+    "value": "18,150원 (-2.52%)"
    },
    {
-    "label": "3위 조정호",
-    "value": "12.6조 (메리츠금융지주)"
-   },
-   {
-    "label": "4위 정몽구",
-    "value": "7.1조 (현대자동차)"
-   },
-   {
-    "label": "5위 정의선",
-    "value": "6.9조 (현대글로비스)"
+    "label": "오른·내린 종목",
+    "value": "1,608 / 1,331"
    }
   ],
   "entities": [
    {
-    "type": "person",
-    "name": "이재용"
+    "type": "stock",
+    "code": "047050",
+    "name": "포스코인터내셔널",
+    "naver": "https://m.stock.naver.com/domestic/stock/047050"
    },
    {
-    "type": "person",
-    "name": "홍라희"
-   },
-   {
-    "type": "person",
-    "name": "조정호"
-   },
-   {
-    "type": "person",
-    "name": "정몽구"
-   },
-   {
-    "type": "person",
-    "name": "정의선"
+    "type": "stock",
+    "code": "290650",
+    "name": "엘앤씨바이오",
+    "naver": "https://m.stock.naver.com/domestic/stock/290650"
    }
   ],
   "sources": [
-   {
-    "name": "금융감독원 DART 최대주주 현황",
-    "url": "https://opendart.fss.or.kr"
-   },
    {
     "name": "네이버 증권 (전 종목 하루치 시세)",
     "url": "https://m.stock.naver.com"
    }
   ],
   "score": 1.81,
-  "generated_at": "2026-12-23T05:40:24+09:00"
+  "generated_at": "2026-12-23T10:34:01+09:00"
  },
  {
   "id": "2026-12-23-disclosure-8",
   "date": "2026-12-23",
   "kind": "disclosure",
-  "title": "합병 공시 10건 — 한미글로벌, DH오토넥스, 샘표식품",
-  "lede": "최근 사흘 동안 금융감독원 전자공시에 '합병' 공시가 10건 올라왔습니다. 시가총액이 큰 순서로 한미글로벌, DH오토넥스, 샘표식품입니다.",
+  "title": "합병 공시 11건 — 한미글로벌, DH오토넥스, DH오토넥스",
+  "lede": "최근 사흘 동안 금융감독원 전자공시에 '합병' 공시가 11건 올라왔습니다. 시가총액이 큰 순서로 한미글로벌, DH오토넥스, DH오토넥스입니다.",
   "facts": [
    {
     "label": "한미글로벌",
     "value": "합병등종료보고서(자산양수도) (2026.12.21)"
+   },
+   {
+    "label": "DH오토넥스",
+    "value": "합병등종료보고서(합병) (2026.12.23)"
    },
    {
     "label": "DH오토넥스",
@@ -421,10 +373,6 @@
    {
     "label": "샘표",
     "value": "[기재정정]주요사항보고서(회사합병결정)(자회사의 주요경영사항) (2026.12.21)"
-   },
-   {
-    "label": "샘표",
-    "value": "[기재정정]주요사항보고서(회사합병결정) (2026.12.21)"
    }
   ],
   "entities": [
@@ -434,6 +382,13 @@
     "name": "한미글로벌",
     "naver": "https://m.stock.naver.com/domestic/stock/053690",
     "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000222"
+   },
+   {
+    "type": "stock",
+    "code": "000300",
+    "name": "DH오토넥스",
+    "naver": "https://m.stock.naver.com/domestic/stock/000300",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000117"
    },
    {
     "type": "stock",
@@ -462,13 +417,6 @@
     "name": "샘표",
     "naver": "https://m.stock.naver.com/domestic/stock/007540",
     "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800633"
-   },
-   {
-    "type": "stock",
-    "code": "007540",
-    "name": "샘표",
-    "naver": "https://m.stock.naver.com/domestic/stock/007540",
-    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000285"
    }
   ],
   "sources": [
@@ -477,19 +425,19 @@
     "url": "https://dart.fss.or.kr"
    }
   ],
-  "score": 1.5,
-  "generated_at": "2026-12-23T05:40:24+09:00"
+  "score": 1.55,
+  "generated_at": "2026-12-23T10:34:01+09:00"
  },
  {
   "id": "2026-12-23-insider-10",
   "date": "2026-12-23",
   "kind": "insider",
   "title": "최근 1주 임원·주요주주 10억 원 이상 매매 2건 — 매수 1 · 매도 1",
-  "lede": "DART 임원·주요주주 특정증권 소유 보고 기준으로 최근 1주 동안 평가액 10억 원이 넘는 지분 변동이 2건 보고됐습니다. 가장 큰 건은 현대제철 국민연금공단(-)의 매수 13,363,339주(약 4,163억)입니다.",
+  "lede": "DART 임원·주요주주 특정증권 소유 보고 기준으로 최근 1주 동안 평가액 10억 원이 넘는 지분 변동이 2건 보고됐습니다. 가장 큰 건은 현대제철 국민연금공단(-)의 매수 13,363,339주(약 4,229억)입니다.",
   "facts": [
    {
     "label": "현대제철 국민연금공단",
-    "value": "+13,363,339주 · 약 4,163억 (2026-12-16)"
+    "value": "+13,363,339주 · 약 4,229억 (2026-12-16)"
    },
    {
     "label": "롯데관광개발 김한준",
@@ -523,48 +471,7 @@
    }
   ],
   "score": 1.37,
-  "generated_at": "2026-12-23T05:40:24+09:00"
- },
- {
-  "id": "2026-12-23-market-2",
-  "date": "2026-12-23",
-  "kind": "market",
-  "title": "최근 일봉이 52주 고점에 닿은 자산 2개",
-  "lede": "수집한 마감 일봉에서 현재 값이 표시상 52주 고점과 같은 자산입니다. 자산별 거래일이 다를 수 있습니다.",
-  "facts": [
-   {
-    "label": "삼성E&A",
-    "value": "72,200.00 · 2026-12-21"
-   },
-   {
-    "label": "안랩",
-    "value": "330,000.00 · 2026-12-21"
-   }
-  ],
-  "entities": [
-   {
-    "type": "symbol",
-    "code": "028050.KS",
-    "name": "삼성E&A"
-   },
-   {
-    "type": "symbol",
-    "code": "053800.KQ",
-    "name": "안랩"
-   }
-  ],
-  "sources": [
-   {
-    "name": "Yahoo Finance · 삼성E&A",
-    "url": "https://finance.yahoo.com/quote/028050.KS/history/"
-   },
-   {
-    "name": "Yahoo Finance · 안랩",
-    "url": "https://finance.yahoo.com/quote/053800.KQ/history/"
-   }
-  ],
-  "score": 1.3,
-  "generated_at": "2026-12-23T05:40:24+09:00"
+  "generated_at": "2026-12-23T10:34:01+09:00"
  },
  {
   "id": "2026-12-23-insider-11",
@@ -616,7 +523,98 @@
    }
   ],
   "score": 1.3,
-  "generated_at": "2026-12-23T05:40:24+09:00"
+  "generated_at": "2026-12-23T10:34:01+09:00"
+ },
+ {
+  "id": "2026-12-23-market-2",
+  "date": "2026-12-23",
+  "kind": "market",
+  "title": "최근 일봉이 52주 고점에 닿은 자산 1개",
+  "lede": "수집한 마감 일봉에서 현재 값이 표시상 52주 고점과 같은 자산입니다. 자산별 거래일이 다를 수 있습니다.",
+  "facts": [
+   {
+    "label": "안랩",
+    "value": "342,500.00 · 2026-12-22"
+   }
+  ],
+  "entities": [
+   {
+    "type": "symbol",
+    "code": "053800.KQ",
+    "name": "안랩"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Yahoo Finance · 안랩",
+    "url": "https://finance.yahoo.com/quote/053800.KQ/history/"
+   }
+  ],
+  "score": 1.25,
+  "generated_at": "2026-12-23T10:34:01+09:00"
+ },
+ {
+  "id": "2026-12-23-wealth-3",
+  "date": "2026-12-23",
+  "kind": "wealth",
+  "title": "상장주식 부자 1위 이재용 25.5조 · 오늘 가장 크게 움직인 이재용 +1,452억",
+  "lede": "DART 최대주주 현황의 보유 주식에 네이버 증권 수집 가격을 곱한 상장주식 평가액 기준입니다. 상위 50명 가운데 이재용(삼성전자 등)의 평가액이 하루 +0.57% 변했습니다.",
+  "facts": [
+   {
+    "label": "1위 이재용",
+    "value": "25.5조 (삼성전자)"
+   },
+   {
+    "label": "2위 홍라희",
+    "value": "13.2조 (삼성전자)"
+   },
+   {
+    "label": "3위 조정호",
+    "value": "12.7조 (메리츠금융지주)"
+   },
+   {
+    "label": "4위 정몽구",
+    "value": "7.2조 (현대자동차)"
+   },
+   {
+    "label": "5위 정의선",
+    "value": "7.1조 (현대글로비스)"
+   }
+  ],
+  "entities": [
+   {
+    "type": "person",
+    "name": "이재용"
+   },
+   {
+    "type": "person",
+    "name": "홍라희"
+   },
+   {
+    "type": "person",
+    "name": "조정호"
+   },
+   {
+    "type": "person",
+    "name": "정몽구"
+   },
+   {
+    "type": "person",
+    "name": "정의선"
+   }
+  ],
+  "sources": [
+   {
+    "name": "금융감독원 DART 최대주주 현황",
+    "url": "https://opendart.fss.or.kr"
+   },
+   {
+    "name": "네이버 증권 (전 종목 하루치 시세)",
+    "url": "https://m.stock.naver.com"
+   }
+  ],
+  "score": 1.21,
+  "generated_at": "2026-12-23T10:34:01+09:00"
  },
  {
   "id": "2026-12-23-land-5",
@@ -665,6 +663,6 @@
    }
   ],
   "score": 0.9,
-  "generated_at": "2026-12-23T05:40:24+09:00"
+  "generated_at": "2026-12-23T10:34:01+09:00"
  }
 ]
