@@ -2,50 +2,45 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-23T06:47:14+00:00",
- "duration_s": 663.5,
+ "observed_at": "2026-12-23T08:08:34+00:00",
+ "duration_s": 2649.7,
  "key_present": true,
  "counts": {
-  "calls": 5,
-  "ok": 0,
-  "failed": 5,
-  "rows": 0,
+  "calls": 700,
+  "ok": 696,
+  "failed": 4,
+  "rows": 164380,
   "skipped_existing": 1449,
-  "pending_left": 4690,
+  "pending_left": 3995,
   "rent_apt": {
-   "regions": 219,
-   "apts": 21102,
-   "rows": 260255
+   "regions": 246,
+   "apts": 23130,
+   "rows": 311522
   },
-  "regions_with_data": 226,
-  "month_files": 2012,
+  "regions_with_data": 252,
+  "month_files": 2386,
   "complexes_ratio": 300
  },
  "errors": [
   {
-   "code": "12330",
-   "ym": "202612",
-   "error": "요청 실패: <urlopen error timed out>"
+   "code": "48123",
+   "ym": "202610",
+   "error": "요청 실패: <urlopen error _ssl.c:1001: The handshake operation timed out>"
   },
   {
-   "code": "12300",
-   "ym": "202612",
-   "error": "요청 실패: <urlopen error timed out>"
+   "code": "28155",
+   "ym": "202608",
+   "error": "요청 실패: Remote end closed connection without response"
   },
   {
-   "code": "12240",
-   "ym": "202612",
-   "error": "요청 실패: <urlopen error timed out>"
+   "code": "12850",
+   "ym": "202607",
+   "error": "요청 실패: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
   },
   {
-   "code": "12270",
-   "ym": "202612",
-   "error": "요청 실패: <urlopen error timed out>"
-  },
-  {
-   "code": "12210",
-   "ym": "202612",
-   "error": "요청 실패: <urlopen error timed out>"
+   "code": "11740",
+   "ym": "202604",
+   "error": "요청 실패: <urlopen error [Errno 104] Connection reset by peer>"
   }
  ]
 }
