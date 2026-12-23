@@ -392,7 +392,7 @@ body.sheet-open{overflow:hidden}
   .rside-hd .filters select,.rside-hd .filters .lds-pick{width:100%;min-width:0;height:var(--ea-ctl-h,40px);min-height:var(--ea-ctl-h,40px);box-sizing:border-box;font-size:13px}
   .rl-search-row{margin-top:6px}
   .rl-search-row #f-q{margin-top:0!important;height:var(--ea-ctl-h,40px)!important;min-height:var(--ea-ctl-h,40px)!important;font-size:13.5px}
-  .ea-list-sort select,.ea-list-sort .lds-pick{height:34px;min-height:34px;padding-top:0;padding-bottom:0;font-size:12.5px}
+  .ea-list-sort select,.ea-list-sort .lds-pick{height:36px;min-height:36px;padding-top:0;padding-bottom:0;font-size:12.5px}
 }
 
 /* 2026-12-23 모바일 헤더: 우측 별표 아이콘의 우측 여백을 좌측 브랜드 아이콘의 좌측 여백(14px)과 같게 — 빈 계정 슬롯과 별표 버튼 안쪽 여백만큼 검색창을 넓힌다 */
