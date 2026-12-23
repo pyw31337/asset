@@ -1,24 +1,24 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-23",
- "generated_at": "2026-12-23T11:29:39+09:00",
- "title": "담철곤 · 이화경 — 한 집안이 든 상장주식 9,764억",
+ "generated_at": "2026-12-23T16:42:41+09:00",
+ "title": "구광모 · 구본능 — 한 집안이 든 상장주식 3.3조",
  "kicker": "혈연 · 자본",
- "lede": "렛츠피플에 기록된 가족 관계(위키데이터 P22·P25·P26·P40)로 이어진 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>9,764억</b>입니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
+ "lede": "렛츠피플에 기록된 가족 관계(위키데이터 P22·P25·P26·P40)로 이어진 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>3.3조</b>입니다.",
  "theme": {
   "type": "family",
   "type_label": "혈연",
-  "key": "담철곤+이화경",
-  "label": "담철곤 · 이화경",
+  "key": "구광모+구본능",
+  "label": "구광모 · 구본능",
   "basis": "위키데이터 가족 기록(P22·P25·P26·P40) — 렛츠피플 프로필",
   "shared_corp": []
  },
  "stats": {
   "people": 2,
-  "cap_krw": 976372082600,
-  "flows": 5,
-  "dated_flows": 2,
-  "edges": 5,
+  "cap_krw": 3293141520000,
+  "flows": 3,
+  "dated_flows": 0,
+  "edges": 4,
   "family_pairs": 1,
   "corp_pairs": 0
  },
@@ -29,7 +29,7 @@
   },
   {
    "label": "신고된 상장주식",
-   "value": "9,764억"
+   "value": "3.3조"
   },
   {
    "label": "가족 연결",
@@ -43,109 +43,107 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:담철곤+이화경",
+    "id": "h:구광모+구본능",
     "kind": "hub",
     "type": "혈연",
-    "name": "담철곤 · 이화경",
+    "name": "구광모 · 구본능",
     "desc": "위키데이터 가족 기록(P22·P25·P26·P40) — 렛츠피플 프로필",
     "count": 2,
     "total": null
    },
    {
-    "id": "p:담철곤",
+    "id": "p:구광모",
     "kind": "person",
-    "name": "담철곤",
+    "name": "구광모",
     "role": "지분",
     "desc": "대한민국의 기업인",
-    "cap_krw": 457164821000,
-    "rank": 85,
-    "top_corp": "오리온홀딩스",
-    "pct": 29.92,
+    "cap_krw": 2780566259000,
+    "rank": 11,
+    "top_corp": "LG",
+    "pct": 16.6,
     "photo": null,
-    "qid": "Q22973436",
-    "people": "https://pyw31337.github.io/people/?q=%EB%8B%B4%EC%B2%A0%EA%B3%A4",
-    "source": "https://www.wikidata.org/wiki/Q22973436",
+    "qid": "Q12585346",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EA%B4%91%EB%AA%A8",
+    "source": "https://www.wikidata.org/wiki/Q12585346",
     "educations": [
-     "조지 워싱턴 대학교 마케팅학과 학사"
+     "경복초등학교",
+     "봉은중학교",
+     "영동고등학교 (서울)",
+     "로체스터 공과대학교 컴퓨터과학 학사"
     ],
-    "birth": [],
-    "family": {
-     "spouse": [
-      "이화경"
-     ]
-    }
-   },
-   {
-    "id": "p:이화경",
-    "kind": "person",
-    "name": "이화경",
-    "role": "지분 · 5%",
-    "desc": "오리온그룹 주요 간부",
-    "cap_krw": 519207261600,
-    "rank": 76,
-    "top_corp": "오리온홀딩스",
-    "pct": 33.98,
-    "photo": null,
-    "qid": "Q116694689",
-    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%ED%99%94%EA%B2%BD",
-    "source": "https://www.wikidata.org/wiki/Q116694689",
-    "educations": [
-     "이화여자대학교"
+    "birth": [
+     "서울특별시"
     ],
-    "birth": [],
     "family": {
      "father": [
-      "이양구"
-     ],
-     "spouse": [
-      "담철곤"
+      "구본능"
      ]
     }
    },
    {
-    "id": "c:이양구",
+    "id": "p:구본능",
+    "kind": "person",
+    "name": "구본능",
+    "role": "지분",
+    "desc": "대한민국의 기업가, 희성 그룹 회장",
+    "cap_krw": 512575261000,
+    "rank": 77,
+    "top_corp": "LG",
+    "pct": 3.17,
+    "photo": null,
+    "qid": "Q16177963",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EB%B3%B8%EB%8A%A5",
+    "source": "https://www.wikidata.org/wiki/Q16177963",
+    "educations": [
+     "경남중학교",
+     "경남고등학교",
+     "고려대학교 경영학 학사"
+    ],
+    "birth": [
+     "부산광역시"
+    ],
+    "family": {
+     "father": [
+      "구자경 (기업인)"
+     ]
+    }
+   },
+   {
+    "id": "c:구자경 (기업인)",
     "kind": "context",
-    "name": "이양구",
+    "name": "구자경 (기업인)",
     "rel": "부",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:담철곤+이화경",
-    "b": "p:담철곤",
+    "a": "h:구광모+구본능",
+    "b": "p:구광모",
     "type": "혈연",
-    "label": "담철곤 · 이화경",
+    "label": "구광모 · 구본능",
     "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
     "conf": "사실"
    },
    {
-    "a": "h:담철곤+이화경",
-    "b": "p:이화경",
+    "a": "h:구광모+구본능",
+    "b": "p:구본능",
     "type": "혈연",
-    "label": "담철곤 · 이화경",
+    "label": "구광모 · 구본능",
     "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
     "conf": "사실"
    },
    {
-    "a": "p:이화경",
-    "b": "p:담철곤",
-    "type": "배우자",
-    "label": "배우자",
+    "a": "p:구광모",
+    "b": "p:구본능",
+    "type": "부",
+    "label": "부",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:담철곤",
-    "b": "p:이화경",
-    "type": "배우자",
-    "label": "배우자",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   },
-   {
-    "a": "p:이화경",
-    "b": "c:이양구",
+    "a": "p:구본능",
+    "b": "c:구자경 (기업인)",
     "type": "가족",
     "label": "부",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
@@ -155,71 +153,43 @@
  },
  "flows": [
   {
-   "person": "이화경",
-   "kind": "5% 대량보유",
-   "corp": "오리온홀딩스",
-   "code": "001800",
-   "shares": 0,
-   "pct": 66.54,
-   "pct_change": 0.0,
-   "value_krw": null,
-   "date": "2026-12-10",
-   "basis": "5% 대량보유 · 주요 계약내용 변경",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000481",
-   "naver": "https://m.stock.naver.com/domestic/stock/001800"
-  },
-  {
-   "person": "이화경",
-   "kind": "5% 대량보유",
-   "corp": "오리온홀딩스",
-   "code": "001800",
-   "shares": 0,
-   "pct": 66.54,
-   "pct_change": 0.0,
-   "value_krw": null,
-   "date": "2026-11-09",
-   "basis": "5% 대량보유 · 주요 계약내용 변경",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000279",
-   "naver": "https://m.stock.naver.com/domestic/stock/001800"
-  },
-  {
-   "person": "이화경",
+   "person": "구광모",
    "kind": "지분",
-   "corp": "오리온홀딩스",
-   "code": "001800",
-   "shares": 20441121,
-   "pct": 33.98,
-   "value_krw": 519204473400,
+   "corp": "LG",
+   "code": "003550",
+   "shares": 25096717,
+   "pct": 16.6,
+   "value_krw": 2685348719000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%98%A4%EB%A6%AC%EC%98%A8%ED%99%80%EB%94%A9%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/001800"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG",
+   "naver": "https://m.stock.naver.com/domestic/stock/003550"
   },
   {
-   "person": "담철곤",
+   "person": "구본능",
    "kind": "지분",
-   "corp": "오리온홀딩스",
-   "code": "001800",
-   "shares": 17998615,
-   "pct": 29.92,
-   "value_krw": 457164821000,
+   "corp": "LG",
+   "code": "003550",
+   "shares": 4790423,
+   "pct": 3.17,
+   "value_krw": 512575261000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%98%A4%EB%A6%AC%EC%98%A8%ED%99%80%EB%94%A9%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/001800"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG",
+   "naver": "https://m.stock.naver.com/domestic/stock/003550"
   },
   {
-   "person": "이화경",
+   "person": "구광모",
    "kind": "지분",
-   "corp": "쇼박스",
-   "code": "086980",
-   "shares": 1800,
-   "pct": 0.0,
-   "value_krw": 2788200,
+   "corp": "LG씨엔에스",
+   "code": "064400",
+   "shares": 972600,
+   "pct": 1.0,
+   "value_krw": 95217540000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%87%BC%EB%B0%95%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/086980"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LG%EC%94%A8%EC%97%94%EC%97%90%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/064400"
   }
  ],
  "sources": [
@@ -241,9 +211,9 @@
  "inputs": {
   "rich_people": 300,
   "insider_rows": 558,
-  "major5_rows": 249,
+  "major5_rows": 250,
   "disclosures": 500
  },
- "theme_key": "family:담철곤+이화경",
+ "theme_key": "family:구광모+구본능",
  "backfill": false
 }
