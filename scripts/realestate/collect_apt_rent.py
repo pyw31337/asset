@@ -118,7 +118,7 @@ def summarize(cfg) -> dict:
                 s = [r[3] for v in sale6.values() for r in v if cls(r[1]) == c]
                 reg[f"jeonse{c}"] = med(j)
                 reg[f"sale{c}"] = med(s)
-                reg[f"ratio{c}"] = round(med(j) / med(s) * 100, 1) if j and s else None
+                _ratio = round(med(j) / med(s) * 100, 1) if j and s else None; reg[f"ratio{c}"] = _ratio if _ratio is None or _ratio <= 100 else None; reg.update({"guard": "확인 필요"}) if _ratio is not None and _ratio > 100 else None  # 전세가율 가드: 100% 초과는 정상 수치로 표시·집계하지 않는다 (원본 거래는 그대로 둔다)
             regions.append(reg)
             # 단지별 전세가율: 같은 단지·같은 면적대에서 전세 3건 이상, 매매 2건 이상
             by = {}
@@ -131,10 +131,10 @@ def summarize(cfg) -> dict:
                 if len(js) >= 3 and len(ss) >= 2:
                     complexes.append({"code": code, "region": f"{g['label']} {name}", "apt": apt, "size": f"{c}㎡대", "jeonse_man": med(js), "sale_man": med(ss),
                                       "ratio": round(med(js) / med(ss) * 100, 1), "n_jeonse": len(js), "n_sale": len(ss)})
-    complexes.sort(key=lambda x: -x["ratio"])
+    over_100 = [{**x, "ratio": None, "guard": "확인 필요"} for x in complexes if x["ratio"] > 100]; complexes = [x for x in complexes if x["ratio"] <= 100]; complexes.sort(key=lambda x: -x["ratio"]); over_100.sort(key=lambda x: x["apt"])  # 전세가율 가드: 100% 초과 단지는 정상 순위·통계에서 빼고 '확인 필요'로만 남긴다 (원본 거래는 그대로 둔다)
     return {"updated_at": datetime.now(KST).isoformat(timespec="seconds"), "source": "국토교통부 아파트 전월세·매매 실거래가 (공공데이터포털)",
             "note": "최근 6개월 · 금액 단위 만원 · 전세 = 월세 0원 · 전세가율 = 같은 지역(단지)·같은 면적대 전세 중위가 ÷ 매매 중위가. 100% 초과는 입력 오류 또는 깡통전세 위험 신호.",
-            "regions": regions, "high_ratio_complexes": complexes[:300], "over_100": [x for x in complexes if x["ratio"] > 100][:200]}
+            "regions": regions, "high_ratio_complexes": complexes[:300], "over_100": over_100[:200], "over_100_count": len(over_100)}
 
 
 def build_apt_rent(cfg) -> dict:
