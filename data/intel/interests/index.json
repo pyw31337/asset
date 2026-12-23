@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-23T16:42:41+09:00",
+ "updated_at": "2026-12-23T22:49:57+09:00",
  "count": 22,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
   {
    "date": "2026-12-23",
-   "title": "구광모 · 구본능 — 한 집안이 든 상장주식 3.3조",
+   "title": "담철곤 · 이화경 — 한 집안이 든 상장주식 9,994억",
    "theme_type": "family",
-   "theme_label": "구광모 · 구본능",
-   "theme_key": "family:구광모+구본능",
+   "theme_label": "담철곤 · 이화경",
+   "theme_key": "family:담철곤+이화경",
    "people": 2,
-   "cap_krw": 3293141520000,
-   "flows": 3
+   "cap_krw": 999435933200,
+   "flows": 5
   },
   {
    "date": "2026-12-22",

@@ -1,34 +1,52 @@
 {
- "updated_at": "2026-12-23T16:10:31+09:00",
+ "updated_at": "2026-12-23T21:59:45+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 114,
+  "ok": 112,
   "mismatch": [
    {
-    "symbol": "000250.KQ",
-    "name": "삼천당제약",
-    "yahoo": 186400.0,
+    "symbol": "034020.KS",
+    "name": "두산에너빌리티",
+    "yahoo": 55900.0,
     "yahoo_date": "2026-12-23",
-    "naver": 189400.0,
-    "diff_pct": -1.58,
+    "naver": 57200.0,
+    "diff_pct": -2.27,
     "ok": false
    },
    {
-    "symbol": "031980.KQ",
-    "name": "피에스케이홀딩스",
-    "yahoo": 153700.0,
+    "symbol": "010130.KS",
+    "name": "고려아연",
+    "yahoo": 1070000.0,
     "yahoo_date": "2026-12-23",
-    "naver": 155900.0,
+    "naver": 1088000.0,
+    "diff_pct": -1.65,
+    "ok": false
+   },
+   {
+    "symbol": "006800.KS",
+    "name": "미래에셋증권",
+    "yahoo": 25500.0,
+    "yahoo_date": "2026-12-23",
+    "naver": 25800.0,
+    "diff_pct": -1.16,
+    "ok": false
+   },
+   {
+    "symbol": "036930.KQ",
+    "name": "주성엔지니어링",
+    "yahoo": 140300.0,
+    "yahoo_date": "2026-12-23",
+    "naver": 142300.0,
     "diff_pct": -1.41,
     "ok": false
    },
    {
-    "symbol": "319660.KQ",
-    "name": "피에스케이",
-    "yahoo": 85200.0,
+    "symbol": "053800.KQ",
+    "name": "안랩",
+    "yahoo": 355000.0,
     "yahoo_date": "2026-12-23",
-    "naver": 86500.0,
-    "diff_pct": -1.5,
+    "naver": 351000.0,
+    "diff_pct": 1.14,
     "ok": false
    }
   ],
@@ -308,9 +326,17 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 8177,
-  "over_5x_region_ppy": 11,
+  "duplicate_rows": 8568,
+  "over_5x_region_ppy": 12,
   "samples": [
+   {
+    "region": "11650",
+    "apt": "래미안원베일리",
+    "date": "2025-08-17",
+    "area": 84.97,
+    "price_man": 715000,
+    "region_ppy3": 5422
+   },
    {
     "region": "11650",
     "apt": "래미안원베일리",
@@ -414,7 +440,7 @@
   "firm_confirmed": 1
  },
  "fundamentals_sanity": {
-  "companies": 2598,
+  "companies": 2599,
   "per_over_1000": 19,
   "pbr_over_50": 18,
   "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"
