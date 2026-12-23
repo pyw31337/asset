@@ -24,8 +24,9 @@ export async function render(root, params) {
   const askBy = new Map(); if (ask) for (const [k, v] of Object.entries(ask.items || {})) askBy.set(k, v);
 
   root.innerHTML = `<div class="rmap"><aside class="rside" id="side"><div class="dock" aria-hidden="true"></div><div class="rside-hd"><div class="crumbs" id="crumb"></div>
-      <div class="filters"><select id="f-gu" aria-label="지역"></select><select id="f-band" aria-label="면적">${Object.entries(BANDS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select><select id="f-sort" aria-label="정렬"><option value="n">거래 많은 순</option><option value="p">가격 높은 순</option><option value="c">상승률 순</option><option value="d">최근 거래 순</option><option value="a">가나다 순</option></select></div>
-      <input id="f-q" type="search" placeholder="단지명 필터" style="margin-top:8px;width:100%;height:34px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--card)"></div><div class="rside-body" id="list"></div></aside>
+      <div class="filters"><select id="f-gu" aria-label="지역"></select><select id="f-band" aria-label="면적">${Object.entries(BANDS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select></div>
+      <div class="rl-search-row"><input id="f-q" type="search" placeholder="단지명 검색"><button type="button" class="ea-search-btn" id="f-q-btn">검색</button></div>
+      <div class="ea-list-head rl-list-head"><span class="sub" id="rl-count"></span><div class="ea-list-sort"><select id="f-sort" aria-label="정렬"><option value="n">거래 많은 순</option><option value="p">가격 높은 순</option><option value="c">상승률 순</option><option value="d">최근 거래 순</option><option value="a">가나다 순</option></select></div></div></div><div class="rside-body" id="list"></div></aside>
     <div class="rmap-m"><div class="map-box" id="mapbox"></div><div class="map-hud"><div class="seg" id="mine-seg"><button type="button" class="on" data-v="1">내 집·관심 표시</button></div></div><div class="map-legend" id="mlg">빨강 = 상승 · 파랑 = 하락 · 검정 = 내 단지<br>경계: 통계청 SGIS · <a class="link" href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a> (CC BY 4.0, 단순화)</div></div></div>`;
   const $ = (s) => root.querySelector(s);
   const sel = $('#f-gu'); sel.innerHTML = [...sum.regions].sort((a, b) => (a.group_label + a.name).localeCompare(b.group_label + b.name, 'ko')).map((r) => `<option value="${r.code}">${esc(r.group_label)} ${esc(r.name)}</option>`).join('');
@@ -58,6 +59,7 @@ export async function render(root, params) {
   async function paintList() {
     const my = ++seq; const list = await guList(); if (my !== seq) return;
     const r = regions.get(S.code);
+    const rlCnt = $('#rl-count'); if (rlCnt) rlCnt.textContent = `${n(list.length)}개 단지`;
     $('#crumb').innerHTML = `<a href="#/realty" data-reset>전국</a> › <a href="#/realty?c=${S.code}">${esc(regLabel(S.code))}</a>${S.umd ? ` › <b>${esc(S.umd)}</b>` : ''}${r && r.p84_3 ? ` <span class="sub2">· 84㎡ 중위 ${eok(r.p84_3, true)} · 3개월 ${n(r.n3)}건</span>` : ''}`;
     $('#list').innerHTML = list.length ? list.slice(0, 120).map((x, i) => { const a = x.ask && x.ask.t && (x.ask.t[S.band === 'l' ? '84' : 'all'] || x.ask.t.all); return `<div class="aptrow ${S.hot === x.name + '|' + x.umd ? 'hot' : ''}" data-i="${i}"><span class="nm">${esc(x.name)} ${hasApt(x.code, x.name, x.umd) ? '<span class="badge ok">관심</span>' : ''}</span><span class="p">${priceTxt(x.st.med)}</span><span class="m">${esc(x.umd)} · 실거래 ${x.st.n}건 · ${dDot(x.st.last[0]).slice(0, 10)}${a && a.med ? ` · 호가 ${priceTxt(a.med)}` : ''}</span><span class="d ${tone(x.st.chg)}">${x.st.chg === null ? THIN : pct(x.st.chg, 1)}</span></div>`; }).join('') + (list.length > 120 ? `<p class="note" style="padding:12px 16px">상위 120개만 표시합니다. 필터로 좁혀 보세요.</p>` : '') : `<div style="padding:24px 16px">${empty('이 조건의 실거래가 없습니다', '<p>면적이나 동 선택을 바꿔 보세요.</p>')}</div>`;
     $('#list').onclick = (e) => { const row = e.target.closest('.aptrow'); if (!row) return; const x = list[+row.dataset.i]; if (x.ll && map) { map.moveTo(x.ll[0], x.ll[1], Math.max(map.view().zoom, 16)); S.hot = x.name + '|' + x.umd; } else location.hash = `#/apt/${x.code}/${encodeURIComponent(x.name)}/${encodeURIComponent(x.umd)}`; };
@@ -145,6 +147,7 @@ export async function render(root, params) {
   $('#f-band').onchange = (e) => { S.band = e.target.value; paintList(); paintMap(); };
   $('#f-sort').onchange = (e) => { S.sort = e.target.value; paintList(); };
   let t = 0; $('#f-q').oninput = (e) => { clearTimeout(t); t = setTimeout(() => { S.q = e.target.value; paintList(); paintMap(); }, 180); };
+  $('#f-q-btn').onclick = () => { S.q = $('#f-q').value; paintList(); paintMap(); $('#f-q').blur(); };
   $('#mine-seg').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; b.classList.toggle('on'); paintMap(); };
   $('#crumb').addEventListener('click', (e) => { if (e.target.closest('[data-reset]')) { e.preventDefault(); S.umd = ''; S.umds = null; map.moveTo(36.4, 127.8, 7); paintMap(); } });
   const side = $('#side'); side.querySelector('.dock').addEventListener('click', () => { side.classList.toggle('full'); });

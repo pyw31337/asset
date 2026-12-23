@@ -58,12 +58,18 @@ export async function render(root) {
       <button type="button" class="mob-pick-btn" id="mk-mob-mk" aria-haspopup="dialog"><span class="mob-pick-val">전체 거래소</span>${icon('down', 'mob-pick-ic')}</button>
     </div>
     <div class="mk-toolbar"><div class="chips desk-only" id="mk-mk"></div><span class="desk-only" style="flex:1"></span>
-      <div class="mk-search-sort">
+      <div class="mk-search-row">
         <input id="mk-q" type="search" placeholder="이름·코드·업종 검색" value="${esc(S.q)}">
+        <button type="button" class="ea-search-btn" id="mk-q-btn">검색</button>
+      </div>
+    </div>
+    <div class="ea-list-head">
+      <span class="sub" id="mk-count"></span>
+      <div class="ea-list-sort">
         <label class="sr" for="mk-sort">정렬</label>
         <select id="mk-sort" class="btn">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${v[0]}순</option>`).join('')}</select>
       </div>
-      <span class="sub desk-only" id="mk-count"></span></div>
+    </div>
     <div id="mk-body"></div>
     <p class="note" style="margin-top:12px">시세는 직전 거래일 종가 기준일 수 있습니다. 시가총액: 국내 억원·미국 백만달러(원본 단위를 환산). ETF 괴리 = 현재가와 순자산가치(NAV)의 차이. 차트와 분석은 대표 종목·보유 종목부터 제공합니다.</p></div>`;
   root.querySelector('#mk-tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (!b) return; S.tab = b.dataset.t; S.mk = ''; S.shown = 50; S.sort = 'cap'; root.querySelector('#mk-sort').value = 'cap'; paint(); });
@@ -84,6 +90,7 @@ export async function render(root) {
   });
   root.querySelector('#mk-sort').addEventListener('change', (e) => { S.sort = e.target.value; S.shown = 50; paint(); });
   let t = 0; root.querySelector('#mk-q').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { S.q = e.target.value; S.shown = 50; paint(); }, 160); });
+  root.querySelector('#mk-q-btn').addEventListener('click', () => { const inp = root.querySelector('#mk-q'); S.q = inp.value; S.shown = 50; paint(); inp.blur(); });
   root.querySelector('#mk-body').addEventListener('click', (e) => { if (e.target.closest('[data-star]')) return; const tr = e.target.closest('tr[data-k]'); if (tr) location.hash = '#/s/' + encodeURIComponent(tr.dataset.k); });
   paint();
 }
