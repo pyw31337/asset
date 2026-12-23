@@ -1,6 +1,6 @@
 // 시장 — 국내·미국 상장 종목과 ETF 전체를 훑어보는 탐색 화면(약 1.1만 종목).
 import { esc, n, pct, tone, won, universe, isKR, hasSym, ago } from '../core.js';
-import { px, symStar, empty } from '../ui.js';
+import { px, symStar, empty, icon, openFilterSheet } from '../ui.js';
 
 const TABS = [
   ['kr', '국내 주식', (r) => r.t === 'stock' && isKR(r.m)],
@@ -18,9 +18,11 @@ const sector = (r) => { if (!r.x) return ''; const p = String(r.x).split('|'); r
 
 export async function render(root) {
   const uni = await universe();
+  let curMarks = [];
   const paint = () => {
     const tab = TABS.find((t) => t[0] === S.tab); let rows = uni._rows.filter(tab[2]);
     const marks = [...new Set(rows.map((r) => r.m))];
+    curMarks = marks;
     if (S.mk && !marks.includes(S.mk)) S.mk = '';
     if (S.mk) rows = rows.filter((r) => r.m === S.mk);
     const q = S.q.trim().toLowerCase();
@@ -36,17 +38,47 @@ export async function render(root) {
     root.querySelector('#mk-count').textContent = `${n(rows.length)}개`;
     root.querySelectorAll('#mk-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.t === S.tab));
     root.querySelector('#mk-mk').innerHTML = '<button type="button" class="chip ' + (S.mk ? '' : 'on') + '" data-mk="">전체</button>' + marks.map((m) => `<button type="button" class="chip ${S.mk === m ? 'on' : ''}" data-mk="${esc(m)}">${esc(m)}</button>`).join('');
+    const mobTab = root.querySelector('#mk-mob-tab');
+    const mobMk = root.querySelector('#mk-mob-mk');
+    if (mobTab) mobTab.querySelector('.mob-pick-val').textContent = tab[1];
+    if (mobMk) {
+      mobMk.querySelector('.mob-pick-val').textContent = S.mk || '전체 거래소';
+      mobMk.classList.toggle('active', !!S.mk);
+      mobMk.hidden = marks.length <= 1;
+    }
     const more = root.querySelector('#more'); if (more) more.onclick = () => { S.shown += 100; paint(); };
   };
-  root.innerHTML = `<div class="page"><div class="page-hd"><div><h1>시장</h1><p>국내·미국 상장 종목과 ETF ${n(uni._rows.length)}개 · ${esc(uni.source || '')} · ${esc(ago(uni.updated_at))} 갱신</p></div></div>
-    <div class="seg" id="mk-tabs" role="tablist" style="margin-bottom:12px">${TABS.map((t) => `<button type="button" data-t="${t[0]}" role="tab">${t[1]}</button>`).join('')}</div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><div class="chips" id="mk-mk"></div><span style="flex:1"></span>
-      <label class="sr" for="mk-sort">정렬</label><select id="mk-sort" class="btn" style="padding:0 10px;height:34px">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${v[0]}순</option>`).join('')}</select>
-      <input id="mk-q" type="search" placeholder="이름·코드·업종 필터" value="${esc(S.q)}" style="height:34px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);min-width:180px"> <span class="sub" id="mk-count"></span></div>
+  root.innerHTML = `<div class="page"><div class="page-hd"><div><h1>시장</h1><p class="mob-hide">국내·미국 상장 종목과 ETF ${n(uni._rows.length)}개 · ${esc(uni.source || '')} · ${esc(ago(uni.updated_at))} 갱신</p></div></div>
+    <div class="seg desk-only" id="mk-tabs" role="tablist" style="margin-bottom:12px">${TABS.map((t) => `<button type="button" data-t="${t[0]}" role="tab">${t[1]}</button>`).join('')}</div>
+    <div class="mob-pick-row mob-only" style="margin-bottom:8px">
+      <button type="button" class="mob-pick-btn active" id="mk-mob-tab" aria-haspopup="dialog"><span class="mob-pick-val">국내 주식</span>${icon('down', 'mob-pick-ic')}</button>
+      <button type="button" class="mob-pick-btn" id="mk-mob-mk" aria-haspopup="dialog"><span class="mob-pick-val">전체 거래소</span>${icon('down', 'mob-pick-ic')}</button>
+    </div>
+    <div class="mk-toolbar"><div class="chips desk-only" id="mk-mk"></div><span class="desk-only" style="flex:1"></span>
+      <div class="mk-search-sort">
+        <input id="mk-q" type="search" placeholder="이름·코드·업종 검색" value="${esc(S.q)}">
+        <label class="sr" for="mk-sort">정렬</label>
+        <select id="mk-sort" class="btn">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${v[0]}순</option>`).join('')}</select>
+      </div>
+      <span class="sub desk-only" id="mk-count"></span></div>
     <div id="mk-body"></div>
     <p class="note" style="margin-top:12px">시세는 직전 거래일 종가 기준일 수 있습니다. 시가총액: 국내 억원·미국 백만달러(원본 단위를 환산). ETF 괴리 = 현재가와 순자산가치(NAV)의 차이. 차트와 분석은 대표 종목·보유 종목부터 제공합니다.</p></div>`;
   root.querySelector('#mk-tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-t]'); if (!b) return; S.tab = b.dataset.t; S.mk = ''; S.shown = 50; S.sort = 'cap'; root.querySelector('#mk-sort').value = 'cap'; paint(); });
   root.querySelector('#mk-mk').addEventListener('click', (e) => { const b = e.target.closest('button[data-mk]'); if (!b) return; S.mk = b.dataset.mk; S.shown = 50; paint(); });
+  root.querySelector('#mk-mob-tab').addEventListener('click', () => {
+    openFilterSheet({
+      title: '시장 구분',
+      items: TABS.map(([id, label]) => ({ value: id, label, active: S.tab === id })),
+      onSelect: (id) => { S.tab = id; S.mk = ''; S.shown = 50; S.sort = 'cap'; root.querySelector('#mk-sort').value = 'cap'; paint(); },
+    });
+  });
+  root.querySelector('#mk-mob-mk').addEventListener('click', () => {
+    openFilterSheet({
+      title: '거래소 선택',
+      items: [{ value: '', label: '전체 거래소', active: S.mk === '' }, ...curMarks.map((m) => ({ value: m, label: m, active: S.mk === m }))],
+      onSelect: (m) => { S.mk = m; S.shown = 50; paint(); },
+    });
+  });
   root.querySelector('#mk-sort').addEventListener('change', (e) => { S.sort = e.target.value; S.shown = 50; paint(); });
   let t = 0; root.querySelector('#mk-q').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { S.q = e.target.value; S.shown = 50; paint(); }, 160); });
   root.querySelector('#mk-body').addEventListener('click', (e) => { if (e.target.closest('[data-star]')) return; const tr = e.target.closest('tr[data-k]'); if (tr) location.hash = '#/s/' + encodeURIComponent(tr.dataset.k); });

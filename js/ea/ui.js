@@ -68,5 +68,77 @@ export function promptLogin() {
   const b = document.createElement('button'); b.setAttribute('data-lauth', 'login'); b.hidden = true; document.body.appendChild(b); b.click(); b.remove();
 }
 
+
+/** 모바일 백드롭 바텀시트 필터 선택기 — 탭 즉시 적용·닫힘, 백드롭/Esc 닫힘, 바디 스크롤 잠금. */
+export function openFilterSheet({ title, subtitle = '', items = [], searchable = false, searchPlaceholder = '검색…', selectedChips = [], onSelect, onClose } = {}) {
+  const prev = document.activeElement;
+  const back = document.createElement('div');
+  back.className = 'sheet-back';
+  back.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title || '선택')}">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-hd"><div><h3>${esc(title || '선택')}</h3>${subtitle ? `<p class="sub">${esc(subtitle)}</p>` : ''}</div><button type="button" class="iconbtn sheet-x" data-sheet-close aria-label="닫기">${icon('x')}</button></div>
+    ${searchable ? `<div class="sheet-search-wrap">${icon('search')}<input type="search" class="sheet-search" placeholder="${esc(searchPlaceholder)}" aria-label="${esc(searchPlaceholder)}" autocomplete="off"></div>` : ''}
+    ${selectedChips.length ? `<div class="sheet-sel">${selectedChips.map((c) => `<button type="button" class="chip on" data-val="${esc(c.value)}"${c.color ? ` style="background:${c.color};color:#fff"` : ''}>${esc(c.label)} ✕</button>`).join('')}</div>` : ''}
+    <div class="sheet-list" role="listbox"></div>
+  </div>`;
+  document.body.appendChild(back);
+  document.body.classList.add('sheet-open');
+
+  const listEl = back.querySelector('.sheet-list');
+  const searchEl = back.querySelector('.sheet-search');
+
+  const renderList = (q = '') => {
+    const kw = q.trim().toLowerCase();
+    const filtered = kw
+      ? items.filter((it) => String(it.label || '').toLowerCase().includes(kw) || String(it.group || '').toLowerCase().includes(kw) || String(it.value || '').toLowerCase().includes(kw))
+      : items;
+    if (!filtered.length) {
+      listEl.innerHTML = '<p class="sheet-empty">일치하는 항목이 없습니다.</p>';
+      return;
+    }
+    let html = '';
+    let lastGroup = null;
+    for (const it of filtered) {
+      if (it.group && it.group !== lastGroup) {
+        html += `<div class="sheet-grp">${esc(it.group)}</div>`;
+        lastGroup = it.group;
+      }
+      html += `<button type="button" class="sheet-opt${it.active ? ' on' : ''}" role="option" aria-selected="${it.active ? 'true' : 'false'}" data-val="${esc(it.value)}">
+        <span class="sheet-opt-l">${esc(it.label)}${it.meta ? `<small class="sub">${esc(it.meta)}</small>` : ''}</span>
+        <span class="sheet-chk" aria-hidden="true">${it.active ? '✓' : ''}</span>
+      </button>`;
+    }
+    listEl.innerHTML = html;
+  };
+  renderList('');
+
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    back.remove();
+    document.body.classList.remove('sheet-open');
+    document.removeEventListener('keydown', onKey);
+    if (prev && typeof prev.focus === 'function') prev.focus();
+    if (onClose) onClose();
+  };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  back.addEventListener('click', (e) => {
+    if (e.target === back || e.target.closest('[data-sheet-close]')) { close(); return; }
+    const btn = e.target.closest('[data-val]');
+    if (btn) {
+      const val = btn.dataset.val;
+      close();
+      if (onSelect) onSelect(val);
+    }
+  });
+  if (searchEl) {
+    searchEl.addEventListener('input', () => renderList(searchEl.value));
+    setTimeout(() => searchEl.focus(), 30);
+  }
+  return { el: back.firstElementChild, close };
+}
+
 export const COLORS = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)', 'var(--c7)'];
 export { esc, signedIn };

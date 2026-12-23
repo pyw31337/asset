@@ -18,7 +18,7 @@ export async function render(root) {
   const heads = HEAD.map((k) => snap._idx.get(k)).filter(Boolean);
   const regs = re ? [...re.regions].filter((r) => r.p84_3 && r.n3 >= 30 && r.ppy3_yoy !== null).sort((a, b) => b.ppy3_yoy - a.ppy3_yoy) : [];
   root.innerHTML = `<div class="page">
-    <div class="page-hd"><div><h1>오늘의 자산</h1><p>${dDot(String(snap.updated_at).slice(0, 10))} 기준 · ${esc(ago(snap.fetched_at || snap.updated_at))} 갱신</p></div></div>
+    <div class="page-hd"><div><h1>오늘의 자산</h1><p class="mob-hide">${dDot(String(snap.updated_at).slice(0, 10))} 기준 · ${esc(ago(snap.fetched_at || snap.updated_at))} 갱신</p></div></div>
     <div class="ticker" aria-label="주요 시세">${heads.map((it) => `<a class="tk" href="#/i/${encodeURIComponent(it.y)}"><b>${esc(it.name)}</b><span class="v">${curOf(it) ? px(it.last, curOf(it)) : n(it.last, 2)}</span><span class="c ${tone(it.chg1d)}">${pct(it.chg1d)}</span></a>`).join('')}</div>
     <section class="block"><div class="sec-hd"><h2>시장 움직임</h2><div class="seg" id="mvseg" role="tablist"><button class="on" data-mk="KR" type="button">국내 대형주</button><button data-mk="US" type="button">미국 대형주</button></div></div><div class="card" id="mv">${movers(uni, 'KR')}</div><p class="note" style="margin-top:8px">시가총액 상위 종목 중 오늘 등락률 기준. 수집: 네이버 증권.</p></section>
     <section class="block"><div class="sec-hd"><h2>투자지표</h2><a href="#/indicators">전체 지표 →</a></div>
