@@ -66,6 +66,8 @@ export async function render(root) {
         value: it.y,
         label: it.name,
         group: grpLabel.get(it.group) || it.group,
+        groupCount: poolItems.filter((x) => x.group === it.group).length,
+        count: it.n ?? null, countLabel: '기록', countUnit: '일',
         active: saved.sel.includes(it.y),
       })),
       onSelect: (k) => toggleKey(k),

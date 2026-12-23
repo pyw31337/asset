@@ -335,3 +335,17 @@ body.sheet-open{overflow:hidden}
   .rside-hd .filters select{width:100%;min-width:0;height:32px;padding:0 18px 0 5px;font-size:12px;background-position:right 4px center}
   #f-q{margin-top:6px!important;height:32px!important;font-size:13px}
 }
+
+/* 툴바 필드 높이 통일 — 검색창·백드롭 필터 버튼·정렬 버튼(공용 .lds-pick 40px)을 모두 40px 로 */
+:root{--ea-ctl-h:40px}
+.mob-pick-btn{height:var(--ea-ctl-h);min-height:var(--ea-ctl-h);box-sizing:border-box}
+.mk-search-sort #mk-q,.mk-search-sort .lds-pick{height:var(--ea-ctl-h);min-height:var(--ea-ctl-h);box-sizing:border-box}
+@media (max-width:767px){
+  .mk-search-sort #mk-q,.mk-search-sort #mk-sort,.mk-search-sort .lds-pick{height:var(--ea-ctl-h);min-height:var(--ea-ctl-h);box-sizing:border-box}
+}
+/* 백드롭 시트: 좌측 라벨 · 우측 작은 등록 건수 */
+.sheet-opt-r{display:inline-flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.sheet-cnt{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap;flex:none}
+.sheet-cnt small{font-size:12px;margin-left:1px}
+.sheet-opt.on .sheet-cnt{color:var(--ink)}
+.sheet-grp{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
