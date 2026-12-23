@@ -100,12 +100,12 @@ export function openFilterSheet({ title, subtitle = '', items = [], searchable =
     let lastGroup = null;
     for (const it of filtered) {
       if (it.group && it.group !== lastGroup) {
-        html += `<div class="sheet-grp">${esc(it.group)}</div>`;
+        html += `<div class="sheet-grp"><span>${esc(it.group)}</span>${it.groupCount != null ? `<span class="sheet-cnt">${n(it.groupCount)}</span>` : ''}</div>`;
         lastGroup = it.group;
       }
       html += `<button type="button" class="sheet-opt${it.active ? ' on' : ''}" role="option" aria-selected="${it.active ? 'true' : 'false'}" data-val="${esc(it.value)}">
         <span class="sheet-opt-l">${esc(it.label)}${it.meta ? `<small class="sub">${esc(it.meta)}</small>` : ''}</span>
-        <span class="sheet-chk" aria-hidden="true">${it.active ? '✓' : ''}</span>
+        <span class="sheet-opt-r">${it.count != null && it.count !== '' ? `<span class="sheet-cnt" aria-label="${esc(it.countLabel || '등록')} ${n(it.count)}${esc(it.countUnit || '개')}">${n(it.count)}${it.countUnit ? `<small>${esc(it.countUnit)}</small>` : ''}</span>` : ''}<span class="sheet-chk" aria-hidden="true">${it.active ? '✓' : ''}</span></span>
       </button>`;
     }
     listEl.innerHTML = html;

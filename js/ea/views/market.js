@@ -19,6 +19,9 @@ const sector = (r) => { if (!r.x) return ''; const p = String(r.x).split('|'); r
 export async function render(root) {
   const uni = await universe();
   let curMarks = [];
+  // 백드롭 시트 우측 건수 — 목록과 같은 기준(현재가 있는 종목)으로 실제 등록 종목 수를 센다.
+  const priced = uni._rows.filter((r) => r.p !== null && r.p !== undefined);
+  const tabCount = (f) => priced.filter(f).length;
   const paint = () => {
     const tab = TABS.find((t) => t[0] === S.tab); let rows = uni._rows.filter(tab[2]);
     const marks = [...new Set(rows.map((r) => r.m))];
@@ -68,14 +71,14 @@ export async function render(root) {
   root.querySelector('#mk-mob-tab').addEventListener('click', () => {
     openFilterSheet({
       title: '시장 구분',
-      items: TABS.map(([id, label]) => ({ value: id, label, active: S.tab === id })),
+      items: TABS.map(([id, label, f]) => ({ value: id, label, count: tabCount(f), active: S.tab === id })),
       onSelect: (id) => { S.tab = id; S.mk = ''; S.shown = 50; S.sort = 'cap'; root.querySelector('#mk-sort').value = 'cap'; paint(); },
     });
   });
   root.querySelector('#mk-mob-mk').addEventListener('click', () => {
     openFilterSheet({
       title: '거래소 선택',
-      items: [{ value: '', label: '전체 거래소', active: S.mk === '' }, ...curMarks.map((m) => ({ value: m, label: m, active: S.mk === m }))],
+      items: (() => { const inTab = priced.filter(TABS.find((t) => t[0] === S.tab)[2]); return [{ value: '', label: '전체 거래소', count: inTab.length, active: S.mk === '' }, ...curMarks.map((m) => ({ value: m, label: m, count: inTab.filter((r) => r.m === m).length, active: S.mk === m }))]; })(),
       onSelect: (m) => { S.mk = m; S.shown = 50; paint(); },
     });
   });
