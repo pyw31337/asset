@@ -1,5 +1,5 @@
 // 단지 상세 — 실거래 추이 · 호가(직방, 일 단위) · 전세 · 단지 정보. 호갱노노·네이버부동산이 보여 주는 것을 공개 자료로 이어 붙입니다.
-import { esc, n, pct, tone, eok, dDot, median, reSummary, reApt, reRent, aptInfo, askIndex, askDetail, aptKey, shiftDays } from '../core.js';
+import { esc, n, pct, tone, eok, dDot, median, reSummary, reApt, reRent, aptInfo, askIndex, askDetail, aptKey, shiftDays, jeonseRatioLabel } from '../core.js';
 import { line } from '../chart.js';
 import { aptStats, pickApt, areasOf, mainArea, ofArea, byUmd, norm, THIN } from '../apts.js';
 import { aptStar, empty } from '../ui.js';
@@ -43,7 +43,7 @@ export async function render(root, params, app) {
     const bandKey = a ? (a >= 96 ? 'big' : a >= 80 ? '84' : a >= 56 ? '59' : 'all') : 'all';
     const ak = askD && askD.days && askD.days.length ? askD.days[askD.days.length - 1] : null; const ask1 = ak && ak.A1 && (ak.A1[bandKey] || ak.A1.all);
     const jeon = rentRows.filter((r) => (a ? Math.round(r[1]) === a : true) && r[3] > 0); const jm = jeon.length ? median(jeon.sort((x, y) => (x[0] < y[0] ? 1 : -1)).slice(0, 6).map((r) => r[3])) : null;
-    $('#pb').innerHTML = s ? `<div class="pricebox"><div><small>실거래 중위 (${s.nRecent ? `최근 4개월 ${s.nRecent}건` : `최근 4개월 거래 없음 · 마지막 ${Math.min(3, s.n)}건`})</small><b>${eok(s.med)}</b> ${s.chg !== null ? `<span class="${tone(s.chg)}" style="font-weight:700" title="그 앞 6개월의 같은 면적 거래와 비교">${pct(s.chg, 1)}</span>` : THIN}</div><div><small>마지막 거래</small><b>${eok(s.last[3])}</b> <span class="sub">${dDot(s.last[0])} · ${s.last[2]}층</span></div><div><small>최고가 (기록 기간)</small><b>${eok(s.hi)}</b></div>${ask1 ? `<div><small>호가 중위 (매매 ${ask1.n}건)</small><b>${eok(ask1.med)}</b> <span class="${tone(ask1.med - s.med)}" style="font-weight:700">${pct((ask1.med / s.med - 1) * 100, 1)}</span></div>` : ''}${jm ? `<div><small>전세 중위</small><b>${eok(jm)}</b> <span class="sub">전세가율 ${n(jm / s.med * 100, 0)}%</span></div>` : ''}</div>` : '<p class="sub" style="margin-top:12px">이 면적의 거래가 없습니다.</p>';
+    $('#pb').innerHTML = s ? `<div class="pricebox"><div><small>실거래 중위 (${s.nRecent ? `최근 4개월 ${s.nRecent}건` : `최근 4개월 거래 없음 · 마지막 ${Math.min(3, s.n)}건`})</small><b>${eok(s.med)}</b> ${s.chg !== null ? `<span class="${tone(s.chg)}" style="font-weight:700" title="그 앞 6개월의 같은 면적 거래와 비교">${pct(s.chg, 1)}</span>` : THIN}</div><div><small>마지막 거래</small><b>${eok(s.last[3])}</b> <span class="sub">${dDot(s.last[0])} · ${s.last[2]}층</span></div><div><small>최고가 (기록 기간)</small><b>${eok(s.hi)}</b></div>${ask1 ? `<div><small>호가 중위 (매매 ${ask1.n}건)</small><b>${eok(ask1.med)}</b> <span class="${tone(ask1.med - s.med)}" style="font-weight:700">${pct((ask1.med / s.med - 1) * 100, 1)}</span></div>` : ''}${jm ? `<div><small>전세 중위</small><b>${eok(jm)}</b> <span class="sub">전세가율 ${jeonseRatioLabel(Math.round(jm / s.med * 100))}</span></div>` : ''}</div>` : '<p class="sub" style="margin-top:12px">이 면적의 거래가 없습니다.</p>';
     // 일 단위 중위가 + 30일 이동 중위
     const byD = new Map(); for (const r of sub) if (!r[4]) (byD.get(r[0]) || byD.set(r[0], []).get(r[0])).push(r[3]);
     const ds = [...byD.entries()].sort((x, y) => (x[0] < y[0] ? -1 : 1)).map(([d, v]) => ({ d, v: median(v) }));
