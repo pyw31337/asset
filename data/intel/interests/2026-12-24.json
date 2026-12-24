@@ -1,25 +1,25 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-24",
- "generated_at": "2026-12-24T12:27:34+09:00",
- "title": "HD현대 — 지분이 겹치는 4명, 4.0조",
+ "generated_at": "2026-12-24T22:54:49+09:00",
+ "title": "GS — 지분이 겹치는 4명, 1.2조",
  "kicker": "한 회사 · 자본",
- "lede": "렛츠에셋 DART 자료에 <b>HD현대</b> 지분·매매가 함께 나오는 사람 중 <b>4명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>4.0조</b>입니다. 이 가운데 <b>5쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>3건</b>입니다.",
+ "lede": "렛츠에셋 DART 자료에 <b>GS</b> 지분·매매가 함께 나오는 사람 중 <b>4명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>1.2조</b>입니다. 이 가운데 <b>3쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>1건</b>입니다.",
  "theme": {
   "type": "corp",
   "type_label": "한 회사",
-  "key": "HD현대",
-  "label": "HD현대",
+  "key": "GS",
+  "label": "GS",
   "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
   "shared_corp": []
  },
  "stats": {
   "people": 4,
-  "cap_krw": 3983465553500,
-  "flows": 6,
-  "dated_flows": 3,
-  "edges": 15,
-  "family_pairs": 5,
+  "cap_krw": 1204410598350,
+  "flows": 9,
+  "dated_flows": 1,
+  "edges": 13,
+  "family_pairs": 3,
   "corp_pairs": 6
  },
  "facts": [
@@ -29,11 +29,11 @@
   },
   {
    "label": "신고된 상장주식",
-   "value": "4.0조"
+   "value": "1.2조"
   },
   {
    "label": "가족 연결",
-   "value": "5쌍"
+   "value": "3쌍"
   },
   {
    "label": "공동 지분",
@@ -43,274 +43,244 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:HD현대",
+    "id": "h:GS",
     "kind": "hub",
     "type": "한 회사",
-    "name": "HD현대",
+    "name": "GS",
     "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
     "count": 4,
     "total": null
    },
    {
-    "id": "p:김명수",
+    "id": "p:허서홍",
     "kind": "person",
-    "name": "김명수",
-    "role": "임원",
-    "desc": "대한민국의 기업인",
-    "cap_krw": 0,
-    "rank": null,
-    "top_corp": "HD현대",
-    "pct": null,
-    "photo": null,
-    "qid": "Q31178947",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EB%AA%85%EC%88%98",
-    "source": "https://www.wikidata.org/wiki/Q31178947",
-    "educations": [
-     "서울수송국민학교",
-     "경복중학교",
-     "경복고등학교",
-     "서울대학교 행정학과 학사"
-    ],
-    "birth": [
-     "일제강점기 충청남도 보령군"
-    ],
-    "family": {}
-   },
-   {
-    "id": "p:정기선",
-    "kind": "person",
-    "name": "정기선",
+    "name": "허서홍",
     "role": "지분",
     "desc": "대한민국의 기업인",
-    "cap_krw": 1177099600500,
-    "rank": 31,
-    "top_corp": "HD현대",
-    "pct": 9.67,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Kisun.jpg?width=320",
-    "qid": "Q55734052",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EA%B8%B0%EC%84%A0",
-    "source": "https://www.wikidata.org/wiki/Q55734052",
-    "educations": [
-     "대일외국어고등학교",
-     "Stanford Graduate School of Business",
-     "연세대학교 경제학 학사",
-     "스탠퍼드대학교 경영대학원 경영학 석사"
-    ],
-    "birth": [
-     "대한민국 서울특별시 종로구"
-    ],
-    "family": {
-     "father": [
-      "정몽준"
-     ],
-     "mother": [
-      "김영명"
-     ],
-     "spouse": [
-      "정현선"
-     ]
-    }
-   },
-   {
-    "id": "p:정몽준",
-    "kind": "person",
-    "name": "정몽준",
-    "role": "지분 · 5%",
-    "desc": "정치인 가문이며, 기업인",
-    "cap_krw": 2806365953000,
-    "rank": 11,
-    "top_corp": "HD현대",
-    "pct": 23.05,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Mong-joon_%283x4_cropped%29.jpg?width=320",
-    "qid": "Q490114",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EC%A4%80",
-    "source": "https://www.wikidata.org/wiki/Q490114",
-    "educations": [
-     "서울장충국민학교",
-     "중앙중학교",
-     "중앙고등학교",
-     "서울대학교 경제학 학사"
-    ],
-    "birth": [
-     "부산광역시"
-    ],
-    "family": {
-     "father": [
-      "정주영"
-     ],
-     "mother": [
-      "변중석"
-     ],
-     "spouse": [
-      "김영명"
-     ]
-    }
-   },
-   {
-    "id": "p:조영철",
-    "kind": "person",
-    "name": "조영철",
-    "role": "임원",
-    "desc": "파이오링크 파이오링크 대표이사",
-    "cap_krw": 0,
-    "rank": null,
-    "top_corp": "HD현대",
-    "pct": null,
+    "cap_krw": 183472500000,
+    "rank": 202,
+    "top_corp": "GS",
+    "pct": 2.69,
     "photo": null,
-    "qid": "elite-1f8a08fdfccd",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A1%B0%EC%98%81%EC%B2%A0",
-    "source": "https://www.wikidata.org/wiki/elite-1f8a08fdfccd",
-    "educations": [],
+    "qid": "Q79404445",
+    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%84%9C%ED%99%8D",
+    "source": "https://www.wikidata.org/wiki/Q79404445",
+    "educations": [
+     "서울대학교 서양사학과 학사",
+     "대일외고",
+     "미국 스탠퍼드 대학교대학원 MBA"
+    ],
     "birth": [],
     "family": {}
    },
    {
-    "id": "c:김영명",
-    "kind": "context",
-    "name": "김영명",
-    "rel": "모",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+    "id": "p:허세홍",
+    "kind": "person",
+    "name": "허세홍",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 160269000000,
+    "rank": 229,
+    "top_corp": "GS",
+    "pct": 2.37,
+    "photo": null,
+    "qid": "Q65319711",
+    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%84%B8%ED%99%8D",
+    "source": "https://www.wikidata.org/wiki/Q65319711",
+    "educations": [
+     "스탠퍼드 대학교",
+     "미국 스탠퍼드 대학교경영대학원 석사"
+    ],
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {
+     "spouse": [
+      "이희정"
+     ]
+    }
    },
    {
-    "id": "c:정현선",
+    "id": "p:허준홍",
+    "kind": "person",
+    "name": "허준홍",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 380938386000,
+    "rank": 104,
+    "top_corp": "GS",
+    "pct": 4.67,
+    "photo": null,
+    "qid": "Q69696417",
+    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%A4%80%ED%99%8D",
+    "source": "https://www.wikidata.org/wiki/Q69696417",
+    "educations": [
+     "보성고등학교",
+     "고려대학교 경영학 학사",
+     "미국 콜로라도 대학교대학원 경제학 석사",
+     "미국 콜로라도 대학교대학원 석사"
+    ],
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {
+     "spouse": [
+      "유재상"
+     ]
+    }
+   },
+   {
+    "id": "p:허창수",
+    "kind": "person",
+    "name": "허창수",
+    "role": "지분 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 479730712350,
+    "rank": 84,
+    "top_corp": "GS",
+    "pct": 4.68,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Huh_Chang-Soo_%28cropped%29.jpg?width=320",
+    "qid": "Q11286023",
+    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%B0%BD%EC%88%98",
+    "source": "https://www.wikidata.org/wiki/Q11286023",
+    "educations": [
+     "경남고등학교",
+     "고려대학교 경영학 학사",
+     "세인트루이스 대학교 경영대학원 경영학 석사"
+    ],
+    "birth": [
+     "진주시"
+    ],
+    "family": {
+     "spouse": [
+      "이주영"
+     ]
+    }
+   },
+   {
+    "id": "c:이희정",
     "kind": "context",
-    "name": "정현선",
+    "name": "이희정",
     "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:정주영",
+    "id": "c:유재상",
     "kind": "context",
-    "name": "정주영",
-    "rel": "부",
+    "name": "유재상",
+    "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:변중석",
+    "id": "c:이주영",
     "kind": "context",
-    "name": "변중석",
-    "rel": "모",
+    "name": "이주영",
+    "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:HD현대",
-    "b": "p:김명수",
+    "a": "h:GS",
+    "b": "p:허서홍",
     "type": "한 회사",
-    "label": "HD현대",
+    "label": "GS",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:HD현대",
-    "b": "p:정기선",
+    "a": "h:GS",
+    "b": "p:허세홍",
     "type": "한 회사",
-    "label": "HD현대",
+    "label": "GS",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:HD현대",
-    "b": "p:정몽준",
+    "a": "h:GS",
+    "b": "p:허준홍",
     "type": "한 회사",
-    "label": "HD현대",
+    "label": "GS",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:HD현대",
-    "b": "p:조영철",
+    "a": "h:GS",
+    "b": "p:허창수",
     "type": "한 회사",
-    "label": "HD현대",
+    "label": "GS",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "p:정기선",
-    "b": "p:정몽준",
-    "type": "가족",
-    "label": "부",
-    "evidence": "위키데이터 가족 기록",
-    "conf": "사실"
-   },
-   {
-    "a": "p:김명수",
-    "b": "p:정기선",
+    "a": "p:허서홍",
+    "b": "p:허세홍",
     "type": "공동 지분",
-    "label": "HD현대",
-    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
+    "label": "GS",
+    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:김명수",
-    "b": "p:정몽준",
+    "a": "p:허서홍",
+    "b": "p:허준홍",
     "type": "공동 지분",
-    "label": "HD현대",
-    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
+    "label": "GS",
+    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:김명수",
-    "b": "p:조영철",
+    "a": "p:허서홍",
+    "b": "p:허창수",
     "type": "공동 지분",
-    "label": "HD현대",
-    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
+    "label": "GS",
+    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:정기선",
-    "b": "p:정몽준",
+    "a": "p:허세홍",
+    "b": "p:허준홍",
     "type": "공동 지분",
-    "label": "HD현대",
-    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
+    "label": "GS",
+    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:정기선",
-    "b": "p:조영철",
+    "a": "p:허세홍",
+    "b": "p:허창수",
     "type": "공동 지분",
-    "label": "HD현대",
-    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
+    "label": "GS",
+    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:정몽준",
-    "b": "p:조영철",
+    "a": "p:허준홍",
+    "b": "p:허창수",
     "type": "공동 지분",
-    "label": "HD현대",
-    "evidence": "DART 공시에 두 사람의 HD현대 지분·매매가 함께 있다",
+    "label": "GS",
+    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:정기선",
-    "b": "c:김영명",
-    "type": "가족",
-    "label": "모",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   },
-   {
-    "a": "p:정기선",
-    "b": "c:정현선",
+    "a": "p:허세홍",
+    "b": "c:이희정",
     "type": "가족",
     "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:정몽준",
-    "b": "c:정주영",
+    "a": "p:허준홍",
+    "b": "c:유재상",
     "type": "가족",
-    "label": "부",
+    "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:정몽준",
-    "b": "c:변중석",
+    "a": "p:허창수",
+    "b": "c:이주영",
     "type": "가족",
-    "label": "모",
+    "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    }
@@ -318,85 +288,122 @@
  },
  "flows": [
   {
-   "person": "조영철",
-   "kind": "임원·주요주주",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 2460,
-   "pct": 0.0,
-   "pct_change": 0.0,
-   "value_krw": 379086000,
-   "date": "2026-11-24",
-   "basis": "부회장",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000300",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
-  },
-  {
-   "person": "김명수",
-   "kind": "임원·주요주주",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 883,
-   "pct": 0.0,
-   "pct_change": 0.0,
-   "value_krw": 136070300,
-   "date": "2026-12-01",
-   "basis": "부사장",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000069",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
-  },
-  {
-   "person": "정몽준",
+   "person": "허창수",
    "kind": "5% 대량보유",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 410,
-   "pct": 37.12,
-   "pct_change": 0.0,
+   "corp": "GS건설",
+   "code": "006360",
+   "shares": -249365,
+   "pct": 22.73,
+   "pct_change": -0.29,
    "value_krw": null,
-   "date": "2026-12-11",
-   "basis": "5% 대량보유 · - 특별관계자 변동\n- 특별관계자 주식 수 변동\n- 보유주식에 대한 계약 변경",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000548",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
+   "date": "2026-12-07",
+   "basis": "5% 대량보유 · 특별관계자의 보유주식 일부 처분에 따른 보유주식 수 \n및 보유비율 변동",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000325",
+   "naver": "https://m.stock.naver.com/domestic/stock/006360"
   },
   {
-   "person": "정몽준",
+   "person": "허창수",
    "kind": "지분",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 18211330,
-   "pct": 23.05,
-   "value_krw": 2806365953000,
+   "corp": "GS",
+   "code": "078930",
+   "shares": 4344995,
+   "pct": 4.68,
+   "value_krw": 314577638000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+   "naver": "https://m.stock.naver.com/domestic/stock/078930"
   },
   {
-   "person": "정기선",
+   "person": "허준홍",
    "kind": "지분",
-   "corp": "HD현대",
-   "code": "267250",
-   "shares": 7637985,
-   "pct": 9.67,
-   "value_krw": 1177013488500,
+   "corp": "GS",
+   "code": "078930",
+   "shares": 4339515,
+   "pct": 4.67,
+   "value_krw": 314180886000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80",
-   "naver": "https://m.stock.naver.com/domestic/stock/267250"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+   "naver": "https://m.stock.naver.com/domestic/stock/078930"
   },
   {
-   "person": "정기선",
+   "person": "허서홍",
    "kind": "지분",
-   "corp": "HD현대일렉트릭",
-   "code": "267260",
-   "shares": 156,
-   "pct": 0.0,
-   "value_krw": 86112000,
+   "corp": "GS",
+   "code": "078930",
+   "shares": 2500000,
+   "pct": 2.69,
+   "value_krw": 181000000000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=HD%ED%98%84%EB%8C%80%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD",
-   "naver": "https://m.stock.naver.com/domestic/stock/267260"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+   "naver": "https://m.stock.naver.com/domestic/stock/078930"
+  },
+  {
+   "person": "허창수",
+   "kind": "지분",
+   "corp": "GS건설",
+   "code": "006360",
+   "shares": 5089463,
+   "pct": 5.95,
+   "value_krw": 165153074350,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS%EA%B1%B4%EC%84%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/006360"
+  },
+  {
+   "person": "허세홍",
+   "kind": "지분",
+   "corp": "GS",
+   "code": "078930",
+   "shares": 2200000,
+   "pct": 2.37,
+   "value_krw": 159280000000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+   "naver": "https://m.stock.naver.com/domestic/stock/078930"
+  },
+  {
+   "person": "허준홍",
+   "kind": "지분",
+   "corp": "SYTS",
+   "code": "002170",
+   "shares": 1350000,
+   "pct": 45.0,
+   "value_krw": 66757500000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
+   "naver": "https://m.stock.naver.com/domestic/stock/002170"
+  },
+  {
+   "person": "허서홍",
+   "kind": "지분",
+   "corp": "SYTS",
+   "code": "002170",
+   "shares": 50000,
+   "pct": 1.67,
+   "value_krw": 2472500000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
+   "naver": "https://m.stock.naver.com/domestic/stock/002170"
+  },
+  {
+   "person": "허세홍",
+   "kind": "지분",
+   "corp": "SYTS",
+   "code": "002170",
+   "shares": 20000,
+   "pct": 0.67,
+   "value_krw": 989000000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
+   "naver": "https://m.stock.naver.com/domestic/stock/002170"
   }
  ],
  "sources": [
@@ -421,6 +428,6 @@
   "major5_rows": 286,
   "disclosures": 500
  },
- "theme_key": "corp:HD현대",
+ "theme_key": "corp:GS",
  "backfill": false
 }

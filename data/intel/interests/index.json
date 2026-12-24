@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-24T12:27:34+09:00",
+ "updated_at": "2026-12-24T22:54:49+09:00",
  "count": 23,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
   {
    "date": "2026-12-24",
-   "title": "HD현대 — 지분이 겹치는 4명, 4.0조",
+   "title": "GS — 지분이 겹치는 4명, 1.2조",
    "theme_type": "corp",
-   "theme_label": "HD현대",
-   "theme_key": "corp:HD현대",
+   "theme_label": "GS",
+   "theme_key": "corp:GS",
    "people": 4,
-   "cap_krw": 3983465553500,
-   "flows": 6
+   "cap_krw": 1204410598350,
+   "flows": 9
   },
   {
    "date": "2026-12-23",
