@@ -1,60 +1,114 @@
 {
- "updated_at": "2026-12-24T04:47:17+09:00",
+ "updated_at": "2026-12-24T11:37:00+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 112,
+  "ok": 106,
   "mismatch": [
    {
-    "symbol": "034020.KS",
-    "name": "두산에너빌리티",
-    "yahoo": 55900.0,
-    "yahoo_date": "2026-12-23",
-    "naver": 57200.0,
-    "diff_pct": -2.27,
+    "symbol": "000660.KS",
+    "name": "SK하이닉스",
+    "yahoo": 1189000.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 1176000.0,
+    "diff_pct": 1.11,
     "ok": false
    },
    {
-    "symbol": "010130.KS",
-    "name": "고려아연",
-    "yahoo": 1070000.0,
-    "yahoo_date": "2026-12-23",
-    "naver": 1088000.0,
-    "diff_pct": -1.65,
+    "symbol": "005935.KS",
+    "name": "삼성전자우",
+    "yahoo": 156400.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 154700.0,
+    "diff_pct": 1.1,
     "ok": false
    },
    {
-    "symbol": "006800.KS",
-    "name": "미래에셋증권",
-    "yahoo": 25500.0,
-    "yahoo_date": "2026-12-23",
-    "naver": 25800.0,
-    "diff_pct": -1.16,
+    "symbol": "005380.KS",
+    "name": "현대차",
+    "yahoo": 331000.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 325500.0,
+    "diff_pct": 1.69,
+    "ok": false
+   },
+   {
+    "symbol": "000270.KS",
+    "name": "기아",
+    "yahoo": 113600.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 112400.0,
+    "diff_pct": 1.07,
+    "ok": false
+   },
+   {
+    "symbol": "329180.KS",
+    "name": "HD현대중공업",
+    "yahoo": 283500.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 280500.0,
+    "diff_pct": 1.07,
+    "ok": false
+   },
+   {
+    "symbol": "066570.KS",
+    "name": "LG전자",
+    "yahoo": 176800.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 174400.0,
+    "diff_pct": 1.38,
     "ok": false
    },
    {
     "symbol": "036930.KQ",
     "name": "주성엔지니어링",
-    "yahoo": 140300.0,
-    "yahoo_date": "2026-12-23",
-    "naver": 142300.0,
-    "diff_pct": -1.41,
+    "yahoo": 143600.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 141400.0,
+    "diff_pct": 1.56,
     "ok": false
    },
    {
-    "symbol": "053800.KQ",
-    "name": "안랩",
-    "yahoo": 355000.0,
-    "yahoo_date": "2026-12-23",
-    "naver": 351000.0,
-    "diff_pct": 1.14,
+    "symbol": "310210.KQ",
+    "name": "보로노이",
+    "yahoo": 208500.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 204000.0,
+    "diff_pct": 2.21,
+    "ok": false
+   },
+   {
+    "symbol": "437730.KQ",
+    "name": "삼현",
+    "yahoo": 77500.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 76500.0,
+    "diff_pct": 1.31,
+    "ok": false
+   },
+   {
+    "symbol": "319660.KQ",
+    "name": "피에스케이",
+    "yahoo": 86100.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 85000.0,
+    "diff_pct": 1.29,
+    "ok": false
+   },
+   {
+    "symbol": "122630.KS",
+    "name": "KODEX 레버리지",
+    "yahoo": 55645.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 54935.0,
+    "diff_pct": 1.29,
     "ok": false
    }
   ],
   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"
  },
  "holdings_report_vs_insider": {
-  "checked": 139,
-  "same": 101,
+  "checked": 142,
+  "same": 99,
   "changed": [
    {
     "name": "이재용",
@@ -190,6 +244,13 @@
     "insider_date": "2026-11-05"
    },
    {
+    "name": "김석수",
+    "corp": "동서",
+    "report_shares": 17037937,
+    "insider_shares": 17010437,
+    "insider_date": "2026-12-17"
+   },
+   {
     "name": "김동선",
     "corp": "한화머시너리앤서비스홀딩스",
     "report_shares": 4908642,
@@ -202,6 +263,13 @@
     "report_shares": 13991769,
     "insider_shares": 14734992,
     "insider_date": "2026-05-11"
+   },
+   {
+    "name": "최평규",
+    "corp": "SNT홀딩스",
+    "report_shares": 8275947,
+    "insider_shares": 7285056,
+    "insider_date": "2026-10-30"
    },
    {
     "name": "박석원",
@@ -246,11 +314,11 @@
     "insider_date": "2026-12-01"
    },
    {
-    "name": "성도경",
-    "corp": "비나텍",
-    "report_shares": 1959231,
-    "insider_shares": 1906244,
-    "insider_date": "2026-03-09"
+    "name": "전인장",
+    "corp": "삼양식품",
+    "report_shares": 236000,
+    "insider_shares": 199000,
+    "insider_date": "2026-12-18"
    },
    {
     "name": "이선호",
@@ -260,18 +328,18 @@
     "insider_date": "2025-09-05"
    },
    {
+    "name": "성도경",
+    "corp": "비나텍",
+    "report_shares": 1959231,
+    "insider_shares": 1906244,
+    "insider_date": "2026-03-09"
+   },
+   {
     "name": "원종석",
     "corp": "신영증권",
     "report_shares": 1375623,
     "insider_shares": 1384453,
     "insider_date": "2026-10-16"
-   },
-   {
-    "name": "박성식",
-    "corp": "제주반도체",
-    "report_shares": 3566420,
-    "insider_shares": 3849456,
-    "insider_date": "2026-05-22"
    },
    {
     "name": "한상열",
@@ -281,11 +349,25 @@
     "insider_date": "2026-11-17"
    },
    {
+    "name": "박성식",
+    "corp": "제주반도체",
+    "report_shares": 3566420,
+    "insider_shares": 3849456,
+    "insider_date": "2026-05-22"
+   },
+   {
     "name": "김남용",
     "corp": "큐리옥스바이오시스템즈",
     "report_shares": 2810368,
     "insider_shares": 2240368,
     "insider_date": "2026-10-30"
+   },
+   {
+    "name": "나윤성",
+    "corp": "테크윙",
+    "report_shares": 5003889,
+    "insider_shares": 5013889,
+    "insider_date": "2026-12-21"
    },
    {
     "name": "김한준",
@@ -295,18 +377,25 @@
     "insider_date": "2026-12-16"
    },
    {
-    "name": "박동현",
-    "corp": "메지온",
-    "report_shares": 1854723,
-    "insider_shares": 1860263,
-    "insider_date": "2026-10-29"
+    "name": "김정돈",
+    "corp": "미원상사",
+    "report_shares": 847703,
+    "insider_shares": 845517,
+    "insider_date": "2026-12-22"
    },
    {
     "name": "송영숙",
     "corp": "한미사이언스",
     "report_shares": 2312760,
-    "insider_shares": 612760,
-    "insider_date": "2026-10-30"
+    "insider_shares": 924880,
+    "insider_date": "2026-12-17"
+   },
+   {
+    "name": "박동현",
+    "corp": "메지온",
+    "report_shares": 1854723,
+    "insider_shares": 1860263,
+    "insider_date": "2026-10-29"
    },
    {
     "name": "양홍석",
@@ -326,7 +415,7 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 8568,
+  "duplicate_rows": 8855,
   "over_5x_region_ppy": 12,
   "samples": [
    {
@@ -429,7 +518,7 @@
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."
  },
  "photos": {
-  "checked": 162,
+  "checked": 163,
   "with_photo": 16,
   "match_corp": 19,
   "match_biz_only": 22
@@ -440,8 +529,8 @@
   "firm_confirmed": 1
  },
  "fundamentals_sanity": {
-  "companies": 2599,
-  "per_over_1000": 19,
+  "companies": 2596,
+  "per_over_1000": 18,
   "pbr_over_50": 18,
   "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"
  }
