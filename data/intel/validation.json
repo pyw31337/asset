@@ -1,25 +1,16 @@
 {
- "updated_at": "2026-12-24T22:10:59+09:00",
+ "updated_at": "2026-12-25T04:42:31+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 115,
+  "ok": 116,
   "mismatch": [
-   {
-    "symbol": "009150.KS",
-    "name": "삼성전기",
-    "yahoo": 940000.0,
-    "yahoo_date": "2026-12-24",
-    "naver": 930000.0,
-    "diff_pct": 1.08,
-    "ok": false
-   },
    {
     "symbol": "000250.KQ",
     "name": "삼천당제약",
     "yahoo": 186700.0,
     "yahoo_date": "2026-12-24",
-    "naver": 195500.0,
-    "diff_pct": -4.5,
+    "naver": 196000.0,
+    "diff_pct": -4.74,
     "ok": false
    }
   ],
@@ -261,18 +252,18 @@
     "insider_date": "2026-10-16"
    },
    {
-    "name": "한상열",
-    "corp": "인제니아테라퓨틱스",
-    "report_shares": 6377495,
-    "insider_shares": 8503295,
-    "insider_date": "2026-11-17"
-   },
-   {
     "name": "박성식",
     "corp": "제주반도체",
     "report_shares": 3566420,
     "insider_shares": 3849456,
     "insider_date": "2026-05-22"
+   },
+   {
+    "name": "한상열",
+    "corp": "인제니아테라퓨틱스",
+    "report_shares": 6377495,
+    "insider_shares": 8503295,
+    "insider_date": "2026-11-17"
    },
    {
     "name": "나윤성",
@@ -448,7 +439,7 @@
   "firm_confirmed": 1
  },
  "fundamentals_sanity": {
-  "companies": 2597,
+  "companies": 2599,
   "per_over_1000": 18,
   "pbr_over_50": 18,
   "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"

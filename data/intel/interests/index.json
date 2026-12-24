@@ -1,8 +1,18 @@
 {
- "updated_at": "2026-12-24T22:54:49+09:00",
- "count": 23,
+ "updated_at": "2026-12-25T05:38:27+09:00",
+ "count": 24,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
+  {
+   "date": "2026-12-25",
+   "title": "대한민국 서울특별시 출신 9명의 상장주식 3.2조",
+   "theme_type": "region",
+   "theme_label": "대한민국 서울특별시",
+   "theme_key": "region:대한민국 서울특별시",
+   "people": 9,
+   "cap_krw": 3185945909600,
+   "flows": 20
+  },
   {
    "date": "2026-12-24",
    "title": "GS — 지분이 겹치는 4명, 1.2조",
