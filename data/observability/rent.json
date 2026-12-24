@@ -2,20 +2,21 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-23T21:48:09+00:00",
- "duration_s": 664.1,
+ "observed_at": "2026-12-24T07:31:29+00:00",
+ "duration_s": 2706.2,
  "key_present": true,
  "counts": {
-  "calls": 5,
-  "ok": 0,
-  "failed": 5,
-  "rows": 0,
-  "skipped_existing": 2149,
-  "pending_left": 3990,
+  "calls": 697,
+  "ok": 694,
+  "failed": 3,
+  "rows": 192222,
+  "skipped_existing": 1746,
+  "stopped_by_deadline": true,
+  "pending_left": 3701,
   "rent_apt": {
    "regions": 247,
-   "apts": 24200,
-   "rows": 367361
+   "apts": 24261,
+   "rows": 369408
   },
   "regions_with_data": 252,
   "month_files": 2703,
@@ -23,29 +24,19 @@
  },
  "errors": [
   {
-   "code": "41131",
+   "code": "43112",
    "ym": "202611",
-   "error": "요청 실패: <urlopen error timed out>"
+   "error": "요청 실패: Remote end closed connection without response"
   },
   {
-   "code": "41133",
-   "ym": "202611",
-   "error": "요청 실패: <urlopen error timed out>"
+   "code": "44810",
+   "ym": "202610",
+   "error": "요청 실패: <urlopen error _ssl.c:1001: The handshake operation timed out>"
   },
   {
-   "code": "41290",
-   "ym": "202611",
-   "error": "요청 실패: <urlopen error timed out>"
-  },
-  {
-   "code": "41450",
-   "ym": "202611",
-   "error": "요청 실패: <urlopen error timed out>"
-  },
-  {
-   "code": "41210",
-   "ym": "202611",
-   "error": "요청 실패: <urlopen error timed out>"
+   "code": "43800",
+   "ym": "202612",
+   "error": "요청 실패: Remote end closed connection without response"
   }
  ]
 }
