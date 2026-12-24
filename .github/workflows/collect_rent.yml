@@ -1,6 +1,7 @@
 name: 아파트 전월세 실거래가 수집 · 전세가율
 
-# 매매 배포(pages.yml)를 길게 만들지 않으려고 따로 돈다. 매매 자료는 pages.yml 캐시를 읽기만 한다(경로 목록이 같아야 읽힌다 — 바꾸지 말 것).
+# 매매 배포(pages.yml)를 길게 만들지 않으려고 따로 돈다. 매매 자료는 collect.yml 이 저장한 캐시를 읽기만 한다.
+# 캐시 version 은 path 목록의 해시라 collect.yml 과 목록이 같아야 최신 것이 읽힌다(tests/test_workflow_cache_paths.py).
 on:
   schedule:
     - cron: '50 */4 * * *'  # 4시간마다 — 전국 24개월을 하루 한도(10,000회) 안에서 이어 받기
@@ -22,12 +23,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: 매매 실거래 캐시 읽기 (pages.yml 과 같은 경로 목록)
+      - name: 매매 실거래 캐시 읽기 (collect.yml 과 같은 경로 목록)
         uses: actions/cache/restore@v4
         with:
           path: |
             data/market
             data/realestate/trades
+            data/realestate/summary.json
+            data/realestate/recent
+            data/realestate/apt
+            data/realestate/apt_index.json
             data/observability/market.json
             data/observability/universe.json
           key: market-hist-none
