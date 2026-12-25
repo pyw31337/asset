@@ -82,35 +82,7 @@
    }
   ],
   "score": 8.85,
-  "generated_at": "2026-12-25T10:30:16+09:00"
- },
- {
-  "id": "2026-12-25-macro-3",
-  "date": "2026-12-25",
-  "kind": "macro",
-  "title": "천연가스 일봉 -11.80%",
-  "lede": "2026-12-24 마감 일봉이 직전 일봉 대비 -11.80% 움직였습니다.",
-  "facts": [
-   {
-    "label": "일봉",
-    "value": "3.12 $/MMBtu"
-   }
-  ],
-  "entities": [
-   {
-    "type": "symbol",
-    "code": "NG=F",
-    "name": "천연가스"
-   }
-  ],
-  "sources": [
-   {
-    "name": "Yahoo Finance · 천연가스",
-    "url": "https://finance.yahoo.com/quote/NG%3DF/history/"
-   }
-  ],
-  "score": 4.93,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "generated_at": "2026-12-25T21:57:06+09:00"
  },
  {
   "id": "2026-12-25-market-1",
@@ -153,15 +125,19 @@
    }
   ],
   "score": 4.46,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "generated_at": "2026-12-25T21:57:06+09:00"
  },
  {
   "id": "2026-12-25-land-6",
   "date": "2026-12-25",
   "kind": "land",
-  "title": "최근 열흘 아파트 신고가 200건 — 최고 이매촌(삼성) 19억 9,000만",
-  "lede": "국토교통부 실거래가 신고 기준으로 최근 열흘 동안 같은 단지·같은 면적의 이전 최고가를 넘은 거래가 200건 신고됐습니다. 가장 비싼 거래는 경기 성남 분당구 이매촌(삼성) 전용 84.94㎡(19억 9,000만), 가장 크게 뛴 거래는 경남 거창군 삼아(이전 최고가 대비 +32.9%)입니다.",
+  "title": "최근 열흘 아파트 신고가 200건 — 최고 양지마을(5단지)(한양515-529) 24억",
+  "lede": "국토교통부 실거래가 신고 기준으로 최근 열흘 동안 같은 단지·같은 면적의 이전 최고가를 넘은 거래가 200건 신고됐습니다. 가장 비싼 거래는 경기 성남 분당구 양지마을(5단지)(한양515-529) 전용 84.9㎡(24억), 가장 크게 뛴 거래는 경기 포천시 은하(이전 최고가 대비 +34.3%)입니다.",
   "facts": [
+   {
+    "label": "양지마을(5단지)(한양515-529) 84.9㎡",
+    "value": "24억 (이전 23억)"
+   },
    {
     "label": "이매촌(삼성) 84.94㎡",
     "value": "19억 9,000만 (이전 18억 4,900만)"
@@ -171,58 +147,54 @@
     "value": "18억 3,000만 (이전 17억 7,000만)"
    },
    {
+    "label": "현대 84.51㎡",
+    "value": "14억 1,500만 (이전 13억 9,000만)"
+   },
+   {
     "label": "동천자이 100.24㎡",
     "value": "14억 1,000만 (이전 14억)"
    },
    {
-    "label": "래미안이문2차 84.61㎡",
-    "value": "12억 8,000만 (이전 12억 7,000만)"
-   },
-   {
-    "label": "현대성우8차 59.99㎡",
-    "value": "12억 7,500만 (이전 12억 5,000만)"
-   },
-   {
-    "label": "꽃메마을한라신영프로방스 101.59㎡",
-    "value": "12억 3,000만 (이전 11억 7,700만)"
+    "label": "미사강변동원로얄듀크 84.39㎡",
+    "value": "12억 8,000만 (이전 12억 7,500만)"
    }
   ],
   "entities": [
    {
     "type": "apt",
-    "name": "관악산휴먼시아2단지",
-    "region": "서울 관악구",
-    "naver_land": "https://m.land.naver.com/search/result/%EA%B4%80%EC%95%85%EC%82%B0%ED%9C%B4%EB%A8%BC%EC%8B%9C%EC%95%842%EB%8B%A8%EC%A7%80"
+    "name": "미사강변동원로얄듀크",
+    "region": "경기 하남시",
+    "naver_land": "https://m.land.naver.com/search/result/%EB%AF%B8%EC%82%AC%EA%B0%95%EB%B3%80%EB%8F%99%EC%9B%90%EB%A1%9C%EC%96%84%EB%93%80%ED%81%AC"
    },
    {
     "type": "apt",
-    "name": "관악산벽산타운5",
-    "region": "서울 금천구",
-    "naver_land": "https://m.land.naver.com/search/result/%EA%B4%80%EC%95%85%EC%82%B0%EB%B2%BD%EC%82%B0%ED%83%80%EC%9A%B45"
+    "name": "하이파크시티일산파밀리에3단지",
+    "region": "경기 고양 일산서구",
+    "naver_land": "https://m.land.naver.com/search/result/%ED%95%98%EC%9D%B4%ED%8C%8C%ED%81%AC%EC%8B%9C%ED%8B%B0%EC%9D%BC%EC%82%B0%ED%8C%8C%EB%B0%80%EB%A6%AC%EC%97%903%EB%8B%A8%EC%A7%80"
    },
    {
     "type": "apt",
-    "name": "범지기마을3단지(중흥에듀하이)",
-    "region": "세종 세종시",
-    "naver_land": "https://m.land.naver.com/search/result/%EB%B2%94%EC%A7%80%EA%B8%B0%EB%A7%88%EC%9D%843%EB%8B%A8%EC%A7%80%28%EC%A4%91%ED%9D%A5%EC%97%90%EB%93%80%ED%95%98%EC%9D%B4%29"
+    "name": "한신",
+    "region": "경기 화성 병점구",
+    "naver_land": "https://m.land.naver.com/search/result/%ED%95%9C%EC%8B%A0"
    },
    {
     "type": "apt",
-    "name": "인앤인",
-    "region": "대전 유성구",
-    "naver_land": "https://m.land.naver.com/search/result/%EC%9D%B8%EC%95%A4%EC%9D%B8"
+    "name": "병점역동문굿모닝힐",
+    "region": "경기 화성 병점구",
+    "naver_land": "https://m.land.naver.com/search/result/%EB%B3%91%EC%A0%90%EC%97%AD%EB%8F%99%EB%AC%B8%EA%B5%BF%EB%AA%A8%EB%8B%9D%ED%9E%90"
    },
    {
     "type": "apt",
-    "name": "봉담센트럴푸르지오",
-    "region": "경기 화성 효행구",
-    "naver_land": "https://m.land.naver.com/search/result/%EB%B4%89%EB%8B%B4%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4"
+    "name": "대진",
+    "region": "인천 부평구",
+    "naver_land": "https://m.land.naver.com/search/result/%EB%8C%80%EC%A7%84"
    },
    {
     "type": "apt",
-    "name": "나주역자이리버파크",
-    "region": "전남 나주시",
-    "naver_land": "https://m.land.naver.com/search/result/%EB%82%98%EC%A3%BC%EC%97%AD%EC%9E%90%EC%9D%B4%EB%A6%AC%EB%B2%84%ED%8C%8C%ED%81%AC"
+    "name": "은하",
+    "region": "경기 포천시",
+    "naver_land": "https://m.land.naver.com/search/result/%EC%9D%80%ED%95%98"
    }
   ],
   "sources": [
@@ -232,7 +204,7 @@
    }
   ],
   "score": 3.0,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "generated_at": "2026-12-25T21:57:06+09:00"
  },
  {
   "id": "2026-12-25-disclosure-8",
@@ -317,7 +289,7 @@
    }
   ],
   "score": 2.85,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "generated_at": "2026-12-25T21:57:06+09:00"
  },
  {
   "id": "2026-12-25-disclosure-9",
@@ -391,35 +363,63 @@
    }
   ],
   "score": 2.25,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "generated_at": "2026-12-25T21:57:06+09:00"
  },
  {
-  "id": "2026-12-25-macro-4",
+  "id": "2026-12-25-macro-3",
   "date": "2026-12-25",
   "kind": "macro",
-  "title": "은 선물 일봉 +3.12%",
-  "lede": "2026-12-24 마감 일봉이 직전 일봉 대비 +3.12% 움직였습니다.",
+  "title": "천연가스 일봉 -2.79%",
+  "lede": "2026-12-24 마감 일봉이 직전 일봉 대비 -2.79% 움직였습니다.",
   "facts": [
    {
     "label": "일봉",
-    "value": "42.75 $/oz"
+    "value": "3.44 $/MMBtu"
    }
   ],
   "entities": [
    {
     "type": "symbol",
-    "code": "SI=F",
-    "name": "은 선물"
+    "code": "NG=F",
+    "name": "천연가스"
    }
   ],
   "sources": [
    {
-    "name": "Yahoo Finance · 은 선물",
-    "url": "https://finance.yahoo.com/quote/SI%3DF/history/"
+    "name": "Yahoo Finance · 천연가스",
+    "url": "https://finance.yahoo.com/quote/NG%3DF/history/"
    }
   ],
-  "score": 2.04,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "score": 1.93,
+  "generated_at": "2026-12-25T21:57:06+09:00"
+ },
+ {
+  "id": "2026-12-25-macro-4",
+  "date": "2026-12-25",
+  "kind": "macro",
+  "title": "백금 일봉 +2.60%",
+  "lede": "2026-12-24 마감 일봉이 직전 일봉 대비 +2.60% 움직였습니다.",
+  "facts": [
+   {
+    "label": "일봉",
+    "value": "1,378.90 $/oz"
+   }
+  ],
+  "entities": [
+   {
+    "type": "symbol",
+    "code": "PL=F",
+    "name": "백금"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Yahoo Finance · 백금",
+    "url": "https://finance.yahoo.com/quote/PL%3DF/history/"
+   }
+  ],
+  "score": 1.87,
+  "generated_at": "2026-12-25T21:57:06+09:00"
  },
  {
   "id": "2026-12-25-disclosure-10",
@@ -504,7 +504,7 @@
    }
   ],
   "score": 1.85,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "generated_at": "2026-12-25T21:57:06+09:00"
  },
  {
   "id": "2026-12-25-insider-13",
@@ -593,7 +593,7 @@
    }
   ],
   "score": 1.63,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "generated_at": "2026-12-25T21:57:06+09:00"
  },
  {
   "id": "2026-12-25-insider-14",
@@ -678,7 +678,7 @@
    }
   ],
   "score": 1.47,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "generated_at": "2026-12-25T21:57:06+09:00"
  },
  {
   "id": "2026-12-25-wealth-5",
@@ -741,7 +741,7 @@
    }
   ],
   "score": 1.39,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "generated_at": "2026-12-25T21:57:06+09:00"
  },
  {
   "id": "2026-12-25-market-2",
@@ -795,7 +795,7 @@
    }
   ],
   "score": 1.35,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "generated_at": "2026-12-25T21:57:06+09:00"
  },
  {
   "id": "2026-12-25-disclosure-12",
@@ -825,7 +825,7 @@
    }
   ],
   "score": 1.05,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "generated_at": "2026-12-25T21:57:06+09:00"
  },
  {
   "id": "2026-12-25-land-7",
@@ -874,6 +874,6 @@
    }
   ],
   "score": 0.9,
-  "generated_at": "2026-12-25T10:30:16+09:00"
+  "generated_at": "2026-12-25T21:57:06+09:00"
  }
 ]

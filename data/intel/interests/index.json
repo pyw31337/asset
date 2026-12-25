@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-25T11:24:19+09:00",
+ "updated_at": "2026-12-25T22:47:49+09:00",
  "count": 24,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
   {
    "date": "2026-12-25",
-   "title": "이서현 · 이재용 · 홍라희 — 한 집안이 든 상장주식 40.0조",
-   "theme_type": "family",
-   "theme_label": "이서현 · 이재용 · 홍라희",
-   "theme_key": "family:이서현+이재용+홍라희",
-   "people": 3,
-   "cap_krw": 40016829302500,
-   "flows": 8
+   "title": "대한민국 서울특별시 출신 9명의 상장주식 3.2조",
+   "theme_type": "region",
+   "theme_label": "대한민국 서울특별시",
+   "theme_key": "region:대한민국 서울특별시",
+   "people": 9,
+   "cap_krw": 3185945909600,
+   "flows": 20
   },
   {
    "date": "2026-12-24",

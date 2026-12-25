@@ -1,261 +1,398 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-25",
- "generated_at": "2026-12-25T11:24:19+09:00",
- "title": "이서현 · 이재용 · 홍라희 — 한 집안이 든 상장주식 40.0조",
- "kicker": "혈연 · 자본",
- "lede": "렛츠피플에 기록된 가족 관계(위키데이터 P22·P25·P26·P40)로 이어진 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>40.0조</b>입니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
+ "generated_at": "2026-12-25T22:47:49+09:00",
+ "title": "대한민국 서울특별시 출신 9명의 상장주식 3.2조",
+ "kicker": "지연 · 자본",
+ "lede": "렛츠피플에 기록된 출생지(위키데이터 P19)가 <b>대한민국 서울특별시</b>인 사람 중 <b>9명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>3.2조</b>입니다. E1, LS 주식은 이 중 두 사람 이상이 함께 들고 있습니다. 이 가운데 <b>2쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>4건</b>입니다.",
  "theme": {
-  "type": "family",
-  "type_label": "혈연",
-  "key": "이서현+이재용+홍라희",
-  "label": "이서현 · 이재용 · 홍라희",
-  "basis": "위키데이터 가족 기록(P22·P25·P26·P40) — 렛츠피플 프로필",
-  "shared_corp": []
+  "type": "region",
+  "type_label": "지연",
+  "key": "대한민국 서울특별시",
+  "label": "대한민국 서울특별시",
+  "basis": "위키데이터 P19 출생지 (렛츠피플 프로필)",
+  "shared_corp": [
+   "E1",
+   "LS"
+  ]
  },
  "stats": {
-  "people": 3,
-  "cap_krw": 40016829302500,
-  "flows": 8,
-  "dated_flows": 2,
-  "edges": 9,
-  "family_pairs": 4,
-  "corp_pairs": 0
+  "people": 9,
+  "cap_krw": 3185945909600,
+  "flows": 20,
+  "dated_flows": 4,
+  "edges": 12,
+  "family_pairs": 2,
+  "corp_pairs": 1
  },
  "facts": [
   {
    "label": "관계로 묶인 사람",
-   "value": "3명"
+   "value": "9명"
   },
   {
    "label": "신고된 상장주식",
-   "value": "40.0조"
+   "value": "3.2조"
   },
   {
    "label": "가족 연결",
-   "value": "4쌍"
+   "value": "2쌍"
   },
   {
    "label": "공동 지분",
-   "value": "—"
+   "value": "1쌍"
   }
  ],
  "graph": {
   "nodes": [
    {
-    "id": "h:이서현+이재용+홍라희",
+    "id": "h:대한민국 서울특별시",
     "kind": "hub",
-    "type": "혈연",
-    "name": "이서현 · 이재용 · 홍라희",
-    "desc": "위키데이터 가족 기록(P22·P25·P26·P40) — 렛츠피플 프로필",
-    "count": 3,
+    "type": "지연",
+    "name": "대한민국 서울특별시",
+    "desc": "위키데이터 P19 출생지 (렛츠피플 프로필)",
+    "count": 9,
     "total": null
    },
    {
-    "id": "p:이서현",
+    "id": "p:구자균",
     "kind": "person",
-    "name": "이서현",
+    "name": "구자균",
     "role": "지분",
-    "desc": "기업인",
-    "cap_krw": 642199555500,
-    "rank": 64,
-    "top_corp": "삼성생명",
-    "pct": 1.15,
-    "photo": null,
-    "qid": "Q12611701",
-    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%84%9C%ED%98%84",
-    "source": "https://www.wikidata.org/wiki/Q12611701",
-    "educations": [
-     "경기초등학교",
-     "서울예술고등학교",
-     "파슨스 디자인 스쿨 학사",
-     "예원학교"
-    ],
-    "birth": [
-     "서울특별시"
-    ],
-    "family": {
-     "father": [
-      "이건희"
-     ],
-     "mother": [
-      "홍라희"
-     ],
-     "spouse": [
-      "김재열"
-     ]
-    }
-   },
-   {
-    "id": "p:이재용",
-    "kind": "person",
-    "name": "이재용",
-    "role": "지분 · 임원 · 5%",
     "desc": "대한민국의 기업인",
-    "cap_krw": 25952859135500,
-    "rank": 1,
-    "top_corp": "삼성전자",
-    "pct": 1.67,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Jae-yong_in_2016.jpg?width=320",
-    "qid": "Q624109",
-    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%9E%AC%EC%9A%A9",
-    "source": "https://www.wikidata.org/wiki/Q624109",
+    "cap_krw": 179434598000,
+    "rank": 206,
+    "top_corp": "LS",
+    "pct": 1.9,
+    "photo": null,
+    "qid": "Q16080095",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EC%9E%90%EA%B7%A0",
+    "source": "https://www.wikidata.org/wiki/Q16080095",
     "educations": [
-     "경기초등학교",
-     "청운중학교",
-     "경복고등학교",
-     "서울대학교 동양사학 학사"
+     "고려대학교",
+     "고려대",
+     "텍사스대학교 대학원"
     ],
     "birth": [
-     "워싱턴 D.C.",
-     "서울특별시"
+     "대한민국 서울특별시"
     ],
-    "family": {
-     "father": [
-      "이건희"
-     ],
-     "mother": [
-      "홍라희"
-     ],
-     "spouse": [
-      "임세령"
-     ]
-    }
+    "family": {}
    },
    {
-    "id": "p:홍라희",
+    "id": "p:구자용",
     "kind": "person",
-    "name": "홍라희",
+    "name": "구자용",
     "role": "지분",
-    "desc": "기업인, 전 삼성미술관 리움 관장",
-    "cap_krw": 13421770611500,
-    "rank": 2,
-    "top_corp": "삼성전자",
-    "pct": 1.25,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hong_Ra-hee%2C_Edaily_TV%2C_2021-09-27.png?width=320",
-    "qid": "Q12625359",
-    "people": "https://pyw31337.github.io/people/?q=%ED%99%8D%EB%9D%BC%ED%9D%AC",
-    "source": "https://www.wikidata.org/wiki/Q12625359",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 224614728000,
+    "rank": 173,
+    "top_corp": "LS",
+    "pct": 2.47,
+    "photo": null,
+    "qid": "Q16080097",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EC%9E%90%EC%9A%A9",
+    "source": "https://www.wikidata.org/wiki/Q16080097",
     "educations": [
-     "서울덕수초등학교",
-     "덕수초등학교",
-     "경기여자중학교",
-     "경기여자고등학교"
+     "고려대학교"
     ],
     "birth": [
-     "전북특별자치도"
+     "대한민국 서울특별시"
+    ],
+    "family": {}
+   },
+   {
+    "id": "p:박정원",
+    "kind": "person",
+    "name": "박정원",
+    "role": "지분 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 901967882000,
+    "rank": 43,
+    "top_corp": "두산",
+    "pct": 7.97,
+    "photo": null,
+    "qid": "Q20947315",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%EC%A0%95%EC%9B%90",
+    "source": "https://www.wikidata.org/wiki/Q20947315",
+    "educations": [
+     "대일고등학교",
+     "고려대학교 경영학 학사",
+     "보스턴 대학교 경영대학원 경영학 석사"
+    ],
+    "birth": [
+     "대한민국 서울특별시"
+    ],
+    "family": {}
+   },
+   {
+    "id": "p:설윤석",
+    "kind": "person",
+    "name": "설윤석",
+    "role": "지분",
+    "desc": "대한민국의 기업인, 전 대한전선 사장",
+    "cap_krw": 125245057500,
+    "rank": 285,
+    "top_corp": "대한광통신",
+    "pct": 5.88,
+    "photo": null,
+    "qid": "Q56812387",
+    "people": "https://pyw31337.github.io/people/?q=%EC%84%A4%EC%9C%A4%EC%84%9D",
+    "source": "https://www.wikidata.org/wiki/Q56812387",
+    "educations": [
+     "연세대학교"
+    ],
+    "birth": [
+     "대한민국 서울특별시"
     ],
     "family": {
      "father": [
-      "홍진기"
+      "설원량"
      ],
      "mother": [
-      "김윤남"
-     ],
-     "spouse": [
-      "이건희"
+      "양귀애"
      ]
     }
    },
    {
-    "id": "c:이건희",
+    "id": "p:이순형",
+    "kind": "person",
+    "name": "이순형",
+    "role": "지분",
+    "desc": "대한민국의 기업가, 세아그룹 회장",
+    "cap_krw": 174392578400,
+    "rank": 211,
+    "top_corp": "세아제강지주",
+    "pct": 12.56,
+    "photo": null,
+    "qid": "Q27953207",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%88%9C%ED%98%95",
+    "source": "https://www.wikidata.org/wiki/Q27953207",
+    "educations": [
+     "경기고등학교",
+     "한양대학교"
+    ],
+    "birth": [
+     "대한민국 서울특별시"
+    ],
+    "family": {}
+   },
+   {
+    "id": "p:이호진",
+    "kind": "person",
+    "name": "이호진",
+    "role": "지분",
+    "desc": "대한민국의 축구선수",
+    "cap_krw": 360653316200,
+    "rank": 116,
+    "top_corp": "태광산업",
+    "pct": 29.48,
+    "photo": null,
+    "qid": "Q484379",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%ED%98%B8%EC%A7%84",
+    "source": "https://www.wikidata.org/wiki/Q484379",
+    "educations": [
+     "성균관대학교"
+    ],
+    "birth": [
+     "대한민국 서울특별시"
+    ],
+    "family": {}
+   },
+   {
+    "id": "p:정몽윤",
+    "kind": "person",
+    "name": "정몽윤",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 894133759500,
+    "rank": 45,
+    "top_corp": "현대해상",
+    "pct": 23.08,
+    "photo": null,
+    "qid": "Q16175491",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EB%AA%BD%EC%9C%A4",
+    "source": "https://www.wikidata.org/wiki/Q16175491",
+    "educations": [
+     "중앙고등학교",
+     "샌프란시스코 주립대학",
+     "SFSU 경영학 학사",
+     "SFSU 경영대학원 MBA"
+    ],
+    "birth": [
+     "대한민국 서울특별시"
+    ],
+    "family": {
+     "father": [
+      "정주영"
+     ],
+     "mother": [
+      "변중석"
+     ],
+     "spouse": [
+      "김혜영"
+     ]
+    }
+   },
+   {
+    "id": "p:최정호",
+    "kind": "person",
+    "name": "최정호",
+    "role": "임원",
+    "desc": "대한민국의 배우",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "대한항공",
+    "pct": null,
+    "photo": null,
+    "qid": "Q12619831",
+    "people": "https://pyw31337.github.io/people/?q=%EC%B5%9C%EC%A0%95%ED%98%B8",
+    "source": "https://www.wikidata.org/wiki/Q12619831",
+    "educations": [],
+    "birth": [
+     "대한민국 서울특별시"
+    ],
+    "family": {}
+   },
+   {
+    "id": "p:함영준",
+    "kind": "person",
+    "name": "함영준",
+    "role": "지분 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 325503990000,
+    "rank": 126,
+    "top_corp": "오뚜기",
+    "pct": 25.07,
+    "photo": null,
+    "qid": "Q21825414",
+    "people": "https://pyw31337.github.io/people/?q=%ED%95%A8%EC%98%81%EC%A4%80",
+    "source": "https://www.wikidata.org/wiki/Q21825414",
+    "educations": [
+     "오산고등학교",
+     "한양대학교 경영학과 학사",
+     "서던캘리포니아 대학교 대학원 경영학 석사"
+    ],
+    "birth": [
+     "대한민국 서울특별시"
+    ],
+    "family": {
+     "father": [
+      "함태호"
+     ],
+     "spouse": [
+      "채림"
+     ]
+    }
+   },
+   {
+    "id": "c:설원량",
     "kind": "context",
-    "name": "이건희",
+    "name": "설원량",
     "rel": "부",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:김재열",
+    "id": "c:양귀애",
     "kind": "context",
-    "name": "김재열",
-    "rel": "배우자",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
-   },
-   {
-    "id": "c:임세령",
-    "kind": "context",
-    "name": "임세령",
-    "rel": "배우자",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
-   },
-   {
-    "id": "c:홍진기",
-    "kind": "context",
-    "name": "홍진기",
-    "rel": "부",
+    "name": "양귀애",
+    "rel": "모",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:이서현+이재용+홍라희",
-    "b": "p:이서현",
-    "type": "혈연",
-    "label": "이서현 · 이재용 · 홍라희",
-    "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
+    "a": "h:대한민국 서울특별시",
+    "b": "p:구자균",
+    "type": "지연",
+    "label": "대한민국 서울특별시",
+    "evidence": "위키데이터 출생지 기록에 이 지역이 있다",
     "conf": "사실"
    },
    {
-    "a": "h:이서현+이재용+홍라희",
-    "b": "p:이재용",
-    "type": "혈연",
-    "label": "이서현 · 이재용 · 홍라희",
-    "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
+    "a": "h:대한민국 서울특별시",
+    "b": "p:구자용",
+    "type": "지연",
+    "label": "대한민국 서울특별시",
+    "evidence": "위키데이터 출생지 기록에 이 지역이 있다",
     "conf": "사실"
    },
    {
-    "a": "h:이서현+이재용+홍라희",
-    "b": "p:홍라희",
-    "type": "혈연",
-    "label": "이서현 · 이재용 · 홍라희",
-    "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
+    "a": "h:대한민국 서울특별시",
+    "b": "p:박정원",
+    "type": "지연",
+    "label": "대한민국 서울특별시",
+    "evidence": "위키데이터 출생지 기록에 이 지역이 있다",
     "conf": "사실"
    },
    {
-    "a": "p:이재용",
-    "b": "p:홍라희",
-    "type": "모",
-    "label": "모",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "a": "h:대한민국 서울특별시",
+    "b": "p:설윤석",
+    "type": "지연",
+    "label": "대한민국 서울특별시",
+    "evidence": "위키데이터 출생지 기록에 이 지역이 있다",
     "conf": "사실"
    },
    {
-    "a": "p:이서현",
-    "b": "p:홍라희",
-    "type": "모",
-    "label": "모",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "a": "h:대한민국 서울특별시",
+    "b": "p:이순형",
+    "type": "지연",
+    "label": "대한민국 서울특별시",
+    "evidence": "위키데이터 출생지 기록에 이 지역이 있다",
     "conf": "사실"
    },
    {
-    "a": "p:이서현",
-    "b": "c:이건희",
+    "a": "h:대한민국 서울특별시",
+    "b": "p:이호진",
+    "type": "지연",
+    "label": "대한민국 서울특별시",
+    "evidence": "위키데이터 출생지 기록에 이 지역이 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:대한민국 서울특별시",
+    "b": "p:정몽윤",
+    "type": "지연",
+    "label": "대한민국 서울특별시",
+    "evidence": "위키데이터 출생지 기록에 이 지역이 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:대한민국 서울특별시",
+    "b": "p:최정호",
+    "type": "지연",
+    "label": "대한민국 서울특별시",
+    "evidence": "위키데이터 출생지 기록에 이 지역이 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:대한민국 서울특별시",
+    "b": "p:함영준",
+    "type": "지연",
+    "label": "대한민국 서울특별시",
+    "evidence": "위키데이터 출생지 기록에 이 지역이 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:구자균",
+    "b": "p:구자용",
+    "type": "공동 지분",
+    "label": "E1",
+    "evidence": "DART 공시에 두 사람의 E1 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:설윤석",
+    "b": "c:설원량",
     "type": "가족",
     "label": "부",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:이서현",
-    "b": "c:김재열",
+    "a": "p:설윤석",
+    "b": "c:양귀애",
     "type": "가족",
-    "label": "배우자",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   },
-   {
-    "a": "p:이재용",
-    "b": "c:임세령",
-    "type": "가족",
-    "label": "배우자",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   },
-   {
-    "a": "p:홍라희",
-    "b": "c:홍진기",
-    "type": "가족",
-    "label": "부",
+    "label": "모",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    }
@@ -263,110 +400,268 @@
  },
  "flows": [
   {
-   "person": "이재용",
+   "person": "최정호",
    "kind": "임원·주요주주",
-   "corp": "삼성전자",
-   "code": "005930",
-   "shares": 11158000,
-   "pct": 1.75,
-   "pct_change": 0.17,
-   "value_krw": 2051956200000,
-   "date": "2026-11-13",
-   "basis": "회장",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001527",
-   "naver": "https://m.stock.naver.com/domestic/stock/005930"
-  },
-  {
-   "person": "이재용",
-   "kind": "5% 대량보유",
-   "corp": "삼성물산",
-   "code": "028260",
-   "shares": -16129,
-   "pct": 38.06,
-   "pct_change": -0.01,
-   "value_krw": null,
-   "date": "2026-12-04",
-   "basis": "5% 대량보유 · 보유주식수 변동 및\n보유주식등에 관한 계약의 변경",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000627",
-   "naver": "https://m.stock.naver.com/domestic/stock/028260"
-  },
-  {
-   "person": "이재용",
-   "kind": "지분",
-   "corp": "삼성전자",
-   "code": "005930",
-   "shares": 97414196,
-   "pct": 1.67,
-   "value_krw": 17914470644400,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
-   "naver": "https://m.stock.naver.com/domestic/stock/005930"
-  },
-  {
-   "person": "홍라희",
-   "kind": "지분",
-   "corp": "삼성전자",
-   "code": "005930",
-   "shares": 72978700,
-   "pct": 1.25,
-   "value_krw": 13420782930000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
-   "naver": "https://m.stock.naver.com/domestic/stock/005930"
-  },
-  {
-   "person": "이재용",
-   "kind": "지분",
-   "corp": "삼성생명",
-   "code": "032830",
-   "shares": 20879591,
-   "pct": 10.44,
-   "value_krw": 5814966093500,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
-   "naver": "https://m.stock.naver.com/domestic/stock/032830"
-  },
-  {
-   "person": "이재용",
-   "kind": "지분",
-   "corp": "삼성에스디에스",
-   "code": "018260",
-   "shares": 7118713,
-   "pct": 9.2,
-   "value_krw": 2174766821500,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/018260"
-  },
-  {
-   "person": "이서현",
-   "kind": "지분",
-   "corp": "삼성생명",
-   "code": "032830",
-   "shares": 2305923,
-   "pct": 1.15,
-   "value_krw": 642199555500,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
-   "naver": "https://m.stock.naver.com/domestic/stock/032830"
-  },
-  {
-   "person": "홍라희",
-   "kind": "지분",
-   "corp": "삼성에스디에스",
-   "code": "018260",
-   "shares": 3233,
+   "corp": "대한항공",
+   "code": "003490",
+   "shares": -10036,
    "pct": 0.0,
-   "value_krw": 987681500,
+   "pct_change": 0.0,
+   "value_krw": -297567400,
+   "date": "2026-12-18",
+   "basis": "부사장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000056",
+   "naver": "https://m.stock.naver.com/domestic/stock/003490"
+  },
+  {
+   "person": "박정원",
+   "kind": "5% 대량보유",
+   "corp": "두산",
+   "code": "000150",
+   "shares": 0,
+   "pct": 46.68,
+   "pct_change": 0.0,
+   "value_krw": null,
+   "date": "2026-11-27",
+   "basis": "5% 대량보유 · 계약 내용의 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001607",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "함영준",
+   "kind": "5% 대량보유",
+   "corp": "오뚜기",
+   "code": "007310",
+   "shares": 4063,
+   "pct": 50.9,
+   "pct_change": 1.03,
+   "value_krw": null,
+   "date": "2026-12-09",
+   "basis": "5% 대량보유 · 주식담보계약 해지, 장내매수에 따른 주식수 변동",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209000123",
+   "naver": "https://m.stock.naver.com/domestic/stock/007310"
+  },
+  {
+   "person": "함영준",
+   "kind": "5% 대량보유",
+   "corp": "오뚜기",
+   "code": "007310",
+   "shares": -840,
+   "pct": 49.87,
+   "pct_change": -0.03,
+   "value_krw": null,
+   "date": "2026-11-26",
+   "basis": "5% 대량보유 · 담보(공탁) 계약 해지, 장내매도에 따른 주식수 변동",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126000323",
+   "naver": "https://m.stock.naver.com/domestic/stock/007310"
+  },
+  {
+   "person": "정몽윤",
+   "kind": "지분",
+   "corp": "현대해상",
+   "code": "001450",
+   "shares": 19672910,
+   "pct": 23.08,
+   "value_krw": 894133759500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/018260"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%ED%95%B4%EC%83%81",
+   "naver": "https://m.stock.naver.com/domestic/stock/001450"
+  },
+  {
+   "person": "박정원",
+   "kind": "지분",
+   "corp": "두산",
+   "code": "000150",
+   "shares": 1291003,
+   "pct": 7.97,
+   "value_krw": 864972010000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "이호진",
+   "kind": "지분",
+   "corp": "태광산업",
+   "code": "003240",
+   "shares": 328189,
+   "pct": 29.48,
+   "value_krw": 331799079000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%83%9C%EA%B4%91%EC%82%B0%EC%97%85",
+   "naver": "https://m.stock.naver.com/domestic/stock/003240"
+  },
+  {
+   "person": "함영준",
+   "kind": "지분",
+   "corp": "오뚜기",
+   "code": "007310",
+   "shares": 1004949,
+   "pct": 25.07,
+   "value_krw": 319573782000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%98%A4%EB%9A%9C%EA%B8%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/007310"
+  },
+  {
+   "person": "구자용",
+   "kind": "지분",
+   "corp": "LS",
+   "code": "006260",
+   "shares": 771440,
+   "pct": 2.47,
+   "value_krw": 183217000000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS",
+   "naver": "https://m.stock.naver.com/domestic/stock/006260"
+  },
+  {
+   "person": "구자균",
+   "kind": "지분",
+   "corp": "LS",
+   "code": "006260",
+   "shares": 594340,
+   "pct": 1.9,
+   "value_krw": 141155750000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS",
+   "naver": "https://m.stock.naver.com/domestic/stock/006260"
+  },
+  {
+   "person": "설윤석",
+   "kind": "지분",
+   "corp": "대한광통신",
+   "code": "010170",
+   "shares": 9141975,
+   "pct": 5.88,
+   "value_krw": 125245057500,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%8C%80%ED%95%9C%EA%B4%91%ED%86%B5%EC%8B%A0",
+   "naver": "https://m.stock.naver.com/domestic/stock/010170"
+  },
+  {
+   "person": "이순형",
+   "kind": "지분",
+   "corp": "세아제강지주",
+   "code": "003030",
+   "shares": 520256,
+   "pct": 12.56,
+   "value_krw": 66072512000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%84%B8%EC%95%84%EC%A0%9C%EA%B0%95%EC%A7%80%EC%A3%BC",
+   "naver": "https://m.stock.naver.com/domestic/stock/003030"
+  },
+  {
+   "person": "이순형",
+   "kind": "지분",
+   "corp": "라온시큐어",
+   "code": "042510",
+   "shares": 2000000,
+   "pct": 18.01,
+   "value_krw": 56200000000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%9D%BC%EC%98%A8%EC%8B%9C%ED%81%90%EC%96%B4",
+   "naver": "https://m.stock.naver.com/domestic/stock/042510"
+  },
+  {
+   "person": "구자용",
+   "kind": "지분",
+   "corp": "E1",
+   "code": "017940",
+   "shares": 536240,
+   "pct": 7.82,
+   "value_krw": 41397728000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=E1",
+   "naver": "https://m.stock.naver.com/domestic/stock/017940"
+  },
+  {
+   "person": "구자균",
+   "kind": "지분",
+   "corp": "E1",
+   "code": "017940",
+   "shares": 495840,
+   "pct": 7.23,
+   "value_krw": 38278848000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=E1",
+   "naver": "https://m.stock.naver.com/domestic/stock/017940"
+  },
+  {
+   "person": "이호진",
+   "kind": "지분",
+   "corp": "대한화섬",
+   "code": "003830",
+   "shares": 266183,
+   "pct": 20.04,
+   "value_krw": 28854237200,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%8C%80%ED%95%9C%ED%99%94%EC%84%AC",
+   "naver": "https://m.stock.naver.com/domestic/stock/003830"
+  },
+  {
+   "person": "이순형",
+   "kind": "지분",
+   "corp": "세아제강",
+   "code": "306200",
+   "shares": 221710,
+   "pct": 7.82,
+   "value_krw": 26516516000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%84%B8%EC%95%84%EC%A0%9C%EA%B0%95",
+   "naver": "https://m.stock.naver.com/domestic/stock/306200"
+  },
+  {
+   "person": "박정원",
+   "kind": "지분",
+   "corp": "두산에너빌리티",
+   "code": "034020",
+   "shares": 425705,
+   "pct": 0.07,
+   "value_krw": 23413775000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0%EC%97%90%EB%84%88%EB%B9%8C%EB%A6%AC%ED%8B%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/034020"
+  },
+  {
+   "person": "박정원",
+   "kind": "지분",
+   "corp": "두산",
+   "code": "000150",
+   "shares": 20070,
+   "pct": 0.41,
+   "value_krw": 13446900000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EB%91%90%EC%82%B0",
+   "naver": "https://m.stock.naver.com/domestic/stock/000150"
+  },
+  {
+   "person": "함영준",
+   "kind": "지분",
+   "corp": "조흥",
+   "code": "002600",
+   "shares": 41880,
+   "pct": 6.98,
+   "value_krw": 5930208000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%A1%B0%ED%9D%A5",
+   "naver": "https://m.stock.naver.com/domestic/stock/002600"
   }
  ],
  "sources": [
@@ -391,6 +686,6 @@
   "major5_rows": 277,
   "disclosures": 500
  },
- "theme_key": "family:이서현+이재용+홍라희",
+ "theme_key": "region:대한민국 서울특별시",
  "backfill": false
 }
