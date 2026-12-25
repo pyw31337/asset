@@ -2,16 +2,16 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-25T07:39:12+00:00",
- "duration_s": 2311.2,
+ "observed_at": "2026-12-25T16:10:43+00:00",
+ "duration_s": 664.7,
  "key_present": true,
  "counts": {
-  "calls": 700,
-  "ok": 700,
-  "failed": 0,
-  "rows": 197119,
-  "skipped_existing": 2103,
-  "pending_left": 3341,
+  "calls": 5,
+  "ok": 0,
+  "failed": 5,
+  "rows": 0,
+  "skipped_existing": 2509,
+  "pending_left": 3630,
   "rent_apt": {
    "regions": 248,
    "apts": 25122,
@@ -21,5 +21,31 @@
   "month_files": 3058,
   "complexes_ratio": 300
  },
- "errors": []
+ "errors": [
+  {
+   "code": "43112",
+   "ym": "202611",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "44810",
+   "ym": "202610",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "48123",
+   "ym": "202610",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "51170",
+   "ym": "202610",
+   "error": "요청 실패: <urlopen error timed out>"
+  },
+  {
+   "code": "51190",
+   "ym": "202610",
+   "error": "요청 실패: <urlopen error timed out>"
+  }
+ ]
 }
