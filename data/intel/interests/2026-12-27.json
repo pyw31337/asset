@@ -1,39 +1,39 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-27",
- "generated_at": "2026-12-27T01:55:30+09:00",
- "title": "정의선 · 정지선 — 한 집안이 든 상장주식 8.1조",
+ "generated_at": "2026-12-27T06:26:13+09:00",
+ "title": "이서현 · 이재용 · 홍라희 — 한 집안이 든 상장주식 40.0조",
  "kicker": "혈연 · 자본",
- "lede": "렛츠피플에 기록된 가족 관계(위키데이터 P22·P25·P26·P40)로 이어진 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>8.1조</b>입니다. 최근 45일 안에 남긴 공시 기록은 <b>1건</b>입니다.",
+ "lede": "렛츠피플에 기록된 가족 관계(위키데이터 P22·P25·P26·P40)로 이어진 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>40.0조</b>입니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
  "theme": {
   "type": "family",
   "type_label": "혈연",
-  "key": "정의선+정지선",
-  "label": "정의선 · 정지선",
+  "key": "이서현+이재용+홍라희",
+  "label": "이서현 · 이재용 · 홍라희",
   "basis": "위키데이터 가족 기록(P22·P25·P26·P40) — 렛츠피플 프로필",
   "shared_corp": []
  },
  "stats": {
-  "people": 2,
-  "cap_krw": 8127765337260,
-  "flows": 7,
-  "dated_flows": 1,
-  "edges": 4,
-  "family_pairs": 1,
+  "people": 3,
+  "cap_krw": 40016829302500,
+  "flows": 8,
+  "dated_flows": 2,
+  "edges": 9,
+  "family_pairs": 4,
   "corp_pairs": 0
  },
  "facts": [
   {
    "label": "관계로 묶인 사람",
-   "value": "2명"
+   "value": "3명"
   },
   {
    "label": "신고된 상장주식",
-   "value": "8.1조"
+   "value": "40.0조"
   },
   {
    "label": "가족 연결",
-   "value": "1쌍"
+   "value": "4쌍"
   },
   {
    "label": "공동 지분",
@@ -43,99 +43,217 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:정의선+정지선",
+    "id": "h:이서현+이재용+홍라희",
     "kind": "hub",
     "type": "혈연",
-    "name": "정의선 · 정지선",
+    "name": "이서현 · 이재용 · 홍라희",
     "desc": "위키데이터 가족 기록(P22·P25·P26·P40) — 렛츠피플 프로필",
-    "count": 2,
+    "count": 3,
     "total": null
    },
    {
-    "id": "p:정의선",
+    "id": "p:이서현",
     "kind": "person",
-    "name": "정의선",
-    "role": "지분 · 5%",
-    "desc": "2005년 기아자동차 대표이사 사장 · 2009년 현대자동차 부회장 · 2020년 10월 현대자동차그룹 회장 취임",
-    "cap_krw": 7288629592900,
-    "rank": 5,
-    "top_corp": "현대글로비스",
-    "pct": 20.0,
-    "photo": null,
-    "qid": "elite-a35d27c8715f",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%9D%98%EC%84%A0",
-    "source": "https://www.wikidata.org/wiki/elite-a35d27c8715f",
-    "educations": [],
-    "birth": [],
-    "family": {}
-   },
-   {
-    "id": "p:정지선",
-    "kind": "person",
-    "name": "정지선",
+    "name": "이서현",
     "role": "지분",
-    "desc": "대한민국의 기업인",
-    "cap_krw": 839135744360,
-    "rank": 48,
-    "top_corp": "현대지에프홀딩스",
-    "pct": 33.7,
+    "desc": "기업인",
+    "cap_krw": 642199555500,
+    "rank": 64,
+    "top_corp": "삼성생명",
+    "pct": 1.15,
     "photo": null,
-    "qid": "Q12616026",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%A7%80%EC%84%A0",
-    "source": "https://www.wikidata.org/wiki/Q12616026",
+    "qid": "Q12611701",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%84%9C%ED%98%84",
+    "source": "https://www.wikidata.org/wiki/Q12611701",
     "educations": [
-     "경복고등학교",
-     "연세대학교 사회학과 3년",
-     "하버드 대학교 스페셜스튜던트 과정"
+     "경기초등학교",
+     "서울예술고등학교",
+     "파슨스 디자인 스쿨 학사",
+     "예원학교"
     ],
     "birth": [
-     "대한민국 서울"
+     "서울특별시"
     ],
     "family": {
      "father": [
-      "정도원"
+      "이건희"
+     ],
+     "mother": [
+      "홍라희"
      ],
      "spouse": [
-      "정의선"
+      "김재열"
      ]
     }
    },
    {
-    "id": "c:정도원",
+    "id": "p:이재용",
+    "kind": "person",
+    "name": "이재용",
+    "role": "지분 · 임원 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 25952859135500,
+    "rank": 1,
+    "top_corp": "삼성전자",
+    "pct": 1.67,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Jae-yong_in_2016.jpg?width=320",
+    "qid": "Q624109",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%9E%AC%EC%9A%A9",
+    "source": "https://www.wikidata.org/wiki/Q624109",
+    "educations": [
+     "경기초등학교",
+     "청운중학교",
+     "경복고등학교",
+     "서울대학교 동양사학 학사"
+    ],
+    "birth": [
+     "워싱턴 D.C.",
+     "서울특별시"
+    ],
+    "family": {
+     "father": [
+      "이건희"
+     ],
+     "mother": [
+      "홍라희"
+     ],
+     "spouse": [
+      "임세령"
+     ]
+    }
+   },
+   {
+    "id": "p:홍라희",
+    "kind": "person",
+    "name": "홍라희",
+    "role": "지분",
+    "desc": "기업인, 전 삼성미술관 리움 관장",
+    "cap_krw": 13421770611500,
+    "rank": 2,
+    "top_corp": "삼성전자",
+    "pct": 1.25,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hong_Ra-hee%2C_Edaily_TV%2C_2021-09-27.png?width=320",
+    "qid": "Q12625359",
+    "people": "https://pyw31337.github.io/people/?q=%ED%99%8D%EB%9D%BC%ED%9D%AC",
+    "source": "https://www.wikidata.org/wiki/Q12625359",
+    "educations": [
+     "서울덕수초등학교",
+     "덕수초등학교",
+     "경기여자중학교",
+     "경기여자고등학교"
+    ],
+    "birth": [
+     "전북특별자치도"
+    ],
+    "family": {
+     "father": [
+      "홍진기"
+     ],
+     "mother": [
+      "김윤남"
+     ],
+     "spouse": [
+      "이건희"
+     ]
+    }
+   },
+   {
+    "id": "c:이건희",
     "kind": "context",
-    "name": "정도원",
+    "name": "이건희",
+    "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:김재열",
+    "kind": "context",
+    "name": "김재열",
+    "rel": "배우자",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:임세령",
+    "kind": "context",
+    "name": "임세령",
+    "rel": "배우자",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:홍진기",
+    "kind": "context",
+    "name": "홍진기",
     "rel": "부",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:정의선+정지선",
-    "b": "p:정의선",
+    "a": "h:이서현+이재용+홍라희",
+    "b": "p:이서현",
     "type": "혈연",
-    "label": "정의선 · 정지선",
+    "label": "이서현 · 이재용 · 홍라희",
     "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
     "conf": "사실"
    },
    {
-    "a": "h:정의선+정지선",
-    "b": "p:정지선",
+    "a": "h:이서현+이재용+홍라희",
+    "b": "p:이재용",
     "type": "혈연",
-    "label": "정의선 · 정지선",
+    "label": "이서현 · 이재용 · 홍라희",
     "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
     "conf": "사실"
    },
    {
-    "a": "p:정지선",
-    "b": "p:정의선",
-    "type": "배우자",
+    "a": "h:이서현+이재용+홍라희",
+    "b": "p:홍라희",
+    "type": "혈연",
+    "label": "이서현 · 이재용 · 홍라희",
+    "evidence": "위키데이터 가족 기록으로 이어진 사람이다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이재용",
+    "b": "p:홍라희",
+    "type": "모",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이서현",
+    "b": "p:홍라희",
+    "type": "모",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이서현",
+    "b": "c:이건희",
+    "type": "가족",
+    "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이서현",
+    "b": "c:김재열",
+    "type": "가족",
     "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:정지선",
-    "b": "c:정도원",
+    "a": "p:이재용",
+    "b": "c:임세령",
+    "type": "가족",
+    "label": "배우자",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:홍라희",
+    "b": "c:홍진기",
     "type": "가족",
     "label": "부",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
@@ -145,96 +263,110 @@
  },
  "flows": [
   {
-   "person": "정의선",
+   "person": "이재용",
+   "kind": "임원·주요주주",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 11158000,
+   "pct": 1.75,
+   "pct_change": 0.17,
+   "value_krw": 2051956200000,
+   "date": "2026-11-13",
+   "basis": "회장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001527",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "이재용",
    "kind": "5% 대량보유",
-   "corp": "현대글로비스",
-   "code": "086280",
-   "shares": -300,
-   "pct": 50.35,
+   "corp": "삼성물산",
+   "code": "028260",
+   "shares": -16129,
+   "pct": 38.06,
    "pct_change": -0.01,
    "value_krw": null,
-   "date": "2026-12-23",
-   "basis": "5% 대량보유 · 특별관계자 보유주식 수 변동",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000351",
-   "naver": "https://m.stock.naver.com/domestic/stock/086280"
+   "date": "2026-12-04",
+   "basis": "5% 대량보유 · 보유주식수 변동 및\n보유주식등에 관한 계약의 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000627",
+   "naver": "https://m.stock.naver.com/domestic/stock/028260"
   },
   {
-   "person": "정의선",
+   "person": "이재용",
    "kind": "지분",
-   "corp": "현대글로비스",
-   "code": "086280",
-   "shares": 14999982,
-   "pct": 20.0,
-   "value_krw": 3517495779000,
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 97414196,
+   "pct": 1.67,
+   "value_krw": 17914470644400,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EA%B8%80%EB%A1%9C%EB%B9%84%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/086280"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
   },
   {
-   "person": "정의선",
+   "person": "홍라희",
    "kind": "지분",
-   "corp": "현대자동차",
-   "code": "005380",
-   "shares": 5598478,
-   "pct": 2.75,
-   "value_krw": 1825103828000,
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 72978700,
+   "pct": 1.25,
+   "value_krw": 13420782930000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EC%9E%90%EB%8F%99%EC%B0%A8",
-   "naver": "https://m.stock.naver.com/domestic/stock/005380"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
   },
   {
-   "person": "정의선",
+   "person": "이재용",
    "kind": "지분",
-   "corp": "현대오토에버",
-   "code": "307950",
-   "shares": 2010000,
-   "pct": 7.33,
-   "value_krw": 1001985000000,
+   "corp": "삼성생명",
+   "code": "032830",
+   "shares": 20879591,
+   "pct": 10.44,
+   "value_krw": 5814966093500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EC%98%A4%ED%86%A0%EC%97%90%EB%B2%84",
-   "naver": "https://m.stock.naver.com/domestic/stock/307950"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
+   "naver": "https://m.stock.naver.com/domestic/stock/032830"
   },
   {
-   "person": "정지선",
+   "person": "이재용",
    "kind": "지분",
-   "corp": "현대지에프홀딩스",
-   "code": "005440",
-   "shares": 61847333,
-   "pct": 33.7,
-   "value_krw": 805252275660,
+   "corp": "삼성에스디에스",
+   "code": "018260",
+   "shares": 7118713,
+   "pct": 9.2,
+   "value_krw": 2174766821500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EC%A7%80%EC%97%90%ED%94%84%ED%99%80%EB%94%A9%EC%8A%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/005440"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/018260"
   },
   {
-   "person": "정지선",
+   "person": "이서현",
    "kind": "지분",
-   "corp": "현대백화점",
-   "code": "069960",
-   "shares": 413556,
-   "pct": 1.92,
-   "value_krw": 33787525200,
+   "corp": "삼성생명",
+   "code": "032830",
+   "shares": 2305923,
+   "pct": 1.15,
+   "value_krw": 642199555500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%98%84%EB%8C%80%EB%B0%B1%ED%99%94%EC%A0%90",
-   "naver": "https://m.stock.naver.com/domestic/stock/069960"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
+   "naver": "https://m.stock.naver.com/domestic/stock/032830"
   },
   {
-   "person": "정지선",
+   "person": "홍라희",
    "kind": "지분",
-   "corp": "카카오",
-   "code": "035720",
-   "shares": 3110,
+   "corp": "삼성에스디에스",
+   "code": "018260",
+   "shares": 3233,
    "pct": 0.0,
-   "value_krw": 95943500,
+   "value_krw": 987681500,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%B9%B4%EC%B9%B4%EC%98%A4",
-   "naver": "https://m.stock.naver.com/domestic/stock/035720"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/018260"
   }
  ],
  "sources": [
@@ -259,6 +391,6 @@
   "major5_rows": 264,
   "disclosures": 500
  },
- "theme_key": "family:정의선+정지선",
+ "theme_key": "family:이서현+이재용+홍라희",
  "backfill": false
 }

@@ -1,7 +1,7 @@
 {
  "schema": "lets_observability_v1",
- "run_id": "asset-20261226T165625Z",
- "observed_at": "2026-12-26T16:56:25.271436+00:00",
+ "run_id": "asset-20261226T212710Z",
+ "observed_at": "2026-12-26T21:27:10.880613+00:00",
  "service_id": "asset",
  "source": "ledgers+analysis",
  "stages": {
@@ -41,7 +41,7 @@
  },
  "counts": {
   "records": 46335,
-  "increment": 21,
+  "increment": 0,
   "datasets": 11,
   "disclosures": 500,
   "listed_companies": 2599,
@@ -81,8 +81,8 @@
    "records": 500,
    "files": 1,
    "bytes": 186395,
-   "last_at": "2026-12-27T01:26:25+09:00",
-   "age_hours": 0.5,
+   "last_at": "2026-12-27T06:02:39+09:00",
+   "age_hours": 0.4,
    "stale": null,
    "error": null
   },
@@ -92,8 +92,8 @@
    "records": 2599,
    "files": 1,
    "bytes": 1084846,
-   "last_at": "2026-12-27T01:26:25+09:00",
-   "age_hours": 0.5,
+   "last_at": "2026-12-27T06:02:39+09:00",
+   "age_hours": 0.4,
    "stale": null,
    "error": null
   },
@@ -103,8 +103,8 @@
    "records": 863,
    "files": 1,
    "bytes": 321935,
-   "last_at": "2026-12-27T01:26:25+09:00",
-   "age_hours": 0.5,
+   "last_at": "2026-12-27T06:02:39+09:00",
+   "age_hours": 0.4,
    "stale": null,
    "error": null
   },
@@ -114,8 +114,8 @@
    "records": 300,
    "files": 1,
    "bytes": 330859,
-   "last_at": "2026-12-27T01:26:25+09:00",
-   "age_hours": 0.5,
+   "last_at": "2026-12-27T06:02:39+09:00",
+   "age_hours": 0.4,
    "stale": null,
    "error": null
   },
@@ -125,8 +125,8 @@
    "records": 300,
    "files": 1,
    "bytes": 139058,
-   "last_at": "2026-12-27T01:26:25+09:00",
-   "age_hours": 0.5,
+   "last_at": "2026-12-27T06:02:39+09:00",
+   "age_hours": 0.4,
    "stale": null,
    "error": null
   },
@@ -136,8 +136,8 @@
    "records": 253,
    "files": 1,
    "bytes": 125762,
-   "last_at": "2026-12-26T16:26:51+09:00",
-   "age_hours": 9.5,
+   "last_at": "2026-12-27T05:40:13+09:00",
+   "age_hours": 0.8,
    "stale": null,
    "error": null
   },
@@ -146,9 +146,9 @@
    "label": "아파트 단지 정보",
    "records": 34713,
    "files": 1,
-   "bytes": 13309325,
+   "bytes": 13215451,
    "last_at": "2026-12-26T00:00:00+09:00",
-   "age_hours": 25.9,
+   "age_hours": 30.5,
    "stale": null,
    "error": null
   },
@@ -157,9 +157,9 @@
    "label": "시세 스냅샷(캐시 복원)",
    "records": null,
    "files": 1205,
-   "bytes": 56434209,
-   "last_at": "2026-12-26T23:01:17+09:00",
-   "age_hours": 2.9,
+   "bytes": 56434215,
+   "last_at": "2026-12-27T05:01:09+09:00",
+   "age_hours": 1.4,
    "stale": null,
    "error": null
   },
@@ -181,7 +181,7 @@
    "files": 1,
    "bytes": 794549,
    "last_at": "2026-12-21T06:42:25+09:00",
-   "age_hours": 139.2,
+   "age_hours": 143.7,
    "stale": "medium",
    "error": null
   },
@@ -192,7 +192,7 @@
    "files": 1,
    "bytes": 3243438,
    "last_at": "2026-12-23T08:31:29+09:00",
-   "age_hours": 89.4,
+   "age_hours": 93.9,
    "stale": null,
    "error": null
   },
@@ -202,8 +202,8 @@
    "records": 286,
    "files": 1,
    "bytes": 51897,
-   "last_at": "2026-12-27T01:26:25+09:00",
-   "age_hours": 0.5,
+   "last_at": "2026-12-27T06:02:39+09:00",
+   "age_hours": 0.4,
    "stale": null,
    "error": null
   },
@@ -214,13 +214,13 @@
    "files": 1,
    "bytes": 49152,
    "last_at": "2026-11-27T08:57:38+09:00",
-   "age_hours": 713.0,
+   "age_hours": 717.5,
    "stale": null,
    "error": null
   }
  ],
  "analysis": {
-  "generated_at": "2026-12-26T16:56:26.093019+00:00",
+  "generated_at": "2026-12-26T21:27:11.739771+00:00",
   "quality": {
    "issue_count": 3,
    "issues": [
@@ -247,7 +247,7 @@
   "sections": {
    "disclosures": {
     "source": "금융감독원 전자공시 DART",
-    "updated_at": "2026-12-27T01:26:25+09:00",
+    "updated_at": "2026-12-27T06:02:39+09:00",
     "records": 500,
     "today": 0,
     "unique_corps": 324,
@@ -292,7 +292,7 @@
    },
    "fundamentals": {
     "source": "금융감독원 DART 다중회사 주요계정 + 네이버 증권 시가총액",
-    "updated_at": "2026-12-27T01:26:25+09:00",
+    "updated_at": "2026-12-27T06:02:39+09:00",
     "annual": "2025_11011",
     "quarter": "2026_11014",
     "records": 2599,
@@ -347,7 +347,7 @@
    },
    "insider": {
     "source": "금융감독원 DART 임원·주요주주 특정증권 소유 보고 · 주식 등의 대량보유 상황 보고",
-    "updated_at": "2026-12-27T01:26:25+09:00",
+    "updated_at": "2026-12-27T06:02:39+09:00",
     "records": 863,
     "insider": 599,
     "major_5pct": 264,
@@ -391,7 +391,7 @@
     ]
    },
    "rich": {
-    "updated_at": "2026-12-27T01:26:25+09:00",
+    "updated_at": "2026-12-27T06:02:39+09:00",
     "records": 300,
     "companies_covered": 4032,
     "homonym_risk": 6,
@@ -402,7 +402,7 @@
    },
    "prime_land": {
     "source": "국토교통부 아파트 매매 실거래가 (공공데이터포털)",
-    "updated_at": "2026-12-27T01:26:25+09:00",
+    "updated_at": "2026-12-27T06:02:39+09:00",
     "top_trades_90d": 100,
     "record_highs_30d": 200,
     "regions_with_data": 256,
@@ -413,9 +413,9 @@
    },
    "rent": {
     "source": "국토교통부 아파트 전월세·매매 실거래가 (공공데이터포털)",
-    "updated_at": "2026-12-26T16:26:51+09:00",
+    "updated_at": "2026-12-27T05:40:13+09:00",
     "regions": 253,
-    "trades_sum": 464202,
+    "trades_sum": 464214,
     "median_ratio84": 72.5,
     "regions_above_80_ratio84": 58,
     "over_100_count": 66,
@@ -467,7 +467,7 @@
     "lawyers": 1004,
     "lawyers_updated_at": "2026-12-21T06:42:25+09:00",
     "stories": 286,
-    "stories_updated_at": "2026-12-27T01:26:25+09:00"
+    "stories_updated_at": "2026-12-27T06:02:39+09:00"
    }
   }
  },
