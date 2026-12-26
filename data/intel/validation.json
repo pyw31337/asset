@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T10:51:01+09:00",
+ "updated_at": "2026-12-26T17:01:07+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
   "ok": 116,
@@ -325,9 +325,17 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 10313,
-  "over_5x_region_ppy": 13,
+  "duplicate_rows": 11573,
+  "over_5x_region_ppy": 14,
   "samples": [
+   {
+    "region": "11650",
+    "apt": "래미안원베일리",
+    "date": "2025-03-03",
+    "area": 84.96,
+    "price_man": 700000,
+    "region_ppy3": 5422
+   },
    {
     "region": "11650",
     "apt": "래미안원베일리",
