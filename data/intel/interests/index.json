@@ -1,8 +1,18 @@
 {
- "updated_at": "2026-12-26T17:29:04+09:00",
- "count": 25,
+ "updated_at": "2026-12-27T01:55:30+09:00",
+ "count": 26,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
+  {
+   "date": "2026-12-27",
+   "title": "정의선 · 정지선 — 한 집안이 든 상장주식 8.1조",
+   "theme_type": "family",
+   "theme_label": "정의선 · 정지선",
+   "theme_key": "family:정의선+정지선",
+   "people": 2,
+   "cap_krw": 8127765337260,
+   "flows": 7
+  },
   {
    "date": "2026-12-26",
    "title": "게이오기주쿠 대학 동문 2명의 상장주식 29.5조",
