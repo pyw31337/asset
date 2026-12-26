@@ -1,23 +1,23 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-26",
- "generated_at": "2026-12-26T05:23:56+09:00",
- "title": "게이오기주쿠 대학 동문 2명의 상장주식 29.5조",
+ "generated_at": "2026-12-26T11:31:11+09:00",
+ "title": "청운중학교 동문 2명의 상장주식 26.5조",
  "kicker": "학연 · 자본",
- "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>게이오기주쿠 대학</b>이 있는 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>29.5조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>3건</b>입니다.",
+ "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>청운중학교</b>이 있는 사람 중 <b>2명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>26.5조</b>입니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>2건</b>입니다.",
  "theme": {
   "type": "school",
   "type_label": "학연",
-  "key": "게이오기주쿠 대학",
-  "label": "게이오기주쿠 대학",
+  "key": "청운중학교",
+  "label": "청운중학교",
   "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
   "shared_corp": []
  },
  "stats": {
   "people": 2,
-  "cap_krw": 29478725024000,
-  "flows": 9,
-  "dated_flows": 3,
+  "cap_krw": 26526810680800,
+  "flows": 6,
+  "dated_flows": 2,
   "edges": 6,
   "family_pairs": 4,
   "corp_pairs": 0
@@ -29,7 +29,7 @@
   },
   {
    "label": "신고된 상장주식",
-   "value": "29.5조"
+   "value": "26.5조"
   },
   {
    "label": "가족 연결",
@@ -43,13 +43,13 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:게이오기주쿠 대학",
+    "id": "h:청운중학교",
     "kind": "hub",
     "type": "학연",
-    "name": "게이오기주쿠 대학",
+    "name": "청운중학교",
     "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
     "count": 2,
-    "total": 18
+    "total": null
    },
    {
     "id": "p:이재용",
@@ -88,36 +88,37 @@
     }
    },
    {
-    "id": "p:조현준",
+    "id": "p:정용진",
     "kind": "person",
-    "name": "조현준",
-    "role": "지분 · 5%",
-    "desc": "대한민국의 기업인, 효성그룹 사장",
-    "cap_krw": 3525865888500,
-    "rank": 8,
-    "top_corp": "효성중공업",
-    "pct": 10.0,
-    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cho_Hyun-joon.jpg?width=320",
-    "qid": "Q18567368",
-    "people": "https://pyw31337.github.io/people/?q=%EC%A1%B0%ED%98%84%EC%A4%80",
-    "source": "https://www.wikidata.org/wiki/Q18567368",
+    "name": "정용진",
+    "role": "지분",
+    "desc": "대한민국의 기업가, 신세계 부회장",
+    "cap_krw": 573951545300,
+    "rank": 70,
+    "top_corp": "이마트",
+    "pct": 28.85,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A0%95%EC%9A%A9%EC%A7%84-%EC%8B%A0%EC%84%B8%EA%B3%84%EA%B7%B8%EB%A3%B9-%EB%B6%80%ED%9A%8C%EC%9E%A5_Chung_Yong-jin.jpg?width=320",
+    "qid": "Q16091679",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%9A%A9%EC%A7%84",
+    "source": "https://www.wikidata.org/wiki/Q16091679",
     "educations": [
-     "예일 대학교",
-     "게이오기주쿠 대학",
-     "게이오대학교 대학원 정치학부 석사"
+     "경기초등학교",
+     "청운중학교",
+     "경복고등학교",
+     "브라운 대학교 경제학 학사"
     ],
     "birth": [
      "서울특별시"
     ],
     "family": {
      "father": [
-      "조석래"
+      "정재은"
      ],
      "mother": [
-      "송광자"
+      "이명희"
      ],
      "spouse": [
-      "이미경"
+      "고현정"
      ]
     }
    },
@@ -143,27 +144,27 @@
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:조석래",
+    "id": "c:정재은",
     "kind": "context",
-    "name": "조석래",
+    "name": "정재은",
     "rel": "부",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:게이오기주쿠 대학",
+    "a": "h:청운중학교",
     "b": "p:이재용",
     "type": "학연",
-    "label": "게이오기주쿠 대학",
+    "label": "청운중학교",
     "evidence": "위키데이터 학력 기록에 이 학교가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:게이오기주쿠 대학",
-    "b": "p:조현준",
+    "a": "h:청운중학교",
+    "b": "p:정용진",
     "type": "학연",
-    "label": "게이오기주쿠 대학",
+    "label": "청운중학교",
     "evidence": "위키데이터 학력 기록에 이 학교가 있다",
     "conf": "사실"
    },
@@ -192,8 +193,8 @@
     "conf": "사실"
    },
    {
-    "a": "p:조현준",
-    "b": "c:조석래",
+    "a": "p:정용진",
+    "b": "c:정재은",
     "type": "가족",
     "label": "부",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
@@ -229,20 +230,6 @@
    "basis": "5% 대량보유 · 보유주식수 변동 및\n보유주식등에 관한 계약의 변경",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000627",
    "naver": "https://m.stock.naver.com/domestic/stock/028260"
-  },
-  {
-   "person": "조현준",
-   "kind": "5% 대량보유",
-   "corp": "효성",
-   "code": "004800",
-   "shares": 0,
-   "pct": 57.23,
-   "pct_change": 0.0,
-   "value_krw": null,
-   "date": "2026-12-21",
-   "basis": "5% 대량보유 · 주식 담보계약 변경",
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000302",
-   "naver": "https://m.stock.naver.com/domestic/stock/004800"
   },
   {
    "person": "이재용",
@@ -284,43 +271,17 @@
    "naver": "https://m.stock.naver.com/domestic/stock/018260"
   },
   {
-   "person": "조현준",
+   "person": "정용진",
    "kind": "지분",
-   "corp": "효성중공업",
-   "code": "298040",
-   "shares": 932905,
-   "pct": 10.0,
-   "value_krw": 2045860665000,
+   "corp": "이마트",
+   "code": "139480",
+   "shares": 7960493,
+   "pct": 28.85,
+   "value_krw": 573951545300,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%9A%A8%EC%84%B1%EC%A4%91%EA%B3%B5%EC%97%85",
-   "naver": "https://m.stock.naver.com/domestic/stock/298040"
-  },
-  {
-   "person": "조현준",
-   "kind": "지분",
-   "corp": "효성",
-   "code": "004800",
-   "shares": 6949584,
-   "pct": 41.51,
-   "value_krw": 1093169563200,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%9A%A8%EC%84%B1",
-   "naver": "https://m.stock.naver.com/domestic/stock/004800"
-  },
-  {
-   "person": "조현준",
-   "kind": "지분",
-   "corp": "효성티앤씨",
-   "code": "298020",
-   "shares": 899090,
-   "pct": 20.78,
-   "value_krw": 251745200000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%9A%A8%EC%84%B1%ED%8B%B0%EC%95%A4%EC%94%A8",
-   "naver": "https://m.stock.naver.com/domestic/stock/298020"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%9D%B4%EB%A7%88%ED%8A%B8",
+   "naver": "https://m.stock.naver.com/domestic/stock/139480"
   }
  ],
  "sources": [
@@ -345,6 +306,6 @@
   "major5_rows": 268,
   "disclosures": 500
  },
- "theme_key": "school:게이오기주쿠 대학",
+ "theme_key": "school:청운중학교",
  "backfill": false
 }
