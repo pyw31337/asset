@@ -47,11 +47,18 @@
 ### 화면 코드
 
 ```
-index.html              관제 헤더 + 라우팅 셸
-css/asset.css           v3 디자인 시스템(라이트 전용)
-js/asset/app.js         라우팅·헤더·검색·별표
-js/asset/data.js        수집 산출물 로더와 계산(수익률·환산)
-js/asset/chart.js       공통 차트 엔진(40일선·보조지표·기간·호버)
-js/asset/views/*.js     오늘·교차환산·자본공시·내동네·기록·관심·상세·검색
-js/market.js 등          이전 비교·분석 화면(그대로 유지)
+index.html              v3-C 셸 — 상단 5메뉴(오늘·환산·흐름·내 동네·기록) + 내 자산 · 드로어 · 하단 6탭 · 푸터
+css/v3c.css             v3-C 디자인 시스템(100% 라이트 모드 · 화이트+소프트 쿨그레이 · 로컬 Pretendard)
+css/v3c-legacy.css      기존 화면(detail·apt·realty·watch·market·indicators)용 ea.css를 #app .ea-root로 범위 한정
+js/v3c/main.js          해시 라우터(5+1 IA + 옛 주소 보존) · 셸 · 계정 이벤트
+js/v3c/data.js          라이브 자료 로더 — data/*.json 을 런타임 fetch 로 읽어 중위·이동평균·상위 정렬 계산
+js/v3c/core.js          표시 형식 · SVG 면적/스파크 차트 · 탭 · 토스트 · 통합 검색 모달(⌘K/ESC)
+js/v3c/blocks.js        12개 스토리 블록 렌더러(히어로·도크·벤토·핀·기록 스트립·부자·그래프·공시·로펌·법안·구로동·25구·호가·버블·시장·40일선·메뉴)
+js/v3c/pages.js         오늘(#/today) · 환산 · 흐름 · 내 동네 · 기록 · 내 자산 페이지 조립
+assets/v3c/             사진 25컷(photos-credits.json) · PretendardVariable.woff2
+js/ea/*                 기존 상세·지도·내 원장 모듈(주소 보존을 위해 그대로 유지)
 ```
+
+- 주소: `#/today`(=`#/`) · `#/convert` · `#/flow` · `#/hood` · `#/record` · `#/me`(전용 내 자산)
+- 옛 주소(`#/market`·`#/indicators`·`#/realty`·`#/apt/…`·`#/s/…`·`#/i/…`·`#/watch`·`#/me/trades`)는 그대로 열립니다.
+- 내 자산(`#/me`)은 로그인 전에는 빈 상태와 렛츠 통합 로그인 안내만 보여 주고, 로그인하면 기존 비공개 원장(D1)을 v3-C 셸 안에 엽니다.

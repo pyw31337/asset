@@ -13,7 +13,9 @@ STATIC_PATHS = ("index.html", "admin/index.html", "admin/admin.js", "listings/in
                 "history.html", "compare.html", "me.html", "css/ea.css", "js/asset/sync.js", "js/ea/main.js", "js/ea/core.js",
                 "js/ea/ledger.js", "js/ea/apts.js", "js/ea/dongs.js", "js/ea/splits.js", "js/ea/quote.js", "js/ea/chart.js", "js/ea/stats.js", "js/ea/map.js", "js/ea/ui.js", "js/ea/mine.js", "js/ea/tradeform.js",
                 "js/ea/views/home.js", "js/ea/views/market.js", "js/ea/views/detail.js", "js/ea/views/indicators.js",
-                "js/ea/views/me.js", "js/ea/views/realty.js", "js/ea/views/apt.js", "js/ea/views/watch.js")
+                "js/ea/views/me.js", "js/ea/views/realty.js", "js/ea/views/apt.js", "js/ea/views/watch.js",
+                "css/v3c.css", "css/v3c-legacy.css", "js/v3c/main.js", "js/v3c/core.js", "js/v3c/data.js", "js/v3c/blocks.js", "js/v3c/pages.js",
+                "assets/v3c/photos/seoul-dusk.jpg", "assets/v3c/fonts/PretendardVariable.woff2", "assets/v3c/photos-credits.json")
 OPTIONAL_DATA = ("data/admin/status.json", "data/market/universe.json", "data/realestate/summary.json",
                  "data/realestate/apt_index.json", "data/realestate/apt_info.json",
                  "data/law/re_laws_alerts.json",
