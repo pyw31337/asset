@@ -2,25 +2,31 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-27T16:26:28+00:00",
- "duration_s": 2717.1,
+ "observed_at": "2026-12-27T21:48:21+00:00",
+ "duration_s": 2716.2,
  "key_present": true,
  "counts": {
-  "calls": 651,
-  "ok": 651,
-  "failed": 0,
-  "rows": 196644,
-  "skipped_existing": 3241,
+  "calls": 669,
+  "ok": 668,
+  "failed": 1,
+  "rows": 240040,
+  "skipped_existing": 3892,
   "stopped_by_deadline": true,
-  "pending_left": 2252,
+  "pending_left": 1583,
   "rent_apt": {
    "regions": 252,
-   "apts": 27516,
-   "rows": 648711
+   "apts": 28531,
+   "rows": 768323
   },
   "regions_with_data": 253,
-  "month_files": 4132,
+  "month_files": 4800,
   "complexes_ratio": 300
  },
- "errors": []
+ "errors": [
+  {
+   "code": "26710",
+   "ym": "202509",
+   "error": "요청 실패: <urlopen error timed out>"
+  }
+ ]
 }
