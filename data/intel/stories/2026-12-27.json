@@ -1,5 +1,33 @@
 [
  {
+  "id": "2026-12-27-macro-3",
+  "date": "2026-12-27",
+  "kind": "macro",
+  "title": "천연가스 일봉 -11.77%",
+  "lede": "2026-12-24 마감 일봉이 직전 일봉 대비 -11.77% 움직였습니다.",
+  "facts": [
+   {
+    "label": "일봉",
+    "value": "3.13 $/MMBtu"
+   }
+  ],
+  "entities": [
+   {
+    "type": "symbol",
+    "code": "NG=F",
+    "name": "천연가스"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Yahoo Finance · 천연가스",
+    "url": "https://finance.yahoo.com/quote/NG%3DF/history/"
+   }
+  ],
+  "score": 4.92,
+  "generated_at": "2026-12-27T16:21:11+09:00"
+ },
+ {
   "id": "2026-12-27-market-1",
   "date": "2026-12-27",
   "kind": "market",
@@ -40,7 +68,7 @@
    }
   ],
   "score": 4.46,
-  "generated_at": "2026-12-27T09:54:03+09:00"
+  "generated_at": "2026-12-27T16:21:11+09:00"
  },
  {
   "id": "2026-12-27-disclosure-11",
@@ -125,7 +153,7 @@
    }
   ],
   "score": 3.85,
-  "generated_at": "2026-12-27T09:54:03+09:00"
+  "generated_at": "2026-12-27T16:21:11+09:00"
  },
  {
   "id": "2026-12-27-land-6",
@@ -204,7 +232,7 @@
    }
   ],
   "score": 3.0,
-  "generated_at": "2026-12-27T09:54:03+09:00"
+  "generated_at": "2026-12-27T16:21:11+09:00"
  },
  {
   "id": "2026-12-27-disclosure-8",
@@ -289,7 +317,7 @@
    }
   ],
   "score": 2.3,
-  "generated_at": "2026-12-27T09:54:03+09:00"
+  "generated_at": "2026-12-27T16:21:11+09:00"
  },
  {
   "id": "2026-12-27-disclosure-9",
@@ -330,63 +358,35 @@
    }
   ],
   "score": 2.1,
-  "generated_at": "2026-12-27T09:54:03+09:00"
- },
- {
-  "id": "2026-12-27-macro-3",
-  "date": "2026-12-27",
-  "kind": "macro",
-  "title": "천연가스 일봉 -2.79%",
-  "lede": "2026-12-24 마감 일봉이 직전 일봉 대비 -2.79% 움직였습니다.",
-  "facts": [
-   {
-    "label": "일봉",
-    "value": "3.44 $/MMBtu"
-   }
-  ],
-  "entities": [
-   {
-    "type": "symbol",
-    "code": "NG=F",
-    "name": "천연가스"
-   }
-  ],
-  "sources": [
-   {
-    "name": "Yahoo Finance · 천연가스",
-    "url": "https://finance.yahoo.com/quote/NG%3DF/history/"
-   }
-  ],
-  "score": 1.93,
-  "generated_at": "2026-12-27T09:54:03+09:00"
+  "generated_at": "2026-12-27T16:21:11+09:00"
  },
  {
   "id": "2026-12-27-macro-4",
   "date": "2026-12-27",
   "kind": "macro",
-  "title": "백금 일봉 +2.60%",
-  "lede": "2026-12-24 마감 일봉이 직전 일봉 대비 +2.60% 움직였습니다.",
+  "title": "은 선물 일봉 +3.25%",
+  "lede": "2026-12-24 마감 일봉이 직전 일봉 대비 +3.25% 움직였습니다.",
   "facts": [
    {
     "label": "일봉",
-    "value": "1,378.90 $/oz"
+    "value": "42.81 $/oz"
    }
   ],
   "entities": [
    {
     "type": "symbol",
-    "code": "PL=F",
-    "name": "백금"
+    "code": "SI=F",
+    "name": "은 선물"
    }
   ],
   "sources": [
    {
-    "name": "Yahoo Finance · 백금",
-    "url": "https://finance.yahoo.com/quote/PL%3DF/history/"
+    "name": "Yahoo Finance · 은 선물",
+    "url": "https://finance.yahoo.com/quote/SI%3DF/history/"
    }
   ],
-  "score": 1.87,
-  "generated_at": "2026-12-27T09:54:03+09:00"
+  "score": 2.08,
+  "generated_at": "2026-12-27T16:21:11+09:00"
  },
  {
   "id": "2026-12-27-insider-12",
@@ -453,7 +453,7 @@
    }
   ],
   "score": 1.47,
-  "generated_at": "2026-12-27T09:54:03+09:00"
+  "generated_at": "2026-12-27T16:21:11+09:00"
  },
  {
   "id": "2026-12-27-wealth-5",
@@ -516,7 +516,7 @@
    }
   ],
   "score": 1.39,
-  "generated_at": "2026-12-27T09:54:03+09:00"
+  "generated_at": "2026-12-27T16:21:11+09:00"
  },
  {
   "id": "2026-12-27-insider-13",
@@ -590,7 +590,7 @@
    }
   ],
   "score": 1.37,
-  "generated_at": "2026-12-27T09:54:03+09:00"
+  "generated_at": "2026-12-27T16:21:11+09:00"
  },
  {
   "id": "2026-12-27-market-2",
@@ -644,7 +644,7 @@
    }
   ],
   "score": 1.35,
-  "generated_at": "2026-12-27T09:54:03+09:00"
+  "generated_at": "2026-12-27T16:21:11+09:00"
  },
  {
   "id": "2026-12-27-disclosure-10",
@@ -729,7 +729,7 @@
    }
   ],
   "score": 1.3,
-  "generated_at": "2026-12-27T09:54:03+09:00"
+  "generated_at": "2026-12-27T16:21:11+09:00"
  },
  {
   "id": "2026-12-27-land-7",
@@ -778,6 +778,6 @@
    }
   ],
   "score": 0.9,
-  "generated_at": "2026-12-27T09:54:03+09:00"
+  "generated_at": "2026-12-27T16:21:11+09:00"
  }
 ]
