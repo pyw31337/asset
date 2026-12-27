@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="asset" data-lets-nobell>
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3F5F8">
+<title>렛츠에셋 — 오늘 시장과 내 동네, 한눈에</title>
+<meta name="description" content="렛츠에셋 — 오늘 시장의 사건 핀과 40일선, DART 공시·인물 관계·부동산 법안, 구로 16개 동과 서울 25개 구 실거래·호가를 한 화면에서 봅니다.">
+<link rel="stylesheet" href="css/v3c.css?v=20261228a">
+<link rel="stylesheet" href="css/v3c-legacy.css?v=20261228a">
+<script>window.__EA_V = '20261228a';</script>
 <script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220c"></script>
-<script defer src="https://pyw31337.github.io/news/assets/v6/corp.js?v=20261222b"></script><!-- 회사명 앞 로고(LDS §18.8) -->
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#101215" media="(prefers-color-scheme: dark)">
-  <title>렛츠에셋 — 내 투자 이력과 시장, 부동산 지도</title>
-  <meta name="description" content="보유 주식·ETF·부동산의 이력을 기록하고, 국내외 종목·ETF·금·원유 같은 투자지표의 추이와 분석, 아파트 실거래·호가 지도를 한곳에서 봅니다.">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="css/ea.css?v=20261223g">
-  <script>window.__EA_V = '20261223f';</script>
-  <script type="module">import { boot } from './js/ea/main.js?v=20261223f'; boot();</script>
+<script type="module">import { boot } from './js/v3c/main.js?v=20261228a'; boot();</script>
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico?v=20261208" sizes="any">
@@ -25,40 +23,96 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="렛츠에셋">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="렛츠에셋 · 내 투자 이력과 시장, 부동산 지도">
-<meta property="og:description" content="보유 종목·부동산 이력 관리, 국내외 종목·ETF·원자재 지표, 아파트 실거래 지도.">
+<meta property="og:title" content="렛츠에셋 · 오늘 시장과 내 동네, 한눈에">
+<meta property="og:description" content="가격은 무엇을 기억하나 — 사건 핀·공시·인물 관계·법안·실거래를 사진과 함께 한 흐름으로.">
 <meta property="og:url" content="https://pyw31337.github.io/asset/">
 <meta property="og:image" content="https://pyw31337.github.io/asset/og-1200x630.png?v=20261208">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="렛츠에셋 — 내 투자 이력과 시장, 부동산 지도">
+<meta property="og:image:alt" content="렛츠에셋 — 오늘 시장과 내 동네, 한눈에">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="렛츠에셋 · 내 투자 이력과 시장, 부동산 지도">
-<meta name="twitter:description" content="보유 종목·부동산 이력 관리, 국내외 종목·ETF·원자재 지표, 아파트 실거래 지도.">
+<meta name="twitter:title" content="렛츠에셋 · 오늘 시장과 내 동네, 한눈에">
+<meta name="twitter:description" content="가격은 무엇을 기억하나 — 사건 핀·공시·인물 관계·법안·실거래를 사진과 함께 한 흐름으로.">
 <meta name="twitter:image" content="https://pyw31337.github.io/asset/og-1200x630.png?v=20261208">
 <link rel="manifest" href="manifest.webmanifest?v=20261217a">
 <!-- /brand:brand-2026-12-07 -->
 </head>
-<body>
+<body class="tone-c">
+
 <header class="hdr">
   <div class="hdr-in">
-    <a class="brand" href="#/" aria-label="Let's Asset 홈"><img src="favicon-64.png" alt="" width="22" height="22" decoding="async"><span>Let's Asset</span></a>
-    <nav class="nav" id="nav" aria-label="주 메뉴"></nav>
-    <div class="hdr-sp"></div>
-    <div class="search">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-      <input id="q" type="search" placeholder="종목 · ETF · 금 · 단지 검색  ( / )" aria-label="통합 검색" autocomplete="off" enterkeyhint="search">
-      <div class="sr-box" id="qbox" hidden></div>
-    </div>
-    <div class="seg-cur" id="curs" role="group" aria-label="표시 통화"><button type="button" data-cur="KRW">원화</button><button type="button" data-cur="USD">달러</button></div>
-    <a class="iconbtn" id="watchbtn" href="#/watch" aria-label="관심 목록" title="관심 목록"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.5 9.7l5.9-.8z"/></svg></a>
-    <div data-lets-account></div>
+    <a class="brand" href="#/today" aria-label="렛츠에셋 홈"><img src="favicon-64.png" alt="" width="24" height="24"><span>렛츠에셋</span></a>
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a href="#/today">오늘</a>
+      <a href="#/convert">환산</a>
+      <a href="#/flow">흐름</a>
+      <a href="#/hood">내 동네</a>
+      <a href="#/record">기록</a>
+    </nav>
+    <span class="sp"></span>
+    <button class="hsearch" type="button" data-search-open aria-label="통합 검색"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>종목·단지 검색</span><kbd>⌘K</kbd></button>
+    <div class="hdr-account" data-lets-account></div>
+    <a class="mybtn" href="#/me"><svg class="ic" viewBox="0 0 24 24" style="width:14px;height:14px" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>내 자산</a>
+    <button class="mbtn" id="menuBtn" type="button" aria-label="메뉴 열기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
-<main id="app" tabindex="-1"><div class="page"><div class="load" aria-busy="true"><div class="skel" style="height:34px;width:40%"></div><div class="skel" style="height:180px"></div></div></div></main>
-<nav class="tabbar" id="tabbar" aria-label="하단 메뉴"></nav>
-<noscript><div class="page"><p>렛츠에셋은 자바스크립트가 필요합니다.</p></div></noscript>
-<footer class="page" style="padding-top:0;padding-bottom:28px"><p class="note" id="asof"></p><p class="note">투자 판단과 책임은 본인에게 있습니다. 이 사이트는 매수·매도를 권하지 않으며, 수집한 공개 자료의 기준일과 출처를 각 화면에 적습니다. 행정구역 경계는 통계청 SGIS · <a class="link" href="https://github.com/vuski/admdongkor" target="_blank" rel="noopener">vuski/admdongkor</a>(CC BY 4.0)를 단순화한 것입니다. 내 자산 기록은 로그인한 본인만 볼 수 있는 비공개 원장에 저장됩니다.</p></footer>
+<div class="drawer-veil" data-drawer-close></div>
+<aside class="drawer" id="drawer" aria-label="모바일 메뉴">
+  <div class="drawer-top"><b>메뉴</b><button type="button" data-drawer-close aria-label="메뉴 닫기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <button class="dsearch" type="button" data-search-open><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>종목 · 단지 · 공시 검색</button>
+  <nav aria-label="모바일 주 메뉴">
+    <a href="#/today">오늘 <small>시장·스파크라인</small></a>
+    <a href="#/convert">환산 <small>집·주식·금·메뉴 미리보기</small></a>
+    <a href="#/flow">흐름 <small>공시·인물·법안</small></a>
+    <a href="#/hood">내 동네 <small>실거래·호가·지도</small></a>
+    <a href="#/record">기록 <small>가격×사건</small></a>
+    <a href="#/me" class="my">내 자산 <small>비공개 원장</small></a>
+  </nav>
+</aside>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="ft">
+  <div class="ft-in">
+    <div>
+      <div class="ft-brand"><img src="favicon-64.png" alt="" width="22" height="22">렛츠에셋</div>
+      <p class="fnote">화이트 + 소프트 쿨그레이의 100% 라이트 모드. 오늘 시장과 내 동네, 그리고 가격을 만든 이야기를 한 흐름으로 읽습니다.</p>
+    </div>
+    <div>
+      <h4>메뉴</h4>
+      <a href="#/today">오늘 — 시장 스파크라인·40일선</a>
+      <a href="#/convert">환산 — 교차 환산기</a>
+      <a href="#/flow">흐름 — 공시·인물·법안</a>
+      <a href="#/hood">내 동네 — 실거래·호가·지도</a>
+      <a href="#/record">기록 — 가격×사건</a>
+      <a href="#/me">내 자산 — 비공개 원장</a>
+    </div>
+    <div>
+      <h4>데이터 원문</h4>
+      <a href="https://dart.fss.or.kr" target="_blank" rel="noopener">금융감독원 DART</a>
+      <a href="https://www.data.go.kr" target="_blank" rel="noopener">국토교통부 실거래가 · K-apt</a>
+      <a href="https://data.seoul.go.kr" target="_blank" rel="noopener">서울시 정비사업 추진현황</a>
+      <a href="https://jumin.mois.go.kr" target="_blank" rel="noopener">행정안전부 주민등록인구</a>
+      <a href="https://pyw31337.github.io/law/" target="_blank" rel="noopener">렛츠로 — 법안 원문</a>
+    </div>
+    <div>
+      <h4>기준 · 안내</h4>
+      <p class="fnote" id="foot-basis">투자 판단과 책임은 본인에게 있으며 매수·매도를 권하지 않습니다. 모든 수치는 공개 자료의 기준일과 출처를 각 화면에 적습니다. 개인 보유 자산·수량·주소는 공개 화면에 담지 않습니다.</p>
+    </div>
+  </div>
+  <div class="ft-credits">사진 출처(전부 Wikimedia Commons, 라이선스 원문은 <a href="assets/v3c/photos-credits.json">photos-credits.json</a>): 서울의 저녁 Nidhi Chakma(CC BY-SA 3.0) · 여의도 스카이라인 TurnOnTheNight(CC BY-SA 4.0) · 서울의 밤 Zubro(CC BY-SA 4.0) · 강남 노을 Ox1997cow(CC BY-SA 4.0) · 한강 다리 Katsujiro Maekawa(CC0) · 여의도 금융가 S h y numis(CC BY 4.0) · 대치 단지 kallerna(CC BY-SA 4.0) · 벚꽃 아파트 Ox1997cow(CC BY-SA 3.0) · 노원 단지 Ox1997cow(CC BY-SA 3.0) · 국회의사당 Cjb8293(CC BY-SA 4.0) · 금괴 Stevebidmead(CC0) · 달러 Tris T7(Public domain) · 강남 야경 Christophe95(CC BY-SA 4.0) · 서울 교통 최광모(CC BY-SA 4.0) · 야경 Cho's(CC BY-SA 3.0) · 서울 노을 cloud.shepherd(CC BY 2.0) · 자주빛 서울 야경 Joon Kyu Park(CC BY-SA 3.0) · 여의도 야경 Ox1997cow(CC BY-SA 4.0) · 반포대교 달무리 Wvdp(CC0) · 원화 지폐 한국은행 · 비트코인 Satheesh Sankaran(CC BY 2.0) · 공사 크레인 Eero Happonen(CC BY 4.0) · 도이체 뵈르제 Dontworry(CC BY-SA 3.0). 경계: 통계청 SGIS(공공누리 1) · vuski/admdongkor(CC BY 4.0) · 회사 로고 각 사 공식 파비콘 · 단지 위치 지도 © Kakao.</div>
+  <div class="ft-bot"><span>© 2026 렛츠에셋 — 100% 라이트 모드 · 오늘·환산·흐름·내 동네·기록 + 내 자산</span><span id="asof"></span></div>
+</footer>
+
+<nav class="tabbar" aria-label="하단 메뉴">
+  <a href="#/today"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>오늘</span></a>
+  <a href="#/convert"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M7 4L4 7l3 3M20 17H4m13-3l3 3-3 3"/></svg><span>환산</span></a>
+  <a href="#/flow"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l4-5 3 3 4-6"/></svg><span>흐름</span></a>
+  <a href="#/hood"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg><span>내 동네</span></a>
+  <a href="#/record"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>기록</span></a>
+  <a href="#/me"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>내 자산</span></a>
+</nav>
+<noscript><div class="wrap" style="padding:40px 20px"><p>렛츠에셋은 자바스크립트가 필요합니다.</p></div></noscript>
 </body>
 </html>
