@@ -2,7 +2,7 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "intel_build",
- "observed_at": "2026-12-27T07:21:14+00:00",
+ "observed_at": "2026-12-27T16:53:32+00:00",
  "counts": {
   "dart_holder_files": 4032,
   "rich_people": 300,
@@ -10,10 +10,10 @@
   "top_trades_90d": 100,
   "record_highs_30d": 200,
   "disclosures_key": 1506,
-  "insider_45d": 599,
-  "major_45d": 264,
-  "stories_today": 13,
-  "stories_total": 286,
+  "insider_45d": 589,
+  "major_45d": 256,
+  "stories_today": 9,
+  "stories_total": 295,
   "wikidata_calls": 0,
   "wikidata_failed": 0
  }
