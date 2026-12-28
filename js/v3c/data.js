@@ -2,7 +2,7 @@
 // 수집 산출물(data/*.json)을 런타임에 그대로 읽어 화면이 쓰는 모양으로만 정리한다.
 // 시안의 asset-data.js/build_data.py 가 하던 계산(중위·이동평균·상위 정렬)을 브라우저에서
 // 같은 규칙으로 다시 한다 — 숫자는 언제나 저장소의 최신 JSON에서 나온다.
-const ROOT = new URL('../../', import.meta.url).href;
+import { safeRatio } from './ratio.js';const ROOT = new URL('../../', import.meta.url).href;
 
 async function fetchJson(path) {
   const r = await fetch(ROOT + path, { cache: 'no-cache' });
@@ -111,7 +111,7 @@ async function build() {
   const rentRegions = Object.fromEntries(((rent && rent.regions) || []).map((r) => [r.code, r]));
   const guro = seoulByCode['11530'] || null;
   const guro_rent = rentRegions['11530'] || null;
-  const seoul_rent_ratio_med = round(median(seoul.map((x) => (rentRegions[x.code] || {}).ratio84)), 1);
+  const seoul_rent_ratio_med = round(median(seoul.map((x) => safeRatio((rentRegions[x.code] || {}).ratio84))), 1);
 
   // 수집된 구로구 실거래(apt/11530.json)에서 84㎡ 최근 3개월 중위·월별 추이·호가(ls)를 만든다.
   let complexes = [];

@@ -1,5 +1,5 @@
 // 렛츠에셋 v3-C — 12개 스토리 블록 렌더러 (라이브 자료 D 를 읽는다)
-import { $, $$, comma, pct, cls, eok, jo, esc, int, num, areaChart, sparkArea, tablist, toast, countUp } from './core.js';
+import { $, $$, comma, pct, cls, eok, jo, esc, int, num, areaChart, sparkArea, tablist, toast, countUp } from './core.js'; import { safeRatio, ratioLabel, ratioCounts } from './ratio.js';
 
 export const IMG = {
   logo: (f) => (f ? `data/img/logo/${f}` : ''),
@@ -76,7 +76,7 @@ export function hero(root, D) {
     {
       img: 'apt-centreville.jpg', credit: '사진: Wikimedia Commons · kallerna · CC BY-SA 4.0', kicker: '구로구 · 내 동네', title: `구로구 84㎡ ${guro.p84_eok != null ? guro.p84_eok.toFixed(2).replace(/0$/, '') : '—'}억,<br>1년 새 평당 ${pct(guro.ppy3_yoy, 1)}`,
       lede: `개봉·고척·항동·신도림 ${int(rc.complexes.length ? rc.complexes.length : 0)}개 표본 단지의 실거래와 호가를 한 장면에서 비교합니다. 서울 25개 구 중위는 ${(rc.stats.seoul_p84_med / 10000).toFixed(1)}억.`,
-      stats: [`3개월 거래 <b>${int(guro.n3)}건</b>`, `전세가율 <b>${gr.ratio84 != null ? gr.ratio84 + '%' : '—'}</b>`, `호가−실거래 갭 최대 <b>${gapMax != null ? pct(gapMax, 1) : '—'}</b>`], thumb: '아파트 단지',
+      stats: [`3개월 거래 <b>${int(guro.n3)}건</b>`, `전세가율 <b>${ratioLabel(gr.ratio84)}</b>`, `호가−실거래 갭 최대 <b>${gapMax != null ? pct(gapMax, 1) : '—'}</b>`], thumb: '아파트 단지',
     },
     {
       img: 'yeouido-skyline.jpg', credit: '사진: Wikimedia Commons · TurnOnTheNight · CC BY-SA 4.0', kicker: '여의도 · 오늘 시장', title: `국내외 ${int(D.market.counts.universe)}종목,<br>오늘 시장이 움직입니다`,
@@ -242,8 +242,8 @@ export function bubble(root, D) {
   const rc = D.realestate; const rent = rc.rent;
   const pts = rc.seoul.map((g) => {
     const r = rent[g.code] || {};
-    return { code: g.code, n: g.name, x: g.ppy3, y: r.ratio84, r3: g.n3, wolse: r.wolse_share, p84: g.p84_eok, yoy: g.ppy3_yoy };
-  }).filter((p) => p.x != null && p.y != null);
+    return { code: g.code, n: g.name, x: g.ppy3, y: safeRatio(r.ratio84), ratio: r.ratio84, r3: g.n3, wolse: r.wolse_share, p84: g.p84_eok, yoy: g.ppy3_yoy };
+  }).filter((p) => p.x != null && p.y != null); const rcnt = ratioCounts(rc.seoul.map((g) => (rent[g.code] || {}).ratio84)); const noteEl = $('.sec-note', root); if (noteEl && !noteEl.dataset.ratioCounts) { noteEl.dataset.ratioCounts = '1'; noteEl.textContent += ' · 전세가율 전체 ' + rcnt.total + '곳 = 정상 ' + rcnt.ok + ' + 확인 필요 ' + rcnt.check + ' + 결측 ' + rcnt.missing + ' (100% 초과는 차트·중위 제외)'; }
   if (!pts.length) { svg.innerHTML = ''; return; }
   function hx(h) { h = h.replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
   function mix(c1, c2, t) { const a = hx(c1); const b = hx(c2); return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')'; }
@@ -601,7 +601,7 @@ export function guroDong(root, D) {
   const gu = rc.guro || {}; const gr = rc.guro_rent || {};
   $('.gstats', root).innerHTML = `
     <div class="gst"><small>84㎡ 중위</small><b>${gu.p84_eok != null ? gu.p84_eok.toFixed(2).replace(/0$/, '') : '—'}억</b><span>${gr.jeonse84 ? eok(gr.jeonse84) + ' 전세' : ''}</span></div>
-    <div class="gst"><small>전세가율</small><b>${gr.ratio84 != null ? gr.ratio84 + '%' : '—'}</b><span>서울 중위 ${rc.seoul_rent_ratio_med != null ? rc.seoul_rent_ratio_med + '%' : '—'}</span></div>
+    <div class="gst"><small>전세가율</small><b>${ratioLabel(gr.ratio84)}</b><span>서울 중위 ${rc.seoul_rent_ratio_med != null ? rc.seoul_rent_ratio_med + '%' : '—'}</span></div>
     <div class="gst"><small>월세 비중</small><b>${gr.wolse_share != null ? gr.wolse_share + '%' : '—'}</b><span>재계약 ${gr.renewal_share != null ? gr.renewal_share + '%' : '—'}</span></div>
     <div class="gst"><small>평당가</small><b>${comma(gu.ppy3)}만</b><span class="${cls(gu.ppy3_yoy)}">${gu.ppy3_yoy > 0 ? '▲' : gu.ppy3_yoy < 0 ? '▼' : ''} ${Math.abs(gu.ppy3_yoy || 0)}%</span></div>`;
   // 단지 지도 카드 — 구로구 단지 중 정적지도(© Kakao)가 있는 곳에서 고른다.
@@ -654,7 +654,7 @@ export function guRank(root, D) {
       }).join('');
     } else {
       const mx = Math.max(r.sale84 || 1, r.jeonse84 || 1);
-      hogaHtml = `<div class="hg-row"><span class="hn">매매 84㎡</span><span class="hb rl"><i style="width:${((r.sale84 || 0) / mx * 100).toFixed(1)}%"></i></span><b>${r.sale84 ? eok(r.sale84, 2) : '—'}</b><span class="hb hg"><i style="width:${((r.jeonse84 || 0) / mx * 100).toFixed(1)}%"></i></span><b>${r.jeonse84 ? eok(r.jeonse84, 2) : '—'}</b><em class="flat">전세 ${r.ratio84 != null ? r.ratio84 + '%' : '—'}</em></div>`;
+      hogaHtml = `<div class="hg-row"><span class="hn">매매 84㎡</span><span class="hb rl"><i style="width:${((r.sale84 || 0) / mx * 100).toFixed(1)}%"></i></span><b>${r.sale84 ? eok(r.sale84, 2) : '—'}</b><span class="hb hg"><i style="width:${((r.jeonse84 || 0) / mx * 100).toFixed(1)}%"></i></span><b>${r.jeonse84 ? eok(r.jeonse84, 2) : '—'}</b><em class="flat">전세 ${ratioLabel(r.ratio84)}</em></div>`;
     }
     detail.innerHTML = `<figure class="gd-photo"><img src="${photo}" alt="${esc(g.name)} 아파트·도시 사진" loading="lazy" width="1600" height="1000">
         <figcaption class="gd-cap"><span class="gd-k">선택한 구 · 84㎡ 중위</span><b>${esc(g.name)}</b><span class="gd-num">${g.p84_eok.toFixed(2).replace(/0$/, '')}억 <em class="${cls(g.ppy3_yoy)}">${g.ppy3_yoy > 0 ? '▲' : '▼'} ${Math.abs(g.ppy3_yoy).toFixed(1)}%</em></span></figcaption>
@@ -662,7 +662,7 @@ export function guRank(root, D) {
       <div class="gd-body">
         <div class="gd-stats">
           <div><small>평당가</small><b>${comma(g.ppy3)}만</b></div>
-          <div><small>전세가율 84㎡</small><b>${r.ratio84 != null ? r.ratio84 + '%' : '—'}</b></div>
+          <div><small>전세가율 84㎡</small><b>${ratioLabel(r.ratio84)}</b></div>
           <div><small>월세 비중</small><b>${r.wolse_share != null ? r.wolse_share + '%' : '—'}</b></div>
           <div><small>3개월 거래</small><b>${comma(g.n3)}건</b></div>
           <div><small>전세 84㎡</small><b>${r.jeonse84 ? eok(r.jeonse84, 2) : '—'}</b></div>
