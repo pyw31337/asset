@@ -1,9 +1,244 @@
 {
- "updated_at": "2026-12-28T17:49:18+09:00",
+ "updated_at": "2026-12-29T05:45:22+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 117,
-  "mismatch": [],
+  "ok": 91,
+  "mismatch": [
+   {
+    "symbol": "000660.KS",
+    "name": "SK하이닉스",
+    "yahoo": 1133000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 1119000.0,
+    "diff_pct": 1.25,
+    "ok": false
+   },
+   {
+    "symbol": "009150.KS",
+    "name": "삼성전기",
+    "yahoo": 917000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 899000.0,
+    "diff_pct": 2.0,
+    "ok": false
+   },
+   {
+    "symbol": "005380.KS",
+    "name": "현대차",
+    "yahoo": 311000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 307500.0,
+    "diff_pct": 1.14,
+    "ok": false
+   },
+   {
+    "symbol": "028260.KS",
+    "name": "삼성물산",
+    "yahoo": 314500.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 309500.0,
+    "diff_pct": 1.62,
+    "ok": false
+   },
+   {
+    "symbol": "012330.KS",
+    "name": "현대모비스",
+    "yahoo": 451000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 444000.0,
+    "diff_pct": 1.58,
+    "ok": false
+   },
+   {
+    "symbol": "012450.KS",
+    "name": "한화에어로스페이스",
+    "yahoo": 736000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 750000.0,
+    "diff_pct": -1.87,
+    "ok": false
+   },
+   {
+    "symbol": "034730.KS",
+    "name": "SK",
+    "yahoo": 509000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 503000.0,
+    "diff_pct": 1.19,
+    "ok": false
+   },
+   {
+    "symbol": "034020.KS",
+    "name": "두산에너빌리티",
+    "yahoo": 53300.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 52600.0,
+    "diff_pct": 1.33,
+    "ok": false
+   },
+   {
+    "symbol": "018260.KS",
+    "name": "삼성에스디에스",
+    "yahoo": 303000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 299000.0,
+    "diff_pct": 1.34,
+    "ok": false
+   },
+   {
+    "symbol": "010120.KS",
+    "name": "LS ELECTRIC",
+    "yahoo": 153100.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 151200.0,
+    "diff_pct": 1.26,
+    "ok": false
+   },
+   {
+    "symbol": "298040.KS",
+    "name": "효성중공업",
+    "yahoo": 2166000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 2138000.0,
+    "diff_pct": 1.31,
+    "ok": false
+   },
+   {
+    "symbol": "267260.KS",
+    "name": "HD현대일렉트릭",
+    "yahoo": 540000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 534000.0,
+    "diff_pct": 1.12,
+    "ok": false
+   },
+   {
+    "symbol": "017670.KS",
+    "name": "SK텔레콤",
+    "yahoo": 74000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 73100.0,
+    "diff_pct": 1.23,
+    "ok": false
+   },
+   {
+    "symbol": "042700.KS",
+    "name": "한미반도체",
+    "yahoo": 158500.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 156900.0,
+    "diff_pct": 1.02,
+    "ok": false
+   },
+   {
+    "symbol": "272210.KS",
+    "name": "한화시스템",
+    "yahoo": 70800.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 71700.0,
+    "diff_pct": -1.26,
+    "ok": false
+   },
+   {
+    "symbol": "247540.KQ",
+    "name": "에코프로비엠",
+    "yahoo": 96800.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 95500.0,
+    "diff_pct": 1.36,
+    "ok": false
+   },
+   {
+    "symbol": "222800.KQ",
+    "name": "심텍",
+    "yahoo": 98300.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 97000.0,
+    "diff_pct": 1.34,
+    "ok": false
+   },
+   {
+    "symbol": "310210.KQ",
+    "name": "보로노이",
+    "yahoo": 210000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 207000.0,
+    "diff_pct": 1.45,
+    "ok": false
+   },
+   {
+    "symbol": "039030.KQ",
+    "name": "이오테크닉스",
+    "yahoo": 291500.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 287000.0,
+    "diff_pct": 1.57,
+    "ok": false
+   },
+   {
+    "symbol": "240810.KQ",
+    "name": "원익IPS",
+    "yahoo": 69000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 67800.0,
+    "diff_pct": 1.77,
+    "ok": false
+   },
+   {
+    "symbol": "403870.KQ",
+    "name": "HPSP",
+    "yahoo": 40750.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 40300.0,
+    "diff_pct": 1.12,
+    "ok": false
+   },
+   {
+    "symbol": "031980.KQ",
+    "name": "피에스케이홀딩스",
+    "yahoo": 156900.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 153700.0,
+    "diff_pct": 2.08,
+    "ok": false
+   },
+   {
+    "symbol": "298380.KQ",
+    "name": "에이비엘바이오",
+    "yahoo": 51000.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 50400.0,
+    "diff_pct": 1.19,
+    "ok": false
+   },
+   {
+    "symbol": "437730.KQ",
+    "name": "삼현",
+    "yahoo": 79600.0,
+    "yahoo_date": "2026-12-28",
+    "naver": 78500.0,
+    "diff_pct": 1.4,
+    "ok": false
+   },
+   {
+    "symbol": "141080.KQ",
+    "name": "리가켐바이오",
+    "yahoo": 63800.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 66700.0,
+    "diff_pct": -4.35,
+    "ok": false
+   },
+   {
+    "symbol": "145020.KQ",
+    "name": "휴젤",
+    "yahoo": 196000.0,
+    "yahoo_date": "2026-12-24",
+    "naver": 201500.0,
+    "diff_pct": -2.73,
+    "ok": false
+   }
+  ],
   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"
  },
  "holdings_report_vs_insider": {
@@ -109,6 +344,13 @@
     "insider_date": "2026-08-28"
    },
    {
+    "name": "조원태",
+    "corp": "한진칼",
+    "report_shares": 3866745,
+    "insider_shares": 4194612,
+    "insider_date": "2026-12-11"
+   },
+   {
     "name": "박지원",
     "corp": "두산",
     "report_shares": 917957,
@@ -121,13 +363,6 @@
     "report_shares": 10109,
     "insider_shares": 928066,
     "insider_date": "2026-03-05"
-   },
-   {
-    "name": "조원태",
-    "corp": "한진칼",
-    "report_shares": 3866745,
-    "insider_shares": 4194612,
-    "insider_date": "2026-12-11"
    },
    {
     "name": "김동관",
@@ -235,13 +470,6 @@
     "insider_date": "2026-03-09"
    },
    {
-    "name": "김남용",
-    "corp": "큐리옥스바이오시스템즈",
-    "report_shares": 2810368,
-    "insider_shares": 2240368,
-    "insider_date": "2026-10-30"
-   },
-   {
     "name": "한상열",
     "corp": "인제니아테라퓨틱스",
     "report_shares": 6377495,
@@ -254,6 +482,13 @@
     "report_shares": 1375623,
     "insider_shares": 1384453,
     "insider_date": "2026-10-16"
+   },
+   {
+    "name": "김남용",
+    "corp": "큐리옥스바이오시스템즈",
+    "report_shares": 2810368,
+    "insider_shares": 2240368,
+    "insider_date": "2026-10-30"
    },
    {
     "name": "박성식",
@@ -315,7 +550,7 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 11876,
+  "duplicate_rows": 12016,
   "over_5x_region_ppy": 14,
   "samples": [
    {
@@ -372,7 +607,7 @@
     "date": "2026-05-01",
     "area": 18.8,
     "price_man": 16976,
-    "region_ppy3": 523
+    "region_ppy3": 522
    },
    {
     "region": "51230",
@@ -380,7 +615,7 @@
     "date": "2026-05-01",
     "area": 18.95,
     "price_man": 16976,
-    "region_ppy3": 523
+    "region_ppy3": 522
    },
    {
     "region": "51230",
@@ -388,7 +623,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 523
+    "region_ppy3": 522
    },
    {
     "region": "51230",
@@ -396,7 +631,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 523
+    "region_ppy3": 522
    },
    {
     "region": "51230",
@@ -404,7 +639,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 523
+    "region_ppy3": 522
    },
    {
     "region": "51230",
@@ -412,7 +647,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 523
+    "region_ppy3": 522
    },
    {
     "region": "51230",
@@ -420,7 +655,7 @@
     "date": "2026-05-01",
     "area": 22.02,
     "price_man": 18207,
-    "region_ppy3": 523
+    "region_ppy3": 522
    },
    {
     "region": "51230",
@@ -428,7 +663,7 @@
     "date": "2026-05-01",
     "area": 22.25,
     "price_man": 18207,
-    "region_ppy3": 523
+    "region_ppy3": 522
    }
   ],
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."
@@ -446,7 +681,7 @@
  },
  "fundamentals_sanity": {
   "companies": 2599,
-  "per_over_1000": 18,
+  "per_over_1000": 19,
   "pbr_over_50": 18,
   "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"
  }
