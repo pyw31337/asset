@@ -2,31 +2,24 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-28T08:12:49+00:00",
- "duration_s": 2728.8,
+ "observed_at": "2026-12-28T20:07:02+00:00",
+ "duration_s": 2375.3,
  "key_present": true,
  "counts": {
-  "calls": 665,
-  "ok": 664,
-  "failed": 1,
-  "rows": 211281,
-  "skipped_existing": 3792,
-  "stopped_by_deadline": true,
-  "pending_left": 1687,
+  "calls": 700,
+  "ok": 700,
+  "failed": 0,
+  "rows": 242047,
+  "skipped_existing": 4303,
+  "pending_left": 1141,
   "rent_apt": {
    "regions": 252,
-   "apts": 28531,
-   "rows": 768327
+   "apts": 29271,
+   "rows": 867220
   },
   "regions_with_data": 253,
-  "month_files": 4800,
+  "month_files": 5243,
   "complexes_ratio": 300
  },
- "errors": [
-  {
-   "code": "51190",
-   "ym": "202610",
-   "error": "요청 실패: <urlopen error _ssl.c:1001: The handshake operation timed out>"
-  }
- ]
+ "errors": []
 }
