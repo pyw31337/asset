@@ -1,18 +1,18 @@
 {
- "updated_at": "2026-12-28T06:38:14+09:00",
+ "updated_at": "2026-12-28T17:49:18+09:00",
  "note": "4시간마다 하루 한도 안에서 이어 받는다 — 100%가 되면 이후로는 최근 자료만 갱신",
  "items": {
   "realestate_sale": {
-   "done": 6291,
+   "done": 6486,
    "target": 9216,
    "unit": "시군구×월",
-   "pct": 68.3
+   "pct": 70.4
   },
   "realestate_rent": {
-   "done": 4132,
+   "done": 4800,
    "target": 6144,
    "unit": "시군구×월",
-   "pct": 67.3
+   "pct": 78.1
   },
   "dart_holders": {
    "done": 4032,

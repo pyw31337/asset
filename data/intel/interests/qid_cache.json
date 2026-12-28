@@ -1156,5 +1156,17 @@
 "qid":null,
 "desc":null,
 "match":null
+},
+"김남용":{
+"checked_at":"2026-12-28T18:26:29+09:00",
+"qid":null,
+"desc":null,
+"match":null
+},
+"정몽근":{
+"checked_at":"2026-12-28T18:26:29+09:00",
+"qid":"Q12615582",
+"desc":"대한민국의 기업인, 현대백화점그룹의 명예회장",
+"match":"corp"
 }
 }

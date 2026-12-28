@@ -1,22 +1,22 @@
 {
  "schema": "lets_asset_interests_v1",
  "date": "2026-12-28",
- "generated_at": "2026-12-28T07:05:35+09:00",
- "title": "INVENI — 지분이 겹치는 3명, 5,846억",
+ "generated_at": "2026-12-28T18:26:29+09:00",
+ "title": "SYTS — 지분이 겹치는 3명, 7,106억",
  "kicker": "한 회사 · 자본",
- "lede": "렛츠에셋 DART 자료에 <b>INVENI</b> 지분·매매가 함께 나오는 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>5,846억</b>입니다. 이 가운데 <b>2쌍</b>은 가족 기록으로도 이어져 있습니다.",
+ "lede": "렛츠에셋 DART 자료에 <b>SYTS</b> 지분·매매가 함께 나오는 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>7,106억</b>입니다. 이 가운데 <b>2쌍</b>은 가족 기록으로도 이어져 있습니다.",
  "theme": {
   "type": "corp",
   "type_label": "한 회사",
-  "key": "INVENI",
-  "label": "INVENI",
+  "key": "SYTS",
+  "label": "SYTS",
   "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
   "shared_corp": []
  },
  "stats": {
   "people": 3,
-  "cap_krw": 584620626450,
-  "flows": 7,
+  "cap_krw": 710642662000,
+  "flows": 6,
   "dated_flows": 0,
   "edges": 8,
   "family_pairs": 2,
@@ -29,7 +29,7 @@
   },
   {
    "label": "신고된 상장주식",
-   "value": "5,846억"
+   "value": "7,106억"
   },
   {
    "label": "가족 연결",
@@ -43,163 +43,167 @@
  "graph": {
   "nodes": [
    {
-    "id": "h:INVENI",
+    "id": "h:SYTS",
     "kind": "hub",
     "type": "한 회사",
-    "name": "INVENI",
+    "name": "SYTS",
     "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
     "count": 3,
     "total": null
    },
    {
-    "id": "p:구자엽",
+    "id": "p:허서홍",
     "kind": "person",
-    "name": "구자엽",
+    "name": "허서홍",
     "role": "지분",
     "desc": "대한민국의 기업인",
-    "cap_krw": 122019862700,
-    "rank": 293,
-    "top_corp": "LS",
-    "pct": 1.51,
+    "cap_krw": 179487500000,
+    "rank": 206,
+    "top_corp": "GS",
+    "pct": 2.69,
     "photo": null,
-    "qid": "Q16080096",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EC%9E%90%EC%97%BD",
-    "source": "https://www.wikidata.org/wiki/Q16080096",
+    "qid": "Q79404445",
+    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%84%9C%ED%99%8D",
+    "source": "https://www.wikidata.org/wiki/Q79404445",
     "educations": [
-     "명지대학교 국어국문학과"
+     "서울대학교 서양사학과 학사",
+     "대일외고",
+     "미국 스탠퍼드 대학교대학원 MBA"
     ],
     "birth": [],
-    "family": {
-     "spouse": [
-      "김태향"
-     ]
-    }
+    "family": {}
    },
    {
-    "id": "p:구자은",
+    "id": "p:허세홍",
     "kind": "person",
-    "name": "구자은",
+    "name": "허세홍",
     "role": "지분",
     "desc": "대한민국의 기업인",
-    "cap_krw": 312398913750,
-    "rank": 129,
-    "top_corp": "LS",
-    "pct": 3.75,
+    "cap_krw": 156755000000,
+    "rank": 230,
+    "top_corp": "GS",
+    "pct": 2.37,
     "photo": null,
-    "qid": "Q16163703",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EC%9E%90%EC%9D%80",
-    "source": "https://www.wikidata.org/wiki/Q16163703",
+    "qid": "Q65319711",
+    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%84%B8%ED%99%8D",
+    "source": "https://www.wikidata.org/wiki/Q65319711",
     "educations": [
-     "시카고 대학교 대학원 경영학 석사"
+     "스탠퍼드 대학교",
+     "미국 스탠퍼드 대학교경영대학원 석사"
     ],
     "birth": [
      "서울특별시"
     ],
-    "family": {}
-   },
-   {
-    "id": "p:구자철",
-    "kind": "person",
-    "name": "구자철",
-    "role": "지분",
-    "desc": "대한민국의 기업인",
-    "cap_krw": 150201850000,
-    "rank": 243,
-    "top_corp": "LS",
-    "pct": 2.0,
-    "photo": null,
-    "qid": "Q16163723",
-    "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EC%9E%90%EC%B2%A0",
-    "source": "https://www.wikidata.org/wiki/Q16163723",
-    "educations": [
-     "~1973년: 경기고등학교",
-     "~1980년: 한국외국어대학교 영어학 학사",
-     "조지 워싱턴 대학교 대학원 경영학 석사"
-    ],
-    "birth": [
-     "대한민국 경상남도 진주시"
-    ],
     "family": {
      "spouse": [
-      "홍정원"
+      "이희정"
      ]
     }
    },
    {
-    "id": "c:김태향",
+    "id": "p:허준홍",
+    "kind": "person",
+    "name": "허준홍",
+    "role": "지분",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 374400162000,
+    "rank": 106,
+    "top_corp": "GS",
+    "pct": 4.67,
+    "photo": null,
+    "qid": "Q69696417",
+    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%A4%80%ED%99%8D",
+    "source": "https://www.wikidata.org/wiki/Q69696417",
+    "educations": [
+     "보성고등학교",
+     "고려대학교 경영학 학사",
+     "미국 콜로라도 대학교대학원 경제학 석사",
+     "미국 콜로라도 대학교대학원 석사"
+    ],
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {
+     "spouse": [
+      "유재상"
+     ]
+    }
+   },
+   {
+    "id": "c:이희정",
     "kind": "context",
-    "name": "김태향",
+    "name": "이희정",
     "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    },
    {
-    "id": "c:홍정원",
+    "id": "c:유재상",
     "kind": "context",
-    "name": "홍정원",
+    "name": "유재상",
     "rel": "배우자",
     "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
    }
   ],
   "edges": [
    {
-    "a": "h:INVENI",
-    "b": "p:구자엽",
+    "a": "h:SYTS",
+    "b": "p:허서홍",
     "type": "한 회사",
-    "label": "INVENI",
+    "label": "SYTS",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:INVENI",
-    "b": "p:구자은",
+    "a": "h:SYTS",
+    "b": "p:허세홍",
     "type": "한 회사",
-    "label": "INVENI",
+    "label": "SYTS",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "h:INVENI",
-    "b": "p:구자철",
+    "a": "h:SYTS",
+    "b": "p:허준홍",
     "type": "한 회사",
-    "label": "INVENI",
+    "label": "SYTS",
     "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
     "conf": "사실"
    },
    {
-    "a": "p:구자엽",
-    "b": "p:구자은",
+    "a": "p:허서홍",
+    "b": "p:허세홍",
     "type": "공동 지분",
-    "label": "INVENI",
-    "evidence": "DART 공시에 두 사람의 INVENI 지분·매매가 함께 있다",
+    "label": "GS",
+    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:구자엽",
-    "b": "p:구자철",
+    "a": "p:허서홍",
+    "b": "p:허준홍",
     "type": "공동 지분",
-    "label": "INVENI",
-    "evidence": "DART 공시에 두 사람의 INVENI 지분·매매가 함께 있다",
+    "label": "GS",
+    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:구자은",
-    "b": "p:구자철",
+    "a": "p:허세홍",
+    "b": "p:허준홍",
     "type": "공동 지분",
-    "label": "INVENI",
-    "evidence": "DART 공시에 두 사람의 INVENI 지분·매매가 함께 있다",
+    "label": "GS",
+    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
     "conf": "사실"
    },
    {
-    "a": "p:구자엽",
-    "b": "c:김태향",
+    "a": "p:허세홍",
+    "b": "c:이희정",
     "type": "가족",
     "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
     "conf": "사실"
    },
    {
-    "a": "p:구자철",
-    "b": "c:홍정원",
+    "a": "p:허준홍",
+    "b": "c:유재상",
     "type": "가족",
     "label": "배우자",
     "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
@@ -209,95 +213,82 @@
  },
  "flows": [
   {
-   "person": "구자은",
+   "person": "허준홍",
    "kind": "지분",
-   "corp": "LS",
-   "code": "006260",
-   "shares": 1170304,
-   "pct": 3.75,
-   "value_krw": 277947200000,
+   "corp": "GS",
+   "code": "078930",
+   "shares": 4339515,
+   "pct": 4.67,
+   "value_krw": 307237662000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS",
-   "naver": "https://m.stock.naver.com/domestic/stock/006260"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+   "naver": "https://m.stock.naver.com/domestic/stock/078930"
   },
   {
-   "person": "구자철",
+   "person": "허서홍",
    "kind": "지분",
-   "corp": "LS",
-   "code": "006260",
-   "shares": 624300,
-   "pct": 2.0,
-   "value_krw": 148271250000,
+   "corp": "GS",
+   "code": "078930",
+   "shares": 2500000,
+   "pct": 2.69,
+   "value_krw": 177000000000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS",
-   "naver": "https://m.stock.naver.com/domestic/stock/006260"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+   "naver": "https://m.stock.naver.com/domestic/stock/078930"
   },
   {
-   "person": "구자엽",
+   "person": "허세홍",
    "kind": "지분",
-   "corp": "LS",
-   "code": "006260",
-   "shares": 471200,
-   "pct": 1.51,
-   "value_krw": 111910000000,
+   "corp": "GS",
+   "code": "078930",
+   "shares": 2200000,
+   "pct": 2.37,
+   "value_krw": 155760000000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS",
-   "naver": "https://m.stock.naver.com/domestic/stock/006260"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+   "naver": "https://m.stock.naver.com/domestic/stock/078930"
   },
   {
-   "person": "구자은",
+   "person": "허준홍",
    "kind": "지분",
-   "corp": "INVENI",
-   "code": "015360",
-   "shares": 2444393,
-   "pct": 9.31,
-   "value_krw": 33708179470,
+   "corp": "SYTS",
+   "code": "002170",
+   "shares": 1350000,
+   "pct": 45.0,
+   "value_krw": 67162500000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=INVENI",
-   "naver": "https://m.stock.naver.com/domestic/stock/015360"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
+   "naver": "https://m.stock.naver.com/domestic/stock/002170"
   },
   {
-   "person": "구자엽",
+   "person": "허서홍",
    "kind": "지분",
-   "corp": "INVENI",
-   "code": "015360",
-   "shares": 733130,
-   "pct": 2.79,
-   "value_krw": 10109862700,
+   "corp": "SYTS",
+   "code": "002170",
+   "shares": 50000,
+   "pct": 1.67,
+   "value_krw": 2487500000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=INVENI",
-   "naver": "https://m.stock.naver.com/domestic/stock/015360"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
+   "naver": "https://m.stock.naver.com/domestic/stock/002170"
   },
   {
-   "person": "구자철",
+   "person": "허세홍",
    "kind": "지분",
-   "corp": "INVENI",
-   "code": "015360",
-   "shares": 140000,
-   "pct": 0.53,
-   "value_krw": 1930600000,
+   "corp": "SYTS",
+   "code": "002170",
+   "shares": 20000,
+   "pct": 0.67,
+   "value_krw": 995000000,
    "date": null,
    "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=INVENI",
-   "naver": "https://m.stock.naver.com/domestic/stock/015360"
-  },
-  {
-   "person": "구자은",
-   "kind": "지분",
-   "corp": "엔브이에이치코리아",
-   "code": "067570",
-   "shares": 456156,
-   "pct": 1.08,
-   "value_krw": 743534280,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%97%94%EB%B8%8C%EC%9D%B4%EC%97%90%EC%9D%B4%EC%B9%98%EC%BD%94%EB%A6%AC%EC%95%84",
-   "naver": "https://m.stock.naver.com/domestic/stock/067570"
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
+   "naver": "https://m.stock.naver.com/domestic/stock/002170"
   }
  ],
  "sources": [
@@ -318,10 +309,10 @@
  ],
  "inputs": {
   "rich_people": 300,
-  "insider_rows": 589,
+  "insider_rows": 591,
   "major5_rows": 256,
   "disclosures": 500
  },
- "theme_key": "corp:INVENI",
+ "theme_key": "corp:SYTS",
  "backfill": false
 }

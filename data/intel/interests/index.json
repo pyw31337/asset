@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-28T07:05:35+09:00",
+ "updated_at": "2026-12-28T18:26:29+09:00",
  "count": 27,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
   {
    "date": "2026-12-28",
-   "title": "INVENI — 지분이 겹치는 3명, 5,846억",
+   "title": "SYTS — 지분이 겹치는 3명, 7,106억",
    "theme_type": "corp",
-   "theme_label": "INVENI",
-   "theme_key": "corp:INVENI",
+   "theme_label": "SYTS",
+   "theme_key": "corp:SYTS",
    "people": 3,
-   "cap_krw": 584620626450,
-   "flows": 7
+   "cap_krw": 710642662000,
+   "flows": 6
   },
   {
    "date": "2026-12-27",
