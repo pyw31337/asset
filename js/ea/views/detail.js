@@ -32,6 +32,9 @@ export async function render(root, params, app) {
   const CS = Object.assign({ range: 12, ma: [20, 60] }, lsGet(CK, {}));
   const unit = item && item.unit && cur === null ? ' ' + item.unit : '';
   const ext = kr ? [['네이버 증권', `https://m.stock.naver.com/domestic/stock/${baseCode(code)}`]] : (!isIdx && uni ? [['Yahoo Finance', `https://finance.yahoo.com/quote/${encodeURIComponent(baseCode(code))}`]] : []);
+  // 국내 종목 ↔ 렛츠피플 기업·단체(org.html) — 종목코드가 같을 때만 잇는다 (data/intel/people_orgs.json)
+  const orgMap = kr ? await optional('data/intel/people_orgs.json').catch(() => null) : null;
+  const peopleOrg = orgMap && orgMap.items ? orgMap.items[baseCode(code)] : null;
 
   root.innerHTML = `<div class="page">
     <p class="crumbs"><a href="${back[0]}">${back[1]}</a> ›</p>
@@ -56,6 +59,7 @@ export async function render(root, params, app) {
         uni && uni.tv != null ? ['거래대금', kr ? won(uni.tv * 1e6) : '$' + won(uni.tv * 1e3, 1)] : null,
         uni && uni.nav ? ['순자산가치(NAV)', px(uni.nav, cur)] : null, uni && uni.nav ? ['NAV 괴리', pct((uni.p / uni.nav - 1) * 100, 2)] : null,
         uni && uni.x ? ['업종', esc(String(uni.x).split('|').slice(-1)[0])] : null,
+        peopleOrg && /^org-[0-9a-f]{12}$/.test(peopleOrg.id) ? ['렛츠피플', `<a class="link" href="https://pyw31337.github.io/people/org.html?id=${encodeURIComponent(peopleOrg.id)}" target="_blank" rel="noopener">${esc(peopleOrg.name || name)} 기업 정보 ↗</a>`] : null,
         h ? ['시세 기록', `${esc(h.rows[0].d)} ~ ${esc(h.rows[h.rows.length - 1].d)}`] : null,
       ].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
         ${ext.length ? `<p class="note" style="margin-top:10px">${ext.map(([l, u]) => `<a class="link" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join(' · ')}</p>` : ''}</div>

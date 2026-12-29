@@ -20,9 +20,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import statistics
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -36,6 +38,14 @@ NOW = datetime.now(KST)
 TODAY = NOW.date()
 PYEONG = 3.305785
 stats = {"wikidata_calls": 0, "wikidata_failed": 0}
+
+# 렛츠피플 공개 배포분 — 부자 300명을 프로필(person.html?id=…)로 잇고, 종목코드가 같은 기업·단체(org.html?id=…)를 찾는다.
+PEOPLE_BASE = os.environ.get("PEOPLE_BASE", "https://pyw31337.github.io/people/").rstrip("/") + "/"
+PEOPLE_UA = "LetsAsset/1.0 (public data collector; +https://pyw31337.github.io/asset/)"
+PEOPLE_CACHE = D / "cache" / "people"
+PEOPLE_EXACT_BUCKETS = 256  # people/scripts/build_public_site.py: EXACT_BUCKETS
+# 부자 목록은 기업·주식을 쥔 사람이다. 이름이 같아도 배우·가수·정치인 같은 다른 직업이면 동명이인으로 보고 잇지 않는다.
+BIZ_ROLE = re.compile(r"기업인|기업가|경영인|사업가|회장|부회장|사장|대표이사|대표|창업|의장|총수|CEO|business|executive|entrepreneur|chairman|billionaire|오너", re.I)
 
 
 def load(p: Path, default=None):
@@ -199,11 +209,130 @@ def photos(ranked):
         ph = cache.get(r["name"]) or {}
         r["photo"] = ph.get("photo")
         r["wikidata"] = f"https://www.wikidata.org/wiki/{ph['qid']}" if ph.get("qid") else None
-        r["people_url"] = "https://pyw31337.github.io/people/?q=" + urllib.parse.quote(r["name"])
         r["desc"] = ph.get("desc")
         if r.get("verified") is not None:
             r["verified"]["photo_match"] = ph.get("match")
     return sum(1 for r in ranked if r.get("photo"))
+
+
+# ── 렛츠피플 프로필 연결 (부자 300 → person.html?id=…) ──
+def people_name_key(value: str) -> str:
+    """렛츠피플 이름 색인의 키 — NFKC · 소문자 · 공백 정리 (build_public_site.py: search_text와 같은 규칙)."""
+    return " ".join(unicodedata.normalize("NFKC", str(value or "")).lower().split())
+
+
+def people_exact_bucket(key: str) -> str:
+    """렛츠피플 data/search/exact/<hh>.json 샤드 번호 (build_public_site.py: exact_bucket과 같은 해시)."""
+    number = 0
+    for char in key:
+        number = (number * 31 + ord(char)) % PEOPLE_EXACT_BUCKETS
+    return f"{number:02x}"
+
+
+def people_get(rel: str, cache_days: float = 1.0, offline: bool = False):
+    """렛츠피플 공개 파일을 읽는다. 받은 파일은 data/cache/people/(커밋 안 함)에 두고, 실패하면 지난 저장본을 쓴다."""
+    cp = PEOPLE_CACHE / rel.replace("/", "_")
+    fresh = bool(cp.exists()) and time.time() - cp.stat().st_mtime < cache_days * 86400
+    if offline or fresh:
+        try:
+            return json.loads(cp.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            if offline:
+                return None
+    try:
+        req = urllib.request.Request(PEOPLE_BASE + rel, headers={"User-Agent": PEOPLE_UA})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            raw = r.read()
+        cp.parent.mkdir(parents=True, exist_ok=True)
+        cp.write_bytes(raw)
+        return json.loads(raw)
+    except Exception:  # noqa: BLE001 — 렛츠피플 파일을 못 읽어도 부자 순위는 그대로 낸다
+        try:
+            return json.loads(cp.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+
+
+def people_exact_rows(name: str, offline: bool = False) -> list:
+    """정확히 같은 이름의 렛츠피플 프로필 행들 — [id, 이름, 분류, 별칭, 설명, 학력, 출생지, …]."""
+    key = people_name_key(name)
+    if not key:
+        return []
+    table = people_get(f"data/search/exact/{people_exact_bucket(key)}.json", offline=offline)
+    return (table or {}).get(key) or []
+
+
+def people_profile_url(person_id: str) -> str:
+    return PEOPLE_BASE + "person.html?id=" + urllib.parse.quote(person_id)
+
+
+def people_search_url(name: str) -> str:
+    return PEOPLE_BASE + "people.html?q=" + urllib.parse.quote(name)
+
+
+def resolve_people_ids(ranked: list, offline: bool = False) -> dict:
+    """부자 순위의 각 인물 → 렛츠피플 프로필 ID (person_id · people_url).
+    ① 위키데이터 QID가 렛츠피플 이름 색인에 그 프로필로 있으면 wd-Q…
+    ② 없으면 정확 일치 후보가 '한 명'이고 그 사람이 기업인일 때만 그 ID
+    ③ 동명이인(후보 둘 이상)·다른 직업(배우·가수·정치인 등)·이름 미등재는 고르지 않고 검색(?q=) 폴백."""
+    counts = {"wikidata": 0, "exact": 0, "ambiguous": 0, "role_mismatch": 0, "not_found": 0}
+    for r in ranked:
+        name = r.get("name") or ""
+        rows = people_exact_rows(name, offline=offline)
+        ids = list(dict.fromkeys(str(row[0]) for row in rows if row and row[0]))
+        qid = str(r.get("wikidata") or "").rsplit("/", 1)[-1]
+        person_id = None
+        if qid and re.fullmatch(r"Q[1-9]\d*", qid) and "wd-" + qid in ids:
+            person_id = "wd-" + qid
+            counts["wikidata"] += 1
+        elif len(ids) == 1:
+            row = next(row for row in rows if str(row[0]) == ids[0])
+            category = row[2] if len(row) > 2 else ""
+            description = row[4] if len(row) > 4 else ""
+            if not r.get("homonym_risk") and (category == "business" or BIZ_ROLE.search(description or "")):
+                person_id = ids[0]
+                counts["exact"] += 1
+            else:
+                counts["role_mismatch"] += 1
+        elif len(ids) > 1:
+            counts["ambiguous"] += 1
+        else:
+            counts["not_found"] += 1
+        r["person_id"] = person_id
+        r["people_url"] = people_profile_url(person_id) if person_id else people_search_url(name)
+    counts["resolved"] = counts["wikidata"] + counts["exact"]
+    counts["fallback"] = counts["ambiguous"] + counts["role_mismatch"] + counts["not_found"]
+    return counts
+
+
+# ── 렛츠피플 기업·단체 ←→ 상장 종목 (종목코드로 잇는다) ──
+def stock_symbols(universe_items: list | None = None) -> dict:
+    """국내 상장 주식: 6자리 종목코드 → 렛츠에셋 종목 키 (KOSPI .KS · KOSDAQ .KQ)."""
+    items = universe_items if universe_items is not None else UNI.get("items", [])
+    out = {}
+    for row in items:
+        if not isinstance(row, (list, tuple)) or len(row) < 4:
+            continue
+        code, market, kind = row[0], row[2], row[3]
+        if market in ("KOSPI", "KOSDAQ") and kind == "stock":
+            out[str(code)] = f"{code}{'.KQ' if market == 'KOSDAQ' else '.KS'}"
+    return out
+
+
+def people_org_links(universe_items: list | None = None, org_index: dict | None = None) -> dict | None:
+    """종목코드가 같은 렛츠피플 기업·단체(org.html?id=org-…) 지도 → 종목 상세의 '렛츠피플 기업 정보' 링크.
+    유니버스나 렛츠피플 색인이 없으면 None을 돌려주고, 부르는 쪽은 커밋해 둔 지난 지도를 그대로 둔다."""
+    symbols = stock_symbols(universe_items)
+    idx = org_index if org_index is not None else people_get("data/orgs/index.json")
+    if not symbols or not idx:
+        return None
+    items = {}
+    for org in idx.get("orgs") or []:
+        code = str(org.get("stock_code") or "")
+        if code and code in symbols and org.get("id"):
+            items[code] = {"id": org["id"], "name": org.get("name") or "", "symbol": symbols[code]}
+    return {"schema": "lets.asset_people_orgs.v1", "updated_at": NOW.isoformat(timespec="seconds"),
+            "source": PEOPLE_BASE + "data/orgs/index.json", "count": len(items), "items": items}
 
 
 # ── 부동산 ──
@@ -539,10 +668,14 @@ def main():
     save(D / "observability" / "backfill.json", backfill_progress(), indent=1)
     ranked, holder_files = rich_list()
     n_photo = photos(ranked) if ranked and not args.cached_only else 0
+    people_link = resolve_people_ids(ranked, offline=args.cached_only) if ranked else {"resolved": 0, "fallback": 0}
     save(OUT / "rich_list.json", {"updated_at": NOW.isoformat(timespec="seconds"),
                                   "method": "DART 정기보고서 '최대주주 및 특수관계인 주식 소유 현황'의 개인 보유 주식 수 × 네이버 증권 수집 가격. 상장주식만(비상장·부동산·현금 제외). 같은 이름은 한 사람으로 합쳤다(homonym_risk 표시).",
-                                  "sources": ["금융감독원 DART (opendart.fss.or.kr)", "네이버 증권 시세", "인물 사진: 위키데이터·위키미디어 공용 (CC 라이선스)"],
-                                  "companies_covered": holder_files, "people": ranked})
+                                  "sources": ["금융감독원 DART (opendart.fss.or.kr)", "네이버 증권 시세", "인물 사진: 위키데이터·위키미디어 공용 (CC 라이선스)", "인물 프로필: 렛츠피플 공개 이름 색인(data/search/exact)"],
+                                  "companies_covered": holder_files, "people_link": people_link, "people": ranked})
+    org_links = people_org_links()
+    if org_links:
+        save(OUT / "people_orgs.json", org_links)
     land = prime_land()
     save(OUT / "prime_land.json", land)
     disc = disclosures()
@@ -570,7 +703,7 @@ def main():
            "counts": {"dart_holder_files": holder_files, "rich_people": len(ranked), "with_photo": n_photo, "top_trades_90d": len(land["top_trades_90d"]),
                       "record_highs_30d": len(land["record_highs_30d"]), "disclosures_key": len(disc), "insider_45d": len(ins), "major_45d": len(maj), "stories_today": len(S), "stories_total": len(idx), **stats}}
     save(D / "observability" / "intel.json", obs, indent=1)
-    print(f"[intel] 부자 {len(ranked)}명(사진 {n_photo}) · DART 회사 {holder_files} · 신고가 {len(land['record_highs_30d'])} · 주요 공시 {len(disc)} · 오늘 이야기 {len(S)}편 · 누적 {len(idx)}편")
+    print(f"[intel] 부자 {len(ranked)}명(사진 {n_photo} · 렛츠피플 프로필 {people_link.get('resolved', 0)}·검색 {people_link.get('fallback', 0)}) · DART 회사 {holder_files} · 신고가 {len(land['record_highs_30d'])} · 주요 공시 {len(disc)} · 오늘 이야기 {len(S)}편 · 누적 {len(idx)}편" + (f" · 피플 기업 {org_links['count']}곳" if org_links else ""))
 
 
 if __name__ == "__main__":

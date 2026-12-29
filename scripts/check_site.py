@@ -20,7 +20,7 @@ OPTIONAL_DATA = ("data/admin/status.json", "data/market/universe.json", "data/re
                  "data/realestate/apt_index.json", "data/realestate/apt_info.json",
                  "data/law/re_laws_alerts.json",
                  "data/intel/stories/index.json",
-                 "data/intel/disclosures.json", "data/intel/rich_list.json", "data/intel/lawyers.json",
+                 "data/intel/disclosures.json", "data/intel/rich_list.json", "data/intel/people_orgs.json", "data/intel/lawyers.json",
                  "data/intel/insider_trades.json", "data/intel/sec_profiles.json", "data/intel/prime_land.json", "data/intel/rent_summary.json",
                  "data/geo/bounds.json", "data/geo/population.json", "data/geo/metro_stations.json", "data/dev/projects.json",
                  "data/img/index.json")

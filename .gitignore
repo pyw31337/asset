@@ -10,5 +10,6 @@ data/dart/
 .DS_Store
 
 _site/
+data/cache/
 data/admin/
 data/law/votes_cache/
