@@ -830,6 +830,14 @@ footer.ft{margin-top:0;border-top:1px solid var(--line);background:var(--soft)}
 html{color-scheme:light!important}
 html[data-lets-theme="dark"] body,html[data-lets-theme="dark"]{background:var(--bg)!important;color:var(--ink)!important}
 body{background:var(--bg);color:var(--ink)}
+/* 100% 라이트 v3-C는 계정 테마(data-lets-theme="dark")와 무관하게 라이트를 유지한다.
+   계정 SDK(lets-auth.css)는 html[data-lets-theme="dark"][data-lets-app="asset"]에
+   --bg:#121212·--ink:#F4F4F5 같은 다크 토큰을 덮는다. 그런데 body.tone-c가 --bg만
+   #FFFFFF로 다시 선언해(--ink·--ink2·--sub·--sub2·--up·--down은 html 값을 물려받음)
+   흰 바탕 위 흰 글씨(--ink #F4F4F5)가 되던 문제(2026-12-29).
+   html 쪽은 :root를 붙여 SDK 규칙(0,2,1)보다 높은 명시도로 라이트 --bg를 되돌린다. */
+html:root[data-lets-theme="dark"][data-lets-app="asset"]{--bg:#FFFFFF;--ink:#0F172A}
+html[data-lets-theme="dark"] body.tone-c{--ink:#0F172A;--ink2:#334155;--sub:#64748B;--sub2:#94A3B8;--up:#E02B20;--down:#2563EB}
 .hdr-account{display:inline-flex;align-items:center;gap:4px;flex:none}
 .hdr-account .lauth-btn,.hdr-account .lauth-bell{color:var(--ink)}
 @media (max-width:1120px){ .hdr-account .lauth-bn{display:none} }
