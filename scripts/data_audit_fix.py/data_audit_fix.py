@@ -1,5 +1,5 @@
 import json,os
-ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT=os.getcwd()
 SKIP={".git","node_modules",".github"}
 NONNEG=("price","amount","count","qty","quantity","balance","total","value","cost","fee","volume")
 RATIO=("rate","ratio","percent","pct","share")
