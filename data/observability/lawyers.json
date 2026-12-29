@@ -1,17 +1,17 @@
 {
- "schema": "lets_observability_v1",
- "service_id": "asset",
- "source": "kowiki_wikidata_lawyers",
- "observed_at": "2026-12-27T22:23:33+00:00",
- "duration_s": 105.4,
- "counts": {
-  "calls": 62,
-  "ok": 62,
-  "failed": 0,
-  "titles": 1367,
-  "pages_parsed": 1367,
-  "judicial_people": 1005,
-  "with_firm": 321
- },
- "errors": []
+  "schema": "lets_observability_v1",
+  "service_id": "asset",
+  "source": "kowiki_wikidata_lawyers",
+  "observed_at": "2026-12-27T22:23:33+00:00",
+  "duration_s": 100,
+  "counts": {
+    "calls": 62,
+    "ok": 62,
+    "failed": 0,
+    "titles": 1367,
+    "pages_parsed": 1367,
+    "judicial_people": 1005,
+    "with_firm": 321
+  },
+  "errors": []
 }

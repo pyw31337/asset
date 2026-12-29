@@ -1,472 +1,472 @@
 {
- "schema": "lets_observability_v1",
- "run_id": "asset-20261229T042356Z",
- "observed_at": "2026-12-29T04:23:56.909070+00:00",
- "service_id": "asset",
- "source": "ledgers+analysis",
- "stages": {
-  "collect": {
-   "status": "success",
-   "ok": 46428,
-   "datasets": 11,
-   "empty": [],
-   "unreadable": [],
-   "detail": "원장 11개 · 46,428건 (캐시로 복원한 시세·실거래는 건수 미측정)",
-   "seconds": 1.0
+  "schema": "lets_observability_v1",
+  "run_id": "asset-20261229T042356Z",
+  "observed_at": "2026-12-29T04:23:56.909070+00:00",
+  "service_id": "asset",
+  "source": "ledgers+analysis",
+  "stages": {
+    "collect": {
+      "status": "success",
+      "ok": 46428,
+      "datasets": 11,
+      "empty": [],
+      "unreadable": [],
+      "detail": "원장 11개 · 46,428건 (캐시로 복원한 시세·실거래는 건수 미측정)",
+      "seconds": 1.0
+    },
+    "analyze": {
+      "status": "success",
+      "ok": 46428,
+      "sections": 8,
+      "quality_issue_count": 2,
+      "detail": "disclosures:ok · fundamentals:ok · insider:ok · rich:ok · prime_land:ok · rent:ok · apt_info:ok · people_ledgers:ok",
+      "seconds": 1.0
+    },
+    "quality": {
+      "status": "attention",
+      "quality_issue_count": 2,
+      "detail": "전세가율 100% 초과 단지; 단지 좌표 보유율이 절반 미만"
+    },
+    "publish": {
+      "status": "success",
+      "artifact": true,
+      "detail": "data/observability/latest.json · data/admin/status.json(배포 시 계산)"
+    },
+    "macro": {
+      "status": "success",
+      "ok": 66,
+      "detail": "World Bank 한국 GDP",
+      "seconds": 0.3
+    }
   },
-  "analyze": {
-   "status": "success",
-   "ok": 46428,
-   "sections": 8,
-   "quality_issue_count": 2,
-   "detail": "disclosures:ok · fundamentals:ok · insider:ok · rich:ok · prime_land:ok · rent:ok · apt_info:ok · people_ledgers:ok",
-   "seconds": 1.0
+  "counts": {
+    "records": 46428,
+    "increment": 0,
+    "datasets": 11,
+    "disclosures": 500,
+    "listed_companies": 2598,
+    "insider_reports": 826,
+    "rich_people": 300,
+    "apartment_complexes": 34824,
+    "apartment_coords": 8008,
+    "rent_regions": 253,
+    "jeonse_over_100": 65,
+    "lawyers": 1005,
+    "ethics_review": 5496,
+    "stories": 305,
+    "market_cap_krw": 4535328200000000,
+    "insider_net_krw": 4901511647210,
+    "world_bank_rows": 66,
+    "quality_issues": 2,
+    "by_dataset": {
+      "disclosures": 500,
+      "fundamentals": 2598,
+      "insider": 826,
+      "rich": 300,
+      "prime-land": 300,
+      "rent": 253,
+      "apt-info": 34824,
+      "market": null,
+      "trades": null,
+      "lawyers": 1005,
+      "ethics": 5496,
+      "stories": 305,
+      "krx": 21
+    }
   },
-  "quality": {
-   "status": "attention",
-   "quality_issue_count": 2,
-   "detail": "전세가율 100% 초과 단지; 단지 좌표 보유율이 절반 미만"
-  },
-  "publish": {
-   "status": "success",
-   "artifact": true,
-   "detail": "data/observability/latest.json · data/admin/status.json(배포 시 계산)"
-  },
-  "macro": {
-   "status": "success",
-   "ok": 66,
-   "detail": "World Bank 한국 GDP",
-   "seconds": 0.3
-  }
- },
- "counts": {
-  "records": 46428,
-  "increment": 0,
-  "datasets": 11,
-  "disclosures": 500,
-  "listed_companies": 2598,
-  "insider_reports": 826,
-  "rich_people": 300,
-  "apartment_complexes": 34824,
-  "apartment_coords": 8008,
-  "rent_regions": 253,
-  "jeonse_over_100": 65,
-  "lawyers": 1005,
-  "ethics_review": 5496,
-  "stories": 305,
-  "market_cap_krw": 4535328200000000,
-  "insider_net_krw": 4901511647210,
-  "world_bank_rows": 66,
-  "quality_issues": 2,
-  "by_dataset": {
-   "disclosures": 500,
-   "fundamentals": 2598,
-   "insider": 826,
-   "rich": 300,
-   "prime-land": 300,
-   "rent": 253,
-   "apt-info": 34824,
-   "market": null,
-   "trades": null,
-   "lawyers": 1005,
-   "ethics": 5496,
-   "stories": 305,
-   "krx": 21
-  }
- },
- "datasets": [
-  {
-   "id": "disclosures",
-   "label": "DART 공시",
-   "records": 500,
-   "files": 1,
-   "bytes": 187303,
-   "last_at": "2026-12-29T12:52:58+09:00",
-   "age_hours": 0.5,
-   "stale": null,
-   "error": null
-  },
-  {
-   "id": "fundamentals",
-   "label": "상장사 재무·시가총액",
-   "records": 2598,
-   "files": 1,
-   "bytes": 1084419,
-   "last_at": "2026-12-29T12:52:58+09:00",
-   "age_hours": 0.5,
-   "stale": null,
-   "error": null
-  },
-  {
-   "id": "insider",
-   "label": "임원·5% 대량보유 보고",
-   "records": 826,
-   "files": 1,
-   "bytes": 308099,
-   "last_at": "2026-12-29T12:52:58+09:00",
-   "age_hours": 0.5,
-   "stale": null,
-   "error": null
-  },
-  {
-   "id": "rich",
-   "label": "상장주식 부호 목록",
-   "records": 300,
-   "files": 1,
-   "bytes": 331115,
-   "last_at": "2026-12-29T12:52:58+09:00",
-   "age_hours": 0.5,
-   "stale": null,
-   "error": null
-  },
-  {
-   "id": "prime-land",
-   "label": "아파트 매매 실거래 요약",
-   "records": 300,
-   "files": 1,
-   "bytes": 138231,
-   "last_at": "2026-12-29T12:52:58+09:00",
-   "age_hours": 0.5,
-   "stale": null,
-   "error": null
-  },
-  {
-   "id": "rent",
-   "label": "전월세·전세가율 요약",
-   "records": 253,
-   "files": 1,
-   "bytes": 125588,
-   "last_at": "2026-12-29T05:06:59+09:00",
-   "age_hours": 8.3,
-   "stale": null,
-   "error": null
-  },
-  {
-   "id": "apt-info",
-   "label": "아파트 단지 정보",
-   "records": 34824,
-   "files": 1,
-   "bytes": 13793544,
-   "last_at": "2026-12-29T00:00:00+09:00",
-   "age_hours": 13.4,
-   "stale": null,
-   "error": null
-  },
-  {
-   "id": "market",
-   "label": "시세 스냅샷(캐시 복원)",
-   "records": null,
-   "files": 1243,
-   "bytes": 57250196,
-   "last_at": "2026-12-29T10:59:04+09:00",
-   "age_hours": 2.4,
-   "stale": null,
-   "error": null
-  },
-  {
-   "id": "trades",
-   "label": "실거래 원자료(캐시 복원)",
-   "records": null,
-   "files": 6550,
-   "bytes": 85072823,
-   "last_at": null,
-   "age_hours": null,
-   "stale": null,
-   "error": null
-  },
-  {
-   "id": "lawyers",
-   "label": "전관 변호사 원장",
-   "records": 1005,
-   "files": 1,
-   "bytes": 795321,
-   "last_at": "2026-12-28T07:23:33+09:00",
-   "age_hours": 30.0,
-   "stale": null,
-   "error": null
-  },
-  {
-   "id": "ethics",
-   "label": "퇴직공직자 취업심사",
-   "records": 5496,
-   "files": 1,
-   "bytes": 3243438,
-   "last_at": "2026-12-23T08:31:29+09:00",
-   "age_hours": 148.9,
-   "stale": "medium",
-   "error": null
-  },
-  {
-   "id": "stories",
-   "label": "공개 기록(스토리)",
-   "records": 305,
-   "files": 1,
-   "bytes": 55434,
-   "last_at": "2026-12-29T12:52:58+09:00",
-   "age_hours": 0.5,
-   "stale": null,
-   "error": null
-  },
-  {
-   "id": "krx",
-   "label": "KRX 상장사 유니버스(DB)",
-   "records": 21,
-   "files": 1,
-   "bytes": 49152,
-   "last_at": "2026-11-27T08:57:38+09:00",
-   "age_hours": 772.4,
-   "stale": null,
-   "error": null
-  }
- ],
- "analysis": {
-  "generated_at": "2026-12-29T04:23:57.729830+00:00",
-  "quality": {
-   "issue_count": 2,
-   "issues": [
+  "datasets": [
     {
-     "level": "medium",
-     "key": "jeonse-over-100",
-     "title": "전세가율 100% 초과 단지",
-     "detail": "65건 — 입력 오류 또는 깡통전세 위험 신호로, 화면에서 위험 표시가 필요해요."
+      "id": "disclosures",
+      "label": "DART 공시",
+      "records": 500,
+      "files": 1,
+      "bytes": 187303,
+      "last_at": "2026-12-29T12:52:58+09:00",
+      "age_hours": 0.5,
+      "stale": null,
+      "error": null
     },
     {
-     "level": "low",
-     "key": "apt-coords",
-     "title": "단지 좌표 보유율이 절반 미만",
-     "detail": "8008/34824곳 — 지도 레이어 정확도에 영향을 줘요."
+      "id": "fundamentals",
+      "label": "상장사 재무·시가총액",
+      "records": 2598,
+      "files": 1,
+      "bytes": 1084419,
+      "last_at": "2026-12-29T12:52:58+09:00",
+      "age_hours": 0.5,
+      "stale": null,
+      "error": null
+    },
+    {
+      "id": "insider",
+      "label": "임원·5% 대량보유 보고",
+      "records": 826,
+      "files": 1,
+      "bytes": 308099,
+      "last_at": "2026-12-29T12:52:58+09:00",
+      "age_hours": 0.5,
+      "stale": null,
+      "error": null
+    },
+    {
+      "id": "rich",
+      "label": "상장주식 부호 목록",
+      "records": 300,
+      "files": 1,
+      "bytes": 331115,
+      "last_at": "2026-12-29T12:52:58+09:00",
+      "age_hours": 0.5,
+      "stale": null,
+      "error": null
+    },
+    {
+      "id": "prime-land",
+      "label": "아파트 매매 실거래 요약",
+      "records": 300,
+      "files": 1,
+      "bytes": 138231,
+      "last_at": "2026-12-29T12:52:58+09:00",
+      "age_hours": 0.5,
+      "stale": null,
+      "error": null
+    },
+    {
+      "id": "rent",
+      "label": "전월세·전세가율 요약",
+      "records": 253,
+      "files": 1,
+      "bytes": 125588,
+      "last_at": "2026-12-29T05:06:59+09:00",
+      "age_hours": 8.3,
+      "stale": null,
+      "error": null
+    },
+    {
+      "id": "apt-info",
+      "label": "아파트 단지 정보",
+      "records": 34824,
+      "files": 1,
+      "bytes": 13793544,
+      "last_at": "2026-12-29T00:00:00+09:00",
+      "age_hours": 13.4,
+      "stale": null,
+      "error": null
+    },
+    {
+      "id": "market",
+      "label": "시세 스냅샷(캐시 복원)",
+      "records": null,
+      "files": 1243,
+      "bytes": 57250196,
+      "last_at": "2026-12-29T10:59:04+09:00",
+      "age_hours": 2.4,
+      "stale": null,
+      "error": null
+    },
+    {
+      "id": "trades",
+      "label": "실거래 원자료(캐시 복원)",
+      "records": null,
+      "files": 6550,
+      "bytes": 85072823,
+      "last_at": null,
+      "age_hours": null,
+      "stale": null,
+      "error": null
+    },
+    {
+      "id": "lawyers",
+      "label": "전관 변호사 원장",
+      "records": 1005,
+      "files": 1,
+      "bytes": 795321,
+      "last_at": "2026-12-28T07:23:33+09:00",
+      "age_hours": 30.0,
+      "stale": null,
+      "error": null
+    },
+    {
+      "id": "ethics",
+      "label": "퇴직공직자 취업심사",
+      "records": 5496,
+      "files": 1,
+      "bytes": 3243438,
+      "last_at": "2026-12-23T08:31:29+09:00",
+      "age_hours": 148.9,
+      "stale": "medium",
+      "error": null
+    },
+    {
+      "id": "stories",
+      "label": "공개 기록(스토리)",
+      "records": 305,
+      "files": 1,
+      "bytes": 55434,
+      "last_at": "2026-12-29T12:52:58+09:00",
+      "age_hours": 0.5,
+      "stale": null,
+      "error": null
+    },
+    {
+      "id": "krx",
+      "label": "KRX 상장사 유니버스(DB)",
+      "records": 21,
+      "files": 1,
+      "bytes": 49152,
+      "last_at": "2026-11-27T08:57:38+09:00",
+      "age_hours": 772.4,
+      "stale": null,
+      "error": null
     }
-   ]
+  ],
+  "analysis": {
+    "generated_at": "2026-12-29T04:23:57.729830+00:00",
+    "quality": {
+      "issue_count": 2,
+      "issues": [
+        {
+          "level": "medium",
+          "key": "jeonse-over-100",
+          "title": "전세가율 100% 초과 단지",
+          "detail": "65건 — 입력 오류 또는 깡통전세 위험 신호로, 화면에서 위험 표시가 필요해요."
+        },
+        {
+          "level": "low",
+          "key": "apt-coords",
+          "title": "단지 좌표 보유율이 절반 미만",
+          "detail": "8008/34824곳 — 지도 레이어 정확도에 영향을 줘요."
+        }
+      ]
+    },
+    "sections": {
+      "disclosures": {
+        "source": "금융감독원 전자공시 DART",
+        "updated_at": "2026-12-29T12:52:58+09:00",
+        "records": 500,
+        "today": 48,
+        "unique_corps": 321,
+        "by_tag": [
+          {
+            "key": "대규모 공급계약",
+            "count": 142
+          },
+          {
+            "key": "임원·주요주주 소유 변동",
+            "count": 141
+          },
+          {
+            "key": "5% 대량보유",
+            "count": 119
+          },
+          {
+            "key": "유상증자",
+            "count": 19
+          },
+          {
+            "key": "자사주 처분",
+            "count": 15
+          },
+          {
+            "key": "합병",
+            "count": 14
+          }
+        ],
+        "by_market": [
+          {
+            "key": "KOSDAQ",
+            "count": 297
+          },
+          {
+            "key": "KOSPI",
+            "count": 203
+          }
+        ],
+        "with_source_url_ratio": 1.0,
+        "cap_coverage_ratio": 1.0
+      },
+      "fundamentals": {
+        "source": "금융감독원 DART 다중회사 주요계정 + 네이버 증권 시가총액",
+        "updated_at": "2026-12-29T12:52:58+09:00",
+        "annual": "2025_11011",
+        "quarter": "2026_11014",
+        "records": 2598,
+        "by_market": [
+          {
+            "key": "KOSDAQ",
+            "count": 1775
+          },
+          {
+            "key": "KOSPI",
+            "count": 823
+          }
+        ],
+        "cap_total_krw": 4535328200000000,
+        "per_coverage_ratio": 0.6178,
+        "pbr_coverage_ratio": 0.9962,
+        "roe_coverage_ratio": 0.9954,
+        "median_per": 12.0,
+        "median_pbr": 0.77,
+        "top_by_cap": [
+          {
+            "name": "삼성전자",
+            "code": "005930",
+            "cap_krw": 1056422500000000,
+            "per": 23.4
+          },
+          {
+            "name": "SK하이닉스",
+            "code": "000660",
+            "cap_krw": 824127700000000,
+            "per": 19.2
+          },
+          {
+            "name": "SK스퀘어",
+            "code": "402340",
+            "cap_krw": 94193700000000,
+            "per": 10.7
+          },
+          {
+            "name": "LG에너지솔루션",
+            "code": "373220",
+            "cap_krw": 81315000000000,
+            "per": 1006.3
+          },
+          {
+            "name": "삼성바이오로직스",
+            "code": "207940",
+            "cap_krw": 70607600000000,
+            "per": 39.6
+          }
+        ]
+      },
+      "insider": {
+        "source": "금융감독원 DART 임원·주요주주 특정증권 소유 보고 · 주식 등의 대량보유 상황 보고",
+        "updated_at": "2026-12-29T12:52:58+09:00",
+        "records": 826,
+        "insider": 575,
+        "major_5pct": 100,
+        "buy_count": 459,
+        "sell_count": 116,
+        "buy_value_krw": 8218786298970,
+        "sell_value_krw": 3317274651760,
+        "net_value_krw": 4901511647210,
+        "unique_corps": 236,
+        "top_by_value": [
+          {
+            "corp": "LG에너지솔루션",
+            "reporter": "LG화학",
+            "value_krw": 2762320590000,
+            "date": "2026-12-01"
+          },
+          {
+            "corp": "두산",
+            "reporter": "국민연금공단",
+            "value_krw": 1003173060000,
+            "date": "2026-12-09"
+          },
+          {
+            "corp": "LG씨엔에스",
+            "reporter": "국민연금공단",
+            "value_krw": 995610931200,
+            "date": "2026-12-22"
+          },
+          {
+            "corp": "LIG디펜스앤에어로스페이스",
+            "reporter": "국민연금공단",
+            "value_krw": 977624508000,
+            "date": "2026-12-09"
+          },
+          {
+            "corp": "롯데렌탈",
+            "reporter": "렉시콘코리아홀드코",
+            "value_krw": 686949330400,
+            "date": "2026-12-09"
+          }
+        ]
+      },
+      "rich": {
+        "updated_at": "2026-12-29T12:52:58+09:00",
+        "records": 300,
+        "companies_covered": 4032,
+        "homonym_risk": 6,
+        "with_photo": 16,
+        "with_wikidata": 41,
+        "verified_insider": 91,
+        "total_value_krw": 210908990566733
+      },
+      "prime_land": {
+        "source": "국토교통부 아파트 매매 실거래가 (공공데이터포털)",
+        "updated_at": "2026-12-29T12:52:58+09:00",
+        "top_trades_90d": 100,
+        "record_highs_30d": 200,
+        "regions_with_data": 256,
+        "sido_groups": 17,
+        "median_price_man": 564500.0,
+        "max_price_man": 2620000,
+        "latest_trade_date": "2026-12-17"
+      },
+      "rent": {
+        "source": "국토교통부 아파트 전월세·매매 실거래가 (공공데이터포털)",
+        "updated_at": "2026-12-29T05:06:59+09:00",
+        "regions": 253,
+        "trades_sum": 458062,
+        "median_ratio84": 72.3,
+        "regions_above_80_ratio84": 60,
+        "over_100_count": 65,
+        "over_100_top": [
+          {
+            "region": "경기 평택시",
+            "apt": "SR친오애",
+            "ratio": null,
+            "guard": "확인 필요"
+          },
+          {
+            "region": "경남 김해시",
+            "apt": "갑오마을11단지e그린타운",
+            "ratio": null,
+            "guard": "확인 필요"
+          },
+          {
+            "region": "경남 거제시",
+            "apt": "거제2차덕산베스트타운",
+            "ratio": null,
+            "guard": "확인 필요"
+          },
+          {
+            "region": "대구 북구",
+            "apt": "그린빌1차",
+            "ratio": null,
+            "guard": "확인 필요"
+          },
+          {
+            "region": "경기 남양주시",
+            "apt": "극동",
+            "ratio": null,
+            "guard": "확인 필요"
+          }
+        ],
+        "high_ratio_complexes": 100
+      },
+      "apt_info": {
+        "source": "국토교통부 K-apt 단지목록·기본정보·상세정보 (공공데이터포털)",
+        "updated_at": "2026-12-29",
+        "records": 34824,
+        "with_coords": 8008,
+        "with_build_year": 27405,
+        "regions": 238
+      },
+      "people_ledgers": {
+        "ethics_review": 5496,
+        "ethics_updated_at": "2026-12-23T08:31:29+09:00",
+        "lawyers": 1005,
+        "lawyers_updated_at": "2026-12-28T07:23:33+09:00",
+        "stories": 305,
+        "stories_updated_at": "2026-12-29T12:52:58+09:00"
+      }
+    }
   },
-  "sections": {
-   "disclosures": {
-    "source": "금융감독원 전자공시 DART",
-    "updated_at": "2026-12-29T12:52:58+09:00",
-    "records": 500,
-    "today": 48,
-    "unique_corps": 321,
-    "by_tag": [
-     {
-      "key": "대규모 공급계약",
-      "count": 142
-     },
-     {
-      "key": "임원·주요주주 소유 변동",
-      "count": 141
-     },
-     {
-      "key": "5% 대량보유",
-      "count": 119
-     },
-     {
-      "key": "유상증자",
-      "count": 19
-     },
-     {
-      "key": "자사주 처분",
-      "count": 15
-     },
-     {
-      "key": "합병",
-      "count": 14
-     }
-    ],
-    "by_market": [
-     {
-      "key": "KOSDAQ",
-      "count": 297
-     },
-     {
-      "key": "KOSPI",
-      "count": 203
-     }
-    ],
-    "with_source_url_ratio": 1.0,
-    "cap_coverage_ratio": 1.0
-   },
-   "fundamentals": {
-    "source": "금융감독원 DART 다중회사 주요계정 + 네이버 증권 시가총액",
-    "updated_at": "2026-12-29T12:52:58+09:00",
-    "annual": "2025_11011",
-    "quarter": "2026_11014",
-    "records": 2598,
-    "by_market": [
-     {
-      "key": "KOSDAQ",
-      "count": 1775
-     },
-     {
-      "key": "KOSPI",
-      "count": 823
-     }
-    ],
-    "cap_total_krw": 4535328200000000,
-    "per_coverage_ratio": 0.6178,
-    "pbr_coverage_ratio": 0.9962,
-    "roe_coverage_ratio": 0.9954,
-    "median_per": 12.0,
-    "median_pbr": 0.77,
-    "top_by_cap": [
-     {
-      "name": "삼성전자",
-      "code": "005930",
-      "cap_krw": 1056422500000000,
-      "per": 23.4
-     },
-     {
-      "name": "SK하이닉스",
-      "code": "000660",
-      "cap_krw": 824127700000000,
-      "per": 19.2
-     },
-     {
-      "name": "SK스퀘어",
-      "code": "402340",
-      "cap_krw": 94193700000000,
-      "per": 10.7
-     },
-     {
-      "name": "LG에너지솔루션",
-      "code": "373220",
-      "cap_krw": 81315000000000,
-      "per": 1006.3
-     },
-     {
-      "name": "삼성바이오로직스",
-      "code": "207940",
-      "cap_krw": 70607600000000,
-      "per": 39.6
-     }
-    ]
-   },
-   "insider": {
-    "source": "금융감독원 DART 임원·주요주주 특정증권 소유 보고 · 주식 등의 대량보유 상황 보고",
-    "updated_at": "2026-12-29T12:52:58+09:00",
-    "records": 826,
-    "insider": 575,
-    "major_5pct": 251,
-    "buy_count": 459,
-    "sell_count": 116,
-    "buy_value_krw": 8218786298970,
-    "sell_value_krw": -3317274651760,
-    "net_value_krw": 4901511647210,
-    "unique_corps": 236,
-    "top_by_value": [
-     {
-      "corp": "LG에너지솔루션",
-      "reporter": "LG화학",
-      "value_krw": -2762320590000,
-      "date": "2026-12-01"
-     },
-     {
-      "corp": "두산",
-      "reporter": "국민연금공단",
-      "value_krw": 1003173060000,
-      "date": "2026-12-09"
-     },
-     {
-      "corp": "LG씨엔에스",
-      "reporter": "국민연금공단",
-      "value_krw": 995610931200,
-      "date": "2026-12-22"
-     },
-     {
-      "corp": "LIG디펜스앤에어로스페이스",
-      "reporter": "국민연금공단",
-      "value_krw": 977624508000,
-      "date": "2026-12-09"
-     },
-     {
-      "corp": "롯데렌탈",
-      "reporter": "렉시콘코리아홀드코",
-      "value_krw": 686949330400,
-      "date": "2026-12-09"
-     }
-    ]
-   },
-   "rich": {
-    "updated_at": "2026-12-29T12:52:58+09:00",
-    "records": 300,
-    "companies_covered": 4032,
-    "homonym_risk": 6,
-    "with_photo": 16,
-    "with_wikidata": 41,
-    "verified_insider": 91,
-    "total_value_krw": 210908990566733
-   },
-   "prime_land": {
-    "source": "국토교통부 아파트 매매 실거래가 (공공데이터포털)",
-    "updated_at": "2026-12-29T12:52:58+09:00",
-    "top_trades_90d": 100,
-    "record_highs_30d": 200,
-    "regions_with_data": 256,
-    "sido_groups": 17,
-    "median_price_man": 564500.0,
-    "max_price_man": 2620000,
-    "latest_trade_date": "2026-12-17"
-   },
-   "rent": {
-    "source": "국토교통부 아파트 전월세·매매 실거래가 (공공데이터포털)",
-    "updated_at": "2026-12-29T05:06:59+09:00",
-    "regions": 253,
-    "trades_sum": 458062,
-    "median_ratio84": 72.3,
-    "regions_above_80_ratio84": 60,
-    "over_100_count": 65,
-    "over_100_top": [
-     {
-      "region": "경기 평택시",
-      "apt": "SR친오애",
-      "ratio": null,
-      "guard": "확인 필요"
-     },
-     {
-      "region": "경남 김해시",
-      "apt": "갑오마을11단지e그린타운",
-      "ratio": null,
-      "guard": "확인 필요"
-     },
-     {
-      "region": "경남 거제시",
-      "apt": "거제2차덕산베스트타운",
-      "ratio": null,
-      "guard": "확인 필요"
-     },
-     {
-      "region": "대구 북구",
-      "apt": "그린빌1차",
-      "ratio": null,
-      "guard": "확인 필요"
-     },
-     {
-      "region": "경기 남양주시",
-      "apt": "극동",
-      "ratio": null,
-      "guard": "확인 필요"
-     }
-    ],
-    "high_ratio_complexes": 300
-   },
-   "apt_info": {
-    "source": "국토교통부 K-apt 단지목록·기본정보·상세정보 (공공데이터포털)",
-    "updated_at": "2026-12-29",
-    "records": 34824,
-    "with_coords": 8008,
-    "with_build_year": 27405,
-    "regions": 238
-   },
-   "people_ledgers": {
-    "ethics_review": 5496,
-    "ethics_updated_at": "2026-12-23T08:31:29+09:00",
-    "lawyers": 1005,
-    "lawyers_updated_at": "2026-12-28T07:23:33+09:00",
-    "stories": 305,
-    "stories_updated_at": "2026-12-29T12:52:58+09:00"
-   }
-  }
- },
- "artifacts": {
-  "latest": "data/observability/latest.json"
- },
- "note": "원장 전체(공시·상장사·지분·부호·실거래·전세가율·단지·인물)를 실제로 열어 센 건수와 analyze 단계 지표를 함께 기록한다."
+  "artifacts": {
+    "latest": "data/observability/latest.json"
+  },
+  "note": "원장 전체(공시·상장사·지분·부호·실거래·전세가율·단지·인물)를 실제로 열어 센 건수와 analyze 단계 지표를 함께 기록한다."
 }

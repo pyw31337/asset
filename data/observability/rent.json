@@ -1,25 +1,25 @@
 {
- "schema": "lets_observability_v1",
- "service_id": "asset",
- "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-29T03:47:05+00:00",
- "duration_s": 1751.6,
- "key_present": true,
- "counts": {
-  "calls": 700,
-  "ok": 700,
-  "failed": 0,
-  "rows": 233790,
-  "skipped_existing": 4747,
-  "pending_left": 697,
-  "rent_apt": {
-   "regions": 252,
-   "apts": 29881,
-   "rows": 967081
+  "schema": "lets_observability_v1",
+  "service_id": "asset",
+  "source": "molit_rtms_apt_rent",
+  "observed_at": "2026-12-29T03:47:05+00:00",
+  "duration_s": 100,
+  "key_present": true,
+  "counts": {
+    "calls": 700,
+    "ok": 700,
+    "failed": 0,
+    "rows": 233790,
+    "skipped_existing": 4747,
+    "pending_left": 697,
+    "rent_apt": {
+      "regions": 252,
+      "apts": 29881,
+      "rows": 967081
+    },
+    "regions_with_data": 253,
+    "month_files": 5687,
+    "complexes_ratio": 100
   },
-  "regions_with_data": 253,
-  "month_files": 5687,
-  "complexes_ratio": 300
- },
- "errors": []
+  "errors": []
 }

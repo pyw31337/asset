@@ -1,451 +1,451 @@
 {
- "schema": "lets_asset_interests_v1",
- "date": "2026-12-13",
- "generated_at": "2026-12-13T18:58:34+09:00",
- "title": "SYTS — 지분이 겹치는 5명, 1.1조",
- "kicker": "한 회사 · 자본",
- "lede": "렛츠에셋 DART 자료에 <b>SYTS</b> 지분·매매가 함께 나오는 사람 중 <b>5명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>1.1조</b>입니다. 이 가운데 <b>1쌍</b>은 가족 기록으로도 이어져 있습니다.",
- "theme": {
-  "type": "corp",
-  "type_label": "한 회사",
-  "key": "SYTS",
-  "label": "SYTS",
-  "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
-  "shared_corp": []
- },
- "stats": {
-  "people": 5,
-  "cap_krw": 1109841540000,
-  "flows": 10,
-  "dated_flows": 0,
-  "edges": 16,
-  "family_pairs": 1,
-  "corp_pairs": 10
- },
- "facts": [
-  {
-   "label": "관계로 묶인 사람",
-   "value": "5명"
+  "schema": "lets_asset_interests_v1",
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T18:58:34+09:00",
+  "title": "SYTS — 지분이 겹치는 5명, 1.1조",
+  "kicker": "한 회사 · 자본",
+  "lede": "렛츠에셋 DART 자료에 <b>SYTS</b> 지분·매매가 함께 나오는 사람 중 <b>5명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>1.1조</b>입니다. 이 가운데 <b>1쌍</b>은 가족 기록으로도 이어져 있습니다.",
+  "theme": {
+    "type": "corp",
+    "type_label": "한 회사",
+    "key": "SYTS",
+    "label": "SYTS",
+    "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
+    "shared_corp": []
   },
-  {
-   "label": "신고된 상장주식",
-   "value": "1.1조"
+  "stats": {
+    "people": 5,
+    "cap_krw": 1109841540000,
+    "flows": 10,
+    "dated_flows": 0,
+    "edges": 16,
+    "family_pairs": 1,
+    "corp_pairs": 10
   },
-  {
-   "label": "가족 연결",
-   "value": "1쌍"
-  },
-  {
-   "label": "공동 지분",
-   "value": "10쌍"
-  }
- ],
- "graph": {
-  "nodes": [
-   {
-    "id": "h:SYTS",
-    "kind": "hub",
-    "type": "한 회사",
-    "name": "SYTS",
-    "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
-    "count": 5,
-    "total": null
-   },
-   {
-    "id": "p:허광수",
-    "kind": "person",
-    "name": "허광수",
-    "role": "지분",
-    "desc": "대한민국의 기업가, 삼양인터내셔널 회장",
-    "cap_krw": 124983250000,
-    "rank": 279,
-    "top_corp": "GS",
-    "pct": 1.51,
-    "photo": null,
-    "qid": "p-a00499709f2d",
-    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EA%B4%91%EC%88%98",
-    "source": "https://www.wikidata.org/wiki/p-a00499709f2d",
-    "educations": [],
-    "birth": [],
-    "family": {}
-   },
-   {
-    "id": "p:허동수",
-    "kind": "person",
-    "name": "허동수",
-    "role": "지분",
-    "desc": "대한민국의 기업인, GS칼텍스 회장",
-    "cap_krw": 138590000000,
-    "rank": 252,
-    "top_corp": "GS",
-    "pct": 1.63,
-    "photo": null,
-    "qid": "Q12624816",
-    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EB%8F%99%EC%88%98",
-    "source": "https://www.wikidata.org/wiki/Q12624816",
-    "educations": [
-     "연세대학교"
-    ],
-    "birth": [],
-    "family": {
-     "father": [
-      "허정구"
-     ]
+  "facts": [
+    {
+      "label": "관계로 묶인 사람",
+      "value": "5명"
+    },
+    {
+      "label": "신고된 상장주식",
+      "value": "1.1조"
+    },
+    {
+      "label": "가족 연결",
+      "value": "1쌍"
+    },
+    {
+      "label": "공동 지분",
+      "value": "10쌍"
     }
-   },
-   {
-    "id": "p:허서홍",
-    "kind": "person",
-    "name": "허서홍",
-    "role": "지분",
-    "desc": "대한민국의 기업인",
-    "cap_krw": 217425000000,
-    "rank": 172,
-    "top_corp": "GS",
-    "pct": 2.69,
-    "photo": null,
-    "qid": "Q79404445",
-    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%84%9C%ED%99%8D",
-    "source": "https://www.wikidata.org/wiki/Q79404445",
-    "educations": [
-     "서울대학교"
-    ],
-    "birth": [],
-    "family": {}
-   },
-   {
-    "id": "p:허세홍",
-    "kind": "person",
-    "name": "허세홍",
-    "role": "지분",
-    "desc": "대한민국의 기업인",
-    "cap_krw": 190170000000,
-    "rank": 192,
-    "top_corp": "GS",
-    "pct": 2.37,
-    "photo": null,
-    "qid": "Q65319711",
-    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%84%B8%ED%99%8D",
-    "source": "https://www.wikidata.org/wiki/Q65319711",
-    "educations": [
-     "스탠퍼드 대학교"
-    ],
-    "birth": [],
-    "family": {}
-   },
-   {
-    "id": "p:허준홍",
-    "kind": "person",
-    "name": "허준홍",
-    "role": "지분",
-    "desc": "대한민국의 기업인",
-    "cap_krw": 438673290000,
-    "rank": 86,
-    "top_corp": "GS",
-    "pct": 4.67,
-    "photo": null,
-    "qid": "Q69696417",
-    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%A4%80%ED%99%8D",
-    "source": "https://www.wikidata.org/wiki/Q69696417",
-    "educations": [
-     "고려대학교"
-    ],
-    "birth": [],
-    "family": {}
-   },
-   {
-    "id": "c:허정구",
-    "kind": "context",
-    "name": "허정구",
-    "rel": "부",
-    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
-   }
   ],
-  "edges": [
-   {
-    "a": "h:SYTS",
-    "b": "p:허광수",
-    "type": "한 회사",
-    "label": "SYTS",
-    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "h:SYTS",
-    "b": "p:허동수",
-    "type": "한 회사",
-    "label": "SYTS",
-    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "h:SYTS",
-    "b": "p:허서홍",
-    "type": "한 회사",
-    "label": "SYTS",
-    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "h:SYTS",
-    "b": "p:허세홍",
-    "type": "한 회사",
-    "label": "SYTS",
-    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "h:SYTS",
-    "b": "p:허준홍",
-    "type": "한 회사",
-    "label": "SYTS",
-    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:허광수",
-    "b": "p:허동수",
-    "type": "공동 지분",
-    "label": "GS",
-    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:허광수",
-    "b": "p:허서홍",
-    "type": "공동 지분",
-    "label": "GS",
-    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:허광수",
-    "b": "p:허세홍",
-    "type": "공동 지분",
-    "label": "GS",
-    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:허광수",
-    "b": "p:허준홍",
-    "type": "공동 지분",
-    "label": "GS",
-    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:허동수",
-    "b": "p:허서홍",
-    "type": "공동 지분",
-    "label": "GS",
-    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:허동수",
-    "b": "p:허세홍",
-    "type": "공동 지분",
-    "label": "GS",
-    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:허동수",
-    "b": "p:허준홍",
-    "type": "공동 지분",
-    "label": "GS",
-    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:허서홍",
-    "b": "p:허세홍",
-    "type": "공동 지분",
-    "label": "GS",
-    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:허서홍",
-    "b": "p:허준홍",
-    "type": "공동 지분",
-    "label": "GS",
-    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:허세홍",
-    "b": "p:허준홍",
-    "type": "공동 지분",
-    "label": "GS",
-    "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
-    "conf": "사실"
-   },
-   {
-    "a": "p:허동수",
-    "b": "c:허정구",
-    "type": "가족",
-    "label": "부",
-    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
-    "conf": "사실"
-   }
-  ]
- },
- "flows": [
-  {
-   "person": "허준홍",
-   "kind": "지분",
-   "corp": "GS",
-   "code": "078930",
-   "shares": 4339515,
-   "pct": 4.67,
-   "value_krw": 373198290000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
-   "naver": "https://m.stock.naver.com/domestic/stock/078930"
+  "graph": {
+    "nodes": [
+      {
+        "id": "h:SYTS",
+        "kind": "hub",
+        "type": "한 회사",
+        "name": "SYTS",
+        "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
+        "count": 5,
+        "total": null
+      },
+      {
+        "id": "p:허광수",
+        "kind": "person",
+        "name": "허광수",
+        "role": "지분",
+        "desc": "대한민국의 기업가, 삼양인터내셔널 회장",
+        "cap_krw": 124983250000,
+        "rank": 279,
+        "top_corp": "GS",
+        "pct": 1.51,
+        "photo": null,
+        "qid": "p-a00499709f2d",
+        "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EA%B4%91%EC%88%98",
+        "source": "https://www.wikidata.org/wiki/p-a00499709f2d",
+        "educations": [],
+        "birth": [],
+        "family": {}
+      },
+      {
+        "id": "p:허동수",
+        "kind": "person",
+        "name": "허동수",
+        "role": "지분",
+        "desc": "대한민국의 기업인, GS칼텍스 회장",
+        "cap_krw": 138590000000,
+        "rank": 252,
+        "top_corp": "GS",
+        "pct": 1.63,
+        "photo": null,
+        "qid": "Q12624816",
+        "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EB%8F%99%EC%88%98",
+        "source": "https://www.wikidata.org/wiki/Q12624816",
+        "educations": [
+          "연세대학교"
+        ],
+        "birth": [],
+        "family": {
+          "father": [
+            "허정구"
+          ]
+        }
+      },
+      {
+        "id": "p:허서홍",
+        "kind": "person",
+        "name": "허서홍",
+        "role": "지분",
+        "desc": "대한민국의 기업인",
+        "cap_krw": 217425000000,
+        "rank": 172,
+        "top_corp": "GS",
+        "pct": 2.69,
+        "photo": null,
+        "qid": "Q79404445",
+        "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%84%9C%ED%99%8D",
+        "source": "https://www.wikidata.org/wiki/Q79404445",
+        "educations": [
+          "서울대학교"
+        ],
+        "birth": [],
+        "family": {}
+      },
+      {
+        "id": "p:허세홍",
+        "kind": "person",
+        "name": "허세홍",
+        "role": "지분",
+        "desc": "대한민국의 기업인",
+        "cap_krw": 190170000000,
+        "rank": 192,
+        "top_corp": "GS",
+        "pct": 2.37,
+        "photo": null,
+        "qid": "Q65319711",
+        "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%84%B8%ED%99%8D",
+        "source": "https://www.wikidata.org/wiki/Q65319711",
+        "educations": [
+          "스탠퍼드 대학교"
+        ],
+        "birth": [],
+        "family": {}
+      },
+      {
+        "id": "p:허준홍",
+        "kind": "person",
+        "name": "허준홍",
+        "role": "지분",
+        "desc": "대한민국의 기업인",
+        "cap_krw": 438673290000,
+        "rank": 86,
+        "top_corp": "GS",
+        "pct": 4.67,
+        "photo": null,
+        "qid": "Q69696417",
+        "people": "https://pyw31337.github.io/people/?q=%ED%97%88%EC%A4%80%ED%99%8D",
+        "source": "https://www.wikidata.org/wiki/Q69696417",
+        "educations": [
+          "고려대학교"
+        ],
+        "birth": [],
+        "family": {}
+      },
+      {
+        "id": "c:허정구",
+        "kind": "context",
+        "name": "허정구",
+        "rel": "부",
+        "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+      }
+    ],
+    "edges": [
+      {
+        "a": "h:SYTS",
+        "b": "p:허광수",
+        "type": "한 회사",
+        "label": "SYTS",
+        "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "h:SYTS",
+        "b": "p:허동수",
+        "type": "한 회사",
+        "label": "SYTS",
+        "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "h:SYTS",
+        "b": "p:허서홍",
+        "type": "한 회사",
+        "label": "SYTS",
+        "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "h:SYTS",
+        "b": "p:허세홍",
+        "type": "한 회사",
+        "label": "SYTS",
+        "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "h:SYTS",
+        "b": "p:허준홍",
+        "type": "한 회사",
+        "label": "SYTS",
+        "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "p:허광수",
+        "b": "p:허동수",
+        "type": "공동 지분",
+        "label": "GS",
+        "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "p:허광수",
+        "b": "p:허서홍",
+        "type": "공동 지분",
+        "label": "GS",
+        "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "p:허광수",
+        "b": "p:허세홍",
+        "type": "공동 지분",
+        "label": "GS",
+        "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "p:허광수",
+        "b": "p:허준홍",
+        "type": "공동 지분",
+        "label": "GS",
+        "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "p:허동수",
+        "b": "p:허서홍",
+        "type": "공동 지분",
+        "label": "GS",
+        "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "p:허동수",
+        "b": "p:허세홍",
+        "type": "공동 지분",
+        "label": "GS",
+        "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "p:허동수",
+        "b": "p:허준홍",
+        "type": "공동 지분",
+        "label": "GS",
+        "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "p:허서홍",
+        "b": "p:허세홍",
+        "type": "공동 지분",
+        "label": "GS",
+        "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "p:허서홍",
+        "b": "p:허준홍",
+        "type": "공동 지분",
+        "label": "GS",
+        "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "p:허세홍",
+        "b": "p:허준홍",
+        "type": "공동 지분",
+        "label": "GS",
+        "evidence": "DART 공시에 두 사람의 GS 지분·매매가 함께 있다",
+        "conf": "사실"
+      },
+      {
+        "a": "p:허동수",
+        "b": "c:허정구",
+        "type": "가족",
+        "label": "부",
+        "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+        "conf": "사실"
+      }
+    ]
   },
-  {
-   "person": "허서홍",
-   "kind": "지분",
-   "corp": "GS",
-   "code": "078930",
-   "shares": 2500000,
-   "pct": 2.69,
-   "value_krw": 215000000000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
-   "naver": "https://m.stock.naver.com/domestic/stock/078930"
+  "flows": [
+    {
+      "person": "허준홍",
+      "kind": "지분",
+      "corp": "GS",
+      "code": "078930",
+      "shares": 100,
+      "pct": 4.67,
+      "value_krw": 373198290000,
+      "date": null,
+      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+      "naver": "https://m.stock.naver.com/domestic/stock/078930"
+    },
+    {
+      "person": "허서홍",
+      "kind": "지분",
+      "corp": "GS",
+      "code": "078930",
+      "shares": 100,
+      "pct": 2.69,
+      "value_krw": 215000000000,
+      "date": null,
+      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+      "naver": "https://m.stock.naver.com/domestic/stock/078930"
+    },
+    {
+      "person": "허세홍",
+      "kind": "지분",
+      "corp": "GS",
+      "code": "078930",
+      "shares": 100,
+      "pct": 2.37,
+      "value_krw": 189200000000,
+      "date": null,
+      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+      "naver": "https://m.stock.naver.com/domestic/stock/078930"
+    },
+    {
+      "person": "허동수",
+      "kind": "지분",
+      "corp": "GS",
+      "code": "078930",
+      "shares": 100,
+      "pct": 1.63,
+      "value_krw": 129860000000,
+      "date": null,
+      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+      "naver": "https://m.stock.naver.com/domestic/stock/078930"
+    },
+    {
+      "person": "허광수",
+      "kind": "지분",
+      "corp": "GS",
+      "code": "078930",
+      "shares": 100,
+      "pct": 1.51,
+      "value_krw": 120400000000,
+      "date": null,
+      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
+      "naver": "https://m.stock.naver.com/domestic/stock/078930"
+    },
+    {
+      "person": "허준홍",
+      "kind": "지분",
+      "corp": "SYTS",
+      "code": "002170",
+      "shares": 100,
+      "pct": 45.0,
+      "value_krw": 65475000000,
+      "date": null,
+      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
+      "naver": "https://m.stock.naver.com/domestic/stock/002170"
+    },
+    {
+      "person": "허동수",
+      "kind": "지분",
+      "corp": "SYTS",
+      "code": "002170",
+      "shares": 100,
+      "pct": 6.0,
+      "value_krw": 8730000000,
+      "date": null,
+      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
+      "naver": "https://m.stock.naver.com/domestic/stock/002170"
+    },
+    {
+      "person": "허광수",
+      "kind": "지분",
+      "corp": "SYTS",
+      "code": "002170",
+      "shares": 100,
+      "pct": 3.15,
+      "value_krw": 4583250000,
+      "date": null,
+      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
+      "naver": "https://m.stock.naver.com/domestic/stock/002170"
+    },
+    {
+      "person": "허서홍",
+      "kind": "지분",
+      "corp": "SYTS",
+      "code": "002170",
+      "shares": 100,
+      "pct": 1.67,
+      "value_krw": 2425000000,
+      "date": null,
+      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
+      "naver": "https://m.stock.naver.com/domestic/stock/002170"
+    },
+    {
+      "person": "허세홍",
+      "kind": "지분",
+      "corp": "SYTS",
+      "code": "002170",
+      "shares": 100,
+      "pct": 0.67,
+      "value_krw": 970000000,
+      "date": null,
+      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
+      "naver": "https://m.stock.naver.com/domestic/stock/002170"
+    }
+  ],
+  "sources": [
+    {
+      "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
+      "url": "https://pyw31337.github.io/people/"
+    },
+    {
+      "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
+      "url": "https://dart.fss.or.kr"
+    }
+  ],
+  "caveats": [
+    "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
+    "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
+    "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
+    "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
+  ],
+  "inputs": {
+    "rich_people": 300,
+    "insider_rows": 636,
+    "major5_rows": 267,
+    "disclosures": 500
   },
-  {
-   "person": "허세홍",
-   "kind": "지분",
-   "corp": "GS",
-   "code": "078930",
-   "shares": 2200000,
-   "pct": 2.37,
-   "value_krw": 189200000000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
-   "naver": "https://m.stock.naver.com/domestic/stock/078930"
-  },
-  {
-   "person": "허동수",
-   "kind": "지분",
-   "corp": "GS",
-   "code": "078930",
-   "shares": 1510000,
-   "pct": 1.63,
-   "value_krw": 129860000000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
-   "naver": "https://m.stock.naver.com/domestic/stock/078930"
-  },
-  {
-   "person": "허광수",
-   "kind": "지분",
-   "corp": "GS",
-   "code": "078930",
-   "shares": 1400000,
-   "pct": 1.51,
-   "value_krw": 120400000000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=GS",
-   "naver": "https://m.stock.naver.com/domestic/stock/078930"
-  },
-  {
-   "person": "허준홍",
-   "kind": "지분",
-   "corp": "SYTS",
-   "code": "002170",
-   "shares": 1350000,
-   "pct": 45.0,
-   "value_krw": 65475000000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
-   "naver": "https://m.stock.naver.com/domestic/stock/002170"
-  },
-  {
-   "person": "허동수",
-   "kind": "지분",
-   "corp": "SYTS",
-   "code": "002170",
-   "shares": 180000,
-   "pct": 6.0,
-   "value_krw": 8730000000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
-   "naver": "https://m.stock.naver.com/domestic/stock/002170"
-  },
-  {
-   "person": "허광수",
-   "kind": "지분",
-   "corp": "SYTS",
-   "code": "002170",
-   "shares": 94500,
-   "pct": 3.15,
-   "value_krw": 4583250000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
-   "naver": "https://m.stock.naver.com/domestic/stock/002170"
-  },
-  {
-   "person": "허서홍",
-   "kind": "지분",
-   "corp": "SYTS",
-   "code": "002170",
-   "shares": 50000,
-   "pct": 1.67,
-   "value_krw": 2425000000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
-   "naver": "https://m.stock.naver.com/domestic/stock/002170"
-  },
-  {
-   "person": "허세홍",
-   "kind": "지분",
-   "corp": "SYTS",
-   "code": "002170",
-   "shares": 20000,
-   "pct": 0.67,
-   "value_krw": 970000000,
-   "date": null,
-   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=SYTS",
-   "naver": "https://m.stock.naver.com/domestic/stock/002170"
-  }
- ],
- "sources": [
-  {
-   "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
-   "url": "https://pyw31337.github.io/people/"
-  },
-  {
-   "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
-   "url": "https://dart.fss.or.kr"
-  }
- ],
- "caveats": [
-  "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
-  "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
-  "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
-  "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
- ],
- "inputs": {
-  "rich_people": 300,
-  "insider_rows": 636,
-  "major5_rows": 267,
-  "disclosures": 500
- },
- "theme_key": "corp:SYTS",
- "backfill": false
+  "theme_key": "corp:SYTS",
+  "backfill": false
 }
