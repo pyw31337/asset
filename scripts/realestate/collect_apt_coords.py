@@ -167,10 +167,11 @@ def main() -> int:
                 w, s_, e, n = dbox
                 dbox = [w - m, s_ - m, e + m, n + m]
             target = norm(item["name"])
-            if len(target) <= 2:  # '현대'·'대우' 같은 이름만으로는 어느 단지인지 특정할 수 없다
-                continue
+            # '현대'·'대우' 같은 짧은 이름(2자 이하)은 같은 법정동 bbox 안에서 정확한 이름 후보가
+            # 정확히 하나일 때만 쓴다(동을 특정하지 못하면 쓰지 않는다). 넓은 범위의 접두 일치는 막는다.
+            short_name = len(target) <= 2
             pool = by_norm.get(target) or []
-            if not pool:
+            if not pool and not short_name:
                 # 이름이 더 긴 쪽(예: '한마을' ↔ '한마을아파트')만, 한 곳으로 특정될 때
                 pool = [c for c in cands if norm(c["n"]) == target or
                         (norm(c["n"]).startswith(target) and len(norm(c["n"])) - len(target) <= 4)]
@@ -179,6 +180,8 @@ def main() -> int:
             if dbox:
                 pool = [c for c in pool if dbox[0] <= c["lon"] <= dbox[2] and dbox[1] <= c["lat"] <= dbox[3]]
             if not pool:
+                continue
+            if short_name and (not dbox or len(pool) != 1):
                 continue
             if len(pool) > 1 and center:
                 pool.sort(key=lambda c: dist(c["lat"], c["lon"], center[1], center[0]))
