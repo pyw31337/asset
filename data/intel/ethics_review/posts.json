@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-23T08:31:29+09:00",
+ "updated_at": "2026-12-30T08:57:16+09:00",
  "posts": {
   "97ad37ffff16": {
    "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=435&category=취업&pageIdx=1",
@@ -1751,6 +1751,350 @@
      "name": "2016.10월 퇴직공직자 취업심사결과 공개.pdf",
      "text": "data/intel/ethics_review/text/ee2426033d5b_5.txt",
      "chars": 1803
+    }
+   ]
+  },
+  "0db2e1bdd68d": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=442&category=취업&pageIdx=1",
+   "title": "2026년 12윌 퇴직공직자 취업심사 결과 공개",
+   "date": "2026-12-29",
+   "files": [
+    {
+     "name": "2026년 12월 퇴직공직자 취업심사 결과 공개_홈페이지 게시용.pdf",
+     "text": "data/intel/ethics_review/text/0db2e1bdd68d_0.txt",
+     "chars": 12663
+    }
+   ]
+  },
+  "0dfd39637afc": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=426&category=취업&pageIdx=2",
+   "title": "2026년 9윌 퇴직공직자 취업심사 결과 공개",
+   "date": "2026-09-23",
+   "files": [
+    {
+     "name": "2026년 9월 퇴직공직자 취업심사 결과 공개_홈페이지 게시용.pdf",
+     "text": "data/intel/ethics_review/text/0dfd39637afc_0.txt",
+     "chars": 8349
+    }
+   ]
+  },
+  "e86a67e592dc": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=414&category=취업&pageIdx=3",
+   "title": "2026년 6윌 퇴직공직자 취업심사 결과 공개",
+   "date": "2026-07-03",
+   "files": [
+    {
+     "name": "2026년 6월 퇴직공직자 취업심사 결과 공개_홈페이지 게시용.pdf",
+     "text": "data/intel/ethics_review/text/e86a67e592dc_0.txt",
+     "chars": 11287
+    }
+   ]
+  },
+  "6f0c966c771c": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=397&category=취업&pageIdx=4",
+   "title": "2026년 3윌 퇴직공직자 취업심사 결과 공개",
+   "date": "2026-04-02",
+   "files": [
+    {
+     "name": "2026년 3월 퇴직공직자 취업심사 결과 공개_홈페이지 게시용.pdf",
+     "text": "data/intel/ethics_review/text/6f0c966c771c_0.txt",
+     "chars": 8339
+    }
+   ]
+  },
+  "96320f248111": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=382&category=취업&pageIdx=5",
+   "title": "2025년 12윌 퇴직공직자 취업심사 결과 공개",
+   "date": "2025-12-31",
+   "files": [
+    {
+     "name": "2025년 12월 퇴직공직자 취업심사 결과 공개_홈페이지 게시용.pdf",
+     "text": "data/intel/ethics_review/text/96320f248111_0.txt",
+     "chars": 7387
+    }
+   ]
+  },
+  "387df4682377": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=364&category=취업&pageIdx=6",
+   "title": "2025년 9윌 퇴직공직자 취업심사 결과 공개",
+   "date": "2025-10-02",
+   "files": [
+    {
+     "name": "2025년 9월 퇴직공직자 취업심사 결과 공개_홈페이지 게시용.pdf",
+     "text": "data/intel/ethics_review/text/387df4682377_0.txt",
+     "chars": 5461
+    }
+   ]
+  },
+  "9c490bb5b20b": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=306&category=취업&pageIdx=10",
+   "title": "2024년 6월 퇴직공직자 취업심사 결과 공개",
+   "date": "2024-07-04",
+   "files": [
+    {
+     "name": "홈페이지_게시_24년 6월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/9c490bb5b20b_0.txt",
+     "chars": 8822
+    }
+   ]
+  },
+  "83f39b7d41bb": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=290&category=취업&pageIdx=11",
+   "title": "2024년 2월 퇴직공직자 취업심사 결과 공개",
+   "date": "2024-02-29",
+   "files": [
+    {
+     "name": "홈페이지_게시_24년 2월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/83f39b7d41bb_0.txt",
+     "chars": 10793
+    }
+   ]
+  },
+  "16663d8d07b1": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=288&category=취업&pageIdx=11",
+   "title": "2024년 1월 퇴직공직자 취업심사 결과 공개",
+   "date": "2024-02-01",
+   "files": [
+    {
+     "name": "홈페이지_게시_24년 1월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/16663d8d07b1_0.txt",
+     "chars": 7308
+    }
+   ]
+  },
+  "abfe9999f026": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=274&category=취업&pageIdx=12",
+   "title": "2023년 9월 퇴직공직자 취업심사 결과 공개",
+   "date": "2023-09-27",
+   "files": [
+    {
+     "name": "홈페이지_게시_23년 9월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/abfe9999f026_0.txt",
+     "chars": 6255
+    }
+   ]
+  },
+  "96b43b65fdb6": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=271&category=취업&pageIdx=12",
+   "title": "2023년 8월 퇴직공직자 취업심사 결과 공개",
+   "date": "2023-08-31",
+   "files": [
+    {
+     "name": "홈페이지_게시_23년 8월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/96b43b65fdb6_0.txt",
+     "chars": 6411
+    }
+   ]
+  },
+  "c95f3e127036": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=258&category=취업&pageIdx=13",
+   "title": "2023년 4월 퇴직공직자 취업심사 결과 공개",
+   "date": "2023-05-03",
+   "files": [
+    {
+     "name": "홈페이지_게시_23년 4월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/c95f3e127036_0.txt",
+     "chars": 7748
+    }
+   ]
+  },
+  "8caba5d567ef": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=244&category=취업&pageIdx=14",
+   "title": "2022년 12월 퇴직공직자 취업심사 결과 공개",
+   "date": "2022-12-28",
+   "files": [
+    {
+     "name": "홈페이지_게시_22년 12월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/8caba5d567ef_0.txt",
+     "chars": 9142
+    }
+   ]
+  },
+  "11b286dda3fa": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=214&category=취업&pageIdx=16",
+   "title": "2022년 2월 퇴직공직자 취업심사 결과 공개",
+   "date": "2022-03-08",
+   "files": [
+    {
+     "name": "홈페이지_게시_22년 2월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/11b286dda3fa_0.txt",
+     "chars": 8834
+    }
+   ]
+  },
+  "f9186122ffbc": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=212&category=취업&pageIdx=16",
+   "title": "2022년 1월 퇴직공직자 취업심사 결과 공개",
+   "date": "2022-02-08",
+   "files": [
+    {
+     "name": "홈페이지_게시_22년 1월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/f9186122ffbc_0.txt",
+     "chars": 8799
+    }
+   ]
+  },
+  "3e53ff68131a": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=195&category=재산&pageIdx=17",
+   "title": "2021년 9월 퇴직공직자 취업심사 결과 공개",
+   "date": "2021-09-28",
+   "files": [
+    {
+     "name": "홈페이지_게시_21년 9월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/3e53ff68131a_0.txt",
+     "chars": 4801
+    }
+   ]
+  },
+  "6c5e71f1be7e": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=183&category=취업&pageIdx=18",
+   "title": "2021. 5월 퇴직공직자 취업심사 결과 공개",
+   "date": "2021-06-04",
+   "files": [
+    {
+     "name": "홈페이지_게시_21년 5월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/6c5e71f1be7e_0.txt",
+     "chars": 7206
+    }
+   ]
+  },
+  "1e972bd575ed": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=181&category=취업&pageIdx=18",
+   "title": "2021. 4월 퇴직공직자 취업심사 결과 공개",
+   "date": "2021-04-30",
+   "files": [
+    {
+     "name": "홈페이지_게시_21년 4월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/1e972bd575ed_0.txt",
+     "chars": 7198
+    }
+   ]
+  },
+  "37e88165a948": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=166&category=취업&pageIdx=19",
+   "title": "2020. 12월 퇴직공직자 취업심사 결과 공개",
+   "date": "2020-12-29",
+   "files": [
+    {
+     "name": "홈페이지_게시_20년 12월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/37e88165a948_0.txt",
+     "chars": 12312
+    }
+   ]
+  },
+  "fe230e95d93b": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=152&category=재산&pageIdx=20",
+   "title": "2020. 7월 퇴직공직자 취업심사 결과 공개",
+   "date": "2020-08-10",
+   "files": [
+    {
+     "name": "홈페이지_게시_20년 7월 취업심사 결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/fe230e95d93b_0.txt",
+     "chars": 3896
+    }
+   ]
+  },
+  "17e85d7fa02b": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=135&category=취업&pageIdx=21",
+   "title": "2020.3월 퇴직공직자 취업심사 결과 공개",
+   "date": "2020-04-03",
+   "files": [
+    {
+     "name": "3월 취업심사결과공개.pdf",
+     "text": "data/intel/ethics_review/text/17e85d7fa02b_0.txt",
+     "chars": 4137
+    }
+   ]
+  },
+  "236c2f77d801": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=105&category=취업&pageIdx=23",
+   "title": "2019. 8월 퇴직공직자 취업심사 결과 공개",
+   "date": "2019-09-10",
+   "files": [
+    {
+     "name": "홈페이지_게시_190909 8월 취업심사결과공개.pdf",
+     "text": "data/intel/ethics_review/text/236c2f77d801_0.txt",
+     "chars": 3865
+    }
+   ]
+  },
+  "6daa03b3827a": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=89&category=취업&pageIdx=24",
+   "title": "2019.5월 퇴직공직자 취업심사 결과 공개",
+   "date": "2019-06-07",
+   "files": [
+    {
+     "name": "홈페이지_게시_190607 5월 취업심사결과공개.pdf",
+     "text": "data/intel/ethics_review/text/6daa03b3827a_0.txt",
+     "chars": 4159
+    }
+   ]
+  },
+  "84e4dbb2bcac": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=74&category=취업&pageIdx=25",
+   "title": "2018. 12월 퇴직공직자 취업심사 결과",
+   "date": "2018-12-28",
+   "files": [
+    {
+     "name": "홈페이지_게시_181228 12월 취업심사결과공개.pdf",
+     "text": "data/intel/ethics_review/text/84e4dbb2bcac_0.txt",
+     "chars": 11749
+    }
+   ]
+  },
+  "fed7657c3ce2": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=56&category=취업&pageIdx=26",
+   "title": "2018.7월 퇴직공직자 취업심사 결과",
+   "date": "2018-08-06",
+   "files": [
+    {
+     "name": "7월 취업심사결과공개.pdf",
+     "text": "data/intel/ethics_review/text/fed7657c3ce2_0.txt",
+     "chars": 3583
+    }
+   ]
+  },
+  "0976cb70c7af": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=55&category=취업&pageIdx=26",
+   "title": "2018.4~6월 퇴직공직자 취업심사 결과",
+   "date": "2018-08-06",
+   "files": [
+    {
+     "name": "2018.4월 퇴직공직자 취업심사결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/0976cb70c7af_0.txt",
+     "chars": 4897
+    },
+    {
+     "name": "2018.5월 퇴직공직자 취업심사결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/0976cb70c7af_1.txt",
+     "chars": 3626
+    },
+    {
+     "name": "180705 6월 취업심사결과공개.pdf",
+     "text": "data/intel/ethics_review/text/0976cb70c7af_2.txt",
+     "chars": 5863
+    }
+   ]
+  },
+  "617b76934710": {
+   "url": "https://www.mpm.go.kr/mpm/info/infoEthics/BizEthicsBoard/?boardId=bbs_0000000000000123&mode=view&cntId=20&category=취업&pageIdx=28",
+   "title": "2017.7월~9월 퇴직공직자 취업심사 결과",
+   "date": "2017-09-28",
+   "files": [
+    {
+     "name": "2017.7월 퇴직공직자 취업심사결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/617b76934710_0.txt",
+     "chars": 1857
+    },
+    {
+     "name": "2017.8월 퇴직공직자 취업심사결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/617b76934710_1.txt",
+     "chars": 2040
+    },
+    {
+     "name": "2017.9월 퇴직공직자 취업심사결과 공개.pdf",
+     "text": "data/intel/ethics_review/text/617b76934710_2.txt",
+     "chars": 1995
     }
    ]
   }

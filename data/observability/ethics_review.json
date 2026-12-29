@@ -2,18 +2,18 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "mpm_ethics_board",
- "observed_at": "2026-12-22T23:31:29+00:00",
- "duration_s": 68.1,
+ "observed_at": "2026-12-29T23:57:16+00:00",
+ "duration_s": 171.0,
  "counts": {
-  "calls": 30,
-  "ok": 30,
+  "calls": 88,
+  "ok": 88,
   "failed": 0,
-  "posts_seen": 111,
-  "posts_new": 0,
-  "files": 0,
-  "files_text": 0,
-  "rows": 5496,
-  "posts_total": 127
+  "posts_seen": 112,
+  "posts_new": 27,
+  "files": 31,
+  "files_text": 31,
+  "rows": 6912,
+  "posts_total": 154
  },
  "found_list": true,
  "errors": []
