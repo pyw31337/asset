@@ -366,7 +366,9 @@ export function rich(root, D) {
     const p = P[r.name];
     const av = p && p.f ? `<img src="${IMG.people(p.f)}" alt="${esc(r.name)}" loading="lazy">` : `<div class="mono">${esc(r.name.slice(0, 1))}</div>`;
     const logo = r.logo ? `<span class="cl"><img src="${IMG.logo(r.logo)}" alt="" loading="lazy"></span>` : '';
-    return `<div class="pc${i === 0 ? ' big' : ''}"><div class="av">${av}${logo}</div><div class="nm">${esc(r.name)} <span class="chip ${cls(r.chg1d_pct)}">${r.chg1d_pct > 0 ? '▲' : r.chg1d_pct < 0 ? '▼' : ''} ${Math.abs(r.chg1d_pct || 0).toFixed(2)}%</span></div><div class="vl">${Number(r.value_jo).toFixed(2)}조</div><div class="su">${esc(r.top_corp || '')}${r.pct != null ? ' · ' + r.pct + '%' : ''}</div></div>`;
+    // 렛츠피플 프로필(person.html?id=…) · 동명이인·미등재는 검색(people.html?q=) 폴백
+    const nm = r.people_url ? `<a class="plink" href="${esc(r.people_url)}" target="_blank" rel="noopener" title="렛츠피플에서 보기" aria-label="${esc(r.name)} — 렛츠피플에서 보기 (새 탭)">${esc(r.name)}</a>` : esc(r.name);
+    return `<div class="pc${i === 0 ? ' big' : ''}"><div class="av">${av}${logo}</div><div class="nm">${nm} <span class="chip ${cls(r.chg1d_pct)}">${r.chg1d_pct > 0 ? '▲' : r.chg1d_pct < 0 ? '▼' : ''} ${Math.abs(r.chg1d_pct || 0).toFixed(2)}%</span></div><div class="vl">${Number(r.value_jo).toFixed(2)}조</div><div class="su">${esc(r.top_corp || '')}${r.pct != null ? ' · ' + r.pct + '%' : ''}</div></div>`;
   }).join('');
   const note = $('.sec-note', root);
   if (note) note.textContent = `얼굴은 위키데이터, 평가액은 ${String(D.meta.market_asof || '').slice(0, 10)} 시세 기준 · 상장주식 ${int(C.rich_count)}명 · ${int(C.rich_companies)}개사. 사진이 없는 사람은 회사 로고와 첫 글자로 표시합니다.`;

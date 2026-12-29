@@ -213,7 +213,7 @@ async function build() {
   const richPeople = (rich && rich.people) || [];
   const rich_top = richPeople.slice(0, 10).map((p) => {
     const h0 = (p.holdings && p.holdings[0]) || {};
-    return { name: p.name, rank: p.rank, value_eok: Math.round((p.value_krw || 0) / 1e8), value_jo: round((p.value_krw || 0) / 1e12, 2), chg1d_pct: p.chg1d_pct, top_corp: p.top_corp, top_code: h0.code, pct: h0.pct, logo: logoForCode(h0.code), desc: p.desc, homonym_risk: p.homonym_risk };
+    return { name: p.name, rank: p.rank, value_eok: Math.round((p.value_krw || 0) / 1e8), value_jo: round((p.value_krw || 0) / 1e12, 2), chg1d_pct: p.chg1d_pct, top_corp: p.top_corp, top_code: h0.code, pct: h0.pct, logo: logoForCode(h0.code), desc: p.desc, homonym_risk: p.homonym_risk, person_id: p.person_id || null, people_url: p.people_url || null };
   });
 
   /* ---------------------------------------------------------------- 인물 관계 그래프 (interests) */

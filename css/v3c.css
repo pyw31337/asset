@@ -491,6 +491,8 @@ body.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
 .pc .av .cl{position:absolute;right:-4px;bottom:-4px;width:28px;height:28px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.12)}
 .pc .av .cl img{width:70%;height:70%;border-radius:0;object-fit:contain}
 .pc .nm{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:850;letter-spacing:-.03em;margin-top:4px}
+.pc .nm .plink{color:inherit;text-decoration:none;border-radius:3px}
+.pc .nm .plink:hover,.pc .nm .plink:focus-visible{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
 .pc .nm .chip{font-size:10px;padding:2px 5px}
 .pc .vl{font-size:clamp(24px,2.4vw,36px);font-weight:860;letter-spacing:-.05em;line-height:.95}
 .pc .su{font-size:11.5px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
