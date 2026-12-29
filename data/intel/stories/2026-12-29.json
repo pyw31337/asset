@@ -1,54 +1,15 @@
 [
  {
-  "id": "2026-12-29-market-1",
-  "date": "2026-12-29",
-  "kind": "market",
-  "title": "시총 1조 이상 308개 중 가장 많이 오른 서진시스템(+22.74%), 가장 많이 내린 현대해상(-7.63%)",
-  "lede": "국내 상장 4,344종목 중 오른 종목 2,367개, 내린 종목 1,582개입니다. 시가총액 1조 원 이상 대형주에서는 서진시스템이(가) +22.74%로 가장 많이 올랐고 현대해상이(가) -7.63%로 가장 많이 내렸습니다.",
-  "facts": [
-   {
-    "label": "서진시스템",
-    "value": "33,200원 (+22.74%)"
-   },
-   {
-    "label": "현대해상",
-    "value": "43,600원 (-7.63%)"
-   },
-   {
-    "label": "오른·내린 종목",
-    "value": "2,367 / 1,582"
-   }
-  ],
-  "entities": [
-   {
-    "type": "stock",
-    "code": "178320",
-    "name": "서진시스템",
-    "naver": "https://m.stock.naver.com/domestic/stock/178320"
-   },
-   {
-    "type": "stock",
-    "code": "001450",
-    "name": "현대해상",
-    "naver": "https://m.stock.naver.com/domestic/stock/001450"
-   }
-  ],
-  "sources": [
-   {
-    "name": "네이버 증권 (전 종목 하루치 시세)",
-    "url": "https://m.stock.naver.com"
-   }
-  ],
-  "score": 4.04,
-  "generated_at": "2026-12-29T12:52:58+09:00"
- },
- {
   "id": "2026-12-29-disclosure-7",
   "date": "2026-12-29",
   "kind": "disclosure",
-  "title": "5% 대량보유 공시 54건 — NH투자증권, 원익IPS, 농심",
-  "lede": "최근 사흘 동안 금융감독원 전자공시에 '5% 대량보유' 공시가 54건 올라왔습니다. 시가총액이 큰 순서로 NH투자증권, 원익IPS, 농심입니다.",
+  "title": "5% 대량보유 공시 98건 — DB손해보험, NH투자증권, 원익IPS",
+  "lede": "최근 사흘 동안 금융감독원 전자공시에 '5% 대량보유' 공시가 98건 올라왔습니다. 시가총액이 큰 순서로 DB손해보험, NH투자증권, 원익IPS입니다.",
   "facts": [
+   {
+    "label": "DB손해보험",
+    "value": "주식등의대량보유상황보고서(일반) (2026.12.29)"
+   },
    {
     "label": "NH투자증권",
     "value": "주식등의대량보유상황보고서(일반) (2026.12.28)"
@@ -58,23 +19,26 @@
     "value": "주식등의대량보유상황보고서(일반) (2026.12.28)"
    },
    {
+    "label": "이수스페셜티케미컬",
+    "value": "주식등의대량보유상황보고서(일반) (2026.12.29)"
+   },
+   {
     "label": "농심",
     "value": "주식등의대량보유상황보고서(일반) (2026.12.28)"
    },
    {
-    "label": "스피어",
-    "value": "주식등의대량보유상황보고서(일반) (2026.12.28)"
-   },
-   {
-    "label": "코오롱티슈진",
-    "value": "주식등의대량보유상황보고서(일반) (2026.12.28)"
-   },
-   {
-    "label": "종근당",
-    "value": "주식등의대량보유상황보고서(일반) (2026.12.28)"
+    "label": "고영",
+    "value": "주식등의대량보유상황보고서(일반) (2026.12.29)"
    }
   ],
   "entities": [
+   {
+    "type": "stock",
+    "code": "005830",
+    "name": "DB손해보험",
+    "naver": "https://m.stock.naver.com/domestic/stock/005830",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000674"
+   },
    {
     "type": "stock",
     "code": "005940",
@@ -91,6 +55,13 @@
    },
    {
     "type": "stock",
+    "code": "457190",
+    "name": "이수스페셜티케미컬",
+    "naver": "https://m.stock.naver.com/domestic/stock/457190",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000562"
+   },
+   {
+    "type": "stock",
     "code": "004370",
     "name": "농심",
     "naver": "https://m.stock.naver.com/domestic/stock/004370",
@@ -98,24 +69,10 @@
    },
    {
     "type": "stock",
-    "code": "347700",
-    "name": "스피어",
-    "naver": "https://m.stock.naver.com/domestic/stock/347700",
-    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000665"
-   },
-   {
-    "type": "stock",
-    "code": "950160",
-    "name": "코오롱티슈진",
-    "naver": "https://m.stock.naver.com/domestic/stock/950160",
-    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000187"
-   },
-   {
-    "type": "stock",
-    "code": "185750",
-    "name": "종근당",
-    "naver": "https://m.stock.naver.com/domestic/stock/185750",
-    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000519"
+    "code": "098460",
+    "name": "고영",
+    "naver": "https://m.stock.naver.com/domestic/stock/098460",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000714"
    }
   ],
   "sources": [
@@ -124,8 +81,51 @@
     "url": "https://dart.fss.or.kr"
    }
   ],
-  "score": 3.7,
-  "generated_at": "2026-12-29T12:52:58+09:00"
+  "score": 5.9,
+  "generated_at": "2026-12-29T22:41:52+09:00"
+ },
+ {
+  "id": "2026-12-29-market-1",
+  "date": "2026-12-29",
+  "kind": "market",
+  "title": "시총 1조 이상 309개 중 가장 많이 오른 HD현대에너지솔루션(+30.00%), 가장 많이 내린 안랩(-7.44%)",
+  "lede": "국내 상장 4,344종목 중 오른 종목 2,766개, 내린 종목 1,309개입니다. 시가총액 1조 원 이상 대형주에서는 HD현대에너지솔루션이(가) +30.00%로 가장 많이 올랐고 안랩이(가) -7.44%로 가장 많이 내렸습니다.",
+  "facts": [
+   {
+    "label": "HD현대에너지솔루션",
+    "value": "111,800원 (+30.00%)"
+   },
+   {
+    "label": "안랩",
+    "value": "379,500원 (-7.44%)"
+   },
+   {
+    "label": "오른·내린 종목",
+    "value": "2,766 / 1,309"
+   }
+  ],
+  "entities": [
+   {
+    "type": "stock",
+    "code": "322000",
+    "name": "HD현대에너지솔루션",
+    "naver": "https://m.stock.naver.com/domestic/stock/322000"
+   },
+   {
+    "type": "stock",
+    "code": "053800",
+    "name": "안랩",
+    "naver": "https://m.stock.naver.com/domestic/stock/053800"
+   }
+  ],
+  "sources": [
+   {
+    "name": "네이버 증권 (전 종목 하루치 시세)",
+    "url": "https://m.stock.naver.com"
+   }
+  ],
+  "score": 4.74,
+  "generated_at": "2026-12-29T22:41:52+09:00"
  },
  {
   "id": "2026-12-29-land-3",
@@ -204,15 +204,19 @@
    }
   ],
   "score": 3.0,
-  "generated_at": "2026-12-29T12:52:58+09:00"
+  "generated_at": "2026-12-29T22:41:52+09:00"
  },
  {
   "id": "2026-12-29-disclosure-5",
   "date": "2026-12-29",
   "kind": "disclosure",
-  "title": "최대주주 변경 공시 6건 — 하나머티리얼즈, 미코, 와이지-원",
-  "lede": "최근 사흘 동안 금융감독원 전자공시에 '최대주주 변경' 공시가 6건 올라왔습니다. 시가총액이 큰 순서로 하나머티리얼즈, 미코, 와이지-원입니다.",
+  "title": "최대주주 변경 공시 16건 — 성호전자, 하나머티리얼즈, 미코",
+  "lede": "최근 사흘 동안 금융감독원 전자공시에 '최대주주 변경' 공시가 16건 올라왔습니다. 시가총액이 큰 순서로 성호전자, 하나머티리얼즈, 미코입니다.",
   "facts": [
+   {
+    "label": "성호전자",
+    "value": "[기재정정]최대주주변경을수반하는주식담보제공계약체결 (2026.12.29)"
+   },
    {
     "label": "하나머티리얼즈",
     "value": "[기재정정]최대주주변경을수반하는주식담보제공계약체결 (2026.12.28)"
@@ -226,19 +230,22 @@
     "value": "[기재정정]최대주주변경을수반하는주식담보제공계약체결 (2026.12.28)"
    },
    {
-    "label": "코난테크놀로지",
-    "value": "[기재정정]최대주주변경을수반하는주식담보제공계약체결 (2026.12.28)"
+    "label": "엘티씨",
+    "value": "최대주주변경을수반하는주식양수도계약체결 (2026.12.29)"
    },
    {
-    "label": "엑스페릭스",
-    "value": "[기재정정]최대주주변경을수반하는주식담보제공계약체결 (2026.12.28)"
-   },
-   {
-    "label": "다보링크",
-    "value": "[기재정정]최대주주변경을수반하는주식양수도계약체결 (2026.12.28)"
+    "label": "오이솔루션",
+    "value": "[기재정정]최대주주변경을수반하는주식담보제공계약체결 (2026.12.29)"
    }
   ],
   "entities": [
+   {
+    "type": "stock",
+    "code": "043260",
+    "name": "성호전자",
+    "naver": "https://m.stock.naver.com/domestic/stock/043260",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229900700"
+   },
    {
     "type": "stock",
     "code": "166090",
@@ -262,24 +269,17 @@
    },
    {
     "type": "stock",
-    "code": "402030",
-    "name": "코난테크놀로지",
-    "naver": "https://m.stock.naver.com/domestic/stock/402030",
-    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900761"
+    "code": "170920",
+    "name": "엘티씨",
+    "naver": "https://m.stock.naver.com/domestic/stock/170920",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229900460"
    },
    {
     "type": "stock",
-    "code": "317770",
-    "name": "엑스페릭스",
-    "naver": "https://m.stock.naver.com/domestic/stock/317770",
-    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900435"
-   },
-   {
-    "type": "stock",
-    "code": "340360",
-    "name": "다보링크",
-    "naver": "https://m.stock.naver.com/domestic/stock/340360",
-    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228900221"
+    "code": "138080",
+    "name": "오이솔루션",
+    "naver": "https://m.stock.naver.com/domestic/stock/138080",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229900274"
    }
   ],
   "sources": [
@@ -288,78 +288,15 @@
     "url": "https://dart.fss.or.kr"
    }
   ],
-  "score": 2.3,
-  "generated_at": "2026-12-29T12:52:58+09:00"
- },
- {
-  "id": "2026-12-29-wealth-2",
-  "date": "2026-12-29",
-  "kind": "wealth",
-  "title": "상장주식 부자 1위 이재용 25.4조 · 오늘 가장 크게 움직인 최태원 +1,816억",
-  "lede": "DART 최대주주 현황의 보유 주식에 네이버 증권 수집 가격을 곱한 상장주식 평가액 기준입니다. 상위 50명 가운데 최태원(SK 등)의 평가액이 하루 +2.75% 변했습니다.",
-  "facts": [
-   {
-    "label": "1위 이재용",
-    "value": "25.4조 (삼성전자)"
-   },
-   {
-    "label": "2위 홍라희",
-    "value": "13.2조 (삼성전자)"
-   },
-   {
-    "label": "3위 조정호",
-    "value": "13.2조 (메리츠금융지주)"
-   },
-   {
-    "label": "4위 정몽구",
-    "value": "7.2조 (현대자동차)"
-   },
-   {
-    "label": "5위 정의선",
-    "value": "7.0조 (현대글로비스)"
-   }
-  ],
-  "entities": [
-   {
-    "type": "person",
-    "name": "이재용"
-   },
-   {
-    "type": "person",
-    "name": "홍라희"
-   },
-   {
-    "type": "person",
-    "name": "조정호"
-   },
-   {
-    "type": "person",
-    "name": "정몽구"
-   },
-   {
-    "type": "person",
-    "name": "정의선"
-   }
-  ],
-  "sources": [
-   {
-    "name": "금융감독원 DART 최대주주 현황",
-    "url": "https://opendart.fss.or.kr"
-   },
-   {
-    "name": "네이버 증권 (전 종목 하루치 시세)",
-    "url": "https://m.stock.naver.com"
-   }
-  ],
-  "score": 1.65,
-  "generated_at": "2026-12-29T12:52:58+09:00"
+  "score": 2.8,
+  "generated_at": "2026-12-29T22:41:52+09:00"
  },
  {
   "id": "2026-12-29-disclosure-6",
   "date": "2026-12-29",
   "kind": "disclosure",
-  "title": "합병 공시 8건 — 알테오젠, 알테오젠, 알테오젠",
-  "lede": "최근 사흘 동안 금융감독원 전자공시에 '합병' 공시가 8건 올라왔습니다. 시가총액이 큰 순서로 알테오젠, 알테오젠, 알테오젠입니다.",
+  "title": "합병 공시 19건 — 알테오젠, 알테오젠, 알테오젠",
+  "lede": "최근 사흘 동안 금융감독원 전자공시에 '합병' 공시가 19건 올라왔습니다. 시가총액이 큰 순서로 알테오젠, 알테오젠, 알테오젠입니다.",
   "facts": [
    {
     "label": "알테오젠",
@@ -382,8 +319,8 @@
     "value": "주요사항보고서(회사합병결정) (2026.12.28)"
    },
    {
-    "label": "주성코퍼레이션",
-    "value": "합병등종료보고서(합병) (2026.12.28)"
+    "label": "콜마비앤에이치",
+    "value": "합병등종료보고서(합병) (2026.12.29)"
    }
   ],
   "entities": [
@@ -424,10 +361,10 @@
    },
    {
     "type": "stock",
-    "code": "109070",
-    "name": "주성코퍼레이션",
-    "naver": "https://m.stock.naver.com/domestic/stock/109070",
-    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000149"
+    "code": "200130",
+    "name": "콜마비앤에이치",
+    "naver": "https://m.stock.naver.com/domestic/stock/200130",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000387"
    }
   ],
   "sources": [
@@ -436,27 +373,90 @@
     "url": "https://dart.fss.or.kr"
    }
   ],
-  "score": 1.4,
-  "generated_at": "2026-12-29T12:52:58+09:00"
+  "score": 1.95,
+  "generated_at": "2026-12-29T22:41:52+09:00"
  },
  {
-  "id": "2026-12-29-insider-8",
+  "id": "2026-12-29-wealth-2",
+  "date": "2026-12-29",
+  "kind": "wealth",
+  "title": "상장주식 부자 1위 이재용 25.4조 · 오늘 가장 크게 움직인 조정호 +3,808억",
+  "lede": "DART 최대주주 현황의 보유 주식에 네이버 증권 수집 가격을 곱한 상장주식 평가액 기준입니다. 상위 50명 가운데 조정호(메리츠금융지주 등)의 평가액이 하루 +2.90% 변했습니다.",
+  "facts": [
+   {
+    "label": "1위 이재용",
+    "value": "25.4조 (삼성전자)"
+   },
+   {
+    "label": "2위 조정호",
+    "value": "13.5조 (메리츠금융지주)"
+   },
+   {
+    "label": "3위 홍라희",
+    "value": "13.1조 (삼성전자)"
+   },
+   {
+    "label": "4위 정몽구",
+    "value": "7.2조 (현대자동차)"
+   },
+   {
+    "label": "5위 정의선",
+    "value": "7.0조 (현대글로비스)"
+   }
+  ],
+  "entities": [
+   {
+    "type": "person",
+    "name": "이재용"
+   },
+   {
+    "type": "person",
+    "name": "조정호"
+   },
+   {
+    "type": "person",
+    "name": "홍라희"
+   },
+   {
+    "type": "person",
+    "name": "정몽구"
+   },
+   {
+    "type": "person",
+    "name": "정의선"
+   }
+  ],
+  "sources": [
+   {
+    "name": "금융감독원 DART 최대주주 현황",
+    "url": "https://opendart.fss.or.kr"
+   },
+   {
+    "name": "네이버 증권 (전 종목 하루치 시세)",
+    "url": "https://m.stock.naver.com"
+   }
+  ],
+  "score": 1.68,
+  "generated_at": "2026-12-29T22:41:52+09:00"
+ },
+ {
+  "id": "2026-12-29-insider-9",
   "date": "2026-12-29",
   "kind": "insider",
   "title": "최근 1주 임원·주요주주 10억 원 이상 매매 3건 — 매수 2 · 매도 1",
-  "lede": "DART 임원·주요주주 특정증권 소유 보고 기준으로 최근 1주 동안 평가액 10억 원이 넘는 지분 변동이 3건 보고됐습니다. 가장 큰 건은 LG씨엔에스 국민연금공단(-)의 매수 9,722,763주(약 9,956억)입니다.",
+  "lede": "DART 임원·주요주주 특정증권 소유 보고 기준으로 최근 1주 동안 평가액 10억 원이 넘는 지분 변동이 3건 보고됐습니다. 가장 큰 건은 LG씨엔에스 국민연금공단(-)의 매수 9,722,763주(약 9,995억)입니다.",
   "facts": [
    {
     "label": "LG씨엔에스 국민연금공단",
-    "value": "+9,722,763주 · 약 9,956억 (2026-12-22)"
+    "value": "+9,722,763주 · 약 9,995억 (2026-12-22)"
    },
    {
     "label": "한화엔진 국민연금공단",
-    "value": "+8,398,348주 · 약 2,490억 (2026-12-22)"
+    "value": "+8,398,348주 · 약 2,561억 (2026-12-22)"
    },
    {
     "label": "프로티나 이홍원",
-    "value": "-70,500주 · 약 80억 (2026-12-22)"
+    "value": "-70,500주 · 약 76억 (2026-12-22)"
    }
   ],
   "entities": [
@@ -493,10 +493,10 @@
    }
   ],
   "score": 1.4,
-  "generated_at": "2026-12-29T12:52:58+09:00"
+  "generated_at": "2026-12-29T22:41:52+09:00"
  },
  {
-  "id": "2026-12-29-insider-9",
+  "id": "2026-12-29-insider-10",
   "date": "2026-12-29",
   "kind": "insider",
   "title": "최근 1주 5% 대량보유 지분 1%p 이상 변동 4건 — 케이티앤지(FirstEagleInvestmentManagement,LLC), 현대엘리베이터(한화자산운용), 지아이이노베이션(삼성자산운용)",
@@ -556,7 +556,48 @@
    }
   ],
   "score": 1.33,
-  "generated_at": "2026-12-29T12:52:58+09:00"
+  "generated_at": "2026-12-29T22:41:52+09:00"
+ },
+ {
+  "id": "2026-12-29-disclosure-8",
+  "date": "2026-12-29",
+  "kind": "disclosure",
+  "title": "횡령·배임 공시 2건 — 마이크로디지탈, 마이크로디지탈",
+  "lede": "최근 사흘 동안 금융감독원 전자공시에 '횡령·배임' 공시가 2건 올라왔습니다. 시가총액이 큰 순서로 마이크로디지탈, 마이크로디지탈입니다.",
+  "facts": [
+   {
+    "label": "마이크로디지탈",
+    "value": "[기재정정]횡령ㆍ배임혐의발생 (2026.12.29)"
+   },
+   {
+    "label": "마이크로디지탈",
+    "value": "횡령ㆍ배임혐의발생 (2026.12.29)"
+   }
+  ],
+  "entities": [
+   {
+    "type": "stock",
+    "code": "305090",
+    "name": "마이크로디지탈",
+    "naver": "https://m.stock.naver.com/domestic/stock/305090",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229900555"
+   },
+   {
+    "type": "stock",
+    "code": "305090",
+    "name": "마이크로디지탈",
+    "naver": "https://m.stock.naver.com/domestic/stock/305090",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229900361"
+   }
+  ],
+  "sources": [
+   {
+    "name": "금융감독원 전자공시 DART",
+    "url": "https://dart.fss.or.kr"
+   }
+  ],
+  "score": 1.1,
+  "generated_at": "2026-12-29T22:41:52+09:00"
  },
  {
   "id": "2026-12-29-land-4",
@@ -605,6 +646,6 @@
    }
   ],
   "score": 0.9,
-  "generated_at": "2026-12-29T12:52:58+09:00"
+  "generated_at": "2026-12-29T22:41:52+09:00"
  }
 ]

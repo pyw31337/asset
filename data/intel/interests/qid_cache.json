@@ -1168,5 +1168,17 @@
 "qid":"Q12615582",
 "desc":"대한민국의 기업인, 현대백화점그룹의 명예회장",
 "match":"corp"
+},
+"전인석":{
+"checked_at":"2026-12-29T23:13:36+09:00",
+"qid":null,
+"desc":null,
+"match":null
+},
+"윤은화":{
+"checked_at":"2026-12-29T23:13:36+09:00",
+"qid":null,
+"desc":null,
+"match":null
 }
 }

@@ -1,394 +1,363 @@
 {
-  "schema": "lets_asset_interests_v1",
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T13:23:07+09:00",
-  "title": "E1 — 지분이 겹치는 4명, 7,535억",
-  "kicker": "한 회사 · 자본",
-  "lede": "렛츠에셋 DART 자료에 <b>E1</b> 지분·매매가 함께 나오는 사람 중 <b>4명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>7,535억</b>입니다. 최근 45일 안에 남긴 공시 기록은 <b>1건</b>입니다.",
-  "theme": {
-    "type": "corp",
-    "type_label": "한 회사",
-    "key": "E1",
-    "label": "E1",
-    "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
-    "shared_corp": []
+ "schema": "lets_asset_interests_v1",
+ "date": "2026-12-29",
+ "generated_at": "2026-12-29T23:13:36+09:00",
+ "title": "경기초등학교 동문, 같은 삼성생명 주식을 들고 있다",
+ "kicker": "학연 · 자본",
+ "lede": "렛츠피플에 기록된 학력(위키데이터 P69)에 <b>경기초등학교</b>이 있는 사람 중 <b>3명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>26.6조</b>입니다. 삼성생명 주식은 이 중 두 사람 이상이 함께 들고 있습니다. 이 가운데 <b>4쌍</b>은 가족 기록으로도 이어져 있습니다. 최근 45일 안에 남긴 공시 기록은 <b>1건</b>입니다.",
+ "theme": {
+  "type": "school",
+  "type_label": "학연",
+  "key": "경기초등학교",
+  "label": "경기초등학교",
+  "basis": "위키데이터 P69 학력 (렛츠피플 프로필)",
+  "shared_corp": [
+   "삼성생명"
+  ]
+ },
+ "stats": {
+  "people": 3,
+  "cap_krw": 26638399236200,
+  "flows": 6,
+  "dated_flows": 1,
+  "edges": 8,
+  "family_pairs": 4,
+  "corp_pairs": 1
+ },
+ "facts": [
+  {
+   "label": "관계로 묶인 사람",
+   "value": "3명"
   },
-  "stats": {
-    "people": 4,
-    "cap_krw": 753451055180,
-    "flows": 11,
-    "dated_flows": 1,
-    "edges": 10,
-    "family_pairs": 0,
-    "corp_pairs": 6
+  {
+   "label": "신고된 상장주식",
+   "value": "26.6조"
   },
-  "facts": [
-    {
-      "label": "관계로 묶인 사람",
-      "value": "4명"
-    },
-    {
-      "label": "신고된 상장주식",
-      "value": "7,535억"
-    },
-    {
-      "label": "가족 연결",
-      "value": "—"
-    },
-    {
-      "label": "공동 지분",
-      "value": "6쌍"
-    }
-  ],
-  "graph": {
-    "nodes": [
-      {
-        "id": "h:E1",
-        "kind": "hub",
-        "type": "한 회사",
-        "name": "E1",
-        "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
-        "count": 4,
-        "total": null
-      },
-      {
-        "id": "p:구자균",
-        "kind": "person",
-        "name": "구자균",
-        "role": "지분",
-        "desc": "대한민국의 기업인",
-        "cap_krw": 176610982000,
-        "rank": 208,
-        "top_corp": "LS",
-        "pct": 1.9,
-        "photo": null,
-        "qid": "Q16080095",
-        "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EC%9E%90%EA%B7%A0",
-        "source": "https://www.wikidata.org/wiki/Q16080095",
-        "educations": [
-          "고려대학교",
-          "고려대",
-          "텍사스대학교 대학원"
-        ],
-        "birth": [
-          "대한민국 서울특별시"
-        ],
-        "family": {}
-      },
-      {
-        "id": "p:구자열",
-        "kind": "person",
-        "name": "구자열",
-        "role": "지분 · 5%",
-        "desc": "대한민국의 기업인",
-        "cap_krw": 195387551780,
-        "rank": 191,
-        "top_corp": "LS",
-        "pct": 1.94,
-        "photo": null,
-        "qid": "Q12585525",
-        "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EC%9E%90%EC%97%B4",
-        "source": "https://www.wikidata.org/wiki/Q12585525",
-        "educations": [
-          "고려대학교"
-        ],
-        "birth": [
-          "경상남도 진주시"
-        ],
-        "family": {}
-      },
-      {
-        "id": "p:구자용",
-        "kind": "person",
-        "name": "구자용",
-        "role": "지분",
-        "desc": "대한민국의 기업인",
-        "cap_krw": 221046352000,
-        "rank": 179,
-        "top_corp": "LS",
-        "pct": 2.47,
-        "photo": null,
-        "qid": "Q16080097",
-        "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%EC%9E%90%EC%9A%A9",
-        "source": "https://www.wikidata.org/wiki/Q16080097",
-        "educations": [
-          "고려대학교"
-        ],
-        "birth": [
-          "대한민국 서울특별시"
-        ],
-        "family": {}
-      },
-      {
-        "id": "p:구혜원",
-        "kind": "person",
-        "name": "구혜원",
-        "role": "지분",
-        "desc": "대한민국의 기업인",
-        "cap_krw": 160406169400,
-        "rank": 229,
-        "top_corp": "LS",
-        "pct": 1.69,
-        "photo": null,
-        "qid": "Q16164055",
-        "people": "https://pyw31337.github.io/people/?q=%EA%B5%AC%ED%98%9C%EC%9B%90",
-        "source": "https://www.wikidata.org/wiki/Q16164055",
-        "educations": [],
-        "birth": [],
-        "family": {}
-      }
+  {
+   "label": "가족 연결",
+   "value": "4쌍"
+  },
+  {
+   "label": "공동 지분",
+   "value": "1쌍"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "h:경기초등학교",
+    "kind": "hub",
+    "type": "학연",
+    "name": "경기초등학교",
+    "desc": "위키데이터 P69 학력 (렛츠피플 프로필)",
+    "count": 3,
+    "total": null
+   },
+   {
+    "id": "p:이서현",
+    "kind": "person",
+    "name": "이서현",
+    "role": "지분",
+    "desc": "기업인",
+    "cap_krw": 631822902000,
+    "rank": 65,
+    "top_corp": "삼성생명",
+    "pct": 1.15,
+    "photo": null,
+    "qid": "Q12611701",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%84%9C%ED%98%84",
+    "source": "https://www.wikidata.org/wiki/Q12611701",
+    "educations": [
+     "경기초등학교",
+     "서울예술고등학교",
+     "파슨스 디자인 스쿨 학사",
+     "예원학교"
     ],
-    "edges": [
-      {
-        "a": "h:E1",
-        "b": "p:구자균",
-        "type": "한 회사",
-        "label": "E1",
-        "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
-        "conf": "사실"
-      },
-      {
-        "a": "h:E1",
-        "b": "p:구자열",
-        "type": "한 회사",
-        "label": "E1",
-        "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
-        "conf": "사실"
-      },
-      {
-        "a": "h:E1",
-        "b": "p:구자용",
-        "type": "한 회사",
-        "label": "E1",
-        "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
-        "conf": "사실"
-      },
-      {
-        "a": "h:E1",
-        "b": "p:구혜원",
-        "type": "한 회사",
-        "label": "E1",
-        "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
-        "conf": "사실"
-      },
-      {
-        "a": "p:구자균",
-        "b": "p:구자열",
-        "type": "공동 지분",
-        "label": "E1",
-        "evidence": "DART 공시에 두 사람의 E1 지분·매매가 함께 있다",
-        "conf": "사실"
-      },
-      {
-        "a": "p:구자균",
-        "b": "p:구자용",
-        "type": "공동 지분",
-        "label": "E1",
-        "evidence": "DART 공시에 두 사람의 E1 지분·매매가 함께 있다",
-        "conf": "사실"
-      },
-      {
-        "a": "p:구자균",
-        "b": "p:구혜원",
-        "type": "공동 지분",
-        "label": "E1",
-        "evidence": "DART 공시에 두 사람의 E1 지분·매매가 함께 있다",
-        "conf": "사실"
-      },
-      {
-        "a": "p:구자열",
-        "b": "p:구자용",
-        "type": "공동 지분",
-        "label": "E1",
-        "evidence": "DART 공시에 두 사람의 E1 지분·매매가 함께 있다",
-        "conf": "사실"
-      },
-      {
-        "a": "p:구자열",
-        "b": "p:구혜원",
-        "type": "공동 지분",
-        "label": "E1",
-        "evidence": "DART 공시에 두 사람의 E1 지분·매매가 함께 있다",
-        "conf": "사실"
-      },
-      {
-        "a": "p:구자용",
-        "b": "p:구혜원",
-        "type": "공동 지분",
-        "label": "E1",
-        "evidence": "DART 공시에 두 사람의 E1 지분·매매가 함께 있다",
-        "conf": "사실"
-      }
-    ]
-  },
-  "flows": [
-    {
-      "person": "구자열",
-      "kind": "5% 대량보유",
-      "corp": "LS",
-      "code": "006260",
-      "shares": 0,
-      "pct": 33.11,
-      "pct_change": 0.0,
-      "value_krw": null,
-      "date": "2026-12-11",
-      "basis": "5% 대량보유 · 특별관계자 보유주식수 변동\n특별관계자 보유주식에 관한 계약 변경",
-      "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000618",
-      "naver": "https://m.stock.naver.com/domestic/stock/006260"
-    },
-    {
-      "person": "구자용",
-      "kind": "지분",
-      "corp": "LS",
-      "code": "006260",
-      "shares": 100,
-      "pct": 2.47,
-      "value_krw": 180131240000,
-      "date": null,
-      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS",
-      "naver": "https://m.stock.naver.com/domestic/stock/006260"
-    },
-    {
-      "person": "구자열",
-      "kind": "지분",
-      "corp": "LS",
-      "code": "006260",
-      "shares": 100,
-      "pct": 1.94,
-      "value_krw": 140973056500,
-      "date": null,
-      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS",
-      "naver": "https://m.stock.naver.com/domestic/stock/006260"
-    },
-    {
-      "person": "구자균",
-      "kind": "지분",
-      "corp": "LS",
-      "code": "006260",
-      "shares": 100,
-      "pct": 1.9,
-      "value_krw": 138778390000,
-      "date": null,
-      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS",
-      "naver": "https://m.stock.naver.com/domestic/stock/006260"
-    },
-    {
-      "person": "구혜원",
-      "kind": "지분",
-      "corp": "LS",
-      "code": "006260",
-      "shares": 100,
-      "pct": 1.69,
-      "value_krw": 122771965000,
-      "date": null,
-      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS",
-      "naver": "https://m.stock.naver.com/domestic/stock/006260"
-    },
-    {
-      "person": "구자열",
-      "kind": "지분",
-      "corp": "E1",
-      "code": "017940",
-      "shares": 100,
-      "pct": 10.39,
-      "value_krw": 54391218000,
-      "date": null,
-      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=E1",
-      "naver": "https://m.stock.naver.com/domestic/stock/017940"
-    },
-    {
-      "person": "구자용",
-      "kind": "지분",
-      "corp": "E1",
-      "code": "017940",
-      "shares": 100,
-      "pct": 7.82,
-      "value_krw": 40915112000,
-      "date": null,
-      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=E1",
-      "naver": "https://m.stock.naver.com/domestic/stock/017940"
-    },
-    {
-      "person": "구자균",
-      "kind": "지분",
-      "corp": "E1",
-      "code": "017940",
-      "shares": 100,
-      "pct": 7.23,
-      "value_krw": 37832592000,
-      "date": null,
-      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=E1",
-      "naver": "https://m.stock.naver.com/domestic/stock/017940"
-    },
-    {
-      "person": "구혜원",
-      "kind": "지분",
-      "corp": "푸른저축은행",
-      "code": "007330",
-      "shares": 100,
-      "pct": 14.74,
-      "value_krw": 21985074400,
-      "date": null,
-      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%ED%91%B8%EB%A5%B8%EC%A0%80%EC%B6%95%EC%9D%80%ED%96%89",
-      "naver": "https://m.stock.naver.com/domestic/stock/007330"
-    },
-    {
-      "person": "구혜원",
-      "kind": "지분",
-      "corp": "E1",
-      "code": "017940",
-      "shares": 100,
-      "pct": 2.99,
-      "value_krw": 15649130000,
-      "date": null,
-      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=E1",
-      "naver": "https://m.stock.naver.com/domestic/stock/017940"
-    },
-    {
-      "person": "구자열",
-      "kind": "지분",
-      "corp": "LS네트웍스",
-      "code": "000680",
-      "shares": 100,
-      "pct": 0.01,
-      "value_krw": 23277280,
-      "date": null,
-      "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
-      "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=LS%EB%84%A4%ED%8A%B8%EC%9B%8D%EC%8A%A4",
-      "naver": "https://m.stock.naver.com/domestic/stock/000680"
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {
+     "father": [
+      "이건희"
+     ],
+     "mother": [
+      "홍라희"
+     ],
+     "spouse": [
+      "김재열"
+     ]
     }
-  ],
-  "sources": [
-    {
-      "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
-      "url": "https://pyw31337.github.io/people/"
-    },
-    {
-      "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
-      "url": "https://dart.fss.or.kr"
+   },
+   {
+    "id": "p:이재용",
+    "kind": "person",
+    "name": "이재용",
+    "role": "지분 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 25416703802900,
+    "rank": 1,
+    "top_corp": "삼성전자",
+    "pct": 1.67,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Jae-yong_in_2016.jpg?width=320",
+    "qid": "Q624109",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%9E%AC%EC%9A%A9",
+    "source": "https://www.wikidata.org/wiki/Q624109",
+    "educations": [
+     "경기초등학교",
+     "청운중학교",
+     "경복고등학교",
+     "서울대학교 동양사학 학사"
+    ],
+    "birth": [
+     "워싱턴 D.C.",
+     "서울특별시"
+    ],
+    "family": {
+     "father": [
+      "이건희"
+     ],
+     "mother": [
+      "홍라희"
+     ],
+     "spouse": [
+      "임세령"
+     ]
     }
+   },
+   {
+    "id": "p:정용진",
+    "kind": "person",
+    "name": "정용진",
+    "role": "지분",
+    "desc": "대한민국의 기업가, 신세계 부회장",
+    "cap_krw": 589872531300,
+    "rank": 68,
+    "top_corp": "이마트",
+    "pct": 28.85,
+    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A0%95%EC%9A%A9%EC%A7%84-%EC%8B%A0%EC%84%B8%EA%B3%84%EA%B7%B8%EB%A3%B9-%EB%B6%80%ED%9A%8C%EC%9E%A5_Chung_Yong-jin.jpg?width=320",
+    "qid": "Q16091679",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A0%95%EC%9A%A9%EC%A7%84",
+    "source": "https://www.wikidata.org/wiki/Q16091679",
+    "educations": [
+     "경기초등학교",
+     "청운중학교",
+     "경복고등학교",
+     "브라운 대학교 경제학 학사"
+    ],
+    "birth": [
+     "서울특별시"
+    ],
+    "family": {
+     "father": [
+      "정재은"
+     ],
+     "mother": [
+      "이명희"
+     ],
+     "spouse": [
+      "고현정"
+     ]
+    }
+   },
+   {
+    "id": "c:이건희",
+    "kind": "context",
+    "name": "이건희",
+    "rel": "부",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:홍라희",
+    "kind": "context",
+    "name": "홍라희",
+    "rel": "모",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:김재열",
+    "kind": "context",
+    "name": "김재열",
+    "rel": "배우자",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   },
+   {
+    "id": "c:임세령",
+    "kind": "context",
+    "name": "임세령",
+    "rel": "배우자",
+    "desc": "가족 기록에만 있는 사람 · 자본 자료 없음"
+   }
   ],
-  "caveats": [
-    "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
-    "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
-    "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
-    "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
-  ],
-  "inputs": {
-    "rich_people": 300,
-    "insider_rows": 575,
-    "major5_rows": 251,
-    "disclosures": 500
+  "edges": [
+   {
+    "a": "h:경기초등학교",
+    "b": "p:이서현",
+    "type": "학연",
+    "label": "경기초등학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:경기초등학교",
+    "b": "p:이재용",
+    "type": "학연",
+    "label": "경기초등학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:경기초등학교",
+    "b": "p:정용진",
+    "type": "학연",
+    "label": "경기초등학교",
+    "evidence": "위키데이터 학력 기록에 이 학교가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이서현",
+    "b": "p:이재용",
+    "type": "공동 지분",
+    "label": "삼성생명",
+    "evidence": "DART 공시에 두 사람의 삼성생명 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이서현",
+    "b": "c:이건희",
+    "type": "가족",
+    "label": "부",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이서현",
+    "b": "c:홍라희",
+    "type": "가족",
+    "label": "모",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이서현",
+    "b": "c:김재열",
+    "type": "가족",
+    "label": "배우자",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이재용",
+    "b": "c:임세령",
+    "type": "가족",
+    "label": "배우자",
+    "evidence": "위키데이터 가족 기록(P22·P25·P26·P40)",
+    "conf": "사실"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "person": "이재용",
+   "kind": "5% 대량보유",
+   "corp": "삼성물산",
+   "code": "028260",
+   "shares": -16129,
+   "pct": 38.06,
+   "pct_change": -0.01,
+   "value_krw": null,
+   "date": "2026-12-04",
+   "basis": "5% 대량보유 · 보유주식수 변동 및\n보유주식등에 관한 계약의 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000627",
+   "naver": "https://m.stock.naver.com/domestic/stock/028260"
   },
-  "theme_key": "corp:E1",
-  "backfill": false
+  {
+   "person": "이재용",
+   "kind": "지분",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 97414196,
+   "pct": 1.67,
+   "value_krw": 17544296699600,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "이재용",
+   "kind": "지분",
+   "corp": "삼성생명",
+   "code": "032830",
+   "shares": 20879591,
+   "pct": 10.44,
+   "value_krw": 5721007934000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
+   "naver": "https://m.stock.naver.com/domestic/stock/032830"
+  },
+  {
+   "person": "이재용",
+   "kind": "지분",
+   "corp": "삼성에스디에스",
+   "code": "018260",
+   "shares": 7118713,
+   "pct": 9.2,
+   "value_krw": 2103579691500,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/018260"
+  },
+  {
+   "person": "이서현",
+   "kind": "지분",
+   "corp": "삼성생명",
+   "code": "032830",
+   "shares": 2305923,
+   "pct": 1.15,
+   "value_krw": 631822902000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
+   "naver": "https://m.stock.naver.com/domestic/stock/032830"
+  },
+  {
+   "person": "정용진",
+   "kind": "지분",
+   "corp": "이마트",
+   "code": "139480",
+   "shares": 7960493,
+   "pct": 28.85,
+   "value_krw": 589872531300,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%9D%B4%EB%A7%88%ED%8A%B8",
+   "naver": "https://m.stock.naver.com/domestic/stock/139480"
+  }
+ ],
+ "sources": [
+  {
+   "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
+   "url": "https://pyw31337.github.io/people/"
+  },
+  {
+   "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
+   "url": "https://dart.fss.or.kr"
+  }
+ ],
+ "caveats": [
+  "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
+  "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
+  "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
+  "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
+ ],
+ "inputs": {
+  "rich_people": 300,
+  "insider_rows": 575,
+  "major5_rows": 251,
+  "disclosures": 500
+ },
+ "theme_key": "school:경기초등학교",
+ "backfill": false
 }
