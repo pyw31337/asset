@@ -22,6 +22,10 @@
   새 조회를 멈추고 그때까지 받은 것을 저장한다. 예전에는 한 줄로 조회하다 Actions 단계 제한(15분)에 걸려
   캐시·결과를 한 번도 저장하지 못하고 같은 조회를 매번 처음부터 반복했다(12-04 이후 갱신 없음).
 - K-apt 는 가입 단지만 담는다. 실거래에는 있으나 K-apt 에 없는 단지는 이름만 남기고 값은 비운다(추정으로 채우지 않는다).
+- 목록 API 가 어떤 시군구에 대해 타임아웃·오류·빈 응답을 주면 그 구의 이전 값(regions·items)을 0으로 덮지 않고
+  그대로 보존하고 경고를 남긴다(12-29 `2dd114c1` 서울 6개 구 0 덮임 회귀). 실패한 구는 `data/raw/apt_basis.json`
+  의 `_list_fail` 에 기록해 다음 실행에서 다른 구들 뒤로 미룬다. 한 실행에서 연속 목록 실패가 --max-list-fails
+  (기본 3)회면 남은 구는 이전 값으로 두고 이번 실행을 멈춰 시간 예산을 낭비하지 않는다.
 """
 
 from __future__ import annotations
@@ -46,21 +50,30 @@ LIST_API = "https://apis.data.go.kr/1613000/AptListService4/getSigunguAptList4"
 BASIS_API = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/getAphusBassInfoV5"
 DETAIL_API = "https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/getAphusDtlInfoV5"
 UA = "LetsAsset/1.0 (realestate apt info; contact pyw213@naver.com)"
+# apt_basis.json 안에서 목록 API 실패 이력을 두는 예약 키(kaptCode 는 'A…' 로 시작한다)
+LIST_FAIL_KEY = "_list_fail"
 
 
 def key_param(key: str) -> str:
     return key if "%" in key else urllib.parse.quote(key, safe="")
 
 
-def api(url: str, params: dict, key: str) -> dict | None:
+def api(url: str, params: dict, key: str, timeout: float = 40, tries: int = 3) -> dict | None:
     q = urllib.parse.urlencode({"serviceKey": key_param(key), **params}, safe="%")
     req = urllib.request.Request(f"{url}?{q}", headers={"User-Agent": UA})
-    for i in range(3):
+    for i in range(max(1, tries)):
         try:
-            with urllib.request.urlopen(req, timeout=40) as r:
-                return json.loads(r.read().decode())
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                d = json.loads(r.read().decode())
+            # data.go.kr 오류 응답(header.resultCode ≠ 00)은 빈 응답이 아니라 실패로 본다
+            if isinstance(d, dict) and isinstance(d.get("response"), dict):
+                rc = str((d["response"].get("header") or {}).get("resultCode") or "")
+                if rc and rc not in ("00", "0"):
+                    raise ValueError(f"K-apt error resultCode={rc}")
+            return d
         except Exception:  # noqa: BLE001
-            time.sleep(1.5 * (i + 1))
+            if i + 1 < max(1, tries):
+                time.sleep(1.5 * (i + 1))
     return None
 
 
@@ -133,12 +146,17 @@ def save(path: Path, data) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
 
 
-def list_complexes(key: str, code: str) -> list[dict]:
+def list_complexes(key: str, code: str, timeout: float = 40, tries: int = 3) -> tuple[list[dict], bool]:
+    """시군구 K-apt 단지 목록 → (rows, ok). 타임아웃·오류로 못 받으면 ok=False.
+
+    ok=False 일 때 rows 는 일부 페이지만 받은 것일 수 있으므로 쓰지 않는다(이전 값 보존).
+    """
     rows, page = [], 1
     while True:
-        d = api(LIST_API, {"sigunguCode": code, "numOfRows": "1000", "pageNo": str(page)}, key)
+        d = api(LIST_API, {"sigunguCode": code, "numOfRows": "1000", "pageNo": str(page)}, key,
+                timeout=timeout, tries=tries)
         if not d:
-            break
+            return rows, False
         body = (d.get("response") or {}).get("body") or {}
         items = body.get("items") or []
         if isinstance(items, dict):
@@ -150,7 +168,7 @@ def list_complexes(key: str, code: str) -> list[dict]:
         page += 1
         if page > 10:
             break
-    return rows
+    return rows, True
 
 
 def one(url: str, key: str, kapt: str) -> dict | None:
@@ -258,6 +276,33 @@ def spec_fields(b: dict | None, d: dict | None) -> dict:
     return {k: v for k, v in out.items() if v is not None}
 
 
+def base_fields(name: str, umd: str, t: dict, builds: dict, old: dict) -> dict:
+    """이번 실행의 실거래 기준 값. 좌표는 다른 수집기(collect_apt_coords)가 채우므로 지우지 않는다."""
+    base = {"name": name, "umd": umd, "trades": t["n"], "last": t["last"],
+            "build": builds.get((name, umd)) or t.get("build") or (old or {}).get("build")}
+    for f in ("lat", "lon", "geo", "osm"):
+        if (old or {}).get(f) is not None:
+            base[f] = old[f]
+    return base
+
+
+def order_codes(codes: list[str], prio: dict, group_of: dict, list_fail: dict) -> list[str]:
+    """처리 순서 — 최근 목록 API 실패 구는 맨 뒤로, 나머지는 수도권 우선 순.
+
+    응답 없는 구가 예산을 다 써서 뒤 구들의 갱신을 막지 않게 한다(12-29 서울 6개 구 악순환).
+    정렬 키: (실패 여부, 우선순위 그룹, 구 코드).
+    """
+    return sorted(codes, key=lambda c: (1 if c in list_fail else 0, prio.get(group_of.get(c, ""), len(prio)), c))
+
+
+def district_has_meta(prev_region: dict, prev_district: dict) -> bool:
+    """이전 실행에서 그 구에 K-apt 메타데이터가 비어 있지 않았는지."""
+    if (prev_region or {}).get("kapt_count") or (prev_region or {}).get("matched"):
+        return True
+    return any(v.get("kapt") or v.get("code") or v.get("units") or v.get("addr") or v.get("use_date")
+               for v in prev_district.values())
+
+
 def ymd(v) -> str | None:
     s = str(v or "").strip()
     if re.fullmatch(r"\d{8}", s):
@@ -273,6 +318,8 @@ def main() -> int:
     ap.add_argument("--refresh-days", type=int, default=30)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--budget-min", type=float, default=12.0)
+    ap.add_argument("--max-list-fails", type=int, default=3,
+                    help="K-apt 목록 API 연속 실패가 이만큼이면 남은 시군구는 이전 값으로 두고 이번 실행을 멈춘다")
     ar = ap.parse_args()
     global print
     print = functools.partial(print, flush=True)
@@ -280,6 +327,7 @@ def main() -> int:
     over = lambda: (time.time() - t_start) / 60 > ar.budget_min  # noqa: E731
     pool = ThreadPoolExecutor(max_workers=max(1, ar.workers))
     stopped = False
+    stopped_msg = ""
 
     key = os.environ.get("DATA_GO_KR_SERVICE_KEY", "").strip()
     if not key and Path("/workspace/.data_go_kr_key").exists():
@@ -296,13 +344,20 @@ def main() -> int:
     # 수도권 우선: --budget-min 시간 예산에 걸려도 서울·인천·경기 단지를 먼저 받는다
     prio = {g: i for i, g in enumerate(cfg.get("priority_groups", ["seoul", "incheon", "gyeonggi"]))}
     group_of = {str(c): g["id"] for g in cfg.get("groups", []) for c, _n in g.get("regions", [])}
-    codes.sort(key=lambda c: prio.get(group_of.get(c, ""), len(prio)))
     region_names: dict[str, str] = {}
     for g in cfg.get("groups", []):
         for c, n in g.get("regions", []):
             region_names[str(c)] = n
 
     cache = load(CACHE, {})
+    if not isinstance(cache, dict):
+        cache = {}
+    list_fail = cache.get(LIST_FAIL_KEY) if isinstance(cache.get(LIST_FAIL_KEY), dict) else {}
+    cache[LIST_FAIL_KEY] = list_fail
+    # 수도권 우선은 그대로 두고, 최근 목록 API 가 실패한 구는 맨 뒤로 미룬다 —
+    # 응답 없는 구가 시간 예산을 다 써서 뒤 구들의 갱신을 막지 않게(12-29 서울 6개 구 악순환)
+    codes = order_codes(codes, prio, group_of, list_fail)
+    consecutive_list_fail = 0
     prev = load(OUT, {})
     prev_items = prev.get("items") or {}
     today = date.today()
@@ -335,10 +390,42 @@ def main() -> int:
 
         if over():
             stopped = True
-            print(f"apt_info: 시간 예산 {ar.budget_min:.0f}분 도달 — {code} 부터는 다음 실행에서 이어 받음")
+            stopped_msg = f"시간 예산 {ar.budget_min:.0f}분 도달 — {code} 부터는 다음 실행에서 이어 받음"
+            print(f"apt_info: {stopped_msg}")
             break
-        complex_rows = list_complexes(key, code)
+        complex_rows, list_ok = list_complexes(key, code)
         calls += 1
+        prev_region = (prev.get("regions") or {}).get(code) or {}
+        prev_district = {k: v for k, v in prev_items.items() if k.startswith(code + "|")}
+        if not list_ok or (not complex_rows and district_has_meta(prev_region, prev_district)):
+            # 가드: 목록 API 타임아웃·오류·빈 응답이면 그 구의 이전 값(regions·items)을 0으로 덮지 않고 그대로 보존한다
+            consecutive_list_fail += 1
+            reason = "타임아웃·오류" if not list_ok else "빈 응답"
+            list_fail[code] = {"fails": int((list_fail.get(code) or {}).get("fails", 0)) + 1,
+                               "at": datetime.now(KST).isoformat(timespec="seconds"), "reason": reason}
+            for (name, umd), t in trades.items():
+                kk = f"{code}|{name}|{umd}"
+                old = prev_items.get(kk) or {}
+                base = base_fields(name, umd, t, builds, old)
+                out["items"][kk] = {**old, **base} if old else base
+            if prev_region:
+                out["regions"][code] = {**prev_region, "trades_complexes": len(trades)}
+            else:
+                out["regions"][code] = {"name": region_names.get(code, code), "kapt_count": 0,
+                                        "matched": 0, "trades_complexes": len(trades)}
+            save(CACHE, cache)  # 실패 이력(_list_fail)을 남긴다
+            print(f"⚠ apt_info: {code}({region_names.get(code, code)}) K-apt 목록 {reason} — 이전 값 보존 "
+                  f"(kapt_count {out['regions'][code].get('kapt_count', 0)} · matched {out['regions'][code].get('matched', 0)} · "
+                  f"단지 {len(trades)}) · 누적 {calls}회 · {time.time() - t_start:.0f}초")
+            if consecutive_list_fail >= ar.max_list_fails:
+                stopped = True
+                stopped_msg = (f"K-apt 목록 API 연속 실패 {consecutive_list_fail}회 — 남은 시군구는 이전 값 유지, "
+                               "다음 실행에서 이어 받음")
+                print(f"apt_info: {stopped_msg}")
+                break
+            continue
+        consecutive_list_fail = 0
+        list_fail.pop(code, None)
         matched = 0
         matches = {k: best_match(k[0], k[1], complex_rows) for k in trades}
 
@@ -372,12 +459,7 @@ def main() -> int:
         for (name, umd), t in trades.items():
             c = matches[(name, umd)]
             old = prev_items.get(f"{code}|{name}|{umd}") or {}
-            base = {"name": name, "umd": umd, "trades": t["n"], "last": t["last"],
-                    "build": builds.get((name, umd)) or t.get("build")}
-            # 좌표는 다른 수집기(collect_apt_coords)가 채운다 — 다시 만들 때 지우지 않는다
-            for f in ("lat", "lon", "geo", "osm"):
-                if old.get(f) is not None:
-                    base[f] = old[f]
+            base = base_fields(name, umd, t, builds, old)
             if not c:
                 out["items"][f"{code}|{name}|{umd}"] = base
                 continue
@@ -428,7 +510,7 @@ def main() -> int:
     save(OUT, out)
     print(f"apt_info: {len(codes)}개 시군구 · 단지 {out['count']}곳 · 스펙 {len(spec_out)}곳 · K-apt 호출 {calls}회 · "
           f"세대수/사용승인일 확보 {sum(1 for v in out['items'].values() if v.get('units'))}곳 · {time.time() - t_start:.0f}초"
-          + (" · 시간 예산으로 일부 다음 실행에 이어 받음" if stopped else ""))
+          + (f" · {stopped_msg}" if stopped and stopped_msg else ""))
     return 0
 
 
