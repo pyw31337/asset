@@ -41,7 +41,7 @@ def package(target: Path):
     build_taste_pool()
     build_law_digest()
     target.mkdir(parents=True, exist_ok=False)
-    for name in ("index.html", "history.html", "compare.html", "me.html", "entity-links.html", "404.html", "sw.js", "manifest.webmanifest",
+    for name in ("index.html", "history.html", "compare.html", "me.html", "entity-links.html", "missing.html", "404.html", "sw.js", "manifest.webmanifest",
                  "favicon.ico", "favicon.svg", "favicon-16.png", "favicon-32.png", "favicon-48.png",
                  "favicon-64.png", "apple-touch-icon-180.png", "icon-192.png", "icon-512.png",
                  "maskable-512.png", "og-1200x630.png", "og-1200x630.jpg", "search-index.json"):
@@ -53,6 +53,12 @@ def package(target: Path):
             ignore=lambda source, _: {"trades", "rent"}
             if Path(source) == ROOT / "data" / "realestate" else set(),
         )
+
+
+    for rel in ("js/plain-linkify.js", "data/missing-queue.json"):
+        dest = target / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        copy2(ROOT / rel, dest)
 
 
 if __name__ == "__main__":
