@@ -2,24 +2,24 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-30T17:20:13+00:00",
- "duration_s": 2716.6,
+ "observed_at": "2026-12-30T23:15:51+00:00",
+ "duration_s": 2717.3,
  "key_present": true,
  "counts": {
-  "calls": 332,
-  "ok": 332,
+  "calls": 451,
+  "ok": 451,
   "failed": 0,
-  "rows": 133751,
-  "skipped_existing": 4945,
+  "rows": 108224,
+  "skipped_existing": 5183,
   "stopped_by_deadline": true,
-  "pending_left": 867,
+  "pending_left": 510,
   "rent_apt": {
    "regions": 252,
-   "apts": 30107,
-   "rows": 993952
+   "apts": 30143,
+   "rows": 997983
   },
   "regions_with_data": 253,
-  "month_files": 5859,
+  "month_files": 5874,
   "complexes_ratio": 300
  },
  "errors": []
