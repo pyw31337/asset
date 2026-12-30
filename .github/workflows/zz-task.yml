@@ -1,0 +1,34 @@
+name: zz-task
+on:
+  push:
+    branches: [fix-disable-audit-mypage]
+permissions:
+  contents: write
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix-disable-audit-mypage
+      - name: cleanup
+        run: |
+          cat > /tmp/task.py <<'PY'
+          import pathlib, re, shutil
+          for p in ['.github/workflows/data-audit-fix.yml','.github/workflows/special-fix.yml','scripts/data_audit_fix.py','scripts/special_fix.py']:
+              q=pathlib.Path(p)
+              if q.is_dir(): shutil.rmtree(q); print('removed dir',p)
+              elif q.exists(): q.unlink(); print('removed',p)
+          for html in pathlib.Path('.').rglob('*.html'):
+              if '.git' in html.parts: continue
+              t=html.read_text(errors='ignore')
+              n=re.sub(r'<a[^>]*>My Page</a>','',t)
+              if n!=t: html.write_text(n); print('mypage removed',html)
+          PY
+          python3 /tmp/task.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --stat
+          git commit -m 'fix: audit/special-fix 비활성화 및 주입된 My Page 링크 제거' || echo 'no changes'
+          git push origin HEAD:fix-disable-audit-mypage
