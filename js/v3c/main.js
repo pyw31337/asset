@@ -3,11 +3,22 @@
 // 기존 주소(#/market, #/indicators, #/realty, #/apt/…, #/s/…, #/i/…, #/watch, #/me/trades…)는 그대로 연다.
 import { $, $$, esc, toast, openSearch, closeSearch, setSearchIndex, tablist, dDot } from './core.js';
 import { loadData } from './data.js';
-import { renderToday, renderConvert, renderFlow, renderHood, renderRecord, renderMeGate, isSignedIn } from './pages.js';
+import { renderToday, renderConvert, renderFlow, renderHood, renderRecord, renderMeGate, refreshToday, isSignedIn } from './pages.js';
 import { syncWatchUser, mergeAccountWatch } from '../ea/core.js';
 
 const PAGE_TITLE = { today: '오늘', convert: '환산', flow: '흐름', hood: '내 동네', record: '기록', me: '내 자산' };
 const NAV_KEY = { today: 'today', convert: 'convert', flow: 'flow', hood: 'hood', record: 'record', me: 'me' };
+
+/* 화면마다 먼저 받아야 할 무거운 자료(첫 화면이 실제로 쓰는 것). 나머지는 오늘 화면에서 첫 페이트 뒤에 받는다.
+   #/flow → 법안·로펌, #/hood·#/convert → 실거래 요약, #/record → 없음, 오늘(#/today) → 실거래 요약 + (첫 페인트 뒤) 종목·법안·로펌. */
+const ROUTE_PARTS = {
+  today: ['realestate'],
+  convert: ['realestate'],
+  flow: ['law', 'lawyers'],
+  hood: ['realestate'],
+  record: [],
+};
+const TODAY_LATE = ['universe', 'law', 'lawyers'];
 
 const ROUTES = [
   { name: 'today', re: /^$|^today$/ },
@@ -111,7 +122,7 @@ async function go() {
         cleanup = typeof out === 'function' ? out : null;
       }
     } else {
-      const D = await loadData();
+      const D = await loadData(ROUTE_PARTS[route.name] || []);
       if (mine !== seq) return;
       setSearchIndex(D.search);
       paintFooter(D);
@@ -119,6 +130,19 @@ async function go() {
       const out = await fn(el, D);
       if (mine !== seq) { if (typeof out === 'function') out(); return; }
       cleanup = typeof out === 'function' ? out : null;
+      // 오늘 화면: 첫 페인트가 끝난 뒤에야 첫 화면 밖의 무거운 자료를 받아 해당 블록만 다시 그린다.
+      if (route.name === 'today') {
+        const raf = window.requestAnimationFrame || ((f) => setTimeout(f, 16));
+        raf(() => setTimeout(() => {
+          if (mine !== seq) return;
+          loadData(TODAY_LATE).then((D2) => {
+            if (mine !== seq) return;
+            refreshToday(el, D2);
+            setSearchIndex(D2.search);
+            paintFooter(D2);
+          }).catch(() => {});
+        }, 0));
+      }
     }
     if (anchor) setTimeout(() => { const target = document.getElementById(anchor); if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
   } catch (e) {
@@ -161,7 +185,6 @@ export function boot() {
     A.on('ready', () => { mergeAccountWatch(); go(); });
     A.on('auth', () => { syncWatchUser(); mergeAccountWatch(); go(); });
   }
-  // 푸터 기준일은 첫 자료 로드 때 채운다.
-  loadData().then(paintFooter).catch(() => {});
+  // 푸터 기준일은 화면 자료를 읽을 때 go() 가 채운다(부팅 때 전 자료를 미리 받지 않는다).
   go();
 }

@@ -59,6 +59,10 @@ const setHtml = (root, sel, html) => { const el = $(sel, root); if (el) el.inner
    1. 포토 아틀라스 히어로 캐러셀 (슬림)
    ========================================================= */
 export function hero(root, D) {
+  /* 첫 페인트 뒤 무거운 자료가 도착하면 이 블록을 다시 그린다 — 이전 타이머를 멈추고, 리스너가 붙는 노드는 새 노드로 바꿔 중복을 막는다. */
+  if (typeof root.__heroStop === 'function') { try { root.__heroStop(); } catch { /* 무시 */ } root.__heroStop = null; }
+  const prevThumbs = $('.thumbs', root); if (prevThumbs) prevThumbs.replaceWith(prevThumbs.cloneNode(false));
+  const prevPause = $('.hpause', root); if (prevPause) prevPause.replaceWith(prevPause.cloneNode(true));
   const m = D.meta; const S = D.market.S; const rc = D.realestate;
   const ks = S.get('^KS11') || {}; const usd = S.get('KRW=X') || {}; const spx = S.get('^GSPC') || {}; const tnx = S.get('^TNX') || {};
   const sam = S.get('005930.KS') || {}; const gold = S.get('GC=F') || {}; const btc = S.get('BTC-USD') || {};
@@ -67,31 +71,34 @@ export function hero(root, D) {
   const conv = convertRows(D); const base = conv.bases.find((b) => b.k === 'seoul');
   const amounts = base ? conv.targets.slice(0, 4).map((t) => `${t.n} ${fc(base.krw / t.p)}${t.u}`).join(', ') : '';
   const ac = (D.capital.laws && D.capital.laws.alerts.counts) || {};
+  const acN = (k) => (D.capital.laws ? int(ac[k] || 0) : '—');
+  const seoulMed = rc.stats.seoul_p84_med != null ? (rc.stats.seoul_p84_med / 10000).toFixed(1) + '억' : '—';
+  const uniN = D.market.counts.universe != null ? int(D.market.counts.universe) : '—';
   const slides = [
     {
       img: 'seoul-dusk.jpg', credit: '사진: Wikimedia Commons · Nidhi Chakma · CC BY-SA 3.0', kicker: 'SEOUL · 오늘의 장면', title: '오늘 시장과 내 동네를<br>눈으로 바로 훑기',
       lede: '렛츠에셋 포토 아틀라스 — 서울 스카이라인부터 구로구 아파트 단지, 여의도 공시까지 사진으로 들어갑니다.',
-      stats: [`코스피 ${num(ks.last, 2)} <b class="${cls(ks.chg1d)}">${pct(ks.chg1d)}</b>`, `서울 84㎡ 중위 <b>${(rc.stats.seoul_p84_med / 10000).toFixed(1)}억</b>`, `원/달러 <b>${num(usd.last, 2)}</b>`], thumb: '서울의 저녁',
+      stats: [`코스피 ${num(ks.last, 2)} <b class="${cls(ks.chg1d)}">${pct(ks.chg1d)}</b>`, `서울 84㎡ 중위 <b>${seoulMed}</b>`, `원/달러 <b>${num(usd.last, 2)}</b>`], thumb: '서울의 저녁',
     },
     {
       img: 'apt-centreville.jpg', credit: '사진: Wikimedia Commons · kallerna · CC BY-SA 4.0', kicker: '구로구 · 내 동네', title: `구로구 84㎡ ${guro.p84_eok != null ? guro.p84_eok.toFixed(2).replace(/0$/, '') : '—'}억,<br>1년 새 평당 ${pct(guro.ppy3_yoy, 1)}`,
-      lede: `개봉·고척·항동·신도림 ${int(rc.complexes.length ? rc.complexes.length : 0)}개 표본 단지의 실거래와 호가를 한 장면에서 비교합니다. 서울 25개 구 중위는 ${(rc.stats.seoul_p84_med / 10000).toFixed(1)}억.`,
+      lede: `개봉·고척·항동·신도림 ${int(rc.complexes.length ? rc.complexes.length : 0)}개 표본 단지의 실거래와 호가를 한 장면에서 비교합니다. 서울 25개 구 중위는 ${seoulMed}.`,
       stats: [`3개월 거래 <b>${int(guro.n3)}건</b>`, `전세가율 <b>${ratioLabel(gr.ratio84)}</b>`, `호가−실거래 갭 최대 <b>${gapMax != null ? pct(gapMax, 1) : '—'}</b>`], thumb: '아파트 단지',
     },
     {
-      img: 'yeouido-skyline.jpg', credit: '사진: Wikimedia Commons · TurnOnTheNight · CC BY-SA 4.0', kicker: '여의도 · 오늘 시장', title: `국내외 ${int(D.market.counts.universe)}종목,<br>오늘 시장이 움직입니다`,
+      img: 'yeouido-skyline.jpg', credit: '사진: Wikimedia Commons · TurnOnTheNight · CC BY-SA 4.0', kicker: '여의도 · 오늘 시장', title: `국내외 ${uniN}종목,<br>오늘 시장이 움직입니다`,
       lede: '코스피 40일선·스파크라인·환율·금리·금·원자재까지, 모든 숫자에 40일선이 기본으로 켜집니다.',
       stats: [`S&P 500 ${num(spx.last, 1)} <b class="${cls(spx.chg1d)}">${pct(spx.chg1d)}</b>`, `금 1돈 <b>${gd ? int(gd) + '원' : '—'}</b>`, `미 10년 <b>${num(tnx.last, 2)}%</b>`], thumb: '여의도',
     },
     {
       img: 'hanriver-bridge.jpg', credit: '사진: Wikimedia Commons · Katsujiro Maekawa · CC0', kicker: '교차 환산', title: '집 한 채로 무엇을<br>얼마나 살 수 있나',
-      lede: `서울 84㎡ 중위 ${(rc.stats.seoul_p84_med / 10000).toFixed(1)}억은 ${amounts}입니다.`,
+      lede: `서울 84㎡ 중위 ${seoulMed}은 ${amounts}입니다.`,
       stats: [`삼성전자 1년 <b class="${cls(sam.chg1y)}">${pct(sam.chg1y)}</b>`, `금 1년 <b class="${cls(gold.chg1y)}">${pct(gold.chg1y)}</b>`, `비트코인 1년 <b class="${cls(btc.chg1y)}">${pct(btc.chg1y)}</b>`], thumb: '한강 다리',
     },
     {
       img: 'seoul-night.jpg', credit: '사진: Wikimedia Commons · Zubro · CC BY-SA 4.0', kicker: '흐름 · 공시와 법안', title: '누가 사고팔고,<br>어떤 법이 가격을 움직였나',
       lede: `DART 공시 ${int(D.capital.disclosure_count)}건, 임원·주요주주 매매 ${int(D.capital.insider_count)}건, 5% 대량보유 ${int(D.capital.major5_count)}건, 부동산 법안 ${D.capital.laws ? int(D.capital.laws.count) : '—'}건을 한 화면에.`,
-      stats: [`시행 법안 <b>${ac['시행'] || 0}건</b>`, `가결 <b>${ac['가결'] || 0}건</b>`, `사건 원장 <b>${D.record ? int(D.record.count) : 0}건</b>`], thumb: '서울의 밤',
+      stats: [`시행 법안 <b>${acN('시행')}건</b>`, `가결 <b>${acN('가결')}건</b>`, `사건 원장 <b>${D.record ? int(D.record.count) : 0}건</b>`], thumb: '서울의 밤',
     },
   ];
   setText(root, '.hbadge', '렛츠에셋 · 오늘의 장면');
@@ -122,6 +129,7 @@ export function hero(root, D) {
     restart();
   });
   show(0);
+  root.__heroStop = () => clearInterval(timer);
   return () => clearInterval(timer);
 }
 
@@ -163,7 +171,7 @@ export function bento(root, D) {
   const ac = (D.capital.laws && D.capital.laws.alerts.counts) || {};
   const tiles = [
     { cat: '부동산', img: 'apt-centreville.jpg', h: '내 동네 — 실거래·호가·전세', stat: `서울 25개 구 · 구로구 84㎡ <b>${guro.p84_eok != null ? guro.p84_eok.toFixed(2).replace(/0$/, '') : '—'}억</b>`, cls: 't-big', href: '#/hood' },
-    { cat: '주식 · ETF', img: 'gangnam-night.jpg', h: '오늘 시장 한눈에', stat: `국내외 <b>${int(D.market.counts.universe)}종목</b> · 코스피 <b class="${cls(ks.chg1d)}">${pct(ks.chg1d)}</b>`, cls: 't-wide', href: '#/today#market' },
+    { cat: '주식 · ETF', img: 'gangnam-night.jpg', h: '오늘 시장 한눈에', stat: `국내외 <b>${D.market.counts.universe != null ? int(D.market.counts.universe) : '—'}종목</b> · 코스피 <b class="${cls(ks.chg1d)}">${pct(ks.chg1d)}</b>`, cls: 't-wide', href: '#/today#market' },
     { cat: '교차 환산', img: 'gold-bars.jpg', h: '집 한 채 = ?', stat: samT && b ? `<b>${fc(b.krw / samT.p)}주</b> 삼성전자` : '교차 환산', href: '#/convert' },
     { cat: '정비사업', img: 'apt-nowon-wide.jpg', h: '재건축·재개발', stat: D.dev ? `서울 <b>${int(D.dev.count)}곳</b> · 구로 <b>${int(D.dev.guro_count)}곳</b>` : '정비사업', href: '#/hood' },
     { cat: '공시', img: 'seoul-traffic.jpg', h: 'DART 공시 스트림', stat: `최근 공시 <b>${int(D.capital.disclosure_count)}건</b> · 임원 매매 <b>${int(D.capital.insider_count)}건</b>`, cls: 't-wide', href: '#/flow' },
@@ -551,11 +559,11 @@ export function laws(root, D) {
         <span class="ls">${esc(a.stage)}</span>${a.link ? `<a class="ll" href="${esc(a.link)}" target="_blank" rel="noopener" aria-label="렛츠로 법안 원문">원문 ↗</a>` : ''}</div>`).join('') || '<p class="ax-empty">표시할 법안이 없습니다.</p>';
   }
   draw('시행');
-  tabs.addEventListener('click', (e) => {
+  tabs.onclick = (e) => {
     const b = e.target.closest('button[data-st]'); if (!b) return;
     $$('button', tabs).forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
     draw(b.dataset.st);
-  });
+  };
   const stList = D.stories.slice(0, 6);
   $('.stories', root).innerHTML = stList.map((s) => `<div class="story"><b>${esc(s.title)}</b><small>${esc(s.lede)}</small></div>`).join('');
   const sh4 = root.querySelector('.story-list h4'); if (sh4 && D.meta.story_date) sh4.textContent = `오늘의 소식 — ${D.meta.story_date}`;
@@ -845,7 +853,7 @@ export function menu(root, D) {
     }
     panel.innerHTML = `<div class="mp-head"><b>${m}</b> 메뉴에서 더 볼 수 있는 콘텐츠 <span>${CARDS[m].length}가지</span></div>${cardsHtml(CARDS[m])}`;
   }
-  tabsBox.addEventListener('click', (e) => { const b = e.target.closest('button[data-m]'); if (b) draw(b.dataset.m); });
+  tabsBox.onclick = (e) => { const b = e.target.closest('button[data-m]'); if (b) draw(b.dataset.m); };
   draw('환산');
 }
 
