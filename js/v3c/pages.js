@@ -10,16 +10,27 @@ function secHead(ey, h2, lead = '') {
   return `<div class="sec-hd"><div><div class="ey">${ey}</div><h2>${h2}</h2></div>${lead ? `<p class="lead">${lead}</p>` : ''}</div>`;
 }
 
-function runBlocks(root, D) {
+function runBlocks(root, D, skip) {
   const cleanups = [];
   $$('[data-block]', root).forEach((el) => {
     const t = el.getAttribute('data-block');
+    if (skip && skip.includes(t)) return;
     if (B.REG[t]) {
       try { const out = B.REG[t](el, D); if (typeof out === 'function') cleanups.push(out); } catch (err) { console.error('[v3c block] ' + t, err); }
     }
   });
   cleanups.push(reveal(root));
   return () => { cleanups.forEach((f) => { try { f(); } catch { /* 정리 실패는 무시 */ } }); };
+}
+
+/* 오늘 화면에서 첫 페인트 뒤에 도착한 무거운 자료(종목 수·법안·로펌)를 쓰는 블록만 다시 그린다. */
+export function refreshToday(root, D) {
+  ['hero', 'bento', 'laws', 'lawyers', 'menu'].forEach((t) => {
+    const el = root.querySelector(`[data-block="${t}"]`);
+    if (el && B.REG[t]) { try { B.REG[t](el, D); } catch (err) { console.error('[v3c refresh] ' + t, err); } }
+  });
+  const ey = $('#mkt-ey', root);
+  if (ey && D.market.counts.universe != null) ey.textContent = `오늘 시장 — ${int(D.market.counts.universe)}종목`;
 }
 
 /* =========================================================
@@ -226,10 +237,11 @@ function todayHtml() {
 
 export async function renderToday(root, D) {
   root.innerHTML = `<div class="v3c-page" data-page="today">${todayHtml()}</div>`;
-  const cleanup = runBlocks(root, D);
+  /* 법안·로펌 자료는 첫 페인트 뒤에 도착한다 — 그때 refreshToday 가 두 블록을 그린다. */
+  const cleanup = runBlocks(root, D, ['laws', 'lawyers']);
   // 시장 배너 문구
   const S = D.market.S; const ks = S.get('^KS11') || {}; const spx = S.get('^GSPC') || {}; const usd = S.get('KRW=X') || {}; const gd = B.goldDon(D);
-  const ey = $('#mkt-ey', root); if (ey) ey.textContent = `오늘 시장 — ${int(D.market.counts.universe)}종목`;
+  const ey = $('#mkt-ey', root); if (ey && D.market.counts.universe != null) ey.textContent = `오늘 시장 — ${int(D.market.counts.universe)}종목`;
   const lede = $('#mkt-lede', root);
   if (lede) lede.textContent = `코스피 ${num(ks.last, 2)}(${pct(ks.chg1d)}) · S&P 500 ${num(spx.last, 2)}(${pct(spx.chg1d)}) · 원/달러 ${num(usd.last, 2)} · 금 1돈 ${gd ? int(gd) + '원' : '—'}. 모든 지표에 40일선과 스파크라인이 붙습니다.`;
   const note = $('.market-body .sec-note', root);

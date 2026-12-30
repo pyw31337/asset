@@ -4,12 +4,25 @@
 // 같은 규칙으로 다시 한다 — 숫자는 언제나 저장소의 최신 JSON에서 나온다.
 import { safeRatio } from './ratio.js';const ROOT = new URL('../../', import.meta.url).href;
 
+/* 부팅 때 받지 않고 해당 화면(탭/블록)에서 필요한 때만 받는 무거운 자료들. */
+export const LAZY_PARTS = ['universe', 'realestate', 'law', 'lawyers'];
+
+/* 이미 받은 JSON 은 그대로 둔다 — 앞으로 더 필요한 조각만 더 받아 같은 D 를 다시 만들기 위해서다. */
+const CACHE = new Map();
+const MISSING = new Set();
+
 async function fetchJson(path) {
+  if (CACHE.has(path)) return CACHE.get(path);
   const r = await fetch(ROOT + path, { cache: 'no-cache' });
   if (!r.ok) throw Object.assign(new Error(`${path} ${r.status}`), { status: r.status });
-  return r.json();
+  const j = await r.json();
+  CACHE.set(path, j);
+  return j;
 }
-async function opt(path) { try { return await fetchJson(path); } catch (e) { if (e && e.status === 404) return null; console.warn('[v3c] 선택 자료 없음', path, e && e.message); return null; } }
+async function opt(path) {
+  if (MISSING.has(path)) return null;
+  try { return await fetchJson(path); } catch (e) { if (e && e.status === 404) { MISSING.add(path); console.warn('[v3c] 선택 자료 없음', path, e && e.message); return null; } return null; }
+}
 
 export const median = (xs) => {
   const a = xs.filter((x) => x != null && Number.isFinite(Number(x))).map(Number).sort((x, y) => x - y);
@@ -53,12 +66,13 @@ const SYM = {
   HIST: { kospi: '_KS11.json', samsung: '005930.KS.json', hynix: '000660.KS.json', gold: 'GC_F.json', usdkrw: 'KRW_X.json' },
 };
 
-async function build() {
+async function build(parts = new Set(LAZY_PARTS)) {
+  const has = (k) => parts.has(k);
   const load = (p) => opt(p);
   const [snap, uni, rs, rent, aptGuro, lsIndex, dong11530, dev, disc, ins, rich, lawyers, reLaws, alerts, events, storiesIdx, intIdx, imgIdx, peoplePhotos, prime, bldg] = await Promise.all([
     fetchJson('data/market/snapshot.json'),
-    fetchJson('data/market/universe.json').catch(() => null),
-    fetchJson('data/realestate/summary.json'),
+    has('universe') ? fetchJson('data/market/universe.json').catch(() => null) : null,
+    has('realestate') ? fetchJson('data/realestate/summary.json').catch(() => ({ regions: [] })) : { regions: [] },
     load('data/intel/rent_summary.json'),
     load('data/realestate/apt/11530.json'),
     load('data/realestate/ls/index.json'),
@@ -67,9 +81,9 @@ async function build() {
     load('data/intel/disclosures.json'),
     load('data/intel/insider_trades.json'),
     load('data/intel/rich_list.json'),
-    load('data/intel/lawyers.json'),
-    load('data/law/re_laws.json'),
-    load('data/law/re_laws_alerts.json'),
+    has('lawyers') ? load('data/intel/lawyers.json') : null,
+    has('law') ? load('data/law/re_laws.json') : null,
+    has('law') ? load('data/law/re_laws_alerts.json') : null,
     load('data/intel/events/index.json'),
     load('data/intel/stories/index.json'),
     load('data/intel/interests/index.json'),
@@ -98,7 +112,7 @@ async function build() {
 
   const histEntries = await Promise.all(Object.entries(SYM.HIST).map(async ([k, fn]) => [k, histSeries(await opt('data/market/hist/' + fn), 270, 40)]));
   const hist = Object.fromEntries(histEntries.filter(([, v]) => v));
-  const universeCount = uni && uni.counts ? Object.values(uni.counts).reduce((s, v) => s + (v && v.got ? v.got : 0), 0) : (uni && uni.items ? uni.items.length : 0);
+  const universeCount = !uni ? null : (uni.counts ? Object.values(uni.counts).reduce((s, v) => s + (v && v.got ? v.got : 0), 0) : (uni.items ? uni.items.length : 0));
 
   /* ---------------------------------------------------------------- real estate */
   const seoul = (rs.regions || []).filter((x) => x.group === 'seoul' && x.p84_3).map((x) => ({ ...x, p84_eok: round(x.p84_3 / 10000, 2) }));
@@ -369,8 +383,24 @@ async function build() {
 }
 
 let dataPromise = null;
-/** 라이브 자료 전체를 한 번만 읽고 캐시한다. */
-export function loadData() {
-  if (!dataPromise) dataPromise = build().catch((e) => { dataPromise = null; throw e; });
-  return dataPromise;
+let currentParts = new Set();
+let inflight = null;
+const same = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
+
+/**
+ * 화면이 쓰는 자료를 읽는다. `need` 에 든 무거운 조각(universe·realestate·law·lawyers)만 더 받고,
+ * 이미 받은 조각은 캐시에서 다시 만든다. 같은 D 객체를 제자리에서 갱신하므로 화면이 들고 있는 참조도 최신이 된다.
+ * need 를 주지 않으면 전체(예전 동작과 같음).
+ */
+export function loadData(need) {
+  const want = new Set([...currentParts, ...(need || LAZY_PARTS)]);
+  if (dataPromise && same(want, currentParts)) return Promise.resolve(dataPromise);
+  if (inflight) return inflight.then(() => loadData(need ? [...need] : undefined));
+  inflight = (async () => {
+    const nd = await build(want);
+    if (dataPromise) Object.assign(dataPromise, nd); else dataPromise = nd;
+    currentParts = want;
+    return dataPromise;
+  })();
+  return inflight.finally(() => { inflight = null; });
 }
