@@ -36,9 +36,18 @@ export const num = (v, d = 0) => (v == null || !Number.isFinite(Number(v)) ? '�
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const dDot = (v) => String(v || '').replace(/-/g, '.').slice(0, 10);
-export const dShort = (v) => String(v || '').slice(5).replace('-', '.');
-export const dShort4 = (v) => (String(v || '').length === 8 ? `${String(v).slice(4, 6)}.${String(v).slice(6, 8)}` : dShort(v));
+/* 날짜 표기 — LDS §27 · docs/DATE_FORMAT.md
+ *   dDot   → 2026.12.30 (수)   (긴 날짜, 화면에 날짜를 그대로 보일 때)
+ *   dShort → 12.30            (차트 축·좁은 자리만)
+ * 값은 YYYY-MM-DD · YYYYMMDD · ISO 일시. 해석 못 하면 빈 문자열. */
+const V3C_DOW = ['일', '월', '화', '수', '목', '금', '토'];
+function v3cDate(v) {
+  const m = String(v || '').match(/^(\d{4})-?(\d{2})-?(\d{2})/);
+  return m ? { y: m[1], m: m[2], d: m[3], dow: V3C_DOW[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()] } : null;
+}
+export const dDot = (v) => { const t = v3cDate(v); return t ? `${t.y}.${t.m}.${t.d} (${t.dow})` : ''; };
+export const dShort = (v) => { const t = v3cDate(v); return t ? `${t.m}.${t.d}` : ''; };
+export const dShort4 = (v) => dShort(v);
 
 /* ---------- SVG path helpers ---------- */
 export function linePath(pts) {
