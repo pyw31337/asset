@@ -1,33 +1,42 @@
 {
- "updated_at": "2026-12-30T17:40:41+09:00",
+ "updated_at": "2026-12-31T02:45:29+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 115,
+  "ok": 114,
   "mismatch": [
-   {
-    "symbol": "310210.KQ",
-    "name": "보로노이",
-    "yahoo": 228500.0,
-    "yahoo_date": "2026-12-30",
-    "naver": 226000.0,
-    "diff_pct": 1.11,
-    "ok": false
-   },
    {
     "symbol": "087010.KQ",
     "name": "펩트론",
-    "yahoo": 116700.0,
+    "yahoo": 114600.0,
     "yahoo_date": "2026-12-30",
-    "naver": 114600.0,
-    "diff_pct": 1.83,
+    "naver": 116000.0,
+    "diff_pct": -1.21,
+    "ok": false
+   },
+   {
+    "symbol": "069500.KS",
+    "name": "KODEX 200",
+    "yahoo": 81115.0,
+    "yahoo_date": "2026-12-29",
+    "naver": 79720.0,
+    "diff_pct": 1.75,
+    "ok": false
+   },
+   {
+    "symbol": "122630.KS",
+    "name": "KODEX 레버리지",
+    "yahoo": 55575.0,
+    "yahoo_date": "2026-12-29",
+    "naver": 53540.0,
+    "diff_pct": 3.8,
     "ok": false
    }
   ],
   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"
  },
  "holdings_report_vs_insider": {
-  "checked": 141,
-  "same": 98,
+  "checked": 142,
+  "same": 99,
   "changed": [
    {
     "name": "이재용",
@@ -334,7 +343,7 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 12789,
+  "duplicate_rows": 13172,
   "over_5x_region_ppy": 14,
   "samples": [
    {
