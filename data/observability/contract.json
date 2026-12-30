@@ -4,7 +4,7 @@
  "mode": "shadow",
  "blocking": false,
  "status": "ok",
- "checked_at": "2026-12-29T14:14:28.414080+00:00",
+ "checked_at": "2026-12-30T09:12:25.501627+00:00",
  "violation_count": 0,
  "violations": [],
  "datasets": [
@@ -14,8 +14,8 @@
     "data/intel/disclosures.json"
    ],
    "files": 1,
-   "bytes": 186930,
-   "age_hours": 0.54,
+   "bytes": 187452,
+   "age_hours": 0.52,
    "stale_hours": 36
   },
   {
@@ -24,8 +24,8 @@
     "data/intel/fundamentals.json"
    ],
    "files": 1,
-   "bytes": 1084450,
-   "age_hours": 0.54,
+   "bytes": 1084893,
+   "age_hours": 0.52,
    "stale_hours": 36
   },
   {
@@ -34,8 +34,8 @@
     "data/intel/insider_trades.json"
    ],
    "files": 1,
-   "bytes": 308101,
-   "age_hours": 0.54,
+   "bytes": 308445,
+   "age_hours": 0.52,
    "stale_hours": 36
   },
   {
@@ -44,8 +44,8 @@
     "data/intel/rich_list.json"
    ],
    "files": 1,
-   "bytes": 329227,
-   "age_hours": 0.54,
+   "bytes": 338277,
+   "age_hours": 0.52,
    "stale_hours": 36
   },
   {
@@ -54,8 +54,8 @@
     "data/intel/prime_land.json"
    ],
    "files": 1,
-   "bytes": 138231,
-   "age_hours": 0.54,
+   "bytes": 138473,
+   "age_hours": 0.52,
    "stale_hours": 36
   },
   {
@@ -64,8 +64,8 @@
     "data/intel/rent_summary.json"
    ],
    "files": 1,
-   "bytes": 125968,
-   "age_hours": 0.74,
+   "bytes": 126051,
+   "age_hours": 1.31,
    "stale_hours": 48
   },
   {
@@ -74,8 +74,8 @@
     "data/realestate/apt_info.json"
    ],
    "files": 1,
-   "bytes": 13793544,
-   "age_hours": 0.01,
+   "bytes": 14149222,
+   "age_hours": 0.07,
    "stale_hours": null
   },
   {
@@ -83,9 +83,9 @@
    "paths": [
     "data/market/**/*.json"
    ],
-   "files": 1248,
-   "bytes": 57349245,
-   "age_hours": 4.46,
+   "files": 1259,
+   "bytes": 57694137,
+   "age_hours": 2.49,
    "stale_hours": 12
   },
   {
@@ -93,9 +93,9 @@
    "paths": [
     "data/realestate/trades/**/*.json"
    ],
-   "files": 6550,
-   "bytes": 85072823,
-   "age_hours": 17.49,
+   "files": 6756,
+   "bytes": 87048440,
+   "age_hours": 0.56,
    "stale_hours": null
   },
   {
@@ -105,7 +105,7 @@
    ],
    "files": 1,
    "bytes": 795321,
-   "age_hours": 0.74,
+   "age_hours": 1.31,
    "stale_hours": 72
   },
   {
@@ -114,8 +114,8 @@
     "data/intel/ethics_review/rows.json"
    ],
    "files": 1,
-   "bytes": 3243438,
-   "age_hours": 0.74,
+   "bytes": 4079318,
+   "age_hours": 1.31,
    "stale_hours": 72
   },
   {
@@ -124,8 +124,8 @@
     "data/intel/stories/index.json"
    ],
    "files": 1,
-   "bytes": 55621,
-   "age_hours": 0.54,
+   "bytes": 57258,
+   "age_hours": 0.52,
    "stale_hours": 36
   },
   {
@@ -135,7 +135,7 @@
    ],
    "files": 1,
    "bytes": 49152,
-   "age_hours": 0.74,
+   "age_hours": 1.31,
    "stale_hours": null
   }
  ],

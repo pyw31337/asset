@@ -1,0 +1,928 @@
+{
+ "schema": "lets_asset_interests_v1",
+ "date": "2026-12-30",
+ "generated_at": "2026-12-30T18:11:43+09:00",
+ "title": "큐리언트 — 지분이 겹치는 10명, 0",
+ "kicker": "한 회사 · 자본",
+ "lede": "렛츠에셋 DART 자료에 <b>큐리언트</b> 지분·매매가 함께 나오는 사람 중 <b>10명</b>이 공시·시세 자료에서 확인됩니다. 최근 45일 안에 남긴 공시 기록은 <b>16건</b>입니다.",
+ "theme": {
+  "type": "corp",
+  "type_label": "한 회사",
+  "key": "큐리언트",
+  "label": "큐리언트",
+  "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
+  "shared_corp": []
+ },
+ "stats": {
+  "people": 10,
+  "cap_krw": 0,
+  "flows": 16,
+  "dated_flows": 16,
+  "edges": 55,
+  "family_pairs": 0,
+  "corp_pairs": 45
+ },
+ "facts": [
+  {
+   "label": "관계로 묶인 사람",
+   "value": "10명"
+  },
+  {
+   "label": "신고된 상장주식",
+   "value": "0"
+  },
+  {
+   "label": "가족 연결",
+   "value": "—"
+  },
+  {
+   "label": "공동 지분",
+   "value": "45쌍"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "h:큐리언트",
+    "kind": "hub",
+    "type": "한 회사",
+    "name": "큐리언트",
+    "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
+    "count": 10,
+    "total": null
+   },
+   {
+    "id": "p:김성우",
+    "kind": "person",
+    "name": "김성우",
+    "role": "임원",
+    "desc": "큐리언트 큐리언트 감사",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "큐리언트",
+    "pct": null,
+    "photo": null,
+    "qid": "elite-5859d77be78b",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EC%84%B1%EC%9A%B0",
+    "source": "https://www.wikidata.org/wiki/elite-5859d77be78b",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:김재승",
+    "kind": "person",
+    "name": "김재승",
+    "role": "임원",
+    "desc": "큐리언트 큐리언트 부사장",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "큐리언트",
+    "pct": null,
+    "photo": null,
+    "qid": "elite-42baa41d8850",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EC%9E%AC%EC%8A%B9",
+    "source": "https://www.wikidata.org/wiki/elite-42baa41d8850",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:김정준",
+    "kind": "person",
+    "name": "김정준",
+    "role": "임원",
+    "desc": "큐리언트 큐리언트 상무이사",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "큐리언트",
+    "pct": null,
+    "photo": null,
+    "qid": "elite-3681606ad2fb",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%EC%A0%95%EC%A4%80",
+    "source": "https://www.wikidata.org/wiki/elite-3681606ad2fb",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:남기연",
+    "kind": "person",
+    "name": "남기연",
+    "role": "임원",
+    "desc": "큐리언트 큐리언트 사장",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "큐리언트",
+    "pct": null,
+    "photo": null,
+    "qid": "p-43ef2395d808",
+    "people": "https://pyw31337.github.io/people/?q=%EB%82%A8%EA%B8%B0%EC%97%B0",
+    "source": "https://www.wikidata.org/wiki/p-43ef2395d808",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:박태식",
+    "kind": "person",
+    "name": "박태식",
+    "role": "임원",
+    "desc": "큐리언트 큐리언트 이사",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "큐리언트",
+    "pct": null,
+    "photo": null,
+    "qid": "p-14c0b682e965",
+    "people": "https://pyw31337.github.io/people/?q=%EB%B0%95%ED%83%9C%EC%8B%9D",
+    "source": "https://www.wikidata.org/wiki/p-14c0b682e965",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:유창연",
+    "kind": "person",
+    "name": "유창연",
+    "role": "임원",
+    "desc": "큐리언트 큐리언트 부사장",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "큐리언트",
+    "pct": null,
+    "photo": null,
+    "qid": "p-b24de2cff7b4",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9C%A0%EC%B0%BD%EC%97%B0",
+    "source": "https://www.wikidata.org/wiki/p-b24de2cff7b4",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:이병걸",
+    "kind": "person",
+    "name": "이병걸",
+    "role": "임원",
+    "desc": "큐리언트 큐리언트 이사",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "큐리언트",
+    "pct": null,
+    "photo": null,
+    "qid": "p-5286220eae0f",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EB%B3%91%EA%B1%B8",
+    "source": "https://www.wikidata.org/wiki/p-5286220eae0f",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:임현진",
+    "kind": "person",
+    "name": "임현진",
+    "role": "임원",
+    "desc": "큐리언트 큐리언트 전무이사",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "큐리언트",
+    "pct": null,
+    "photo": null,
+    "qid": "elite-7805daac7fe3",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9E%84%ED%98%84%EC%A7%84",
+    "source": "https://www.wikidata.org/wiki/elite-7805daac7fe3",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:조용준",
+    "kind": "person",
+    "name": "조용준",
+    "role": "임원",
+    "desc": "큐리언트 큐리언트 이사",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "큐리언트",
+    "pct": null,
+    "photo": null,
+    "qid": "p-989b67f0acb2",
+    "people": "https://pyw31337.github.io/people/?q=%EC%A1%B0%EC%9A%A9%EC%A4%80",
+    "source": "https://www.wikidata.org/wiki/p-989b67f0acb2",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:허태석",
+    "kind": "person",
+    "name": "허태석",
+    "role": "임원",
+    "desc": "큐리언트 큐리언트 이사",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "큐리언트",
+    "pct": null,
+    "photo": null,
+    "qid": "p-08cba4c554a4",
+    "people": "https://pyw31337.github.io/people/?q=%ED%97%88%ED%83%9C%EC%84%9D",
+    "source": "https://www.wikidata.org/wiki/p-08cba4c554a4",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   }
+  ],
+  "edges": [
+   {
+    "a": "h:큐리언트",
+    "b": "p:김성우",
+    "type": "한 회사",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:큐리언트",
+    "b": "p:김재승",
+    "type": "한 회사",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:큐리언트",
+    "b": "p:김정준",
+    "type": "한 회사",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:큐리언트",
+    "b": "p:남기연",
+    "type": "한 회사",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:큐리언트",
+    "b": "p:박태식",
+    "type": "한 회사",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:큐리언트",
+    "b": "p:유창연",
+    "type": "한 회사",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:큐리언트",
+    "b": "p:이병걸",
+    "type": "한 회사",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:큐리언트",
+    "b": "p:임현진",
+    "type": "한 회사",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:큐리언트",
+    "b": "p:조용준",
+    "type": "한 회사",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:큐리언트",
+    "b": "p:허태석",
+    "type": "한 회사",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김성우",
+    "b": "p:김재승",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김성우",
+    "b": "p:김정준",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김성우",
+    "b": "p:남기연",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김성우",
+    "b": "p:박태식",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김성우",
+    "b": "p:유창연",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김성우",
+    "b": "p:이병걸",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김성우",
+    "b": "p:임현진",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김성우",
+    "b": "p:조용준",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김성우",
+    "b": "p:허태석",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김재승",
+    "b": "p:김정준",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김재승",
+    "b": "p:남기연",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김재승",
+    "b": "p:박태식",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김재승",
+    "b": "p:유창연",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김재승",
+    "b": "p:이병걸",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김재승",
+    "b": "p:임현진",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김재승",
+    "b": "p:조용준",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김재승",
+    "b": "p:허태석",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김정준",
+    "b": "p:남기연",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김정준",
+    "b": "p:박태식",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김정준",
+    "b": "p:유창연",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김정준",
+    "b": "p:이병걸",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김정준",
+    "b": "p:임현진",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김정준",
+    "b": "p:조용준",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김정준",
+    "b": "p:허태석",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:남기연",
+    "b": "p:박태식",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:남기연",
+    "b": "p:유창연",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:남기연",
+    "b": "p:이병걸",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:남기연",
+    "b": "p:임현진",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:남기연",
+    "b": "p:조용준",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:남기연",
+    "b": "p:허태석",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박태식",
+    "b": "p:유창연",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박태식",
+    "b": "p:이병걸",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박태식",
+    "b": "p:임현진",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박태식",
+    "b": "p:조용준",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:박태식",
+    "b": "p:허태석",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:유창연",
+    "b": "p:이병걸",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:유창연",
+    "b": "p:임현진",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:유창연",
+    "b": "p:조용준",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:유창연",
+    "b": "p:허태석",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이병걸",
+    "b": "p:임현진",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이병걸",
+    "b": "p:조용준",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이병걸",
+    "b": "p:허태석",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:임현진",
+    "b": "p:조용준",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:임현진",
+    "b": "p:허태석",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:조용준",
+    "b": "p:허태석",
+    "type": "공동 지분",
+    "label": "큐리언트",
+    "evidence": "DART 공시에 두 사람의 큐리언트 지분·매매가 함께 있다",
+    "conf": "사실"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "person": "남기연",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": -84685,
+   "pct": 1.25,
+   "pct_change": -0.22,
+   "value_krw": -1558204000,
+   "date": "2026-12-01",
+   "basis": "대표이사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000341",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "유창연",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": -46400,
+   "pct": 0.74,
+   "pct_change": -0.12,
+   "value_krw": -853760000,
+   "date": "2026-12-01",
+   "basis": "부사장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000349",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "김재승",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": -30553,
+   "pct": 0.45,
+   "pct_change": -0.08,
+   "value_krw": -562175200,
+   "date": "2026-12-01",
+   "basis": "부사장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000345",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "임현진",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": -26014,
+   "pct": 0.38,
+   "pct_change": -0.07,
+   "value_krw": -478657600,
+   "date": "2026-12-01",
+   "basis": "전무이사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000355",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "김정준",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": -21841,
+   "pct": 0.32,
+   "pct_change": -0.06,
+   "value_krw": -401874400,
+   "date": "2026-12-01",
+   "basis": "상무이사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000362",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "남기연",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": 9574,
+   "pct": 1.08,
+   "pct_change": -0.17,
+   "value_krw": 176161600,
+   "date": "2026-12-14",
+   "basis": "대표이사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000697",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "조용준",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": -9365,
+   "pct": 0.25,
+   "pct_change": -0.07,
+   "value_krw": -172316000,
+   "date": "2026-12-11",
+   "basis": "기타비상무이사(이사회 의장)",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000323",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "허태석",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": -6164,
+   "pct": 0.09,
+   "pct_change": -0.02,
+   "value_krw": -113417600,
+   "date": "2026-12-01",
+   "basis": "이사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000372",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "유창연",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": 5586,
+   "pct": 0.64,
+   "pct_change": -0.1,
+   "value_krw": 102782400,
+   "date": "2026-12-11",
+   "basis": "부사장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000681",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "김재승",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": 3453,
+   "pct": 0.39,
+   "pct_change": -0.06,
+   "value_krw": 63535200,
+   "date": "2026-12-14",
+   "basis": "부사장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000698",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "임현진",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": 2941,
+   "pct": 0.33,
+   "pct_change": -0.05,
+   "value_krw": 54114400,
+   "date": "2026-12-11",
+   "basis": "전무이사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000682",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "김정준",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": 2469,
+   "pct": 0.28,
+   "pct_change": -0.04,
+   "value_krw": 45429600,
+   "date": "2026-12-11",
+   "basis": "상무이사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000684",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "허태석",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": 696,
+   "pct": 0.08,
+   "pct_change": -0.01,
+   "value_krw": 12806400,
+   "date": "2026-12-11",
+   "basis": "이사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000687",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "이병걸",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": 531,
+   "pct": 0.07,
+   "pct_change": -0.01,
+   "value_krw": 9770400,
+   "date": "2026-12-11",
+   "basis": "기타비상무이사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000690",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "박태식",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": 61,
+   "pct": 0.01,
+   "pct_change": 0.0,
+   "value_krw": 1122400,
+   "date": "2026-12-11",
+   "basis": "독립이사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000691",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  },
+  {
+   "person": "김성우",
+   "kind": "임원·주요주주",
+   "corp": "큐리언트",
+   "code": "115180",
+   "shares": 40,
+   "pct": 0.01,
+   "pct_change": 0.0,
+   "value_krw": 736000,
+   "date": "2026-12-11",
+   "basis": "감사",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000693",
+   "naver": "https://m.stock.naver.com/domestic/stock/115180"
+  }
+ ],
+ "sources": [
+  {
+   "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
+   "url": "https://pyw31337.github.io/people/"
+  },
+  {
+   "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
+   "url": "https://dart.fss.or.kr"
+  }
+ ],
+ "caveats": [
+  "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
+  "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
+  "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
+  "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
+ ],
+ "inputs": {
+  "rich_people": 300,
+  "insider_rows": 575,
+  "major5_rows": 252,
+  "disclosures": 500
+ },
+ "theme_key": "corp:큐리언트",
+ "backfill": false
+}

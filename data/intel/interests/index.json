@@ -1,8 +1,18 @@
 {
- "updated_at": "2026-12-29T23:13:36+09:00",
- "count": 28,
+ "updated_at": "2026-12-30T18:11:43+09:00",
+ "count": 29,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
+  {
+   "date": "2026-12-30",
+   "title": "큐리언트 — 지분이 겹치는 10명, 0",
+   "theme_type": "corp",
+   "theme_label": "큐리언트",
+   "theme_key": "corp:큐리언트",
+   "people": 10,
+   "cap_krw": 0,
+   "flows": 16
+  },
   {
    "date": "2026-12-29",
    "title": "경기초등학교 동문, 같은 삼성생명 주식을 들고 있다",

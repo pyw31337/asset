@@ -1,9 +1,28 @@
 {
- "updated_at": "2026-12-29T22:41:52+09:00",
+ "updated_at": "2026-12-30T17:40:41+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 117,
-  "mismatch": [],
+  "ok": 115,
+  "mismatch": [
+   {
+    "symbol": "310210.KQ",
+    "name": "보로노이",
+    "yahoo": 228500.0,
+    "yahoo_date": "2026-12-30",
+    "naver": 226000.0,
+    "diff_pct": 1.11,
+    "ok": false
+   },
+   {
+    "symbol": "087010.KQ",
+    "name": "펩트론",
+    "yahoo": 116700.0,
+    "yahoo_date": "2026-12-30",
+    "naver": 114600.0,
+    "diff_pct": 1.83,
+    "ok": false
+   }
+  ],
   "note": "1% 넘게 다르면 표시 — 대부분 날짜 차이(한쪽이 하루 늦음)이거나 액면분할·권리락"
  },
  "holdings_report_vs_insider": {
@@ -207,13 +226,6 @@
     "insider_date": "2026-12-01"
    },
    {
-    "name": "전인장",
-    "corp": "삼양식품",
-    "report_shares": 236000,
-    "insider_shares": 199000,
-    "insider_date": "2026-12-18"
-   },
-   {
     "name": "이정주",
     "corp": "세미파이브",
     "report_shares": 16000,
@@ -221,11 +233,11 @@
     "insider_date": "2026-10-23"
    },
    {
-    "name": "성도경",
-    "corp": "비나텍",
-    "report_shares": 1959231,
-    "insider_shares": 1906244,
-    "insider_date": "2026-03-09"
+    "name": "전인장",
+    "corp": "삼양식품",
+    "report_shares": 236000,
+    "insider_shares": 199000,
+    "insider_date": "2026-12-18"
    },
    {
     "name": "김남용",
@@ -233,6 +245,13 @@
     "report_shares": 2810368,
     "insider_shares": 2240368,
     "insider_date": "2026-10-30"
+   },
+   {
+    "name": "성도경",
+    "corp": "비나텍",
+    "report_shares": 1959231,
+    "insider_shares": 1906244,
+    "insider_date": "2026-03-09"
    },
    {
     "name": "이선호",
@@ -277,18 +296,18 @@
     "insider_date": "2026-10-29"
    },
    {
-    "name": "김정돈",
-    "corp": "미원상사",
-    "report_shares": 847703,
-    "insider_shares": 845517,
-    "insider_date": "2026-12-22"
-   },
-   {
     "name": "김한준",
     "corp": "롯데관광개발",
     "report_shares": 10500000,
     "insider_shares": 10323965,
     "insider_date": "2026-12-16"
+   },
+   {
+    "name": "김정돈",
+    "corp": "미원상사",
+    "report_shares": 847703,
+    "insider_shares": 845517,
+    "insider_date": "2026-12-22"
    },
    {
     "name": "송영숙",
@@ -315,7 +334,7 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 12016,
+  "duplicate_rows": 12789,
   "over_5x_region_ppy": 14,
   "samples": [
    {
@@ -372,7 +391,7 @@
     "date": "2026-05-01",
     "area": 18.8,
     "price_man": 16976,
-    "region_ppy3": 522
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -380,7 +399,7 @@
     "date": "2026-05-01",
     "area": 18.95,
     "price_man": 16976,
-    "region_ppy3": 522
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -388,7 +407,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 522
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -396,7 +415,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 522
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -404,7 +423,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 522
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -412,7 +431,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 522
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -420,7 +439,7 @@
     "date": "2026-05-01",
     "area": 22.02,
     "price_man": 18207,
-    "region_ppy3": 522
+    "region_ppy3": 512
    },
    {
     "region": "51230",
@@ -428,13 +447,13 @@
     "date": "2026-05-01",
     "area": 22.25,
     "price_man": 18207,
-    "region_ppy3": 522
+    "region_ppy3": 512
    }
   ],
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."
  },
  "photos": {
-  "checked": 163,
+  "checked": 164,
   "with_photo": 16,
   "match_corp": 19,
   "match_biz_only": 22
@@ -445,8 +464,8 @@
   "firm_confirmed": 1
  },
  "fundamentals_sanity": {
-  "companies": 2598,
-  "per_over_1000": 19,
+  "companies": 2599,
+  "per_over_1000": 20,
   "pbr_over_50": 18,
   "note": "극단값은 단위·연결/별도 혼동 또는 일시적 이익 급감 — 화면에서는 따로 표시 권장"
  }
