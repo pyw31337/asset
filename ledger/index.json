@@ -1,0 +1,23 @@
+{
+  "schema": "lets.ledger_index.v1",
+  "owner": "asset",
+  "updated_at": "2026-12-31T10:44:02+09:00",
+  "hash_rule": "NFKC -> lowercase -> collapse whitespace; h = (h * 31 + codePoint) % 256; 2-digit lowercase hex",
+  "cross_map": "data/ledger_cross_map.json",
+  "kinds": {
+    "stock": {
+      "count": 2610,
+      "indexed_keys": 7796,
+      "buckets": 256,
+      "shard_template": "ledger/name-shards/stock/{shard}.json",
+      "landing_template": "asset/#/s/{id}"
+    },
+    "apt": {
+      "count": 34918,
+      "indexed_keys": 63066,
+      "buckets": 256,
+      "shard_template": "ledger/name-shards/apt/{shard}.json",
+      "landing_template": "asset/#/apt/{gu}/{name}/{guName}"
+    }
+  }
+}
