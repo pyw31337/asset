@@ -1,0 +1,247 @@
+{
+  "schema": "lets.asset_cross_map.v1",
+  "updated_at": "2026-12-31T10:44:02+09:00",
+  "insurers": [
+    {
+      "insurer": "삼성화재",
+      "listed_name": "삼성화재해상보험",
+      "ticker": "000810.KS",
+      "dart_corp_code": "00126256",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=삼성화재",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/000810.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=삼성화재"
+    },
+    {
+      "insurer": "현대해상",
+      "listed_name": "현대해상화재보험",
+      "ticker": "001450.KS",
+      "dart_corp_code": "00164478",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=현대해상",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/001450.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=현대해상"
+    },
+    {
+      "insurer": "DB손해보험",
+      "listed_name": "DB손해보험",
+      "ticker": "005830.KS",
+      "dart_corp_code": "00114613",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=DB손해보험",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/005830.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=DB손해보험"
+    },
+    {
+      "insurer": "한화손해보험",
+      "listed_name": "한화손해보험",
+      "ticker": "000370.KS",
+      "dart_corp_code": "00138312",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=한화손해보험",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/000370.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=한화손해보험"
+    },
+    {
+      "insurer": "롯데손해보험",
+      "listed_name": "롯데손해보험",
+      "ticker": "000400.KS",
+      "dart_corp_code": "00113067",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=롯데손해보험",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/000400.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=롯데손해보험"
+    },
+    {
+      "insurer": "흥국화재",
+      "listed_name": "흥국화재해상보험",
+      "ticker": "000540.KS",
+      "dart_corp_code": "00138330",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=흥국화재",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/000540.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=흥국화재"
+    },
+    {
+      "insurer": "삼성생명",
+      "listed_name": "삼성생명보험",
+      "ticker": "032830.KS",
+      "dart_corp_code": "00126292",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=삼성생명",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/032830.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=삼성생명"
+    },
+    {
+      "insurer": "한화생명",
+      "listed_name": "한화생명보험",
+      "ticker": "088350.KS",
+      "dart_corp_code": "00113058",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=한화생명",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/088350.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=한화생명"
+    },
+    {
+      "insurer": "동양생명",
+      "listed_name": "동양생명보험",
+      "ticker": "082640.KS",
+      "dart_corp_code": "00114978",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=동양생명",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/082640.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=동양생명"
+    },
+    {
+      "insurer": "미래에셋생명",
+      "listed_name": "미래에셋생명보험",
+      "ticker": "085620.KS",
+      "dart_corp_code": "00113094",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=미래에셋생명",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/085620.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=미래에셋생명"
+    },
+    {
+      "insurer": "코리안리",
+      "listed_name": "코리안리재보험",
+      "ticker": "003690.KS",
+      "dart_corp_code": "00113526",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=코리안리",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/003690.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=코리안리"
+    },
+    {
+      "insurer": "메리츠화재",
+      "listed_name": "메리츠금융지주",
+      "ticker": "138040.KS",
+      "dart_corp_code": "00858364",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=메리츠화재",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/138040.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=메리츠화재"
+    },
+    {
+      "insurer": "KB손해보험",
+      "listed_name": "KB금융",
+      "ticker": "105560.KS",
+      "dart_corp_code": "00688996",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=KB손해보험",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/105560.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=KB손해보험"
+    },
+    {
+      "insurer": "신한라이프",
+      "listed_name": "신한지주",
+      "ticker": "055550.KS",
+      "dart_corp_code": "00382199",
+      "insu_url": "https://pyw31337.github.io/insu/terms.html?insurer=신한라이프",
+      "asset_url": "https://pyw31337.github.io/asset/#/s/055550.KS",
+      "people_org_id": null,
+      "people_url": "https://pyw31337.github.io/people/orgs.html?q=신한라이프"
+    }
+  ],
+  "listed_companies_mapped": 14,
+  "listed_companies": [
+    {
+      "ticker": "000370.KS",
+      "name": "한화손해보험",
+      "market": "KOSPI",
+      "dart_corp_code": "00138312",
+      "people_org_id": null
+    },
+    {
+      "ticker": "000400.KS",
+      "name": "롯데손해보험",
+      "market": "KOSPI",
+      "dart_corp_code": "00113067",
+      "people_org_id": null
+    },
+    {
+      "ticker": "000540.KS",
+      "name": "흥국화재해상보험",
+      "market": "KOSPI",
+      "dart_corp_code": "00138330",
+      "people_org_id": null
+    },
+    {
+      "ticker": "000810.KS",
+      "name": "삼성화재해상보험",
+      "market": "KOSPI",
+      "dart_corp_code": "00126256",
+      "people_org_id": null
+    },
+    {
+      "ticker": "001450.KS",
+      "name": "현대해상화재보험",
+      "market": "KOSPI",
+      "dart_corp_code": "00164478",
+      "people_org_id": null
+    },
+    {
+      "ticker": "003690.KS",
+      "name": "코리안리재보험",
+      "market": "KOSPI",
+      "dart_corp_code": "00113526",
+      "people_org_id": null
+    },
+    {
+      "ticker": "005830.KS",
+      "name": "DB손해보험",
+      "market": "KOSPI",
+      "dart_corp_code": "00114613",
+      "people_org_id": null
+    },
+    {
+      "ticker": "032830.KS",
+      "name": "삼성생명보험",
+      "market": "KOSPI",
+      "dart_corp_code": "00126292",
+      "people_org_id": null
+    },
+    {
+      "ticker": "055550.KS",
+      "name": "신한지주",
+      "market": "KOSPI",
+      "dart_corp_code": "00382199",
+      "people_org_id": null
+    },
+    {
+      "ticker": "082640.KS",
+      "name": "동양생명보험",
+      "market": "KOSPI",
+      "dart_corp_code": "00114978",
+      "people_org_id": null
+    },
+    {
+      "ticker": "085620.KS",
+      "name": "미래에셋생명보험",
+      "market": "KOSPI",
+      "dart_corp_code": "00113094",
+      "people_org_id": null
+    },
+    {
+      "ticker": "088350.KS",
+      "name": "한화생명보험",
+      "market": "KOSPI",
+      "dart_corp_code": "00113058",
+      "people_org_id": null
+    },
+    {
+      "ticker": "105560.KS",
+      "name": "KB금융",
+      "market": "KOSPI",
+      "dart_corp_code": "00688996",
+      "people_org_id": null
+    },
+    {
+      "ticker": "138040.KS",
+      "name": "메리츠금융지주",
+      "market": "KOSPI",
+      "dart_corp_code": "00858364",
+      "people_org_id": null
+    }
+  ]
+}

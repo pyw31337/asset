@@ -24,11 +24,13 @@ jobs:
           python-version: '3.11'
       - name: 전관 변호사 원장 수집
         run: python3 scripts/intel/collect_lawyers.py
+      - name: 렛츠피플 정적 샤드 병렬 참조 연결
+        run: python3 scripts/intel/link_lawyers_people.py
       - name: 결과 커밋
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/intel/lawyers.json data/observability/lawyers.json
+          git add data/intel/lawyers.json data/observability/lawyers.json data/missing-queue.json
           git diff --staged --quiet && exit 0
           git commit -m "data(intel): $(TZ=Asia/Seoul date +'%Y-%m-%d') 전관 변호사 원장 갱신"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
