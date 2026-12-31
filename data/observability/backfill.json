@@ -1,39 +1,39 @@
 {
- "updated_at": "2026-12-31T08:32:38+09:00",
+ "updated_at": "2026-12-31T17:53:22+09:00",
  "note": "4시간마다 하루 한도 안에서 이어 받는다 — 100%가 되면 이후로는 최근 자료만 갱신",
  "items": {
   "realestate_sale": {
-   "done": 6958,
+   "done": 7079,
    "target": 9216,
    "unit": "시군구×월",
-   "pct": 75.5
+   "pct": 76.8
   },
   "realestate_rent": {
-   "done": 5859,
+   "done": 5874,
    "target": 6144,
    "unit": "시군구×월",
-   "pct": 95.4
+   "pct": 95.6
   },
   "dart_holders": {
-   "done": 4032,
+   "done": 4034,
    "target": 2777,
    "unit": "상장사",
    "pct": 100
   },
   "dart_dividends": {
-   "done": 4032,
-   "target": 4032,
+   "done": 4034,
+   "target": 4034,
    "unit": "최대주주 자료가 있는 회사",
    "pct": 100
   },
   "dart_insider": {
-   "done": 417,
+   "done": 418,
    "target": 400,
    "unit": "시총 상위 회사",
    "pct": 100
   },
   "dart_major_5pct": {
-   "done": 417,
+   "done": 418,
    "target": 400,
    "unit": "시총 상위 회사",
    "pct": 100
