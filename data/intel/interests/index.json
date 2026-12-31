@@ -1,8 +1,18 @@
 {
- "updated_at": "2026-12-31T18:31:19+09:00",
- "count": 30,
+ "updated_at": "2027-01-01T03:28:13+09:00",
+ "count": 31,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
+  {
+   "date": "2027-01-01",
+   "title": "삼성전자 — 지분이 겹치는 5명, 37.9조",
+   "theme_type": "corp",
+   "theme_label": "삼성전자",
+   "theme_key": "corp:삼성전자",
+   "people": 5,
+   "cap_krw": 37867681726100,
+   "flows": 10
+  },
   {
    "date": "2026-12-31",
    "title": "두산에너빌리티 — 지분이 겹치는 7명, 3.2조",

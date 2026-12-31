@@ -1,0 +1,429 @@
+{
+ "schema": "lets_asset_interests_v1",
+ "date": "2027-01-01",
+ "generated_at": "2027-01-01T03:28:13+09:00",
+ "title": "삼성전자 — 지분이 겹치는 5명, 37.9조",
+ "kicker": "한 회사 · 자본",
+ "lede": "렛츠에셋 DART 자료에 <b>삼성전자</b> 지분·매매가 함께 나오는 사람 중 <b>5명</b>이 공시·시세 자료에서 확인됩니다. 이들이 신고한 상장주식 평가액은 합계 <b>37.9조</b>입니다. 최근 45일 안에 남긴 공시 기록은 <b>5건</b>입니다.",
+ "theme": {
+  "type": "corp",
+  "type_label": "한 회사",
+  "key": "삼성전자",
+  "label": "삼성전자",
+  "basis": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
+  "shared_corp": []
+ },
+ "stats": {
+  "people": 5,
+  "cap_krw": 37867681726100,
+  "flows": 10,
+  "dated_flows": 5,
+  "edges": 15,
+  "family_pairs": 0,
+  "corp_pairs": 10
+ },
+ "facts": [
+  {
+   "label": "관계로 묶인 사람",
+   "value": "5명"
+  },
+  {
+   "label": "신고된 상장주식",
+   "value": "37.9조"
+  },
+  {
+   "label": "가족 연결",
+   "value": "—"
+  },
+  {
+   "label": "공동 지분",
+   "value": "10쌍"
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "h:삼성전자",
+    "kind": "hub",
+    "type": "한 회사",
+    "name": "삼성전자",
+    "desc": "DART 최대주주·특수관계인 현황 · 임원 매매 · 5% 대량보유",
+    "count": 5,
+    "total": null
+   },
+   {
+    "id": "p:김현진",
+    "kind": "person",
+    "name": "김현진",
+    "role": "임원",
+    "desc": "대한민국의 화가, 미술 교육자, 슈퍼애니 대표",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "삼성전자",
+    "pct": null,
+    "photo": null,
+    "qid": "Q143052654",
+    "people": "https://pyw31337.github.io/people/?q=%EA%B9%80%ED%98%84%EC%A7%84",
+    "source": "https://www.wikidata.org/wiki/Q143052654",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:이재용",
+    "kind": "person",
+    "name": "이재용",
+    "role": "지분 · 5%",
+    "desc": "대한민국의 기업인",
+    "cap_krw": 24985974509100,
+    "rank": 1,
+    "top_corp": "삼성전자",
+    "pct": 1.67,
+    "photo": null,
+    "qid": "Q624109",
+    "people": "https://pyw31337.github.io/people/?q=%EC%9D%B4%EC%9E%AC%EC%9A%A9",
+    "source": "https://www.wikidata.org/wiki/Q624109",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:최명환",
+    "kind": "person",
+    "name": "최명환",
+    "role": "임원",
+    "desc": "대한민국의 기업가, 삼환기업 공동창업자",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "삼성전자",
+    "pct": null,
+    "photo": null,
+    "qid": "Q56885904",
+    "people": "https://pyw31337.github.io/people/?q=%EC%B5%9C%EB%AA%85%ED%99%98",
+    "source": "https://www.wikidata.org/wiki/Q56885904",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:한상욱",
+    "kind": "person",
+    "name": "한상욱",
+    "role": "임원",
+    "desc": "현대공업 현대공업 부사장",
+    "cap_krw": 0,
+    "rank": null,
+    "top_corp": "삼성전자",
+    "pct": null,
+    "photo": null,
+    "qid": "elite-48c131cdff48",
+    "people": "https://pyw31337.github.io/people/?q=%ED%95%9C%EC%83%81%EC%9A%B1",
+    "source": "https://www.wikidata.org/wiki/elite-48c131cdff48",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   },
+   {
+    "id": "p:홍라희",
+    "kind": "person",
+    "name": "홍라희",
+    "role": "지분",
+    "desc": "기업인, 전 삼성미술관 리움 관장",
+    "cap_krw": 12881707217000,
+    "rank": 3,
+    "top_corp": "삼성전자",
+    "pct": 1.25,
+    "photo": null,
+    "qid": "Q12625359",
+    "people": "https://pyw31337.github.io/people/?q=%ED%99%8D%EB%9D%BC%ED%9D%AC",
+    "source": "https://www.wikidata.org/wiki/Q12625359",
+    "educations": [],
+    "birth": [],
+    "family": {}
+   }
+  ],
+  "edges": [
+   {
+    "a": "h:삼성전자",
+    "b": "p:김현진",
+    "type": "한 회사",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:삼성전자",
+    "b": "p:이재용",
+    "type": "한 회사",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:삼성전자",
+    "b": "p:최명환",
+    "type": "한 회사",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:삼성전자",
+    "b": "p:한상욱",
+    "type": "한 회사",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "h:삼성전자",
+    "b": "p:홍라희",
+    "type": "한 회사",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 같은 회사 지분·매매가 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김현진",
+    "b": "p:이재용",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김현진",
+    "b": "p:최명환",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김현진",
+    "b": "p:한상욱",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:김현진",
+    "b": "p:홍라희",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이재용",
+    "b": "p:최명환",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이재용",
+    "b": "p:한상욱",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:이재용",
+    "b": "p:홍라희",
+    "type": "공동 지분",
+    "label": "삼성에스디에스",
+    "evidence": "DART 공시에 두 사람의 삼성에스디에스 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:최명환",
+    "b": "p:한상욱",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:최명환",
+    "b": "p:홍라희",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   },
+   {
+    "a": "p:한상욱",
+    "b": "p:홍라희",
+    "type": "공동 지분",
+    "label": "삼성전자",
+    "evidence": "DART 공시에 두 사람의 삼성전자 지분·매매가 함께 있다",
+    "conf": "사실"
+   }
+  ]
+ },
+ "flows": [
+  {
+   "person": "김현진",
+   "kind": "임원·주요주주",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 2230,
+   "pct": 0.0,
+   "pct_change": 0.0,
+   "value_krw": 393595000,
+   "date": "2026-11-27",
+   "basis": "부사장",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127000959",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "한상욱",
+   "kind": "임원·주요주주",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 538,
+   "pct": 0.0,
+   "pct_change": 0.0,
+   "value_krw": 94957000,
+   "date": "2026-12-01",
+   "basis": "상무",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000046",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "최명환",
+   "kind": "임원·주요주주",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 147,
+   "pct": 0.0,
+   "pct_change": 0.0,
+   "value_krw": 25945500,
+   "date": "2026-11-30",
+   "basis": "상무",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000500",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "김현진",
+   "kind": "임원·주요주주",
+   "corp": "케이티",
+   "code": "030200",
+   "shares": 36,
+   "pct": 0.0,
+   "pct_change": 0.0,
+   "value_krw": 1688400,
+   "date": "2026-12-10",
+   "basis": "상무",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000257",
+   "naver": "https://m.stock.naver.com/domestic/stock/030200"
+  },
+  {
+   "person": "이재용",
+   "kind": "5% 대량보유",
+   "corp": "삼성물산",
+   "code": "028260",
+   "shares": -16129,
+   "pct": 38.06,
+   "pct_change": -0.01,
+   "value_krw": null,
+   "date": "2026-12-04",
+   "basis": "5% 대량보유 · 보유주식수 변동 및\n보유주식등에 관한 계약의 변경",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000627",
+   "naver": "https://m.stock.naver.com/domestic/stock/028260"
+  },
+  {
+   "person": "이재용",
+   "kind": "지분",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 97414196,
+   "pct": 1.67,
+   "value_krw": 17193605594000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "홍라희",
+   "kind": "지분",
+   "corp": "삼성전자",
+   "code": "005930",
+   "shares": 72978700,
+   "pct": 1.25,
+   "value_krw": 12880740550000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90",
+   "naver": "https://m.stock.naver.com/domestic/stock/005930"
+  },
+  {
+   "person": "이재용",
+   "kind": "지분",
+   "corp": "삼성생명",
+   "code": "032830",
+   "shares": 20879591,
+   "pct": 10.44,
+   "value_krw": 5616609979000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
+   "naver": "https://m.stock.naver.com/domestic/stock/032830"
+  },
+  {
+   "person": "이재용",
+   "kind": "지분",
+   "corp": "삼성에스디에스",
+   "code": "018260",
+   "shares": 7118713,
+   "pct": 9.2,
+   "value_krw": 2128495187000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/018260"
+  },
+  {
+   "person": "홍라희",
+   "kind": "지분",
+   "corp": "삼성에스디에스",
+   "code": "018260",
+   "shares": 3233,
+   "pct": 0.0,
+   "value_krw": 966667000,
+   "date": null,
+   "basis": "DART 정기보고서 최대주주·특수관계인 현황 (2026-11014)",
+   "dart": "https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=%EC%82%BC%EC%84%B1%EC%97%90%EC%8A%A4%EB%94%94%EC%97%90%EC%8A%A4",
+   "naver": "https://m.stock.naver.com/domestic/stock/018260"
+  }
+ ],
+ "sources": [
+  {
+   "name": "렛츠피플 공개 자료 (위키데이터 학력·출생지·가족)",
+   "url": "https://pyw31337.github.io/people/"
+  },
+  {
+   "name": "금융감독원 DART (정기보고서 최대주주 현황 · 임원·주요주주 · 5% 대량보유)",
+   "url": "https://dart.fss.or.kr"
+  }
+ ],
+ "caveats": [
+  "관계 기록은 위키데이터가 공개한 학력·출생지·가족 항목을 렛츠피플이 옮긴 것입니다. 같은 이름의 다른 사람을 두고 확인 없이 이어 붙이지 않았습니다.",
+  "지분은 DART 정기보고서의 최대주주·특수관계인 보유 주식 수에 네이버 증권 종가를 곱한 추정 평가액입니다(보고서 이후 변동이 반영되지 않을 수 있음).",
+  "임원·주요주주 매매의 금액은 증감 주식 수 × 전일 종가 추정치입니다.",
+  "관계가 곧 공동 행동이나 이해관계를 뜻하지는 않습니다. 렛츠에셋은 누가 무엇을 들고 있고 언제 신고했는지만 적습니다."
+ ],
+ "inputs": {
+  "rich_people": 300,
+  "insider_rows": 744,
+  "major5_rows": 278,
+  "disclosures": 500
+ },
+ "theme_key": "corp:삼성전자",
+ "backfill": false
+}
