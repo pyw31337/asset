@@ -1,6 +1,6 @@
 // 평문 링크화: 정확 1건 상세, 동명 검색, 모호 평문(SDK 규칙)
 (function(){
- var SDK='https://pyw31337.github.io/lets/sdk/lets-entity.js?v=20261230';
+ var SDK='https://pyw31337.github.io/lets-sdk/sdk/lets-entity.js?v=20261230';
  var RULES=[['[data-stock],.stock-name,.company-name','stock'],['[data-org],.org-name','org'],['[data-person],.person-name','person']];
  var NAMES={stock:['SK하이닉스','현대자동차','삼성전자','LG전자','네이버','카카오','셀트리온','기아'],org:['한국은행','금융감독원','한국거래소']};
  function mark(){
