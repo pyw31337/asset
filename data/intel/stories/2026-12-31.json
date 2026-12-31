@@ -1,6 +1,6 @@
 [
  {
-  "id": "2026-12-31-disclosure-7",
+  "id": "2026-12-31-disclosure-8",
   "date": "2026-12-31",
   "kind": "disclosure",
   "title": "5% 대량보유 공시 174건 — DB손해보험, NH투자증권, 오리온",
@@ -82,7 +82,7 @@
    }
   ],
   "score": 9.7,
-  "generated_at": "2026-12-31T02:45:29+09:00"
+  "generated_at": "2026-12-31T08:32:38+09:00"
  },
  {
   "id": "2026-12-31-market-1",
@@ -125,10 +125,10 @@
    }
   ],
   "score": 4.04,
-  "generated_at": "2026-12-31T02:45:29+09:00"
+  "generated_at": "2026-12-31T08:32:38+09:00"
  },
  {
-  "id": "2026-12-31-disclosure-5",
+  "id": "2026-12-31-disclosure-6",
   "date": "2026-12-31",
   "kind": "disclosure",
   "title": "최대주주 변경 공시 36건 — 서진시스템, 성호전자, 하나머티리얼즈",
@@ -210,10 +210,10 @@
    }
   ],
   "score": 3.8,
-  "generated_at": "2026-12-31T02:45:29+09:00"
+  "generated_at": "2026-12-31T08:32:38+09:00"
  },
  {
-  "id": "2026-12-31-land-3",
+  "id": "2026-12-31-land-4",
   "date": "2026-12-31",
   "kind": "land",
   "title": "최근 열흘 아파트 신고가 200건 — 최고 PH129 195억",
@@ -259,6 +259,12 @@
    },
    {
     "type": "apt",
+    "name": "성호마루한뷰",
+    "region": "경북 경주시",
+    "naver_land": "https://m.land.naver.com/search/result/%EC%84%B1%ED%98%B8%EB%A7%88%EB%A3%A8%ED%95%9C%EB%B7%B0"
+   },
+   {
+    "type": "apt",
     "name": "풍림",
     "region": "경기 용인 처인구",
     "naver_land": "https://m.land.naver.com/search/result/%ED%92%8D%EB%A6%BC"
@@ -274,12 +280,6 @@
     "name": "덕진엘르디움",
     "region": "전북 전주 덕진구",
     "naver_land": "https://m.land.naver.com/search/result/%EB%8D%95%EC%A7%84%EC%97%98%EB%A5%B4%EB%94%94%EC%9B%80"
-   },
-   {
-    "type": "apt",
-    "name": "옥동세영두레마을",
-    "region": "경북 안동시",
-    "naver_land": "https://m.land.naver.com/search/result/%EC%98%A5%EB%8F%99%EC%84%B8%EC%98%81%EB%91%90%EB%A0%88%EB%A7%88%EC%9D%84"
    }
   ],
   "sources": [
@@ -289,10 +289,10 @@
    }
   ],
   "score": 3.0,
-  "generated_at": "2026-12-31T02:45:29+09:00"
+  "generated_at": "2026-12-31T08:32:38+09:00"
  },
  {
-  "id": "2026-12-31-disclosure-6",
+  "id": "2026-12-31-disclosure-7",
   "date": "2026-12-31",
   "kind": "disclosure",
   "title": "합병 공시 23건 — 알테오젠, 알테오젠, 알테오젠",
@@ -374,10 +374,10 @@
    }
   ],
   "score": 2.15,
-  "generated_at": "2026-12-31T02:45:29+09:00"
+  "generated_at": "2026-12-31T08:32:38+09:00"
  },
  {
-  "id": "2026-12-31-wealth-2",
+  "id": "2026-12-31-wealth-3",
   "date": "2026-12-31",
   "kind": "wealth",
   "title": "상장주식 부자 1위 이재용 25.0조 · 오늘 가장 크게 움직인 이재용 -5,385억",
@@ -437,10 +437,38 @@
    }
   ],
   "score": 1.52,
-  "generated_at": "2026-12-31T02:45:29+09:00"
+  "generated_at": "2026-12-31T08:32:38+09:00"
  },
  {
-  "id": "2026-12-31-insider-9",
+  "id": "2026-12-31-market-2",
+  "date": "2026-12-31",
+  "kind": "market",
+  "title": "최근 일봉이 52주 고점에 닿은 자산 1개",
+  "lede": "수집한 마감 일봉에서 현재 값이 표시상 52주 고점과 같은 자산입니다. 자산별 거래일이 다를 수 있습니다.",
+  "facts": [
+   {
+    "label": "팔란티어",
+    "value": "212.92 · 2026-12-30"
+   }
+  ],
+  "entities": [
+   {
+    "type": "symbol",
+    "code": "PLTR",
+    "name": "팔란티어"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Yahoo Finance · 팔란티어",
+    "url": "https://finance.yahoo.com/quote/PLTR/history/"
+   }
+  ],
+  "score": 1.25,
+  "generated_at": "2026-12-31T08:32:38+09:00"
+ },
+ {
+  "id": "2026-12-31-insider-10",
   "date": "2026-12-31",
   "kind": "insider",
   "title": "최근 1주 5% 대량보유 지분 1%p 이상 변동 1건 — 케이티앤지(FirstEagleInvestmentManagement,LLC)",
@@ -467,10 +495,10 @@
    }
   ],
   "score": 1.23,
-  "generated_at": "2026-12-31T02:45:29+09:00"
+  "generated_at": "2026-12-31T08:32:38+09:00"
  },
  {
-  "id": "2026-12-31-disclosure-8",
+  "id": "2026-12-31-disclosure-9",
   "date": "2026-12-31",
   "kind": "disclosure",
   "title": "횡령·배임 공시 2건 — 마이크로디지탈, 마이크로디지탈",
@@ -508,10 +536,10 @@
    }
   ],
   "score": 1.1,
-  "generated_at": "2026-12-31T02:45:29+09:00"
+  "generated_at": "2026-12-31T08:32:38+09:00"
  },
  {
-  "id": "2026-12-31-land-4",
+  "id": "2026-12-31-land-5",
   "date": "2026-12-31",
   "kind": "land",
   "title": "수집된 최근 3개월 아파트 최고가: 서울 용산구 나인원한남 262억",
@@ -557,6 +585,6 @@
    }
   ],
   "score": 0.9,
-  "generated_at": "2026-12-31T02:45:29+09:00"
+  "generated_at": "2026-12-31T08:32:38+09:00"
  }
 ]

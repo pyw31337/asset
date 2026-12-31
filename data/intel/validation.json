@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-31T02:45:29+09:00",
+ "updated_at": "2026-12-31T08:32:38+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
-  "ok": 114,
+  "ok": 116,
   "mismatch": [
    {
     "symbol": "087010.KQ",
@@ -11,24 +11,6 @@
     "yahoo_date": "2026-12-30",
     "naver": 116000.0,
     "diff_pct": -1.21,
-    "ok": false
-   },
-   {
-    "symbol": "069500.KS",
-    "name": "KODEX 200",
-    "yahoo": 81115.0,
-    "yahoo_date": "2026-12-29",
-    "naver": 79720.0,
-    "diff_pct": 1.75,
-    "ok": false
-   },
-   {
-    "symbol": "122630.KS",
-    "name": "KODEX 레버리지",
-    "yahoo": 55575.0,
-    "yahoo_date": "2026-12-29",
-    "naver": 53540.0,
-    "diff_pct": 3.8,
     "ok": false
    }
   ],
@@ -343,7 +325,7 @@
   "note": "다르면 정기보고서 이후 사고팔았거나, 임원 보고가 특수관계인 합산이 아닌 본인 몫만인 경우"
  },
  "realestate_sanity": {
-  "duplicate_rows": 13172,
+  "duplicate_rows": 13213,
   "over_5x_region_ppy": 14,
   "samples": [
    {
