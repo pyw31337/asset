@@ -82,7 +82,35 @@
    }
   ],
   "score": 9.45,
-  "generated_at": "2027-01-01T08:26:19+09:00"
+  "generated_at": "2027-01-01T17:25:57+09:00"
+ },
+ {
+  "id": "2027-01-01-macro-2",
+  "date": "2027-01-01",
+  "kind": "macro",
+  "title": "구리 일봉 +10.11%",
+  "lede": "2026-12-31 마감 일봉이 직전 일봉 대비 +10.11% 움직였습니다.",
+  "facts": [
+   {
+    "label": "일봉",
+    "value": "5.98 $/lb"
+   }
+  ],
+  "entities": [
+   {
+    "type": "symbol",
+    "code": "HG=F",
+    "name": "구리"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Yahoo Finance · 구리",
+    "url": "https://finance.yahoo.com/quote/HG%3DF/history/"
+   }
+  ],
+  "score": 4.37,
+  "generated_at": "2027-01-01T17:25:57+09:00"
  },
  {
   "id": "2027-01-01-market-1",
@@ -125,7 +153,7 @@
    }
   ],
   "score": 4.04,
-  "generated_at": "2027-01-01T08:26:19+09:00"
+  "generated_at": "2027-01-01T17:25:57+09:00"
  },
  {
   "id": "2027-01-01-disclosure-7",
@@ -210,7 +238,35 @@
    }
   ],
   "score": 3.7,
-  "generated_at": "2027-01-01T08:26:19+09:00"
+  "generated_at": "2027-01-01T17:25:57+09:00"
+ },
+ {
+  "id": "2027-01-01-macro-3",
+  "date": "2027-01-01",
+  "kind": "macro",
+  "title": "팔라듐 일봉 +6.79%",
+  "lede": "2026-12-31 마감 일봉이 직전 일봉 대비 +6.79% 움직였습니다.",
+  "facts": [
+   {
+    "label": "일봉",
+    "value": "945.40 $/oz"
+   }
+  ],
+  "entities": [
+   {
+    "type": "symbol",
+    "code": "PA=F",
+    "name": "팔라듐"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Yahoo Finance · 팔라듐",
+    "url": "https://finance.yahoo.com/quote/PA%3DF/history/"
+   }
+  ],
+  "score": 3.26,
+  "generated_at": "2027-01-01T17:25:57+09:00"
  },
  {
   "id": "2027-01-01-land-5",
@@ -289,7 +345,7 @@
    }
   ],
   "score": 3.0,
-  "generated_at": "2027-01-01T08:26:19+09:00"
+  "generated_at": "2027-01-01T17:25:57+09:00"
  },
  {
   "id": "2027-01-01-disclosure-8",
@@ -374,7 +430,7 @@
    }
   ],
   "score": 2.3,
-  "generated_at": "2027-01-01T08:26:19+09:00"
+  "generated_at": "2027-01-01T17:25:57+09:00"
  },
  {
   "id": "2027-01-01-insider-11",
@@ -463,63 +519,7 @@
    }
   ],
   "score": 2.13,
-  "generated_at": "2027-01-01T08:26:19+09:00"
- },
- {
-  "id": "2027-01-01-macro-2",
-  "date": "2027-01-01",
-  "kind": "macro",
-  "title": "미 국채 5년 일봉 +3.31%",
-  "lede": "2026-12-31 마감 일봉이 직전 일봉 대비 +3.31% 움직였습니다.",
-  "facts": [
-   {
-    "label": "일봉",
-    "value": "5.03 %"
-   }
-  ],
-  "entities": [
-   {
-    "type": "symbol",
-    "code": "^FVX",
-    "name": "미 국채 5년"
-   }
-  ],
-  "sources": [
-   {
-    "name": "Yahoo Finance · 미 국채 5년",
-    "url": "https://finance.yahoo.com/quote/%5EFVX/history/"
-   }
-  ],
-  "score": 2.1,
-  "generated_at": "2027-01-01T08:26:19+09:00"
- },
- {
-  "id": "2027-01-01-macro-3",
-  "date": "2027-01-01",
-  "kind": "macro",
-  "title": "미 국채 10년 일봉 +2.85%",
-  "lede": "2026-12-31 마감 일봉이 직전 일봉 대비 +2.85% 움직였습니다.",
-  "facts": [
-   {
-    "label": "일봉",
-    "value": "5.20 %"
-   }
-  ],
-  "entities": [
-   {
-    "type": "symbol",
-    "code": "^TNX",
-    "name": "미 국채 10년"
-   }
-  ],
-  "sources": [
-   {
-    "name": "Yahoo Finance · 미 국채 10년",
-    "url": "https://finance.yahoo.com/quote/%5ETNX/history/"
-   }
-  ],
-  "score": 1.95,
-  "generated_at": "2027-01-01T08:26:19+09:00"
+  "generated_at": "2027-01-01T17:25:57+09:00"
  },
  {
   "id": "2027-01-01-insider-12",
@@ -604,7 +604,7 @@
    }
   ],
   "score": 1.57,
-  "generated_at": "2027-01-01T08:26:19+09:00"
+  "generated_at": "2027-01-01T17:25:57+09:00"
  },
  {
   "id": "2027-01-01-wealth-4",
@@ -667,7 +667,7 @@
    }
   ],
   "score": 1.52,
-  "generated_at": "2027-01-01T08:26:19+09:00"
+  "generated_at": "2027-01-01T17:25:57+09:00"
  },
  {
   "id": "2027-01-01-disclosure-10",
@@ -708,7 +708,7 @@
    }
   ],
   "score": 1.1,
-  "generated_at": "2027-01-01T08:26:19+09:00"
+  "generated_at": "2027-01-01T17:25:57+09:00"
  },
  {
   "id": "2027-01-01-land-6",
@@ -757,6 +757,6 @@
    }
   ],
   "score": 0.9,
-  "generated_at": "2027-01-01T08:26:19+09:00"
+  "generated_at": "2027-01-01T17:25:57+09:00"
  }
 ]

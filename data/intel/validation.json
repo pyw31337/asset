@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-01T08:26:19+09:00",
+ "updated_at": "2027-01-01T17:25:57+09:00",
  "price_yahoo_vs_naver": {
   "checked": 117,
   "ok": 116,
@@ -340,15 +340,31 @@
  },
  "realestate_sanity": {
   "duplicate_rows": 13955,
-  "over_5x_region_ppy": 14,
+  "over_5x_region_ppy": 16,
   "samples": [
+   {
+    "region": "11200",
+    "apt": "아크로서울포레스트",
+    "date": "2025-05-29",
+    "area": 198.22,
+    "price_man": 1870000,
+    "region_ppy3": 6195
+   },
+   {
+    "region": "11200",
+    "apt": "아크로서울포레스트",
+    "date": "2025-06-11",
+    "area": 273.93,
+    "price_man": 2900000,
+    "region_ppy3": 6195
+   },
    {
     "region": "11650",
     "apt": "래미안원베일리",
     "date": "2025-03-03",
     "area": 84.96,
     "price_man": 700000,
-    "region_ppy3": 5422
+    "region_ppy3": 5421
    },
    {
     "region": "11650",
@@ -356,7 +372,7 @@
     "date": "2025-06-27",
     "area": 84.98,
     "price_man": 720000,
-    "region_ppy3": 5422
+    "region_ppy3": 5421
    },
    {
     "region": "11650",
@@ -364,7 +380,7 @@
     "date": "2025-08-17",
     "area": 84.97,
     "price_man": 715000,
-    "region_ppy3": 5422
+    "region_ppy3": 5421
    },
    {
     "region": "11650",
@@ -372,7 +388,7 @@
     "date": "2026-02-06",
     "area": 59.96,
     "price_man": 495000,
-    "region_ppy3": 5422
+    "region_ppy3": 5421
    },
    {
     "region": "11650",
@@ -380,7 +396,7 @@
     "date": "2026-05-29",
     "area": 84.98,
     "price_man": 715000,
-    "region_ppy3": 5422
+    "region_ppy3": 5421
    },
    {
     "region": "11650",
@@ -388,7 +404,7 @@
     "date": "2026-09-22",
     "area": 133.95,
     "price_man": 1200000,
-    "region_ppy3": 5422
+    "region_ppy3": 5421
    },
    {
     "region": "51230",
@@ -396,7 +412,7 @@
     "date": "2026-05-01",
     "area": 18.8,
     "price_man": 16976,
-    "region_ppy3": 514
+    "region_ppy3": 525
    },
    {
     "region": "51230",
@@ -404,7 +420,7 @@
     "date": "2026-05-01",
     "area": 18.95,
     "price_man": 16976,
-    "region_ppy3": 514
+    "region_ppy3": 525
    },
    {
     "region": "51230",
@@ -412,7 +428,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 514
+    "region_ppy3": 525
    },
    {
     "region": "51230",
@@ -420,7 +436,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 514
+    "region_ppy3": 525
    },
    {
     "region": "51230",
@@ -428,7 +444,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 514
+    "region_ppy3": 525
    },
    {
     "region": "51230",
@@ -436,7 +452,7 @@
     "date": "2026-05-01",
     "area": 21.77,
     "price_man": 18000,
-    "region_ppy3": 514
+    "region_ppy3": 525
    },
    {
     "region": "51230",
@@ -444,7 +460,7 @@
     "date": "2026-05-01",
     "area": 22.02,
     "price_man": 18207,
-    "region_ppy3": 514
+    "region_ppy3": 525
    },
    {
     "region": "51230",
@@ -452,7 +468,7 @@
     "date": "2026-05-01",
     "area": 22.25,
     "price_man": 18207,
-    "region_ppy3": 514
+    "region_ppy3": 525
    }
   ],
   "note": "중복은 같은 날 같은 층·면적·가격이 두 번 신고된 경우(실제 두 채일 수도 있음). 5배 초과는 입력 오류 의심."

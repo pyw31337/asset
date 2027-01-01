@@ -4,7 +4,7 @@
  "mode": "shadow",
  "blocking": false,
  "status": "ok",
- "checked_at": "2027-01-01T00:08:50.330101+00:00",
+ "checked_at": "2027-01-01T08:42:33.203126+00:00",
  "violation_count": 0,
  "violations": [],
  "datasets": [
@@ -15,7 +15,7 @@
    ],
    "files": 1,
    "bytes": 188085,
-   "age_hours": 0.7,
+   "age_hours": 0.27,
    "stale_hours": 36
   },
   {
@@ -25,7 +25,7 @@
    ],
    "files": 1,
    "bytes": 1084897,
-   "age_hours": 0.7,
+   "age_hours": 0.27,
    "stale_hours": 36
   },
   {
@@ -35,7 +35,7 @@
    ],
    "files": 1,
    "bytes": 381579,
-   "age_hours": 0.7,
+   "age_hours": 0.27,
    "stale_hours": 36
   },
   {
@@ -45,7 +45,7 @@
    ],
    "files": 1,
    "bytes": 337180,
-   "age_hours": 0.7,
+   "age_hours": 0.27,
    "stale_hours": 36
   },
   {
@@ -55,7 +55,7 @@
    ],
    "files": 1,
    "bytes": 138824,
-   "age_hours": 0.7,
+   "age_hours": 0.27,
    "stale_hours": 36
   },
   {
@@ -64,8 +64,8 @@
     "data/intel/rent_summary.json"
    ],
    "files": 1,
-   "bytes": 126234,
-   "age_hours": 1.49,
+   "bytes": 126355,
+   "age_hours": 0.49,
    "stale_hours": 48
   },
   {
@@ -75,7 +75,7 @@
    ],
    "files": 1,
    "bytes": 14934128,
-   "age_hours": 0.02,
+   "age_hours": 0.01,
    "stale_hours": null
   },
   {
@@ -84,8 +84,8 @@
     "data/market/**/*.json"
    ],
    "files": 1261,
-   "bytes": 57809914,
-   "age_hours": 3.03,
+   "bytes": 57810425,
+   "age_hours": 1.59,
    "stale_hours": 12
   },
   {
@@ -95,7 +95,7 @@
    ],
    "files": 7376,
    "bytes": 94001845,
-   "age_hours": 0.74,
+   "age_hours": 9.3,
    "stale_hours": null
   },
   {
@@ -105,7 +105,7 @@
    ],
    "files": 1,
    "bytes": 1184259,
-   "age_hours": 1.49,
+   "age_hours": 0.49,
    "stale_hours": 72
   },
   {
@@ -115,7 +115,7 @@
    ],
    "files": 1,
    "bytes": 4079318,
-   "age_hours": 1.49,
+   "age_hours": 0.49,
    "stale_hours": 72
   },
   {
@@ -124,8 +124,8 @@
     "data/intel/stories/index.json"
    ],
    "files": 1,
-   "bytes": 61331,
-   "age_hours": 0.7,
+   "bytes": 61317,
+   "age_hours": 0.27,
    "stale_hours": 36
   },
   {
@@ -135,7 +135,7 @@
    ],
    "files": 1,
    "bytes": 49152,
-   "age_hours": 1.49,
+   "age_hours": 0.49,
    "stale_hours": null
   }
  ],
