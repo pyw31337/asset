@@ -2,25 +2,30 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "molit_rtms_apt_rent",
- "observed_at": "2026-12-31T23:02:58+00:00",
- "duration_s": 2724.0,
+ "observed_at": "2027-01-01T08:18:28+00:00",
+ "duration_s": 2284.3,
  "key_present": true,
  "counts": {
-  "calls": 422,
-  "ok": 422,
-  "failed": 0,
-  "rows": 115874,
-  "skipped_existing": 5223,
-  "stopped_by_deadline": true,
-  "pending_left": 499,
+  "calls": 499,
+  "ok": 498,
+  "failed": 1,
+  "rows": 94709,
+  "skipped_existing": 5645,
+  "pending_left": 0,
   "rent_apt": {
    "regions": 252,
-   "apts": 30199,
-   "rows": 1007620
+   "apts": 30484,
+   "rows": 1060827
   },
   "regions_with_data": 253,
-  "month_files": 5885,
+  "month_files": 6383,
   "complexes_ratio": 300
  },
- "errors": []
+ "errors": [
+  {
+   "code": "51110",
+   "ym": "202701",
+   "error": "요청 실패: Remote end closed connection without response"
+  }
+ ]
 }
