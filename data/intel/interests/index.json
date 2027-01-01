@@ -1,8 +1,18 @@
 {
- "updated_at": "2027-01-01T17:41:56+09:00",
- "count": 31,
+ "updated_at": "2027-01-02T04:17:01+09:00",
+ "count": 32,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
+  {
+   "date": "2027-01-02",
+   "title": "LG — 지분이 겹치는 4명, 4.2조",
+   "theme_type": "corp",
+   "theme_label": "LG",
+   "theme_key": "corp:LG",
+   "people": 4,
+   "cap_krw": 4215988863380,
+   "flows": 6
+  },
   {
    "date": "2027-01-01",
    "title": "삼성전자 — 지분이 겹치는 5명, 37.9조",

@@ -2,19 +2,20 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "opendart",
- "observed_at": "2027-01-01T08:25:57+00:00",
- "duration_s": 95.7,
+ "observed_at": "2027-01-01T18:38:57+00:00",
+ "duration_s": 1920.6,
  "counts": {
-  "calls": 36,
-  "ok": 35,
-  "no_data": 1,
+  "calls": 2487,
+  "ok": 2437,
+  "no_data": 50,
   "failed": 0,
-  "holders_updated": 0,
-  "disclosures": 3350,
+  "holders_updated": 2375,
+  "disclosures": 2402,
+  "financials_2025_11011": 2792,
   "holders_files": 4034,
   "insider_files": 418,
   "major_files": 418
  },
- "stopped": "",
+ "stopped": "[dart] 실행 시간 한도 도달 · 다음 수집에서 이어서 진행",
  "errors": []
 }
