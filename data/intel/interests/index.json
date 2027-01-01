@@ -1,17 +1,17 @@
 {
- "updated_at": "2027-01-01T03:28:13+09:00",
+ "updated_at": "2027-01-01T09:07:38+09:00",
  "count": 31,
  "source": "렛츠피플 관계 기록 × DART 지분·공시 (scripts/intel/build_relation_brief.py)",
  "days": [
   {
    "date": "2027-01-01",
-   "title": "삼성전자 — 지분이 겹치는 5명, 37.9조",
+   "title": "파두 — 지분이 겹치는 6명, 1,950억",
    "theme_type": "corp",
-   "theme_label": "삼성전자",
-   "theme_key": "corp:삼성전자",
-   "people": 5,
-   "cap_krw": 37867681726100,
-   "flows": 10
+   "theme_label": "파두",
+   "theme_key": "corp:파두",
+   "people": 6,
+   "cap_krw": 194950800000,
+   "flows": 6
   },
   {
    "date": "2026-12-31",
