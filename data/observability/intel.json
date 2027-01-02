@@ -2,7 +2,7 @@
  "schema": "lets_observability_v1",
  "service_id": "asset",
  "source": "intel_build",
- "observed_at": "2027-01-02T02:41:27+00:00",
+ "observed_at": "2027-01-02T13:22:33+00:00",
  "counts": {
   "dart_holder_files": 4034,
   "rich_people": 300,
