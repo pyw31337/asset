@@ -1,0 +1,699 @@
+[
+ {
+  "id": "2027-01-03-macro-2",
+  "date": "2027-01-03",
+  "kind": "macro",
+  "title": "구리 일봉 +10.11%",
+  "lede": "2026-12-31 마감 일봉이 직전 일봉 대비 +10.11% 움직였습니다.",
+  "facts": [
+   {
+    "label": "일봉",
+    "value": "5.98 $/lb"
+   }
+  ],
+  "entities": [
+   {
+    "type": "symbol",
+    "code": "HG=F",
+    "name": "구리"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Yahoo Finance · 구리",
+    "url": "https://finance.yahoo.com/quote/HG%3DF/history/"
+   }
+  ],
+  "score": 4.37,
+  "generated_at": "2027-01-03T04:42:06+09:00"
+ },
+ {
+  "id": "2027-01-03-market-1",
+  "date": "2027-01-03",
+  "kind": "market",
+  "title": "시총 1조 이상 310개 중 가장 많이 오른 에코프로머티(+17.98%), 가장 많이 내린 더블유게임즈(-12.38%)",
+  "lede": "국내 상장 4,345종목 중 오른 종목 2,643개, 내린 종목 1,401개입니다. 시가총액 1조 원 이상 대형주에서는 에코프로머티이(가) +17.98%로 가장 많이 올랐고 더블유게임즈이(가) -12.38%로 가장 많이 내렸습니다.",
+  "facts": [
+   {
+    "label": "에코프로머티",
+    "value": "39,700원 (+17.98%)"
+   },
+   {
+    "label": "더블유게임즈",
+    "value": "55,200원 (-12.38%)"
+   },
+   {
+    "label": "오른·내린 종목",
+    "value": "2,643 / 1,401"
+   }
+  ],
+  "entities": [
+   {
+    "type": "stock",
+    "code": "450080",
+    "name": "에코프로머티",
+    "naver": "https://m.stock.naver.com/domestic/stock/450080"
+   },
+   {
+    "type": "stock",
+    "code": "192080",
+    "name": "더블유게임즈",
+    "naver": "https://m.stock.naver.com/domestic/stock/192080"
+   }
+  ],
+  "sources": [
+   {
+    "name": "네이버 증권 (전 종목 하루치 시세)",
+    "url": "https://m.stock.naver.com"
+   }
+  ],
+  "score": 4.04,
+  "generated_at": "2027-01-03T04:42:06+09:00"
+ },
+ {
+  "id": "2027-01-03-macro-3",
+  "date": "2027-01-03",
+  "kind": "macro",
+  "title": "팔라듐 일봉 +6.79%",
+  "lede": "2026-12-31 마감 일봉이 직전 일봉 대비 +6.79% 움직였습니다.",
+  "facts": [
+   {
+    "label": "일봉",
+    "value": "945.40 $/oz"
+   }
+  ],
+  "entities": [
+   {
+    "type": "symbol",
+    "code": "PA=F",
+    "name": "팔라듐"
+   }
+  ],
+  "sources": [
+   {
+    "name": "Yahoo Finance · 팔라듐",
+    "url": "https://finance.yahoo.com/quote/PA%3DF/history/"
+   }
+  ],
+  "score": 3.26,
+  "generated_at": "2027-01-03T04:42:06+09:00"
+ },
+ {
+  "id": "2027-01-03-land-5",
+  "date": "2027-01-03",
+  "kind": "land",
+  "title": "최근 열흘 아파트 신고가 200건 — 최고 PH129 195억",
+  "lede": "국토교통부 실거래가 신고 기준으로 최근 열흘 동안 같은 단지·같은 면적의 이전 최고가를 넘은 거래가 200건 신고됐습니다. 가장 비싼 거래는 서울 강남구 PH129 전용 273.96㎡(195억), 가장 크게 뛴 거래는 경기 오산시 주공1(이전 최고가 대비 +65.2%)입니다.",
+  "facts": [
+   {
+    "label": "PH129 273.96㎡",
+    "value": "195억 (이전 190억)"
+   },
+   {
+    "label": "효자촌(삼환) 164.79㎡",
+    "value": "20억 7,000만 (이전 18억 5,000만)"
+   },
+   {
+    "label": "더샵센트럴시티 84.8㎡",
+    "value": "20억 5,000만 (이전 19억 1,000만)"
+   },
+   {
+    "label": "금호1차푸르지오 84.92㎡",
+    "value": "17억 4,000만 (이전 15억)"
+   },
+   {
+    "label": "푸른마을(벽산) 59.78㎡",
+    "value": "15억 3,000만 (이전 14억 9,500만)"
+   },
+   {
+    "label": "상아2차아파트 45.77㎡",
+    "value": "14억 8,000만 (이전 14억 5,000만)"
+   }
+  ],
+  "entities": [
+   {
+    "type": "apt",
+    "name": "다산유승한내들골든뷰",
+    "region": "경기 남양주시",
+    "naver_land": "https://m.land.naver.com/search/result/%EB%8B%A4%EC%82%B0%EC%9C%A0%EC%8A%B9%ED%95%9C%EB%82%B4%EB%93%A4%EA%B3%A8%EB%93%A0%EB%B7%B0"
+   },
+   {
+    "type": "apt",
+    "name": "휘경베스트빌현대",
+    "region": "서울 동대문구",
+    "naver_land": "https://m.land.naver.com/search/result/%ED%9C%98%EA%B2%BD%EB%B2%A0%EC%8A%A4%ED%8A%B8%EB%B9%8C%ED%98%84%EB%8C%80"
+   },
+   {
+    "type": "apt",
+    "name": "신영지웰",
+    "region": "충북 청주 흥덕구",
+    "naver_land": "https://m.land.naver.com/search/result/%EC%8B%A0%EC%98%81%EC%A7%80%EC%9B%B0"
+   },
+   {
+    "type": "apt",
+    "name": "중흥에스클래스더센트럴",
+    "region": "경기 화성 효행구",
+    "naver_land": "https://m.land.naver.com/search/result/%EC%A4%91%ED%9D%A5%EC%97%90%EC%8A%A4%ED%81%B4%EB%9E%98%EC%8A%A4%EB%8D%94%EC%84%BC%ED%8A%B8%EB%9F%B4"
+   },
+   {
+    "type": "apt",
+    "name": "효성해링턴플레이스제주",
+    "region": "제주 제주시",
+    "naver_land": "https://m.land.naver.com/search/result/%ED%9A%A8%EC%84%B1%ED%95%B4%EB%A7%81%ED%84%B4%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%EC%A0%9C%EC%A3%BC"
+   },
+   {
+    "type": "apt",
+    "name": "효성해링턴플레이스제주",
+    "region": "제주 제주시",
+    "naver_land": "https://m.land.naver.com/search/result/%ED%9A%A8%EC%84%B1%ED%95%B4%EB%A7%81%ED%84%B4%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%EC%A0%9C%EC%A3%BC"
+   }
+  ],
+  "sources": [
+   {
+    "name": "국토교통부 아파트 매매 실거래가",
+    "url": "https://rt.molit.go.kr"
+   }
+  ],
+  "score": 3.0,
+  "generated_at": "2027-01-03T04:42:06+09:00"
+ },
+ {
+  "id": "2027-01-03-disclosure-9",
+  "date": "2027-01-03",
+  "kind": "disclosure",
+  "title": "5% 대량보유 공시 37건 — HD현대, 에이비엘바이오, DN오토모티브",
+  "lede": "최근 사흘 동안 금융감독원 전자공시에 '5% 대량보유' 공시가 37건 올라왔습니다. 시가총액이 큰 순서로 HD현대, 에이비엘바이오, DN오토모티브입니다.",
+  "facts": [
+   {
+    "label": "HD현대",
+    "value": "주식등의대량보유상황보고서(일반) (2026.12.31)"
+   },
+   {
+    "label": "에이비엘바이오",
+    "value": "주식등의대량보유상황보고서(일반) (2026.12.31)"
+   },
+   {
+    "label": "DN오토모티브",
+    "value": "주식등의대량보유상황보고서(일반) (2026.12.31)"
+   },
+   {
+    "label": "아모레퍼시픽홀딩스",
+    "value": "주식등의대량보유상황보고서(일반) (2026.12.31)"
+   },
+   {
+    "label": "테스",
+    "value": "주식등의대량보유상황보고서(약식) (2026.12.31)"
+   },
+   {
+    "label": "엔키화이트햇",
+    "value": "[기재정정]주식등의대량보유상황보고서(일반) (2026.12.31)"
+   }
+  ],
+  "entities": [
+   {
+    "type": "stock",
+    "code": "267250",
+    "name": "HD현대",
+    "naver": "https://m.stock.naver.com/domestic/stock/267250",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000378"
+   },
+   {
+    "type": "stock",
+    "code": "298380",
+    "name": "에이비엘바이오",
+    "naver": "https://m.stock.naver.com/domestic/stock/298380",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000328"
+   },
+   {
+    "type": "stock",
+    "code": "007340",
+    "name": "DN오토모티브",
+    "naver": "https://m.stock.naver.com/domestic/stock/007340",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000055"
+   },
+   {
+    "type": "stock",
+    "code": "002790",
+    "name": "아모레퍼시픽홀딩스",
+    "naver": "https://m.stock.naver.com/domestic/stock/002790",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000370"
+   },
+   {
+    "type": "stock",
+    "code": "095610",
+    "name": "테스",
+    "naver": "https://m.stock.naver.com/domestic/stock/095610",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000565"
+   },
+   {
+    "type": "stock",
+    "code": "0091L0",
+    "name": "엔키화이트햇",
+    "naver": "https://m.stock.naver.com/domestic/stock/0091L0",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000110"
+   }
+  ],
+  "sources": [
+   {
+    "name": "금융감독원 전자공시 DART",
+    "url": "https://dart.fss.or.kr"
+   }
+  ],
+  "score": 2.85,
+  "generated_at": "2027-01-03T04:42:06+09:00"
+ },
+ {
+  "id": "2027-01-03-disclosure-7",
+  "date": "2027-01-03",
+  "kind": "disclosure",
+  "title": "최대주주 변경 공시 4건 — 젬백스, 코난테크놀로지, 이니텍",
+  "lede": "최근 사흘 동안 금융감독원 전자공시에 '최대주주 변경' 공시가 4건 올라왔습니다. 시가총액이 큰 순서로 젬백스, 코난테크놀로지, 이니텍입니다.",
+  "facts": [
+   {
+    "label": "젬백스",
+    "value": "[기재정정]최대주주변경을수반하는주식담보제공계약체결 (2026.12.31)"
+   },
+   {
+    "label": "코난테크놀로지",
+    "value": "[기재정정]최대주주변경을수반하는주식담보제공계약체결 (2026.12.31)"
+   },
+   {
+    "label": "이니텍",
+    "value": "[기재정정]최대주주변경을수반하는주식담보제공계약체결 (2026.12.31)"
+   },
+   {
+    "label": "나인앤컴퍼니",
+    "value": "[기재정정]최대주주변경을수반하는주식담보제공계약체결 (2026.12.31)"
+   }
+  ],
+  "entities": [
+   {
+    "type": "stock",
+    "code": "082270",
+    "name": "젬백스",
+    "naver": "https://m.stock.naver.com/domestic/stock/082270",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231900643"
+   },
+   {
+    "type": "stock",
+    "code": "402030",
+    "name": "코난테크놀로지",
+    "naver": "https://m.stock.naver.com/domestic/stock/402030",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231900730"
+   },
+   {
+    "type": "stock",
+    "code": "053350",
+    "name": "이니텍",
+    "naver": "https://m.stock.naver.com/domestic/stock/053350",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231900454"
+   },
+   {
+    "type": "stock",
+    "code": "366030",
+    "name": "나인앤컴퍼니",
+    "naver": "https://m.stock.naver.com/domestic/stock/366030",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231900723"
+   }
+  ],
+  "sources": [
+   {
+    "name": "금융감독원 전자공시 DART",
+    "url": "https://dart.fss.or.kr"
+   }
+  ],
+  "score": 2.2,
+  "generated_at": "2027-01-03T04:42:06+09:00"
+ },
+ {
+  "id": "2027-01-03-insider-10",
+  "date": "2027-01-03",
+  "kind": "insider",
+  "title": "최근 1주 임원·주요주주 10억 원 이상 매매 26건 — 매수 11 · 매도 15",
+  "lede": "DART 임원·주요주주 특정증권 소유 보고 기준으로 최근 1주 동안 평가액 10억 원이 넘는 지분 변동이 26건 보고됐습니다. 가장 큰 건은 DB손해보험 국민연금공단(-)의 매수 6,120,090주(약 1.1조)입니다.",
+  "facts": [
+   {
+    "label": "DB손해보험 국민연금공단",
+    "value": "+6,120,090주 · 약 1.1조 (2026-12-30)"
+   },
+   {
+    "label": "LIG디펜스앤에어로스페이스 국민연금공단",
+    "value": "+2,222,855주 · 약 1.0조 (2026-12-29)"
+   },
+   {
+    "label": "제논 옐로씨프론티어2호사모투자",
+    "value": "+964,250주 · 약 483억 (2026-12-28)"
+   },
+   {
+    "label": "샘씨엔에스 엑시콘",
+    "value": "-6,021,788주 · 약 747억 (2026-12-30)"
+   },
+   {
+    "label": "일진전기 일진홀딩스",
+    "value": "-1,091,519주 · 약 707억 (2026-12-29)"
+   },
+   {
+    "label": "아모레퍼시픽홀딩스 서경배",
+    "value": "-1,368,881주 · 약 381억 (2026-12-31)"
+   }
+  ],
+  "entities": [
+   {
+    "type": "stock",
+    "code": "005830",
+    "name": "DB손해보험",
+    "naver": "https://m.stock.naver.com/domestic/stock/005830",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000413"
+   },
+   {
+    "type": "stock",
+    "code": "079550",
+    "name": "LIG디펜스앤에어로스페이스",
+    "naver": "https://m.stock.naver.com/domestic/stock/079550",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000493"
+   },
+   {
+    "type": "stock",
+    "code": "0158J0",
+    "name": "제논",
+    "naver": "https://m.stock.naver.com/domestic/stock/0158J0",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000184"
+   },
+   {
+    "type": "stock",
+    "code": "252990",
+    "name": "샘씨엔에스",
+    "naver": "https://m.stock.naver.com/domestic/stock/252990",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000999"
+   },
+   {
+    "type": "stock",
+    "code": "103590",
+    "name": "일진전기",
+    "naver": "https://m.stock.naver.com/domestic/stock/103590",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000466"
+   },
+   {
+    "type": "stock",
+    "code": "002790",
+    "name": "아모레퍼시픽홀딩스",
+    "naver": "https://m.stock.naver.com/domestic/stock/002790",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000350"
+   }
+  ],
+  "sources": [
+   {
+    "name": "금융감독원 DART 임원·주요주주 소유 보고",
+    "url": "https://dart.fss.or.kr"
+   },
+   {
+    "name": "네이버 증권 (전 종목 하루치 시세)",
+    "url": "https://m.stock.naver.com"
+   }
+  ],
+  "score": 2.17,
+  "generated_at": "2027-01-03T04:42:06+09:00"
+ },
+ {
+  "id": "2027-01-03-insider-11",
+  "date": "2027-01-03",
+  "kind": "insider",
+  "title": "최근 1주 5% 대량보유 지분 1%p 이상 변동 12건 — 엔키화이트햇(이성권), 엑스게이트(가비아), 제논(옐로씨프론티어2호사모투자)",
+  "lede": "5% 이상 대주주가 지분을 1%p 넘게 늘리거나 줄인 보고가 최근 1주 12건입니다.",
+  "facts": [
+   {
+    "label": "엔키화이트햇 · 이성권",
+    "value": "36.52% (+36.52%p) 2026-12-31"
+   },
+   {
+    "label": "엑스게이트 · 가비아",
+    "value": "51.77% (-2.66%p) 2026-12-31"
+   },
+   {
+    "label": "제논 · 옐로씨프론티어2호사모투자",
+    "value": "10.7% (+10.70%p) 2026-12-30"
+   },
+   {
+    "label": "지니언스 · J.P.MORGANSECURITIESPLC",
+    "value": "5.76% (+5.76%p) 2026-12-30"
+   },
+   {
+    "label": "성호전자 · 서룡전자",
+    "value": "64.79% (-1.95%p) 2026-12-30"
+   },
+   {
+    "label": "펄어비스 · 김대일",
+    "value": "39.96% (+1.91%p) 2026-12-30"
+   }
+  ],
+  "entities": [
+   {
+    "type": "stock",
+    "code": "0091L0",
+    "name": "엔키화이트햇",
+    "naver": "https://m.stock.naver.com/domestic/stock/0091L0",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000110"
+   },
+   {
+    "type": "stock",
+    "code": "356680",
+    "name": "엑스게이트",
+    "naver": "https://m.stock.naver.com/domestic/stock/356680",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000119"
+   },
+   {
+    "type": "stock",
+    "code": "0158J0",
+    "name": "제논",
+    "naver": "https://m.stock.naver.com/domestic/stock/0158J0",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000351"
+   },
+   {
+    "type": "stock",
+    "code": "263860",
+    "name": "지니언스",
+    "naver": "https://m.stock.naver.com/domestic/stock/263860",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000960"
+   },
+   {
+    "type": "stock",
+    "code": "043260",
+    "name": "성호전자",
+    "naver": "https://m.stock.naver.com/domestic/stock/043260",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000342"
+   },
+   {
+    "type": "stock",
+    "code": "263750",
+    "name": "펄어비스",
+    "naver": "https://m.stock.naver.com/domestic/stock/263750",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000699"
+   }
+  ],
+  "sources": [
+   {
+    "name": "금융감독원 DART 주식 등의 대량보유 상황 보고",
+    "url": "https://dart.fss.or.kr"
+   }
+  ],
+  "score": 1.6,
+  "generated_at": "2027-01-03T04:42:06+09:00"
+ },
+ {
+  "id": "2027-01-03-wealth-4",
+  "date": "2027-01-03",
+  "kind": "wealth",
+  "title": "상장주식 부자 1위 이재용 25.0조 · 오늘 가장 크게 움직인 이재용 -5,385억",
+  "lede": "DART 최대주주 현황의 보유 주식에 네이버 증권 수집 가격을 곱한 상장주식 평가액 기준입니다. 상위 50명 가운데 이재용(삼성전자 등)의 평가액이 하루 -2.11% 변했습니다.",
+  "facts": [
+   {
+    "label": "1위 이재용",
+    "value": "25.0조 (삼성전자)"
+   },
+   {
+    "label": "2위 조정호",
+    "value": "13.6조 (메리츠금융지주)"
+   },
+   {
+    "label": "3위 홍라희",
+    "value": "12.9조 (삼성전자)"
+   },
+   {
+    "label": "4위 정몽구",
+    "value": "7.3조 (현대자동차)"
+   },
+   {
+    "label": "5위 정의선",
+    "value": "7.1조 (현대글로비스)"
+   }
+  ],
+  "entities": [
+   {
+    "type": "person",
+    "name": "이재용"
+   },
+   {
+    "type": "person",
+    "name": "조정호"
+   },
+   {
+    "type": "person",
+    "name": "홍라희"
+   },
+   {
+    "type": "person",
+    "name": "정몽구"
+   },
+   {
+    "type": "person",
+    "name": "정의선"
+   }
+  ],
+  "sources": [
+   {
+    "name": "금융감독원 DART 최대주주 현황",
+    "url": "https://opendart.fss.or.kr"
+   },
+   {
+    "name": "네이버 증권 (전 종목 하루치 시세)",
+    "url": "https://m.stock.naver.com"
+   }
+  ],
+  "score": 1.52,
+  "generated_at": "2027-01-03T04:42:06+09:00"
+ },
+ {
+  "id": "2027-01-03-disclosure-8",
+  "date": "2027-01-03",
+  "kind": "disclosure",
+  "title": "합병 공시 10건 — 에이피알, 샘표식품, 샘표식품",
+  "lede": "최근 사흘 동안 금융감독원 전자공시에 '합병' 공시가 10건 올라왔습니다. 시가총액이 큰 순서로 에이피알, 샘표식품, 샘표식품입니다.",
+  "facts": [
+   {
+    "label": "에이피알",
+    "value": "합병등종료보고서(자산양수도) (2026.12.31)"
+   },
+   {
+    "label": "샘표식품",
+    "value": "[기재정정]주요사항보고서(회사합병결정) (2026.12.31)"
+   },
+   {
+    "label": "샘표식품",
+    "value": "[첨부정정]주요사항보고서(회사합병결정) (2026.12.31)"
+   },
+   {
+    "label": "샘표식품",
+    "value": "[기재정정]증권신고서(합병) (2026.12.31)"
+   },
+   {
+    "label": "샘표",
+    "value": "[기재정정]주요사항보고서(회사합병결정)(자회사의 주요경영사항) (2026.12.31)"
+   },
+   {
+    "label": "샘표",
+    "value": "[기재정정]주요사항보고서(회사합병결정) (2026.12.31)"
+   }
+  ],
+  "entities": [
+   {
+    "type": "stock",
+    "code": "278470",
+    "name": "에이피알",
+    "naver": "https://m.stock.naver.com/domestic/stock/278470",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000246"
+   },
+   {
+    "type": "stock",
+    "code": "248170",
+    "name": "샘표식품",
+    "naver": "https://m.stock.naver.com/domestic/stock/248170",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000334"
+   },
+   {
+    "type": "stock",
+    "code": "248170",
+    "name": "샘표식품",
+    "naver": "https://m.stock.naver.com/domestic/stock/248170",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000344"
+   },
+   {
+    "type": "stock",
+    "code": "248170",
+    "name": "샘표식품",
+    "naver": "https://m.stock.naver.com/domestic/stock/248170",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000339"
+   },
+   {
+    "type": "stock",
+    "code": "007540",
+    "name": "샘표",
+    "naver": "https://m.stock.naver.com/domestic/stock/007540",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231800451"
+   },
+   {
+    "type": "stock",
+    "code": "007540",
+    "name": "샘표",
+    "naver": "https://m.stock.naver.com/domestic/stock/007540",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000349"
+   }
+  ],
+  "sources": [
+   {
+    "name": "금융감독원 전자공시 DART",
+    "url": "https://dart.fss.or.kr"
+   }
+  ],
+  "score": 1.5,
+  "generated_at": "2027-01-03T04:42:06+09:00"
+ },
+ {
+  "id": "2027-01-03-land-6",
+  "date": "2027-01-03",
+  "kind": "land",
+  "title": "수집된 최근 3개월 아파트 최고가: 서울 강남구 PH129 195억",
+  "lede": "수집된 지역의 최근 3개월 신고 거래 가운데 가장 비싼 거래는 2026-12-28 서울 강남구 청담동 PH129 전용 273.96㎡ 14층, 195억입니다.",
+  "facts": [
+   {
+    "label": "PH129 273.96㎡",
+    "value": "195억 · 서울 강남구"
+   },
+   {
+    "label": "나인원한남 206.9㎡",
+    "value": "150억 · 서울 용산구"
+   },
+   {
+    "label": "나인원한남 206.9㎡",
+    "value": "143억 · 서울 용산구"
+   },
+   {
+    "label": "한남더힐 208.48㎡",
+    "value": "137억 5,000만 · 서울 용산구"
+   },
+   {
+    "label": "현대2차(10,11,20,23,24,25동) 198.41㎡",
+    "value": "100억 · 서울 강남구"
+   },
+   {
+    "label": "현대2차(10,11,20,23,24,25동) 196.84㎡",
+    "value": "97억 · 서울 강남구"
+   }
+  ],
+  "entities": [
+   {
+    "type": "apt",
+    "name": "PH129",
+    "region": "서울 강남구",
+    "naver_land": "https://m.land.naver.com/search/result/PH129"
+   }
+  ],
+  "sources": [
+   {
+    "name": "국토교통부 아파트 매매 실거래가",
+    "url": "https://rt.molit.go.kr"
+   }
+  ],
+  "score": 0.9,
+  "generated_at": "2027-01-03T04:42:06+09:00"
+ }
+]

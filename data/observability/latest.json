@@ -1,26 +1,26 @@
 {
  "schema": "lets_observability_v1",
- "run_id": "asset-20270102T140856Z",
- "observed_at": "2027-01-02T14:08:56.347284+00:00",
+ "run_id": "asset-20270102T201306Z",
+ "observed_at": "2027-01-02T20:13:06.788359+00:00",
  "service_id": "asset",
  "source": "ledgers+analysis",
  "stages": {
   "collect": {
    "status": "success",
-   "ok": 48875,
+   "ok": 48903,
    "datasets": 11,
    "empty": [],
    "unreadable": [],
-   "detail": "원장 11개 · 48,875건 (캐시로 복원한 시세·실거래는 건수 미측정)",
-   "seconds": 9.7
+   "detail": "원장 11개 · 48,903건 (캐시로 복원한 시세·실거래는 건수 미측정)",
+   "seconds": 1.3
   },
   "analyze": {
    "status": "success",
-   "ok": 48875,
+   "ok": 48903,
    "sections": 8,
    "quality_issue_count": 3,
    "detail": "disclosures:ok · fundamentals:ok · insider:ok · rich:ok · prime_land:ok · rent:ok · apt_info:ok · people_ledgers:ok",
-   "seconds": 9.7
+   "seconds": 1.3
   },
   "quality": {
    "status": "attention",
@@ -36,41 +36,41 @@
    "status": "success",
    "ok": 66,
    "detail": "World Bank 한국 GDP",
-   "seconds": 8.8
+   "seconds": 0.2
   }
  },
  "counts": {
-  "records": 48875,
-  "increment": 4,
+  "records": 48903,
+  "increment": 28,
   "datasets": 11,
   "disclosures": 500,
   "listed_companies": 2599,
-  "insider_reports": 1010,
+  "insider_reports": 980,
   "rich_people": 300,
-  "apartment_complexes": 35626,
-  "apartment_coords": 9690,
+  "apartment_complexes": 35673,
+  "apartment_coords": 9691,
   "rent_regions": 253,
   "jeonse_over_100": 67,
   "lawyers": 1005,
   "ethics_review": 6912,
-  "stories": 349,
+  "stories": 360,
   "market_cap_krw": 4533311600000000,
-  "insider_net_krw": 6147006831460,
+  "insider_net_krw": 6097308452780,
   "world_bank_rows": 66,
   "quality_issues": 3,
   "by_dataset": {
    "disclosures": 500,
    "fundamentals": 2599,
-   "insider": 1010,
+   "insider": 980,
    "rich": 300,
    "prime-land": 300,
    "rent": 253,
-   "apt-info": 35626,
+   "apt-info": 35673,
    "market": null,
    "trades": null,
    "lawyers": 1005,
    "ethics": 6912,
-   "stories": 349,
+   "stories": 360,
    "krx": 21
   }
  },
@@ -81,8 +81,8 @@
    "records": 500,
    "files": 1,
    "bytes": 188085,
-   "last_at": "2027-01-02T22:22:16+09:00",
-   "age_hours": 0.8,
+   "last_at": "2027-01-03T04:42:06+09:00",
+   "age_hours": 0.5,
    "stale": null,
    "error": null
   },
@@ -92,19 +92,19 @@
    "records": 2599,
    "files": 1,
    "bytes": 1084898,
-   "last_at": "2027-01-02T22:22:16+09:00",
-   "age_hours": 0.8,
+   "last_at": "2027-01-03T04:42:06+09:00",
+   "age_hours": 0.5,
    "stale": null,
    "error": null
   },
   {
    "id": "insider",
    "label": "임원·5% 대량보유 보고",
-   "records": 1010,
+   "records": 980,
    "files": 1,
-   "bytes": 376896,
-   "last_at": "2027-01-02T22:22:16+09:00",
-   "age_hours": 0.8,
+   "bytes": 365535,
+   "last_at": "2027-01-03T04:42:06+09:00",
+   "age_hours": 0.5,
    "stale": null,
    "error": null
   },
@@ -114,8 +114,8 @@
    "records": 300,
    "files": 1,
    "bytes": 344974,
-   "last_at": "2027-01-02T22:22:16+09:00",
-   "age_hours": 0.8,
+   "last_at": "2027-01-03T04:42:06+09:00",
+   "age_hours": 0.5,
    "stale": null,
    "error": null
   },
@@ -124,9 +124,9 @@
    "label": "아파트 매매 실거래 요약",
    "records": 300,
    "files": 1,
-   "bytes": 140076,
-   "last_at": "2027-01-02T22:22:16+09:00",
-   "age_hours": 0.8,
+   "bytes": 139968,
+   "last_at": "2027-01-03T04:42:06+09:00",
+   "age_hours": 0.5,
    "stale": null,
    "error": null
   },
@@ -137,18 +137,18 @@
    "files": 1,
    "bytes": 125943,
    "last_at": "2027-01-02T21:02:35+09:00",
-   "age_hours": 2.1,
+   "age_hours": 8.2,
    "stale": null,
    "error": null
   },
   {
    "id": "apt-info",
    "label": "아파트 단지 정보",
-   "records": 35626,
+   "records": 35673,
    "files": 1,
-   "bytes": 15140934,
+   "bytes": 15339728,
    "last_at": "2027-01-02T00:00:00+09:00",
-   "age_hours": 23.1,
+   "age_hours": 29.2,
    "stale": null,
    "error": null
   },
@@ -157,9 +157,9 @@
    "label": "시세 스냅샷(캐시 복원)",
    "records": null,
    "files": 1261,
-   "bytes": 57811415,
-   "last_at": "2027-01-02T21:00:51+09:00",
-   "age_hours": 2.1,
+   "bytes": 57811699,
+   "last_at": "2027-01-03T03:01:06+09:00",
+   "age_hours": 2.2,
    "stale": null,
    "error": null
   },
@@ -167,8 +167,8 @@
    "id": "trades",
    "label": "실거래 원자료(캐시 복원)",
    "records": null,
-   "files": 7709,
-   "bytes": 95058495,
+   "files": 7780,
+   "bytes": 95621302,
    "last_at": null,
    "age_hours": null,
    "stale": null,
@@ -181,7 +181,7 @@
    "files": 1,
    "bytes": 1184259,
    "last_at": "2026-12-28T07:23:33+09:00",
-   "age_hours": 135.8,
+   "age_hours": 141.8,
    "stale": "medium",
    "error": null
   },
@@ -192,18 +192,18 @@
    "files": 1,
    "bytes": 4079318,
    "last_at": "2026-12-30T08:57:16+09:00",
-   "age_hours": 86.2,
+   "age_hours": 92.3,
    "stale": null,
    "error": null
   },
   {
    "id": "stories",
    "label": "공개 기록(스토리)",
-   "records": 349,
+   "records": 360,
    "files": 1,
-   "bytes": 63177,
-   "last_at": "2027-01-02T22:22:16+09:00",
-   "age_hours": 0.8,
+   "bytes": 65058,
+   "last_at": "2027-01-03T04:42:06+09:00",
+   "age_hours": 0.5,
    "stale": null,
    "error": null
   },
@@ -214,13 +214,13 @@
    "files": 1,
    "bytes": 49152,
    "last_at": "2026-11-27T08:57:38+09:00",
-   "age_hours": 878.2,
+   "age_hours": 884.3,
    "stale": null,
    "error": null
   }
  ],
  "analysis": {
-  "generated_at": "2027-01-02T14:09:05.800068+00:00",
+  "generated_at": "2027-01-02T20:13:07.790810+00:00",
   "quality": {
    "issue_count": 3,
    "issues": [
@@ -234,7 +234,7 @@
      "level": "low",
      "key": "apt-coords",
      "title": "단지 좌표 보유율이 절반 미만",
-     "detail": "9690/35626곳 — 지도 레이어 정확도에 영향을 줘요."
+     "detail": "9691/35673곳 — 지도 레이어 정확도에 영향을 줘요."
     },
     {
      "level": "low",
@@ -247,7 +247,7 @@
   "sections": {
    "disclosures": {
     "source": "금융감독원 전자공시 DART",
-    "updated_at": "2027-01-02T22:22:16+09:00",
+    "updated_at": "2027-01-03T04:42:06+09:00",
     "records": 500,
     "today": 0,
     "unique_corps": 265,
@@ -292,7 +292,7 @@
    },
    "fundamentals": {
     "source": "금융감독원 DART 다중회사 주요계정 + 네이버 증권 시가총액",
-    "updated_at": "2027-01-02T22:22:16+09:00",
+    "updated_at": "2027-01-03T04:42:06+09:00",
     "annual": "2025_11011",
     "quarter": "2026_11014",
     "records": 2599,
@@ -347,16 +347,16 @@
    },
    "insider": {
     "source": "금융감독원 DART 임원·주요주주 특정증권 소유 보고 · 주식 등의 대량보유 상황 보고",
-    "updated_at": "2027-01-02T22:22:16+09:00",
-    "records": 1010,
-    "insider": 734,
-    "major_5pct": 276,
-    "buy_count": 593,
-    "sell_count": 141,
-    "buy_value_krw": 9852070805405,
-    "sell_value_krw": -3705063973945,
-    "net_value_krw": 6147006831460,
-    "unique_corps": 247,
+    "updated_at": "2027-01-03T04:42:06+09:00",
+    "records": 980,
+    "insider": 712,
+    "major_5pct": 268,
+    "buy_count": 575,
+    "sell_count": 137,
+    "buy_value_krw": 9792343847325,
+    "sell_value_krw": -3695035394545,
+    "net_value_krw": 6097308452780,
+    "unique_corps": 245,
     "top_by_value": [
      {
       "corp": "LG에너지솔루션",
@@ -391,7 +391,7 @@
     ]
    },
    "rich": {
-    "updated_at": "2027-01-02T22:22:16+09:00",
+    "updated_at": "2027-01-03T04:42:06+09:00",
     "records": 300,
     "companies_covered": 4034,
     "homonym_risk": 6,
@@ -402,7 +402,7 @@
    },
    "prime_land": {
     "source": "국토교통부 아파트 매매 실거래가 (공공데이터포털)",
-    "updated_at": "2027-01-02T22:22:16+09:00",
+    "updated_at": "2027-01-03T04:42:06+09:00",
     "top_trades_90d": 100,
     "record_highs_30d": 200,
     "regions_with_data": 256,
@@ -456,9 +456,9 @@
    "apt_info": {
     "source": "국토교통부 K-apt 단지목록·기본정보·상세정보 (공공데이터포털)",
     "updated_at": "2027-01-02",
-    "records": 35626,
-    "with_coords": 9690,
-    "with_build_year": 27802,
+    "records": 35673,
+    "with_coords": 9691,
+    "with_build_year": 27807,
     "regions": 255
    },
    "people_ledgers": {
@@ -466,8 +466,8 @@
     "ethics_updated_at": "2026-12-30T08:57:16+09:00",
     "lawyers": 1005,
     "lawyers_updated_at": "2026-12-28T07:23:33+09:00",
-    "stories": 349,
-    "stories_updated_at": "2027-01-02T22:22:16+09:00"
+    "stories": 360,
+    "stories_updated_at": "2027-01-03T04:42:06+09:00"
    }
   }
  },

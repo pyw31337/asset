@@ -4,7 +4,7 @@
  "mode": "shadow",
  "blocking": false,
  "status": "ok",
- "checked_at": "2027-01-02T14:09:06.210528+00:00",
+ "checked_at": "2027-01-02T20:13:08.292182+00:00",
  "violation_count": 0,
  "violations": [],
  "datasets": [
@@ -15,7 +15,7 @@
    ],
    "files": 1,
    "bytes": 188085,
-   "age_hours": 0.78,
+   "age_hours": 0.51,
    "stale_hours": 36
   },
   {
@@ -25,7 +25,7 @@
    ],
    "files": 1,
    "bytes": 1084898,
-   "age_hours": 0.78,
+   "age_hours": 0.51,
    "stale_hours": 36
   },
   {
@@ -34,8 +34,8 @@
     "data/intel/insider_trades.json"
    ],
    "files": 1,
-   "bytes": 376896,
-   "age_hours": 0.78,
+   "bytes": 365535,
+   "age_hours": 0.51,
    "stale_hours": 36
   },
   {
@@ -45,7 +45,7 @@
    ],
    "files": 1,
    "bytes": 344974,
-   "age_hours": 0.78,
+   "age_hours": 0.51,
    "stale_hours": 36
   },
   {
@@ -54,8 +54,8 @@
     "data/intel/prime_land.json"
    ],
    "files": 1,
-   "bytes": 140076,
-   "age_hours": 0.78,
+   "bytes": 139968,
+   "age_hours": 0.51,
    "stale_hours": 36
   },
   {
@@ -65,7 +65,7 @@
    ],
    "files": 1,
    "bytes": 125943,
-   "age_hours": 1.97,
+   "age_hours": 1.28,
    "stale_hours": 48
   },
   {
@@ -74,7 +74,7 @@
     "data/realestate/apt_info.json"
    ],
    "files": 1,
-   "bytes": 15140934,
+   "bytes": 15339728,
    "age_hours": 0.01,
    "stale_hours": null
   },
@@ -84,8 +84,8 @@
     "data/market/**/*.json"
    ],
    "files": 1261,
-   "bytes": 57811415,
-   "age_hours": 2.0,
+   "bytes": 57811699,
+   "age_hours": 2.09,
    "stale_hours": 12
   },
   {
@@ -93,9 +93,9 @@
    "paths": [
     "data/realestate/trades/**/*.json"
    ],
-   "files": 7709,
-   "bytes": 95058495,
-   "age_hours": 1.22,
+   "files": 7780,
+   "bytes": 95621302,
+   "age_hours": 0.53,
    "stale_hours": null
   },
   {
@@ -105,7 +105,7 @@
    ],
    "files": 1,
    "bytes": 1184259,
-   "age_hours": 1.97,
+   "age_hours": 1.28,
    "stale_hours": 72
   },
   {
@@ -115,7 +115,7 @@
    ],
    "files": 1,
    "bytes": 4079318,
-   "age_hours": 1.97,
+   "age_hours": 1.28,
    "stale_hours": 72
   },
   {
@@ -124,8 +124,8 @@
     "data/intel/stories/index.json"
    ],
    "files": 1,
-   "bytes": 63177,
-   "age_hours": 0.78,
+   "bytes": 65058,
+   "age_hours": 0.51,
    "stale_hours": 36
   },
   {
@@ -135,7 +135,7 @@
    ],
    "files": 1,
    "bytes": 49152,
-   "age_hours": 1.97,
+   "age_hours": 1.28,
    "stale_hours": null
   }
  ],
